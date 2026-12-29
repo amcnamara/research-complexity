@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-common-trees",
+  "question": "Fix the accessible coordinates and field. Compare one cut with a common tree chosen for the representation, quantifying over every Boolean completion. Give the surviving bound with costs or show an explicit evasion. Structural research on synthetic graphs only. No solver development or cryptanalysis. Record an independent prediction before comparisons. Protected from claim until 06:32:48 UTC, with early handback for a complete proof or decisive counterexample.",
+  "family": "TENSOR",
+  "test": "Test an alternative tree grouping highly correlated coordinates and a completion changing the costly entries. Check whether the cut remained mandatory.",
+  "verifies": null,
+  "summary": "At $K=2$, the optimal common-tree rank over $\\mathbb F_2$ is $2^{\\Theta(N/\\log N)}$ even with free mixed answers. Fixed wiring still forces exponential rank.",
+  "outcome": "candidate",
+  "links": [
+    "uses=rep-dec25/cr-switch"
+  ],
+  "subjects": [
+    "tensor rank",
+    "decomposable circuits"
+  ],
+  "significance": "A promised identity minor survives free tree choice, arbitrary mixed values and limited adaptive parity tests. The same examples rule out a general formula-to-tree bound on restricted domains.",
+  "prior": "Itsykson et al. TR19-001, Proposition 4.2 and Lemma 4.3, compare paired equality and adverse shifts. Van den Nest et al. Theorem 3 treats tree dimension. Liao et al. v1 Lemma 3.12 uses local validity checks, and Bova et al. v3 Theorems 3 and 4 give graph-CNF counting. The single-slot promise embedding and affine transcript square are derived here. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-common-trees/matching.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-common-trees/fixed.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-common-trees/matching.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-common-trees/fixed.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-common-trees/Matching.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-common-trees/Cut.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-common-trees/Fixed.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-common-trees/Transcript.lean"
+  ],
+  "published": "2026-12-29T03:18:47Z",
+  "obligation": "sharing",
+  "premises": "Exact Boolean values over $\\mathbb F_2$, $K=2$, $m=2n+2$, $N=2m(2\\lceil\\log_2 m\\rceil+4)$. A single binary tree on all raw positions, one leaf per bit, must serve one completion at that length. Rank is at least $2^{\\lceil 2n/3\\rceil}$ over any field. Even with wiring known and $t$ adaptive XORs of per-record features before a new tree, fixed graphs on $r$ data sites with $m\\le49r+2$ require $\\log_2 D+2t\\ge r/12$ for maximum bond $D$ on one transcript. These examples have a unique answer.",
+  "gap": "The fixed-wiring face has linear-size Boolean formulas. An unrestricted implication would need a conversion specific to full-domain separators, for example $t+\\log D=O(\\log(s+N))$ from size $s$. The graph-CNF consequence covers Boolean DNNF. Different-tree sums with cancellation and unrestricted gates remain open. Partial Lean and finite checks only."
+}
