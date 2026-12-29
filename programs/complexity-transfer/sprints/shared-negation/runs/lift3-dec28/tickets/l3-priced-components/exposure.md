@@ -1,0 +1,38 @@
+# How many agreed signs can an adaptive record expose?
+
+**PRODUCT · circuit · candidate.** For the [adaptive inequality (8)–(9)](adaptive.md), agreement of the local laws even on a whole linear set need not make a large signed exposure of that set profitable. The following bound is sharp in order. It also allows the choice of exposed positions to depend arbitrarily on the record, opposite rails computed with raw positive inputs, and signals that are wrong on other samples.
+
+## The law and the question
+
+Use the [same two arrays, data and hidden failure laws](universal.md#full-price-laws). In the [physical installation](../l3-short-bands/band.md#model-and-placement) at `38dd1c475a467c036bfe4e2268965a4fefaed5c4` choose the connected piece and path as there with a small positive physical fraction and fix a set $J$ of $`N=\Theta(P)`$ optional exterior padding positions. Keep the required exterior zero stars open. The logical size constant $c$ can be reduced to fit. The same proof uses the interior forced contradiction or solution for **all** padding settings. Both closures and the residual condition are unchanged on this image.
+
+Choose an independent uniform permutation of $J$ and an independent uniform prefix length from $`0,\ldots,N`$. Enable exactly this prefix. Do this with the same law on both signs. Conditioning on the padding leaves the previous advantage bound valid at every chosen fixed exponent $`p\ge8`$, and there is no change of drift. Thus (7) still holds. In the [one-sided guards](universal.md#a-positive-escape-on-the-whole-native-family) omit the optional positions from the forbidden list, using full padding for the upper comparison. In particular a logarithmic shift on both supports is still available.
+
+Fix any [adaptive batch trial](adaptive.md#the-trial), with $`M=P`$. At every final record $R$, allow an arbitrary choice $`S(R)\subseteq J`$, and for each chosen position $i$ allow any bit $`D_i`$ increasing in the raw inputs when the record is fixed. This grants raw bypasses for the opposite rails. Let $G$ be the event that $`|S(R)|\ge u`$ and all these bits equal $`1-z_i`$ on the current input. The opposite rails may be wrong on other inputs and $G$ need not be tested by the circuit. On each law separately,
+
+```math
+ \mathbb E[b_*\,{\bf1}_G]\le
+ \min\{h,2P/u\},\qquad 1\le u\le N. \qquad (19)
+```
+
+A version allowing up to $`e\le u/4`$ incorrect bits at the relevant word has upper bound $`\min\{h,4P(e+1)/u\}`$.
+
+Thus for trials in which a positive earns $`F_0=1`$ only on $G$, the whole right side of (8) is at most $`2P/u+P^{-3}`$ in the exact version. Indeed the midpoint term in the favorable direction is at most $`Pt\le P^{-3}`$, by the actual threshold circuits of [the coupling proof](coupling.md#exposing-the-comparisons-positively) or the same decoder at a constant threshold. In detail each fixed comparison $`m\ge q`$ uses the same signed arithmetic and interval test, and it suffices to average the $P$ rounded thresholds over phases. The subtracted term in (8) is nonnegative. The same conclusion holds for (9) when negative credit $`1-F_1`$ requires $G$ there. The bound still applies after normalization for joint sound removals of size $`P^8/2`$ or inside $`P^5/2`$, up to a factor $`1/(1-P^{-4})`$ on the nonnegative expectation and $`O(P^{-3})`$ on the drift term. Indeed only $`P^{-4}`$ mass per law can have been deleted by (7), and normalized probabilities of bounded functions change by at most that amount.
+
+## Proof
+
+Freeze every input outside $J$. Along any increasing chain obtained by exposing the permutation, identical **complete** records occur consecutively. For if two comparable inputs have equal records, induction over the batches forces all intermediate replies to agree, by positivity with the earlier replies fixed. For two different records, consider the first different batch. Ordered inputs and identical earlier records imply that this vector strictly increases in some bit with no decreases. Hence its count strictly increases. Their terminal intervals have disjoint interiors in increasing order. Consequently the sum of $`\pi`$ over the runs of distinct records along the chain is at most one, including if some lengths are zero. This remains true even for history-dependent interval models. Only their determinism and the order of count slots were used.
+
+First charge visits to $G$ at which at least $`u/2`$ of the selected positions are still zero. For each run, stop at its **first** such visit if it exists. These tests of first visits are made using the permutation only through the current prefix. Conditional on that prefix, the remaining permutation is uniform. At that visit select all those zero positions, at least $`u/2`$ in number. They have opposite outputs one throughout the rest of this run by positivity. Once one of them is added, no later word in this run can belong to $G$.
+
+If there are $s$ positions left, including $a$ distinguished ones, the expected index of the first distinguished one is $`(s+1)/(a+1)`$, counting from one. Indeed the $`a+1`$ gaps of nondistinguished positions are exchangeable and sum to $`s-a`$. The index counts even the present visit in the bound on visits before the first addition. Thus conditionally the charged number of visits from this stop is at most $`2(N+1)/u`$ in expectation. Multiply by the record's length $`\pi`$, which is already known at the stop. Sum by conditioning at each possible stop time. For each realized permutation the lengths at all such stops sum to at most one, so the expected total weighted visits of this type are at most $`2(N+1)/u`$.
+
+Traverse the permutation backwards from the top for visits with at least $`u/2`$ selected ones. Now the opposite bits at these positions remain zero until leaving the run, and the first deletion among them blocks any later success in this reverse traversal. The same expectation bound applies. Together these two types cover every visit to $G$. Divide by $`N+1`$ for the uniform choice of prefix and use $`b_*\le P\pi/2`$ to get (19).
+
+With up to $e$ mistakes, keep just the correctly predicted distinguished bits at the stop, numbering at least $`u/2-e\ge u/4`$. Stop counting after the $`(e+1)`$-st change among them, or at the end if there are too few. By exchangeability of the gaps the expected count including the stop is at most $`(e+1)(N+1)/(a+1)`$, also valid if $`e\ge a`$. This proves the stated variant without any independence of prediction errors.
+
+## Matching trial and scale
+
+Choose a fixed set of $u$ optional positions and read its bits as one batch with equal widths $`1/(u+1)`$. The signs are exact from the record, $`\pi=1/(u+1)`$, and the count has the same law on both signs. Use the data escape with $`h=\Theta(\ell)`$ sufficiently small. Its two terminal bits agree with the exact answer on all the samples. The midpoint term vanishes and the right side of (8) equals $`\min(h,P/(2(u+1)))`$. This proves the order of (19) for the stated test. It measures available credit when asking the trial to expose these signs. The original data escape can ignore all of them.
+
+A linear exposure of this agreed set caps the credit at a constant. Even $`u=\omega(P/\sqrt\ell)`$ rules out midpoint-scale credit and $`u=\omega(P/\ell)`$ rules out endpoint-scale credit by this argument. These orders persist for every larger fixed polynomial test budget by choosing the data constant for that exponent. They are **limitations on this use of the record**. Neither disagreement in other components nor a different positive test is ruled out. The same construction therefore provides an escape and a sharp obstruction with one pair of full-price laws.
