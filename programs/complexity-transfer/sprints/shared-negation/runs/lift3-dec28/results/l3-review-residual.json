@@ -1,0 +1,60 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-residual",
+  "question": "Take the fixed labelled Lift2 ordered split family at every sufficiently large order $v$, with split link trees, matching, requests and first-core singleton charge fixed before circuits. Write $P=16v$, $\\ell=\\log_2 P$, $U$ for all supersets of coherent binary edge-address rows, $V$ for all subsets of words of common two-entry binary edge tables satisfying the prescribed local parity equations. Fix $c>0$, $w=\\lfloor c\\ell\\rfloor$, $R(x)=\\lfloor |x|/w\\rfloor$, $m=1+\\lfloor P/w\\rfloor$, $k_0=\\lceil\\log_2 m\\rceil$. Assume a positive network of total size $O(P^{7/2})$ including all thresholds of $R$ on the raw input and producing two bits $F_-,F_+$ from the raw word and the indicators $[R=r]$ for $0\\le r<m$. The indicators are interfaces to this network and must be supplied by the joint circuit. Suppose $F_-|_V=0$ and $F_+|_U=1$. Set $Z=\\{x:(F_-(x),F_+(x))=(0,1)\\}$. Let a circuit $G$ on the raw input alone use $u$ binary gates and $k$ NOTs, with $k\\le\\lceil\\ell\\rceil$ and $s=u+k\\le P^8$. Require it to accept $U\\cap Z$ and reject $V\\cap Z$. Put $h=\\max(k,k_0)$ and $d=\\lceil\\log_2(h+1)\\rceil$.\n\nIs there always one circuit producing the three original bits $G,F_-,F_+$ exactly on the whole cube and a full separator accepting $U$ and rejecting $V$, with at most $h+3$ NOT gates and at most $(2d+3)u+O(P^{7/2})$ physical gates in total? In particular is $s=o(P^8/\\log_2\\ell)$ sufficient for the literal $P^8$ cap under these hypotheses? Use deterministic zero error and nonuniform circuits with physical binary AND, OR and unary NOT, counting each gate once including shared computations and input complements. A positive network uses no NOTs. Inputs, constants, wires, fan-out and depth are free. No membership or intermediate flags are extra inputs. All answers off a stated promise are free except where whole-cube equality is required. If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record prior exposure and freeze your own independent adverse test before disclosure. Give a scoped verdict on the stated joint bound and its cap implication.",
+  "verifies": "l3-residual-cost",
+  "summary": "Confirmed the joint bound of $h+3$ NOTs and $(2d+3)u+O(P^{7/2})$ gates. The $P^8$ cap holds for $s=o(P^8/\\log_2\\ell)$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-check"
+  ],
+  "subjects": [
+    "inversion complexity",
+    "shared computation",
+    "monotone circuits"
+  ],
+  "significance": "Charging every intermediate layer checks the copy bound even with unlimited fan-out. A forward comparison tolerates arbitrary later errors and the final rank decoder distinguishes equal totals. This reduces the slack needed to combine a residual decision with the assumed pair.",
+  "prior": "The checked two-circuit merge and the earlier disagreement reduction pay worst-case replay linear in $h$. Here a unary rank and a score with controlled carry gaps permit permanent layers. Fischer Theorems 4.1 and 4.3 concern inversion count and a larger allowable budget in general. Amireddy et al. Theorem 4.3 prices tree height. Priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-residual/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-residual/Code.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-residual/controls.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-residual/verify.py"
+  ],
+  "published": "2026-12-29T01:32:40Z",
+  "obligation": "reuse",
+  "premises": "Fixed ordered split family, first-core singleton, $P=16v$, $\\ell=\\log_2 P$, $w=\\lfloor c\\ell\\rfloor$ for fixed $c>0$. Assume a positive $O(P^{7/2})$ network including raw rank thresholds and two local outputs on raw bits and internally supplied rank flags, with $F_-|_V=0$ and $F_+|_U=1$. The raw residual $G$ separates the closures on $(F_-,F_+)=(0,1)$, with $s=u+k\\le P^8$ and $k\\le\\lceil\\ell\\rceil$. Set $h=\\max(k,\\lceil\\log_2(1+\\lfloor P/w\\rfloor)\\rceil)$ and $d=\\lceil\\log_2(h+1)\\rceil$. Zero error, nonuniform, count physical binary AND, OR and unary NOT once including complements. Exact three original bits everywhere and a separator on both full closures.",
+  "gap": "The joint price implies the literal cap for $s=o(P^8/\\log_2\\ell)$. Supplying such a residual remains open here. The estimate alone gives no cap guarantee from $s=o(P^8)$ or a general linear bound. Other parent variants and lower tests are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T01:21:27Z",
+      "test": "Test a deeply dependent NOT chain with one expensive binary producer reused at many unrelated stages. Force the raw rank and NOT transcript to move against different guessed decompositions of the same total. Check how the first mismatch is detected despite arbitrary later values and whether every refinement can share its work without a factor for each candidate. Verify the three bits even on gap inputs and on incompatible local flags. Recount physical binary evaluations, threshold fan-out and complement uses at k=0, singleton and partially padded ranks, carry endpoints, and at the exact little-o cap.",
+      "exposure": "I checked the historical two-output merge, short scores, window and alternating cover, formula restrictions, projected decisions and band selector. I saw the supervisor discussion of reducing to disagreement, including the earlier size ledger linear in the negation count, and have seen titles or summaries of related replay work. I know the two-output guard and rank selector methods. I have not deliberately inspected a proof of the stated logarithmic replay price for this review."
+    },
+    "pin": {
+      "at": "2026-12-29T01:21:57Z",
+      "revision": "be92ba0c94c3661a3eb96aabe6df069bacb40972",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/Interval.lean": "c6d1c2526173b2e5e5438f0a3c2df8c38af81effb8692bfbc643dac177ad537a",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/Switch.lean": "6ec430022bafa1764966dd51c5aff9c66a676cda8b4f4ad2478bca7736aa4fc6",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/adapt.py": "76dd984343cea84a574f9072bffff1e471b35cc00d55889e85e3ca39649d4232",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/adaptive.md": "c3a6ced3dc1f09fb2e18e438bed2d586b9375b671530813ec2e76de99c3bf430",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/decision.md": "ee202a1224a973e4794c9b505bd17dea5a081b8cf9f226bffb537f9c6589f759",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/grid.md": "9d609371720c195b341844e2f2ee7d4284df003f6f517d78df937386a85e4d74",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/grid.py": "57a8dd75f5a34de5b57fa061dd0bfa7bda6c71003fc81c180d4943cb36bc395e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/interval.md": "8cda8fa06eae35c4090c9fe6fbc3ae4e49eced6e43461177f717b3015d2894bf",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/paths.md": "f969f0dc70801635bd30645774bb9d1b0096ef769da06efe4b51bd25687067a1",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/price.md": "064fc572bf889d4a2627243e681f61a99650a1e5783ed18cfd569d7900edc2d4",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/replay.py": "6200f2172703a0d573e5e6e531b72dba147fa2afc1597af9e649c98e2f98f9aa",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/reuse.md": "6ee6569bd06dadac8f4ed2ffb643f69fbd07eeb073dbe15b5dad3654b5ddc3a5",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/switch.md": "b71e0eb8a03619938800dd45edd1aa704d09a13dc78650507a28b0617c335abe",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-residual-cost/switch.py": "1450eb5ffaeb9e79734b79adaa6c93614643b5a9113e19c7902ad88e6006f111",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-residual-cost.json": "594a8e0109dc5093653d42de86125e34c2db432565e8500240fe32c4c25f4235"
+      }
+    }
+  }
+}
