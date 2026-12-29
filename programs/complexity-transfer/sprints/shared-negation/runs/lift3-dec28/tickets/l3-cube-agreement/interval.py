@@ -74,8 +74,8 @@ def clampbit(code, i, raw, sup, flags):
     return int(any(v < code.lo or (v < code.hi and guard) for v in pivots))
 
 
-def ladder(t, lo, hi, x, shared, out, q, edits):
-    code = Code(t, lo, hi)
+def ladder(t, lo, hi, x, shared, out, q, edits, *, segments=None):
+    code = Code(t, lo, hi) if segments is None else segments
     old, p = [], 0
     for i in range(t):
         d = test_raw(i, x, shared, old)
@@ -83,7 +83,7 @@ def ladder(t, lo, hi, x, shared, out, q, edits):
         p = 2*p+d
     bit = out | (shared & old[-1])
     required = 0 if p < lo else 1 if p > hi else bit
-    goal = code.history(p, q, t+1)
+    goal = code.history(p, q, code.h)
     z = code.clamp(p)
     @cache
     def G(v, j):
@@ -92,7 +92,7 @@ def ladder(t, lo, hi, x, shared, out, q, edits):
     paths = {0}
     raw, virt, sup, prefix = [], [], [], {0}
     wrong = None
-    for j in range(t+2):
+    for j in range(code.h+1):
         while len(raw) < code.b[j]:
             i = len(raw)
             step = 1 << (t-i-1)
@@ -110,7 +110,7 @@ def ladder(t, lo, hi, x, shared, out, q, edits):
                 assert c == (z >> (t-i-1) & 1) == 1-ss
             if wrong != 0:
                 assert z >> (t-i-1) in prefix
-        if j == t+1:
+        if j == code.h:
             break
         # A fresh pass reuses these permanent wires. No state is copied back.
         tent_raw, tent_c, tent_s = list(raw), list(virt), []
@@ -131,13 +131,18 @@ def ladder(t, lo, hi, x, shared, out, q, edits):
                          for f in live for branch in paths))
         b = fold(tent_c, tent_s, accept)
         if wrong is None:
-            assert b == (goal >> (t-j) & 1)
+            assert b == (goal >> (code.h-1-j) & 1)
         else:
             assert b == wrong
         s = edits[j] if edits[j] >= 0 else 1-b
         if wrong is None and s == b:
             wrong = b
         paths = extend(paths, b, s)
+    if segments is not None:
+        answer = code.finish(raw, virt, sup, paths, G, x, shared, out)
+        desired = code.pivot_answer(z, required)
+        assert answer == (desired if wrong is None else wrong)
+        return goal, wrong, answer
     correct_on_match = fold(raw, sup, out | (shared & sup[-1]))
     answer = int(any(2*G(u, t+1)+correct_on_match >= 2*branch+1
                      for u in prefix for branch in paths))
