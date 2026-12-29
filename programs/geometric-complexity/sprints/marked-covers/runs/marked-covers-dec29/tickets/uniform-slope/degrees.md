@@ -23,6 +23,12 @@ Every odd prime power at most $d$ occurs as the order of one even permutation by
 
 The criterion is exact for the test requiring the displayed equation for every commuting pair with the longitude in the derived subgroup. Take $`\mu`$ trivial and $`\lambda`$ arbitrary in $`A_d`$. Even if testing only equivalence to the identity of the two sides, this forces $`Q_d\mid q`$. One can alternatively use $`D_d`$ for the whole-target exponent promise. Requiring arbitrary commuting pairs with no condition on the longitude forces $`D_d\mid q`$ by single cycles.
 
+### Stress test using the contracting knot
+
+There is a genuine extra constraint in [the drilled exterior](transfer.md). The longitude becomes trivial after killing the meridian because the knot contracts in the ambient manifold. In any actual image the longitude therefore lies in the normal closure of the meridian. A pair with trivial meridian and nontrivial longitude would fail this constraint.
+
+The necessity of $`Q_d\mid q`$ survives even if the peripheral test is restricted to commuting pairs in $`A_d`$ satisfying that normal-closure condition. If divisibility fails, choose $`g\in A_d`$ with $`g^q\ne1`$. Assign $`\lambda=g`$ and $`\mu=g^{-q}`$. Both are nonidentity and normally generate $`A_d`$ by [simplicity for degree at least five](https://math.berkeley.edu/~ogus/Math_250A/Notes/simplicityofalternating.pdf#page=1). Thus their normal closures even coincide in this ambient image group, which is perfect. The new slope evaluates to the identity while the old meridian does not. This is a test of the allowed pair constraints. It does not construct a representation of the actual exterior onto $`A_d`$.
+
 ## The exact cutoff and its scale
 
 For a numerical slope budget $`R\ge30`$ define
