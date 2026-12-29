@@ -1,0 +1,49 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "check-period",
+  "question": "In a literal oriented based knot plat with adjacent caps, a common exterior basepoint and retained cuts bounding each signed two-strand slot, allow independent changes by multiples of a positive integer $P$ in any slots, including empty ones. Is $P=60$ sufficient to preserve the endpoint permutation and give an exact relabeling-equivariant bijection on all homomorphisms from the two preferred $1/15$ fillings to $S_5$, preserving the image, port labels, based meridian, preferred longitude and joint evaluations of every supplied list of based Wirtinger words by action-independent literal word translations in either direction? Require both maps and translations polynomial in the literal diagrams and list length. Is $60$ the least universal positive period even for the endpoint permutation and number of such homomorphisms alone? For finite permutation targets of exponent dividing $E$, does $P=2E$ give the same preservation and cost guarantees on exteriors and common fillings, with permutation operations charged in the degree?",
+  "family": "CHECK",
+  "test": "Independently decide sufficiency and sharpness with the given quantifiers and literal costs.",
+  "verifies": "framed-period",
+  "summary": "Confirmed that $60$ half-twists is the least universal period for $S_5$ actions on preferred $1/15$ fillings and that $2E$ preserves the marked actions for targets of exponent dividing $E$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "topology",
+    "finite covers"
+  ],
+  "significance": "One $14$-crossing six-plat has $121$ filled actions. Adding $20$, $12$ or $30$ crossings to the respective slots leaves just the trivial action. This verifies necessity even for counts and shows why tracking the preferred longitude matters.",
+  "prior": "Gilmer, Propositions 2.12 and 2.8, already gives the common filling exponent quotient under full twists. Eisermann, Theorem 3.1 and Lemma 3.12, supplies the longitude and lifting rules. The archive has signed frames and the color period. Priority of sharpness and the combined explicit dictionary remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-period/review.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-period/Frames.lean",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-period/example.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-period/words.py"
+  ],
+  "published": "2026-12-29T16:21:27Z",
+  "obligation": "peripheral",
+  "premises": "Oriented based knot plats with adjacent caps and retained signed slots, including empty slots. For targets of exponent dividing $E$, shifts by $2E$ preserve both preferred paths, top tuples, image, port labels and all joint word evaluations on exteriors and common fillings. The preferred $1/15$ filling forces every $S_5$ image into $A_5$. Both directions use $O(M)$ group operations per action and $O((M+1)(L+1))$ literal letters for diagrams of total size $M$ and list size $L$, with $O(k)$ array work per permutation operation in degree $k$.",
+  "gap": "No missing implication for the assigned period claim. The lower bound uses universal shifts on knot plats. It does not establish a growing-degree optimum, an adaptive bound for a fixed diagram, or hyperbolicity. Lean covers signed frame transport. The topological interpretation and finite lower bound are hand proofs with replay.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T16:08:06Z",
+      "test": "Test whether endpoint restoration leaves noncommuting path errors, especially two involutions whose product has order two. Derive both orientation cases by tracking boundary-to-strand paths with arbitrary initial frames, compare signed twists, caps and writhe, and test internal letters when a long slot disappears. For necessity independently vary one twist in small plats and compare filled counts by ordered undercrossing traversal. Seek count sequences excluding shifts $30,20,12$ (or other proper divisors after a gcd argument), using a fixed additional summand if dihedral colorings alone are lost on filling. Check whether the argument applies to all target maps and costs or only a conjugacy class.",
+      "exposure": "I previously completed check-fibers and check-filling in this run. I know the sprint and program notes, the two-strand color rule and its square, the proposed framed period approach, the one-filling conditional interface, and the involution and longitude filter and cap counts for the composite source. I saw commit subjects mentioning $2E$ transport and a simultaneous-period bound, but have not read the framed-period proof or code. This is an independent test with prior route exposure."
+    },
+    "pin": {
+      "at": "2026-12-29T16:08:24Z",
+      "revision": "9d1a19ddd6e66811604dcea96859f04cf56db2f9",
+      "files": {
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/framed-period/Twist.lean": "2a441e274cbedc8fdbadb9dc9e5d2c9b419f3fc1791d67aae99eb7687c385d73",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/framed-period/checks.md": "c9ddcd89e4cfa35e995bda510071e83537f660c364b6813629fe0191d647711e",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/framed-period/degrees.md": "5b54afab115ad6db3ab1b80df3b2a41e8c0976e29ce5ba5e67452c1d638cd00d",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/framed-period/period.md": "09318b14c1ef0afac4fe49560ef147ddf94114d4845e7df73e03256f20b85db1",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/framed-period/replay.py": "ce81cfa36fa16eac8dff79420af289b553817a6855913fdb52e8b03b377f2c20",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/framed-period/sharp.md": "317bf26b29c7d5e95b8c7f0a0ee92501e3d51bbe33c74957647d7208818a3e51",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/results/framed-period.json": "1dace370de5eb12cc8d667d18c5af5bae464f05b8a74c587a4b9bb74d28ebfb5"
+      }
+    }
+  }
+}
