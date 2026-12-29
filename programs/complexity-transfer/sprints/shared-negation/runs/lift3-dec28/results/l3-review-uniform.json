@@ -1,0 +1,77 @@
+{
+  "program": "complexity-transfer",
+  "sprint": "shared-negation",
+  "run": "lift3-dec28",
+  "id": "l3-review-uniform",
+  "question": "Fix $C\\gt0$. For all sufficiently large integers $n$, fix a binary matrix $A$ with $n$ columns and at most $Cn$ rows and a fixed binary column $v$ of matching height. Given integers $0\\le a\\le n$ and $1\\le g\\le n$, is there a deterministic nonuniform positive circuit of size at most $n^{7/2}2^{g+O_C(\\sqrt{\\log_2 n}+\\log_2(1+g))}$ on the column permissions $X$ alone, computing $[v\\in\\mathrm{span}_{\\mathbb F_2}(A_X)]$ exactly whenever $a\\le |X|\\lt a+g$? Require both signs throughout the interval with no rank or nullity restriction, flag or advice, and allow arbitrary outputs off the interval. Count each physical binary AND and OR once with free constants, inputs, wires, depth and fan-out. Separately fix at each order $v_0$ the labelled Lift2 ordered split graph, including all trees, matching, requests, fillers, constants and singleton charge at the first core vertex, before circuit choice. Put $P=16v_0$, $\\ell=\\log_2 P$, $L=\\log_2\\ell$. Require one deterministic nonuniform bit accepting every superset of coherent binary edge-address rows and rejecting every subset allowed by common two-entry edge tables satisfying the vertex parities, with zero error on both full closures, unrestricted gap. Charge each physical binary AND, binary OR and unary NOT once, including input complements and all shared producers, with other conventions unchanged. Let $C_k(P)$ minimize this size with at most $k$ NOTs. For all sufficiently large orders is $\\log_2(2C_k(P)+1)\\le(7/2)\\ell+w+O(\\sqrt\\ell+\\log_2(1+w))$ uniformly for all integers $k\\ge0$, $w=1+\\lfloor P/2^k\\rfloor$? For every integer $16\\le g\\le\\ell$, are size $P^{7/2}2^{g+O(\\sqrt\\ell)}$ and at most $\\lceil\\log_2(1+\\lfloor P/g\\rfloor)\\rceil$ NOTs simultaneously achievable on this promise? For every fixed $b\\gt7/2$, is the minimum $K_b(P)$ under the literal total cap $P^b$ at most $\\ell-L+O_b(1)$, including the $P^{15/4},P^4,P^8$ caps? If you are awaiting a citation after recording your independent test and exposure with the freeze command, yield the turn immediately so the queued citation can reach you. Continue only on the designated citation and pin before inspection.",
+  "family": "CHECK",
+  "test": "Record your own competing explanation, independent adverse test and prior exposure with freeze before receiving the citation. Separate your assessment of each assertion, including the application, with exact scope and verification limits.",
+  "verifies": "l3-joint-operands",
+  "summary": "Confirmed the uniform fixed-mark interval bound and the Lift2 upper bound $\\log_2(2C_k(P)+1)\\le(7/2)\\ell+w+O(\\sqrt\\ell+\\log_2(1+w))$ for every $k\\ge0$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=lift3-dec28/l3-review-width",
+    "uses=lift3-dec28/l3-review-sharing",
+    "uses=lift3-dec28/l3-shared-amplification",
+    "uses=lift3-dec28/l3-interfaces",
+    "uses=lift2-dec27/l2-check-uniform"
+  ],
+  "subjects": [
+    "monotone circuits",
+    "binary span programs",
+    "shared negations"
+  ],
+  "significance": "Independent counting allows every path through a failed tail to be discarded. Rebuilding common fields before forwarding preserves unrelated replies under omissions. One exact padded interval then handles the two full closures for every NOT budget.",
+  "prior": "The earlier all-budget estimate had leading degree four. Sipser and Spielman Section V, Theorem 11 and Proposition 12 concern parallel correction of a received word. Pătraşcu Section 2 gives the butterfly coordinate rule. Kardeş v1 Lemma 5.1 gives a general interval simulation with degree growing with the width. Separate value flags, fixed exceptional sets and the shared physical price require further arguments here. External priority remains open.",
+  "evidence": [
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-uniform/review.md",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-uniform/Recovery.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-uniform/Traffic.lean",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-uniform/switches.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-uniform/scales.py",
+    "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-review-uniform/verify.py"
+  ],
+  "published": "2026-12-29T09:54:36Z",
+  "obligation": "circuit",
+  "premises": "Fix $C\\gt0$. For all sufficiently large $n$, a fixed binary matrix with $n$ columns and at most $Cn$ rows, a fixed mark $v$, and integers $0\\le a\\le n$, $1\\le g\\le n$, one positive circuit on permissions alone decides both signs of $v\\in\\mathrm{span}_{\\mathbb F_2}(A_X)$ on $a\\le |X|\\lt a+g$ with size $n^{7/2}2^{g+O_C(\\sqrt{\\log_2 n}+\\log_2(1+g))}$. Arbitrary rank and nullity, free off the interval. Separately fix the labelled Lift2 ordered split graph including trees, matching, requests, fillers, constants and the first-core singleton before circuit choice. For $P=16v_0$, $\\ell=\\log_2 P$, $L=\\log_2\\ell$, every sufficiently large order and integer $k\\ge0$, put $w=1+\\lfloor P/2^k\\rfloor$. For one exact decision on both full closures with free gap, $\\log_2(2C_k(P)+1)\\le(7/2)\\ell+w+O(\\sqrt\\ell+\\log_2(1+w))$. Each integer $16\\le g\\le\\ell$ gives size $P^{7/2}2^{g+O(\\sqrt\\ell)}$ with at most $\\lceil\\log_2(1+\\lfloor P/g\\rfloor)\\rceil$ NOTs. Thus $K_b(P)\\le\\ell-L+O_b(1)$ at fixed $b\\gt7/2$, including literal $P^{15/4},P^4,P^8$ caps. Deterministic nonuniform choices. Charge each physical binary AND, binary OR and unary NOT once including input complements and shared producers. Inputs, constants, wires, depth and fan-out are free.",
+  "gap": "The estimate leaves no strict margin at the literal $P^{7/2}$ cap. No verdict on other parent claims, simultaneous marks, restricted central reductions, lower bounds or later revisions. Lean proves recovery under expansion and stability under sampler and fault bounds. The full construction, probability estimates and gate accounting remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T09:21:24Z",
+      "test": "Attack simultaneous improvement of the leading power, width coefficient and overhead. Independently expand the physical cost before asymptotic absorption, looking for another loop over labels or ranks, a product-code expansion exceeding the square-root logarithmic allowance, or a union bound whose constant depends on width. Test width one, widths near the refresh or slack scale, and full and clipped intervals with zero, dependent and independent columns. Try merged histories with missing observations and a target outside the true span but compatible with partial equations. For the host check the exact padded interval and count actual selector gates and NOTs at zero budget, divisibility boundaries and budgets above the bit length. Preserve one uniform error term and verify strict slack separately for the literal caps.",
+      "exposure": "Returning CHECK. I reviewed the fourth-power all-budget result, the shared coded projections at degree fifteen quarters and most recently the block producer and terminal sampling claims at degrees seven halves and eleven thirds. I know the earlier proposed cheaper exchange, positive transforms, digit routing, rank guards, fixed host and direct selector, and earlier program, semantic and literature comparisons. For this assignment I have read only the scoped startup and statement before freezing. I have not opened the new proof or supervisor test or conducted any new broader search."
+    },
+    "pin": {
+      "at": "2026-12-29T09:21:50Z",
+      "revision": "51fcfb0739894d179b2a5ac46c5fc8c55c6cbf0a",
+      "files": {
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/Adverse.lean": "3fc79066e7dace48224798b24f064bba90ebefff351f5b429002bdadc0a29722",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/CheckFlags.lean": "25102575ea8765af243ac4ca24a70e5ee219d30b7c0981543c61eff81e75e17c",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/Paths.lean": "8d9fe902d466142dd97d99a1e7de5435b97a12df9f1b872d5ff86d286bc78d78",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/Renew.lean": "cd2cc012e05294b95218dcc31921cab8dbca88b5488d41d136b1a2263832f9ab",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/Reply.lean": "158481592ee43e723608d7a24731327db83221431dd704c95a5eb89e1b0e0fb5",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/adverse.py": "1e5ba196f89f96e7cc6a86338161e39d1e8f4a42b5a996b916c3d035b77e5ed7",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/answers.py": "b4be470313bcebf4b12b50619d8f2b9813e5615d869fdbc683cce9a328adc183",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/audit.md": "3437f0db07494caad5c94ace0094be2bc75c14f5b7244e92755106afe1edcb8a",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/blocks.md": "8d73a1d20e00ddbffb7133ccf07c3524f44a1fd46bb37d2a78a37d548ce698ba",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/bundle.md": "6c65a65da9a338c37ad445fbbe7d4418998e401c6c0a55780f53ecf0b10fa4e0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/controls.md": "5eb728ff6c9a582335ee77152e459fe92b35b3ce286499ab289236128a296c1e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/decoder.md": "2b0413d59315ce2d19428d22854684f98fe308eb2c0c44cf3b265606e32d51f7",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/flags.py": "5f4334a9402562e39950d06bc0b3896c67f3023337e6c5103d81316e2fee03de",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/groups.md": "070bb1790f5e223ee9b5a6039dc9d935fcfdd5e5817c98bff58ff6c1bc34dcb1",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/joint.md": "041a14e875dcf086251dbf4f47448e983d75914d7ad213290fc54eaf7cc5f0cd",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/matrix.md": "f339711afae463a1a84a15c0494069c7d3c8585c846cf5aaa083310632705fb9",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/network.md": "412e946b2830ec0180e783bf179df634c637296589b250c2049de22e8e9d533b",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/packets.py": "b16d7728cb7008e97e5f3ac738dee4bb23cec65f196cc8d7e7f53ed7dc785dba",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/price.md": "bcda0b86eece145f73567013f98620eb14001e8d8f0350cfe5a87cb4936a7267",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/reply.md": "ba53709d581fb24ad7cf5bb5b0e2725f8f1e232561864e9ec85af0be101767a0",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/result.md": "085906df9f8599a7986805db1e9f05d113c65f095728810f1e0bca90d8566b8e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/sources.md": "56bb35f9137642e7204aebfc88ebfbbb7d4cc0f58bb25d70ec34a37985195e0a",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/transfer.md": "c4a6fe3d8cfe1a319fa69d715944b985726c76cbe95bb8ee141bba5ff0c85c9e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/uniform.md": "7b962ba3ccf118b0dfe0ff6d1b7406210f70976d2e02d492f0b51b0bb5e574a1",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/tickets/l3-joint-operands/width.md": "8e33a6a310d781c6051e3f546e1831c34edce64f57080427b7aa5d6f1430070e",
+        "programs/complexity-transfer/sprints/shared-negation/runs/lift3-dec28/results/l3-joint-operands.json": "86e0c742c625a10c1985e9877a4b1a28bdf25b2f0541f751cb50c8b70b36d983"
+      }
+    }
+  }
+}
