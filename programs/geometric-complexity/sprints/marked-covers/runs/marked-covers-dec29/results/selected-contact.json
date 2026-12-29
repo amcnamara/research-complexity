@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "selected-contact",
+  "question": "Given a closed oriented bounded-star simplicial three-manifold with $n$ tetrahedra and a specified simple edge loop $L$, can the hyperbolic replacement retain its old graph and action dictionary and add exactly $\\mathrm{coker}(I+q(2I-P_L-P_L^t))$ to the integral first homology of every finite pullback, where $P_L$ is monodromy along $L$? Aim for $O_B(n+q)$ tetrahedra and old subdivisions and vertex stars bounded in $B$ as in lifted-linking at 21c26e61f65d1b2c364d557607267a3864726192. This asks for one controlled topological measurement distinguished from zero or uniform linking. Address simultaneous disjoint simple loops if possible, stating the precise common basing condition. Compare the unrestricted realization of Garoufalidis and Levine with your actual contact graph. A construction-class obstruction is useful. Structural topology only. No solver development or cryptanalysis. Protect this bounded decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "SPARSE",
+  "test": "An arbitrary word in the contact graph need not be a fundamental cycle of a spanning tree. Test whether a copy of $L$ built from successive edge stars can be made a simple cycle there after local refinement. Check nonregular sheets, disjointness from the old graph and both signs.",
+  "verifies": null,
+  "summary": "One selected contact gives the prescribed simple-loop homology summand on every finite pullback at $O_B(n+q)$ cost.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/lifted-linking",
+    "uses=marked-covers-dec29/uniform-slope",
+    "uses=marked-covers-dec29/local-loops"
+  ],
+  "subjects": [
+    "geometry",
+    "topology"
+  ],
+  "significance": "At known degree the added torsion order for one positive loop determines its full cycle type. For the local sparse family one simultaneous choice has zero extra kernel exactly on the stable-set face.",
+  "prior": "Garoufalidis and Levine Proposition 2.6 realizes the group-ring element without mesh control. The new flag construction selects the required paths inside the existing Myers contact graph. Voutier Lemma 1 supplies the primitive divisor input for cycle-type recovery. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/result.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/routing.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/selection.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/actions.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/cycles.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/sparse.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/prior.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/verification.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/selector.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/check.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/readings.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/selected-contact/Selected.lean"
+  ],
+  "published": "2026-12-29T17:31:46Z",
+  "obligation": "sparse",
+  "premises": "A connected closed oriented simplicial PL $3$-manifold with $n$ tetrahedra, star bound $B$, selected simple edge loop $L$ and integer $q\\gt8$ charged by value. One hyperbolic output has $O_B(n+q)$ tetrahedra, bounded stars and old-edge lengths and keeps all based actions when $[G,G]$ has exponent dividing $q$. Every finite pullback adds $\\mathrm{coker}(I+q(2I-P_L-P_L^{\\mathsf T}))$ on first homology. Simultaneous selections use one common rooted tree and a sum inside one cokernel.",
+  "gap": "Independent review pending. The selector prints the contact decisions. Lean covers transport and signed algebra, with topology and the cycle-type corollary on paper. Arbitrary independent changes of basing can alter the answer. The stronger dictionary for all solvable extensions is impossible in general. The sparse formulation implication still uses external S1."
+}
