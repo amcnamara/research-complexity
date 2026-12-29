@@ -1,0 +1,35 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-parallel-counts",
+  "question": "For alternative, extend the sparse parity test of bit-few-faces to two parallel threshold comparisons with arbitrary Boolean decoding. Each board must obey its own polynomial cap on actual full faces, sign agreement, exterior and coverage on every allowed input. Keep the same synthetic observation or oracle model and total cost, including preprocessing and decoding. Determine whether two suffice at superlogarithmic ambiguity or establish a quantitative obstruction. Distinguish an oracle claim from uniform printed complexity. State whether the comparison survives one supplied face on each board. Treat the broad signed correspondence as prior. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "MASS",
+  "test": "Allow both queries to see the same description, to cancel on different layers, and to disagree with one another. Compare the single-board obstruction and the parallel list of all cutoffs. A cost bound for one board alone does not settle the new test.",
+  "verifies": null,
+  "summary": "Parity of up to $n$ marks among $4^n$ addresses forces $2^{\\Omega(\\sqrt n)}$ faces on one of two parallel boards with arbitrary decoding and polynomial probes in $n$, even with a supplied face on each.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-few-faces"
+  ],
+  "subjects": [
+    "Parallel comparisons of signed counts"
+  ],
+  "significance": "On one oracle a conjunction of two sparse cutoffs separates one promised comparison from two, while total parity separates every fixed parallel list from Few. Converting the conjunction to one board costs $2^{\\Theta(\\log^2 n)}$ faces. With one layer-constant answer the parity lower bound improves to $2^{\\Omega(n)}$.",
+  "prior": "The signed geometric correspondence is prior in Kontogiannis et al. v3 Section 4. Compare Aspnes et al. Theorem 2.2, Beigel et al. Theorem 27, Fortnow and Reingold Theorem 5.4 and Sherstov Theorems 1.10 and 6.4. The joint restriction and expansion charge active units before cancellation. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-counts/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-counts/restriction.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-counts/layers.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-counts/lists.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-counts/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-counts/restrictions.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-counts/checks.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-counts/comparison_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-parallel-counts/Parallel.lean"
+  ],
+  "published": "2026-12-29T07:12:47Z",
+  "obligation": "alternative",
+  "premises": "Deterministic exact membership model with $M=4^n$ and at most $n$ marks. Charge setup, padded face inspections and arbitrary postprocessing, with shared circuits and polynomial outer query costs. Each board obeys its own actual face cap, exterior, agreement and coverage on every filling, optionally supplying any full face. The oracle separation of one from two also uses Sherstov v1 Theorem 1.10.",
+  "gap": "For $n=\\omega(\\log m)$ with $n=O(\\log^2 m)$ the asymmetric two-board parity question remains open at outer length $m$. Test simultaneous positivity of all three weighted means on the rejecting layers of every large restriction. No ordinary printed lower bound or unrestricted separator implication follows."
+}
