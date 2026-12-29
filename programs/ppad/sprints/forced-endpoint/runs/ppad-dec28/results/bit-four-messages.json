@@ -1,0 +1,48 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-four-messages",
+  "question": "For sharing take the split of bit-wide-feedback, full printed locality two, exact colour on unique prints, free off-promise answers and unlimited local computation. The successor holder starts, and after four messages decides. Determine whether $o(m\\sqrt{\\log m})$ worst-case bits suffice or match the three-message lower bound. Translate only justified bounds to a four-block communication order on circuits charging each physical producer once under redesign. Track local gate size separately and identify whether an arbitrary separator must obey any such restriction. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 14:32:48 UTC unless proof or a decisive counterexample warrants earlier handback.",
+  "family": "COMM",
+  "test": "Revealing the hidden marker in the third message may void the simultaneous-target counting step. Test common prints for differing data even when that third message depends on the entire feedback.",
+  "verifies": null,
+  "summary": "Four messages with the successor holder starting and deciding cost $\\Theta(m\\sqrt{\\log m})$ bits",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-wide-feedback",
+    "extends=ppad-dec28/bit-three-messages",
+    "uses=ppad-dec28/bit-two-message-cut",
+    "uses=ppad-dec28/bit-private-wiring",
+    "uses=ppad-dec28/bit-interaction-gap",
+    "uses=ppad-dec28/bit-shared-crossings",
+    "uses=ppad-dec28/bit-efficient-cut"
+  ],
+  "subjects": [
+    "communication"
+  ],
+  "significance": "Unless the fourth field costs $\\Omega(N)$, the first two fields together of length at most $A$ and third of length at most $C$ satisfy $(m+A)(m+C)=\\Omega(mN)$. An order-free cut constraint survives for three linked crossing producers.",
+  "prior": "Grigni and Sipser, Lemma 5.3, use diagonal restrictions. Miltersen, Nisan, Safra and Wigderson, Lemmas 13 and 14, remove a short indexed message with error. Here matching balanced columns preserves many permutations after the first field and forces an exact bit even after marker disclosure. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/bound.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/prints.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/orders.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/cuts.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/checks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/Edges.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/Extensions.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/Guards.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/Record.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/Returns.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/Skip.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/prints.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/restrictions.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/order.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-messages/ports.py"
+  ],
+  "published": "2026-12-29T11:34:02Z",
+  "obligation": "sharing",
+  "premises": "Full unique locality-two split with $m$-bit vertices and $N$ total print bits. Exact worst-case communication, free off-promise answers, arbitrary local work. A common successor with a fixed third message forces opposite colours against different private permutations. Four crossing blocks count each physical producer once under redesign. Gate upper bound $O((T+1)N^6)$ for path horizon $T$, with $\\mathsf{PSPACE}\\subseteq\\mathsf{P/poly}$ sufficient for polynomial full-horizon size.",
+  "gap": "An unrestricted separator need not preserve four blocks. Five blocks achieve $O(m(\\log m)^{1/3})$ with the predecessor deciding, plus one bit to return the result. Whether an ordinary polynomial separator implies polynomial size with sublinear crossings remains open. Hand proof with selected Lean checks, no independent review."
+}
