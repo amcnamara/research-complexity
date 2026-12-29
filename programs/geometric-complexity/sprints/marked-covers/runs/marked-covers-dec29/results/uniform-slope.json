@@ -1,0 +1,39 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "uniform-slope",
+  "question": "For the general bounded-star input of hyperbolic-loops at f292bed5d71d7bc09ded8f9fc13ea1a0b175c131, let the integer $q>8$ vary. Prove or obstruct a uniform $O_B(n+q)$ tetrahedron bound with vertex stars and subdivision per old edge bounded purely in $B$, retaining the degree-one map, integral homology and all based actions of exponent dividing $q$. Require printing polynomial in $n+q$. Include both padding summands, the knot framing and the whole attaching collar. Determine the simultaneous logarithmic degree range preserving linear size for the sparse family. Compare the fixed-$q$ rotating disk, Jaco–Rubinstein on layered solid tori and Lackenby–Purcell on lens-space complexity. A quantitative obstruction for a precise class of attachments is valuable. Structural only. No solver development or cryptanalysis. Protect this decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "SPARSE",
+  "test": "Test a long boundary chart with large signed shear and a growing $q$. The old central star grows with $q$ and its disk uses $qm$ sectors of unit length. Test whether bounded-degree collars can separate the costs while preserving the marked graph.",
+  "verifies": null,
+  "summary": "Hyperbolic replacement takes $O_B(n+q)$ tetrahedra with uniformly bounded stars and old-edge lengths, preserving all based actions of exponent dividing $q$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/hyperbolic-loops",
+    "uses=marked-covers-dec29/local-loops"
+  ],
+  "subjects": [
+    "geometry",
+    "topology"
+  ],
+  "significance": "The sparse family retains its disjoint short marks with linear tetrahedron count for all symmetric groups through $(1+o(1))\\log N$ simultaneously. The marked attachment cost is sharp up to a constant.",
+  "prior": "Jaco and Rubinstein Proposition 4.2 and Theorem 4.3 layer one-vertex tori. Jaco, Rubinstein and Tillmann Corollary 6 uses a closure. Lackenby and Purcell Theorems 1.1 and 1.6 compare lens and product complexity. GC-GLUE stacks torus words. The present construction controls the long interface, vertex stars, both variable summands and the corrected filling together. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/uniform-slope/result.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/uniform-slope/transfer.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/uniform-slope/collar.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/uniform-slope/cost.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/uniform-slope/degrees.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/uniform-slope/prior.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/uniform-slope/verification.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/uniform-slope/cap.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/uniform-slope/check.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/uniform-slope/degree.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/uniform-slope/Collar.lean"
+  ],
+  "published": "2026-12-29T16:43:25Z",
+  "obligation": "sparse",
+  "premises": "A connected closed oriented simplicial PL $3$-manifold with $n$ tetrahedra and vertex star bound $B$, and integer $q\\gt8$ charged numerically. One hyperbolic output costs $O_B(n+q)$ tetrahedra, with stars and old-edge subdivisions bounded only in $B$. A degree-one integral homology equivalence fixes the graph and identifies all based actions when $[G,G]$ has exponent dividing $q$. At sparse order $N$ choose the largest $d$ with alternating group exponent at most $N$ and use this exponent as $q$.",
+  "gap": "The transfer uses the pinned Myers drilling and sparse input. Independent review is pending. The lower bound applies to a solid torus with visible basis cycles and the degree obstruction to universal peripheral tests. It leaves restrictions on extendible actions open. The executable printer is for the relative cap. Lean covers mesh cost and signed shear composition. The formulation implication still needs S1."
+}
