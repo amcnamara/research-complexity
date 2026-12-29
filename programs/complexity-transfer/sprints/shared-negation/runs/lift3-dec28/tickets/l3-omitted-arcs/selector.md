@@ -1,6 +1,6 @@
 # Realizing ordered words at the reviewed price
 
-**Candidate · circuit.** Any list passing [the missing-pair test (2)](variation.md#the-restriction-and-many-usable-pairs) for a matching has a physical realization in the reviewed WINDOW construction at the costs below. Conversely (2) is necessary on every increasing raw chain. Thus decoding imposes no further loss in the polynomial regimes considered here. We exhibit a single circuit attaining density $`\Omega((1+r)^{-3/2})`$ in the word count, compared with the universal upper $`O((1+r)^{-5/4})`$. The exponents are different.
+**Candidate · circuit.** Any list passing [the missing-pair test (2)](variation.md#the-restriction-and-many-usable-pairs) for a matching has a physical realization in the reviewed WINDOW construction at the costs below. Conversely (2) is necessary on every increasing raw chain. Thus decoding imposes no further loss in the polynomial regimes considered here. We exhibit a single circuit attaining density $`\Omega((1+r)^{-3/2})`$ in the word count. The [first variation estimate](variation.md) bounded this density by $`O((1+r)^{-5/4})`$. The subsequent [square estimate (9)](squares.md) gives the matching upper bound $`O((1+r)^{-3/2})`$.
 
 ## The fixed decision
 
