@@ -1,0 +1,46 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-bounded-unary",
+  "question": "For lift, specialize bit-unary-batches to exactly one nonzero endpoint. Bound uses of each input in the unary maps by a fixed constant, charging both maps and distinguishing real and dummy dependencies. Determine the least use bound at which the linear versus superlinear deterministic batch gap survives, or a quantitative improvement when it fails. Keep arbitrary proposed vertices and separate map-bit probes, public tables and printed access. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "QUERIES",
+  "test": "Test two opposite unique-answer completions under the same occurrence budget. Account for fan-out replacement in the actual vertex width and for anchor names that might disclose the sign early.",
+  "verifies": null,
+  "summary": "With one use per coordinate across both unary maps, linear deterministic cost for the unique endpoint bit first occurs at three batches, or two with public tables.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-unary-batches",
+    "uses=ppad-dec28/bit-partition"
+  ],
+  "subjects": [
+    "query complexity",
+    "forced endpoint",
+    "locality"
+  ],
+  "significance": "One use suffices. With multiple agreeing endpoints guaranteed, one hidden probe gives the colour while full search still faces the gap when three or five answers are possible. Knowing the exact count matters. At bounded error the unique case admits a parity comparison one batch earlier.",
+  "prior": "Extends the simultaneous row estimate of bit-unary-batches. Uses the bit-partition affine observation. Radhakrishnan, Reddy and Venkat ITCS 2026 Theorem 13 concerns communication, Huseynzade v5 Theorem 4.1 whole-entry reads. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/costs.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/wires.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/batches.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/multiple.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/coverage.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/instances.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/controls.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/parity.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/Single.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/Swap.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/Likelihood.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/Fibers.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/Bound.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/Support.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bounded-unary/Choices.lean"
+  ],
+  "published": "2026-12-29T07:01:50Z",
+  "obligation": "lift",
+  "premises": "Exactly one nonzero endpoint. Unary records read each coordinate at most once across both maps, including private zero names. Arbitrary vertices, deterministic exact map-bit probes and free computation. Both inputs share the entire successor and differ in one predecessor name. Worst promised total is $\\Theta(m\\log m)$ below the threshold and $\\Theta(m)$ from it. Zero uses leave constant maps.",
+  "gap": "Whole observations cost $\\Theta(\\log m)$ then $\\Theta(1)$. Printed probes cost $\\Theta(N)$ even adaptively. No conversion of unrestricted polynomial time into $o(m\\log m)$ tests in the limited batches follows. Lean checks the finite implication. The asymptotic estimates and model comparisons are by hand."
+}
