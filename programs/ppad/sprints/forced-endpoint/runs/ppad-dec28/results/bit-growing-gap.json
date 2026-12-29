@@ -1,0 +1,40 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-growing-gap",
+  "question": "For sharing and promise, extend the exact bit-bank-reversals model on agreeing compact prints and signed clocks of power-of-two lengths, supplied colour, $L=n^2$ trials, $d=a-\\lfloor\\log_2 L\\rfloor$, to $2\\le g=o(d)$. Allow $2\\ell(d+1-g)$ positions in total and $\\ell(d+1-g)$ reads per execution. Decide whether excess $O(g+\\log d)$ over $d$ is attainable uniformly with one deterministic controller, varying witnesses on fresh labels and consistent repeated functions. Count trial outputs, preparation, label dependencies, all storage, resets and decoding. Separate ideal calls from actual physical costs. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 14:32:48 UTC unless proof or a decisive counterexample warrants earlier handback.",
+  "family": "SELECTOR",
+  "test": "Repeated regrouping may require paying the logarithmic check after each deletion. Require a proof that accepted data survive the regrouping or force a superadditive loss.",
+  "verifies": null,
+  "summary": "With supplied colour and $n^2$ trials at power-of-two lengths, the optimal excess is $\\Theta(g\\log_2(d/g))$ for $2\\le g=o(d)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-bank-reversals",
+    "uses=ppad-dec28/bit-two-bank-excess",
+    "challenges=ppad-dec28/bit-union-budget",
+    "uses=ppad-dec28/bit-printed-ambiguity"
+  ],
+  "subjects": [
+    "joint endpoint observations",
+    "printed bit access",
+    "shared wiring"
+  ],
+  "significance": "Taking $g=\\lceil\\log_2 d\\rceil$ gives quadratic logarithmic excess and rules out $O(g+\\log d)$. One shared controller preserves accepted bits through regrouping in $O(d^3+dm+d\\ell+Lm)$ ordinary gates, pins and storage copies. A counterexample and a three-departure bound repair the earlier grouping proof without changing its budgets.",
+  "prior": "Spencer and Yan number one-sided changes by within-interval ranks. Deppe, Lebedev, Maringer and Polyanskii count feedback outputs by weight. Here the words supplying changes can themselves be successful outputs. Two complementary encodings price those hits and the hidden ranks. Priority remains open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-gap/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-gap/switches.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-gap/groups.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-gap/controller.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-gap/Ranks.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-gap/Regroup.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-gap/count.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-gap/gridcheck.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-growing-gap/control.py"
+  ],
+  "published": "2026-12-29T11:35:30Z",
+  "obligation": "sharing",
+  "premises": "Power-of-two compact prints and signed clocks with common colour supplied. Put $L=n^2$, $d=a-\\lfloor\\log_2 L\\rfloor$ for private dimension $a$ and $p=d+1-g$ for $2\\le g=o(d)$. A deterministic full-name hit must work within $L$ ideal trials including outputs for every agreeing print and legal total rule. Fresh Boolean labels may have different witnesses and repeats agree. Charge $2\\ell p$ physical positions over all histories and $\\ell p$ reads per execution, including setup, label dependencies, resets and decoding.",
+  "gap": "The coefficient is at least two as $g\\to\\infty$. Matching that coefficient remains open. The layout needs selected reads and ideal primitives. An unrestricted separator with free mixed answers has no demonstrated obligation to find a name under these budgets."
+}
