@@ -1,0 +1,39 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "one-slot",
+  "question": "For each $k\\ge5$ fix one oriented knot plat and a single distinguished signed slot, both chosen before the positive even increment $P$. Is there a uniform source of size polynomial in $k$ such that increasing that exponent by exactly $P$ preserves the number of connected degree $k$ cover classes over the base after preferred $1/15$ filling if and only if $2\\exp(A_k)\\mid P$? Charge the printed increment separately. This removes the adaptive slot in short-witness/uniform.md at 4ae31a05ef45223dfc63b176b84db26407ce3095. A quantitative obstruction or a sharp minimum number of fixed slots for a precise construction class is useful. Compare the earlier cap and braid lemmas. No arbitrary orbit diameter bound needed. Structural topology only. No solver development or cryptanalysis. Protect this bounded decision from claim through handback by 18:34:05 UTC unless decided earlier.",
+  "family": "TWIST",
+  "test": "The old family can select a different block for each residue. Test whether one change can activate many incompatible label pairs while retaining every old orbit with its stabilizer. Check the exceptional degree five case separately, including framing.",
+  "verifies": null,
+  "summary": "For $k\\ge5$, one fixed slot on one polynomial-size plat preserves the connected degree $k$ cover count after preferred $1/15$ filling exactly for even increments $P$ divisible by $2\\exp(A_k)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=marked-covers-dec29/short-witness",
+    "uses=marked-covers-dec29/connected-period",
+    "uses=marked-covers-dec29/framed-period"
+  ],
+  "subjects": [
+    "topology",
+    "finite covers",
+    "braids"
+  ],
+  "significance": "Even an unmarked connected count on one fixed polynomial-size source per degree detects every missing prime power by a direct edit at the same crossing.",
+  "prior": "The earlier uniform witness selected a slot after seeing $P$. Kanev Main Lemma 2.1 supplies inverse-pair conjugation. Kuperberg and Samperton Lemma 4.6 gives eventual orbit control for a fixed simple group. The cap table and framed transport are earlier inputs. The simultaneous braid and paired-path calculation give explicit growing-degree bounds here. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-slot/proof.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-slot/braid.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-slot/paths.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-slot/five.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-slot/checks.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-slot/shared.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-slot/periphery.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-slot/five.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/one-slot/Paths.lean"
+  ],
+  "published": "2026-12-29T17:30:42Z",
+  "obligation": "peripheral",
+  "premises": "For each $k\\ge5$ fix an oriented knot plat and one exponent $1$ before choosing a positive even $P$. Count connected degree $k$ cover classes over the base after preferred $1/15$ surgery. At most $14k^3$ strands and $321000k^6$ initial crossings suffice. Add exactly $P$ crossings. At $k\\ge6$ a common braid gives an extra transitive action with trivial longitude on the moving summand for every failure, retaining old classes with their stabilizers. At $k=5$ the capped six-plat count drops for every failure.",
+  "gap": "This compares the initial count with each direct edit. It does not classify equality between two noninitial exponents, constrain adaptive edits or certify hyperbolicity. The remaining size question is whether one fixed slot can achieve $O(k)$ strands and $O(k^2)$ initial crossings."
+}
