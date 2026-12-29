@@ -126,3 +126,114 @@ theorem voteLower {J : Type*} (pool : Finset J) (f valid : J → Prop)
 #print axioms addLower
 #print axioms vote
 end JoinedWeights
+
+namespace JoinedWeights
+variable {I F K W : Type*} [AddCommGroup F] [AddCommGroup K] [AddCommGroup W]
+variable {U : AddSubgroup (I → F)} {A : (I → F) →+ W} {H : (I → F) →+ K}
+
+/-- The chain adds the names after the first in reverse list order. -/
+def chain (p : W → Rows I F K) (r : W) : List W → Rows I F K
+  | [] => p r
+  | a :: l => addRows (chain p r l) (p a)
+
+theorem chainUpper {p : W → Rows I F K} {r : W} {l : List W}
+    (up : ∀ a ∈ r :: l, below (p a) (ideal U A H a)) :
+    below (chain p r l) (ideal U A H (r + l.sum)) := by
+  induction l with
+  | nil =>
+    simpa [chain] using up r (by simp)
+  | cons a l ih =>
+    have tail := ih (fun b hb => up b (by simp at hb ⊢; tauto))
+    have eq : r + (a :: l).sum = (r + l.sum) + a := by
+      rw [List.sum_cons, add_comm a, add_assoc]
+    rw [chain, eq]
+    exact addUpper tail (up a (by simp))
+
+theorem chainLower {p : W → Rows I F K} {r : W} {l : List W}
+    (lo : ∀ a ∈ r :: l, below (ideal U A H a) (p a))
+    (onto : ∀ a, ∃ y ∈ U, A y = a) :
+    below (ideal U A H (r + l.sum)) (chain p r l) := by
+  induction l with
+  | nil =>
+    simpa [chain] using lo r (by simp)
+  | cons a l ih =>
+    have tail := ih (fun b hb => lo b (by simp at hb ⊢; tauto))
+    have eq : r + (a :: l).sum = (r + l.sum) + a := by
+      rw [List.sum_cons, add_comm a, add_assoc]
+    rw [chain, eq]
+    exact addLower tail (lo a (by simp)) (onto a)
+
+/-- A reader for one outgoing flag can behave arbitrarily on a collision.
+    On a complete row with a unique choice it must agree with the vector test. -/
+def reads (reader : (I → F → Prop) → Prop) (test : (I → F) → Prop) : Prop :=
+  ∀ x, reader (fun i a => x i = a) ↔ test x
+
+def emit (p : Rows I F K) (reader : (I → F → Prop) → Prop) : Prop :=
+  ∃ h, complete (p h) ∧ reader (p h)
+
+variable [Nonempty I] {p : Rows I F K} {r : W}
+  {reader : (I → F → Prop) → Prop} {test : (I → F) → Prop}
+
+theorem emitUpper (ok : good U A H) (up : below p (ideal U A H r))
+    (spec : reads reader test) (f : emit p reader) :
+    ∃ x ∈ U, A x = r ∧ test x := by
+  obtain ⟨h,ch,rh⟩ := f
+  obtain ⟨x,hx,ax,_,pure⟩ := readRow ok up h ch
+  have e : p h = fun i a => x i = a := funext fun i => funext fun a => propext (pure i a)
+  rw [e] at rh
+  exact ⟨x,hx,ax,(spec x).mp rh⟩
+
+theorem emitLower (ok : good U A H) (up : below p (ideal U A H r))
+    (lo : below (ideal U A H r) p) (spec : reads reader test)
+    (x : I → F) (hx : x ∈ U) (ax : A x = r) (tx : test x) : emit p reader := by
+  have all : ∀ i, p (H x) i (x i) := fun i => lo _ _ _ ⟨x,hx,ax,rfl,rfl⟩
+  have ch : complete (p (H x)) := fun i => ⟨_,all i⟩
+  obtain ⟨y,hy,ay,by',pure⟩ := readRow ok up (H x) ch
+  have e := sameFiber ok hy hx (ay.trans ax.symm) by'
+  subst y
+  refine ⟨H x,ch,?_⟩
+  have eq : p (H x) = fun i a => x i = a := funext fun i => funext fun a => propext (pure i a)
+  rw [eq]
+  exact (spec x).mpr tx
+
+variable {J L Z : Type*}
+/-- A fixed destination bit. The OR over new values z and all old labels
+    is INSIDE each ballot. The OR over old auxiliary choices is outside. -/
+def transition (pool : Finset L) (data : J → L → W → Rows I F K)
+    (r : W) (terms : Z → List W) (read : Z → (I → F → Prop) → Prop) : Prop :=
+  ∃ j, wins pool fun l => ∃ z, emit (chain (data j l) r (terms z)) (read z)
+
+variable {pool : Finset L} {data : J → L → W → Rows I F K}
+  {ops : J → (I → F) →+ W} {maps : L → (I → F) →+ K}
+  {terms : Z → List W} {read : Z → (I → F → Prop) → Prop}
+  {accept : Z → (I → F) → Prop}
+
+theorem transitionUpper
+    (cert : ∀ j, wins pool fun l => good U (ops j) (maps l))
+    (up : ∀ j l z, ∀ a ∈ r :: terms z, below (data j l a) (ideal U (ops j) (maps l) a))
+    (spec : ∀ z, reads (read z) (accept z)) (bit : transition pool data r terms read) :
+    ∃ j z, ∃ x ∈ U, ops j x = r + (terms z).sum ∧ accept z x := by
+  obtain ⟨j,b⟩ := bit
+  refine ⟨j,voteUpper pool _ _ (cert j) _ ?_ b⟩
+  rintro l ok ⟨z,hit⟩
+  exact ⟨z,emitUpper ok (chainUpper (up j l z)) (spec z) hit⟩
+
+theorem transitionLower (j : J)
+    (cert : wins pool fun l => good U (ops j) (maps l))
+    (onto : ∀ a, ∃ x ∈ U, ops j x = a)
+    (z : Z) (up : ∀ l, ∀ a ∈ r :: terms z, below (data j l a) (ideal U (ops j) (maps l) a))
+    (lo : ∀ l, ∀ a ∈ r :: terms z, below (ideal U (ops j) (maps l) a) (data j l a))
+    (spec : reads (read z) (accept z)) (x : I → F)
+    (hx : x ∈ U) (ax : ops j x = r + (terms z).sum) (tx : accept z x) :
+    transition pool data r terms read := by
+  refine ⟨j,voteLower pool _ _ cert _ ?_ tx⟩
+  intro l ok yes
+  exact ⟨z,emitLower ok (chainUpper (up l)) (chainLower (lo l) onto) spec x hx ax yes⟩
+
+#print axioms chainUpper
+#print axioms chainLower
+#print axioms emitUpper
+#print axioms emitLower
+#print axioms transitionUpper
+#print axioms transitionLower
+end JoinedWeights
