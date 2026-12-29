@@ -18,7 +18,7 @@ All logarithms are binary. For large $m$ take $p$ the largest power of four at m
 
 Then $`n=(1/26+o(1))m`$, $`p=\Theta(\log m)`$, $`p\le(\log n)/64`$ for large $n$ and $`np=\Theta(N)`$. The layout works also for smaller test dimensions $`p\ge1,n\ge2`$ with enough space.
 
-The successor holder chooses four $`p\times n`$ bit arrays $D,X,Y,R$, with marker rows $D_j$, data rows $X_j,Y_j$ and guard rows $R_j$. Use $D_0=0$. The predecessor holder chooses a permutation $`\pi`$ of $`[n]`$, a cap $`0\le J\le p`$ and four maps $F,G,H,K$ on $n$-bit rows. Each output of each map is the XOR of a privately chosen pair of **distinct** input positions. Across outputs the same positions may be used arbitrarily often. Write $`(x\circ\pi)_i=x_{\pi(i)}`$.
+The successor holder chooses four $`p\times n`$ bit arrays $D,X,Y,R$, with marker rows $`D_j`$, data rows $`X_j,Y_j`$ and guard rows $`R_j`$. Use $`D_0=0`$. The predecessor holder chooses a permutation $`\pi`$ of $`[n]`$, a cap $`0\le J\le p`$ and four maps $F,G,H,K$ on $n$-bit rows. Each output of each map is the XOR of a privately chosen pair of **distinct** input positions. Across outputs the same positions may be used arbitrarily often. Write $`(x\circ\pi)_i=x_{\pi(i)}`$.
 
 The desired flags on passing into and out of comparison $j$ are
 
@@ -44,7 +44,7 @@ Use six $n$-bit banks in the order shown below. Upper-case bank labels refer to 
 | --- | --- | --- | --- | --- | --- | --- |
 | Zero and one | 0 | 0 | 0 | 0 | 0 | 0 |
 | $`2j`$ for $`1\le j\le p`$ | $`D_{j-1}`$ | 0 | $`R_j`$ | 0 | 0 | 0 |
-| $`2j+1`$ for $`1\le j\le p`$ | 0 | $`D_j`$ | 0 | $R_j$ | $`X_j`$ | $`Y_j`$ |
+| $`2j+1`$ for $`1\le j\le p`$ | 0 | $`D_j`$ | 0 | $`R_j`$ | $`X_j`$ | $`Y_j`$ |
 | $`2p+2`$ | $`D_p`$ | 0 | 0 | 0 | 0 | 0 |
 
 For each bank bit $u$, the successor copies the subset mask of its times of value one shifted down by one. No bank uses time one. With $M$ denoting the corresponding **unshifted** mask bit, enforce $u=M$ at the tail by [three auxiliary bits](https://github.com/amcnamara/research-complexity/blob/1ff39cd1b007ccddcdf50550a81e758dd24023a6/programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-wide-feedback/Guard.lean) per bank bit,
