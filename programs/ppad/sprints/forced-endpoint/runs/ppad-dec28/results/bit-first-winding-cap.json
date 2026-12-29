@@ -1,0 +1,39 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-first-winding-cap",
+  "question": "For mass use the fixed square, supplied right negative, no seam reads, one-third margin and binomial coordinates of bit-even-winding. For every dyadic $q\\ge16$ in $11q/4<n\\le3q-1$ locate the first cap requiring total order above $3q$, and decide whether a cap realizes $3q+1$. Use one expansion across all promised placements and populations after the supply. Give matching bounds or a strictly narrower transition interval. Keep unrestricted labelled polynomials and printed description costs separate. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 14:32:48 UTC unless proof or a decisive counterexample warrants earlier handback.",
+  "family": "PARITY",
+  "test": "Check whether the last eight-row obstruction can be displaced to earlier populations. A coefficient chosen independently by population need not have a common extension.",
+  "verifies": null,
+  "summary": "With one right negative and one-third margin, even winding order first exceeds $3q$ at cap $3q-1$, jumping to $3q+2$ and skipping $3q+1$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-even-winding",
+    "uses=ppad-dec28/bit-winding-cost",
+    "uses=ppad-dec28/bit-gap-intervals",
+    "uses=ppad-dec28/bit-gap-degree"
+  ],
+  "subjects": [
+    "Geometric cancellation",
+    "Parity degree",
+    "Signed triangle counts"
+  ],
+  "significance": "For dyadic $2\\le h\\lt q$ with winding orders divisible by $h$, the cost jumps from $3q$ to $3q+h$ at $3q-h+1$. Fixing the actual population to $3q-1$ costs $3q+h-1$. The price of a common extension is visible on the same supply.",
+  "prior": "The earlier eight rows of bit-gap-intervals and bit-even-winding force the jump by the last cap. Schroeppel in HAKMEM item 128 gives negabinary conversion. Sun et al., ICALP 2020, Theorem 3.1 gives Lucas. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-first-winding-cap/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-first-winding-cap/construction.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-first-winding-cap/products.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-first-winding-cap/Transition.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-first-winding-cap/Extension.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-first-winding-cap/Six.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-first-winding-cap/Fixed.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-first-winding-cap/check.sh"
+  ],
+  "published": "2026-12-29T11:35:48Z",
+  "obligation": "mass",
+  "premises": "Use the split square of side $9L$, $8\\mid L$, $L\\ge128n$, one supplied right negative and no seam reads. For dyadic $q\\ge16$ one binary expansion after supply covers every compatible placement and population $k\\le n$ with $3|2D-1|\\ge2k-1$. Other answers are free. Take the worst address and charge maximum $i+j+l$ in binomial bits on $B,F,W=D-1+4q$, with $l$ even.",
+  "gap": "The projection from arbitrary labelled polynomials need not impose even winding orders. No coefficient mass, printed circuit or uniform lower bound follows. Arithmetic is partially formalized. No independent review or new grid replay during wind-down."
+}
