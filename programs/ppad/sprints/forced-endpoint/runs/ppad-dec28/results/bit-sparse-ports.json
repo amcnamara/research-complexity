@@ -1,0 +1,36 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-sparse-ports",
+  "question": "For alternative, replace the polynomial side cap in bit-succinct-seam by a polynomial bound on the number of actual perimeter ports of each box. Keep binary geometry, possibly exponential side, no supplied port list, the two sign promises and arbitrary legal radius. Is there a polynomial uniform reduction to fixed-locality common colour, or a precise stronger consequence already for constantly many ports per box? Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "TOPOLOGY",
+  "test": "Test one hidden cancelling pair and a fixed supplied triangle. Distinguish counting present ports from finding their positions. Compare the case of an explicit exhaustive list and account for no advice on absent ports.",
+  "verifies": null,
+  "summary": "A common-colour reduction for polynomially many unlisted ports per box exists exactly when zero versus one accepting word admits one. A reduction even for two ports at $R=1$ with a fixed supplied face would collapse the polynomial hierarchy to its second level.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-succinct-seam",
+    "uses=ppad-dec28/bit-parallel-labels",
+    "uses=ppad-dec28/bit-agreement",
+    "uses=ppad-dec28/bit-check-agreement"
+  ],
+  "subjects": [
+    "topology"
+  ],
+  "significance": "This identifies the circuit promise that would be needed to replace perimeter length by sparsity. One hidden cancelling pair can defeat enumeration but cannot flip the threshold while retaining a fixed face. Two pairs suffice.",
+  "prior": "The parent matched ranks by scanning short perimeters. Glasser and Hemaspaandra, Theorem 2.6, recover a sparse list in parallel. Goldberg and Katzman, Theorem 6, and the labelled product supply reversed copies. Grochow in 2017 already noted the isolation and short-proof collapse. The two-port placement and matching at identical product answers address the sparse unlisted case. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-ports/result.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-ports/geometry.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-ports/comparison.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-ports/Census.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-ports/Splice.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-ports/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-sparse-ports/checks.py"
+  ],
+  "published": "2026-12-29T05:17:01Z",
+  "obligation": "alternative",
+  "premises": "Deterministic polynomial-time many-one maps on printed gate lists and binary geometry. Each half has sign agreement and radius coverage. The known polynomial cap supplies no locations or counts. A common target at $K=12$ must label every other endpoint correctly. A box uses $B+LB(B+1)/2$ tests for cap $B$ and position width $L$. Matched incidences join at identical product words. The reduction generates this wiring locally in polynomial time even for exponentially many boxes.",
+  "gap": "The criterion leaves the map for zero versus one unresolved. The empty-side verifier gives a conditional collapse. The probe inequality $a+4mq\\ge 2^n$ applies only to label access. A trusted count gives a unique tagged word criterion. An exhaustive local list suffices unconditionally. The two-port radius-zero case has short certificates but no map here. The concrete wiring and collapse proof await independent review."
+}
