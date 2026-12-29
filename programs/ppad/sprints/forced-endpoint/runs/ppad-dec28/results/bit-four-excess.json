@@ -1,0 +1,41 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-four-excess",
+  "question": "For local, resolve the first unsettled regime of bit-excess-uses. Keep two explicitly printed binary-arity maps on $M$ bits, at most three joint occurrences per coordinate, at most four coordinates with three uses, and a valid zero source. Test whether the interaction of two nonaffine active rows per direction can yield a superpolynomial source path or whether a polynomial bound survives. If neither, classify the surviving dependency patterns and any justified change to the fixed threshold. Track all components, the printed cost and both source equations in any construction. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record prior exposure and an independent prediction before comparisons. Protected from claim to 08:02:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LOCAL",
+  "test": "The scalar argument uses a single active nonlinear row in some direction. Test coupled delayed dependencies in both directions and the shared use constraints. A long cycle alone does not give a genuine source trajectory with a terminal failure.",
+  "verifies": null,
+  "summary": "For binary maps on $M$ bits with at most four inputs allowed a third joint read, two nonaffine active rows per direction force source length below $(100(M+1))^{16}$. Reaching this length requires one XOR and one nonaffine active binary row in the predecessor.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-excess-uses"
+  ],
+  "subjects": [
+    "locality",
+    "subdivision"
+  ],
+  "significance": "A polynomial bound survives coupled nonaffine updates in both directions. The obstruction at four is reduced to one changing signal and its difference across a fixed delay, with 24 possible sign combinations before the delay tests.",
+  "prior": "Duchêne et al. 2021, Theorem 1 and Section 5 discuss ultimate periodicity and two-move dominance for partizan subtraction. Goles and Olivos 1980 treat symmetric threshold dynamics. The finite segment argument here handles the split ties of a coupled OR and AND and derives the joint occurrence restriction. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/verify.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/phase.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/tracks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/interlace.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/positive.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/xor.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/Residues.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/Interlace.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/Stripes.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/Corners.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/Diamonds.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/positive.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/signs.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-four-excess/startup.py"
+  ],
+  "published": "2026-12-29T05:09:07Z",
+  "obligation": "local",
+  "premises": "Two arity-two proposals on $M$ bits with a valid zero source, at most three reads per input jointly, and at most four inputs read three times. Active rows depend on coordinates varying in a stabilized path interval. Both colours and arbitrary extra components are allowed. The print has $2M$ rows, at most $2M+4$ names and $8M$ truth bits, with $O(M\\log(M+1))$ bits including wiring.",
+  "gap": "The unrestricted case $e=4$ remains open. A remaining family must satisfy the XOR link, one backward AND, a nonaffine starting row, the other forward row and the physical read counts. It needs large reduced delays. The smallest fixed threshold remains in $[4,17]$. No decision lower bound follows. Lean checks selected lemmas and independent review is pending."
+}
