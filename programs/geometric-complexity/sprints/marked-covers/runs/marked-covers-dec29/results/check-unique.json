@@ -1,0 +1,53 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "marked-covers",
+  "run": "marked-covers-dec29",
+  "id": "check-unique",
+  "question": "For every integer $n\\ge0$, is there a deterministic polynomial-time construction on unary length alone of an oriented adjacent-cap knot plat in the three-sphere on $2(n+3)$ strands with $2401n+970$ literal signed crossings whose preferred $1/15$ filling is a closed hyperbolic integral homology sphere with the following property? Number the $n+3$ based top down-meridians from left to right. Up to simultaneous relabeling the connected five-sheeted actions are to be exactly the tuples with first three values $(12)(34),(13)(25),(12)(45)$ and each remaining value independently $(12)(45)$ or $(15)(24)$, one class per binary choice in that order, with $120$ labeled actions per class. For each $i$ and each $i\\lt j$ require simultaneous based words of two signed top meridian letters whose numbers of moved sheets divided by four equal $x_i$ and $x_i\\oplus x_j$ respectively on the class indexed by $x$. Require all words and both maps between classes and vectors polynomial in literal size, independent of scores, with no locality requirement. Does the conclusion with polynomial crossing count alone also hold if the stated linear bound fails?",
+  "family": "CHECK",
+  "test": "Independently decide the exact classification, geometric promise, word values and size guarantees under the stated quantifiers.",
+  "verifies": "single-fibers",
+  "summary": "Confirmed one connected five-sheeted class per binary vector with simultaneous two-letter readings on a hyperbolic homology sphere from exactly $2401n+970$ crossings.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "topology",
+    "finite covers"
+  ],
+  "significance": "The fixed generating triple eliminates extra relabelings of individual choices and keeps the zero vector transitive. Deleting the last strand preserves the preferred longitude.",
+  "prior": "Kuperberg and Samperton, Theorem 1.1 in each of their homology-sphere and knot coloring papers, treat parsimonious quotient or exterior counts. Eisermann, Theorem 3.1, supplies peripheral transport. Priority of the joint marked surgery guarantee remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-unique/review.md",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-unique/audit.py",
+    "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/check-unique/Nested.lean"
+  ],
+  "published": "2026-12-29T17:32:52Z",
+  "obligation": "marks",
+  "premises": "Unary $n\\ge0$, adjacent caps on $2(n+3)$ strands, front-based top meridians and preferred $1/15$ surgery. One fixed base and all words before scores. Each vector gives $120$ labeled actions in one orbit. The $n(n+1)$ letters and both maps cost polynomial time.",
+  "gap": "No gap in the assigned statement. Word length gives no geometric locality guarantee. Lean covers slope, splice and commuting choices. The diagram, topology and orbit arguments use hand proofs and finite checks.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T17:20:22Z",
+      "test": "Start with the six-strand case and the next two sizes. Count literal crossings, follow cap orientation and endpoint components, and reconstruct all based actions for the small cases by tracing individual strands and the preferred parallel, retaining all even meridian orders and the full relabeling stabilizers. Test degeneration of a fixed prefix, a free tail choice leaking a second orbit, and a surviving meridian that violates the filling relation after writhe correction. Check both simultaneous pair words and the inverse on unsorted labeled data. Seek an induction invariant at a variable cut that certifies exclusion and the actual longitude for every length. Audit hyperbolicity for the actual diagrams including the shortest size, and distinguish any repair by polynomial padding from the exact crossing count.",
+      "exposure": "I completed check-fibers, check-filling, check-period, check-planted, check-hyperbolic and check-local in this run. I know the program and sprint, the earlier plat and longitude conventions, exceptional slope and twisting arguments, five-sheet actions and orbit normalizations, and some index or dashboard snippets. Earlier reviews exposed me to related finite group and geometry techniques. I have not independently checked the stated exact length, unique tuple family or its construction. This is a new adverse test with substantial prior context."
+    },
+    "pin": {
+      "at": "2026-12-29T17:20:42Z",
+      "revision": "87cdf97ffa221975a47c2365dc4e59f8e198ebf2",
+      "files": {
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/single-fibers/Return.lean": "573a32d382acf80ef3801ea28181bafc66bbfb101a2522877d5c15aa6b70bea2",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/single-fibers/block.md": "f3510515f5f0be2fe56446c85c847c440b380de6e5087fcbea6c22ed8844aad9",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/single-fibers/boundary.py": "99a2fde8900f36fc96c8852036fafed64e3371bf0c65695a5f44b5385cf2d768",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/single-fibers/checks.md": "8173755318aba07d15ae7be011c1938dc85926bec4510f0186d3ab5e5c544d23",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/single-fibers/construction.md": "3c20643ad8daa0ecedd2b7e142a2f276b1a442f4fe8177716cf0807ada1a7d11",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/single-fibers/family.py": "743c70d82b79de5808f6fe37b7c9617c90105bcab6ccb796d35742da0f69944b",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/single-fibers/obstruction.md": "453b324de1b6827242b48829de5eb97b3ac56aaeee0b8f31a0fab6dfc22766fb",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/single-fibers/prior.md": "2e7d09162c5b6a35ff28eb06e66f53c6a4938405abae7b062dd6977ebc2ff26a",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/single-fibers/result.md": "0bd23280b38a6f0874a834394b6a36c84b3952687bbdada068a146d04879a9e9",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/tickets/single-fibers/verify.py": "dd523207261517529dc0a92fad346e7210b2dba3c36bc3579b55a89cb60cd132",
+        "programs/geometric-complexity/sprints/marked-covers/runs/marked-covers-dec29/results/single-fibers.json": "27ea448acacf0253fa50822267181fb25dfc47913c4ce208d50d3b6842e7ffb5"
+      }
+    }
+  }
+}
