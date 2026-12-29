@@ -20,8 +20,8 @@
   "cutoff": "2026-12-29T09:31:29Z",
   "review": "2026-12-29T11:31:29Z",
   "status": "accepting",
-  "as_of": "2026-12-29T06:53:13Z",
-  "catalog_revision": 115,
+  "as_of": "2026-12-29T06:55:43Z",
+  "catalog_revision": 116,
   "tickets": [
     {
       "id": "l3-merge",
@@ -1266,10 +1266,10 @@
       "family": "SPAN",
       "test": "A single mixed summary can service many unrelated cuts. Compare a family with private coefficient sets to linearly shared coefficients, test both signs and count a gate once in the union even if it mixes across every partition. Retain the previous full bypass as a control.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-29T05:49:09Z",
-      "expires_at": "2026-12-29T07:42:53Z",
+      "expires_at": null,
       "description": "Do many interleaved opposing constraints force hard intervals after arbitrary mixing at a physical cut?",
       "checkpoint_at": "2026-12-29T06:42:53Z"
     },
@@ -1308,9 +1308,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-29T05:55:33Z",
-      "expires_at": "2026-12-29T07:45:01Z",
+      "expires_at": "2026-12-29T07:55:12Z",
       "description": "Can one cubic positive test distinguish every two laws on the middle interval?",
-      "checkpoint_at": "2026-12-29T06:45:01Z"
+      "checkpoint_at": "2026-12-29T06:55:12Z"
     },
     {
       "id": "l3-dual-images",
@@ -1358,9 +1358,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-29T06:03:46Z",
-      "expires_at": "2026-12-29T07:45:11Z",
+      "expires_at": "2026-12-29T07:55:16Z",
       "description": "Can a shared choice of continuations cover all middle masks even after hidden contractions?",
-      "checkpoint_at": "2026-12-29T06:45:11Z"
+      "checkpoint_at": "2026-12-29T06:55:16Z"
     },
     {
       "id": "l3-strict-words",
@@ -1371,9 +1371,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-29T06:34:38Z",
-      "expires_at": "2026-12-29T07:46:59Z",
+      "expires_at": "2026-12-29T07:53:49Z",
       "description": "Can a separator with a strictly increasing NOT record on every raw chain still have only $O(P/\\log_2 P)$ disjoint hard intervals across the full promise?",
-      "checkpoint_at": "2026-12-29T06:46:59Z"
+      "checkpoint_at": "2026-12-29T06:53:49Z"
     },
     {
       "id": "l3-block-images",
@@ -1384,9 +1384,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-29T06:38:45Z",
-      "expires_at": "2026-12-29T07:51:09Z",
+      "expires_at": "2026-12-29T07:55:38Z",
       "description": "Can positive circuits share updates across growing blocks of columns to decide span on logarithmically many consecutive weights below degree four?",
-      "checkpoint_at": "2026-12-29T06:51:09Z"
+      "checkpoint_at": "2026-12-29T06:55:38Z"
     },
     {
       "id": "l3-review-images",
@@ -1410,9 +1410,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-29T06:44:21Z",
-      "expires_at": "2026-12-29T07:52:11Z",
+      "expires_at": "2026-12-29T07:53:40Z",
       "description": "Can positive span decisions share the gates used for amplification and reach a fixed polynomial degree below four at logarithmic width?",
-      "checkpoint_at": "2026-12-29T06:52:11Z"
+      "checkpoint_at": "2026-12-29T06:53:40Z"
+    },
+    {
+      "id": "l3-changing-measurements",
+      "question": "For compare, after 7a15697a0 change the decision from pricing labels to how much of a single image must be carried per label. Can time-dependent linear observations, chosen for the fixed matrix and mark, eliminate an entire power $n^\\delta$ with $\\delta>0$ from the number of coordinates per name? A positive circuit may refresh the observations over time and share every repeat. It receives no witness or whole-vector oracle. Charge the refresh gates, membership checks, activating one list, and final read of the single mark even at off-rank states. Target a complete trial of size $n^{3-\\delta}2^{O(g)+o(\\log n)}$ with the same per-mask accuracy for the arbitrary-nullity interval in images.md, yielding the endpoint at some fixed degree strictly below four by one amplification and direct identity padding. Test the opposite completions in adverse.md after allowing the circuit to demand just the single final bit. Failure should exclude a substantial class of time-dependent compressed representations with a transfer consequence beyond the static rank of all future queries. Compare PRODUCT at 9212ad3b2. Keep sequential transitions here, separate from MERGE on blocks and WINDOW on sharing repetitions. Use the remaining time as a bounded probe and keep all reviewed files untouched.  Use exactly (1) of reports/2026-12-29-044629-masks.md at 1cb67bd996a6fb94d9732ee5b7909afb2b3fc0a2. Take $M=16P$, $h=g$, $16\\le g\\le\\ell$ growing, $m=M+2g$. Fix binary $B$ with $2M$ columns and mark $t$. The augmented matrix has full row rank, every nonzero row combination and every nonzero dependence has weight above $M/32$, and every column subset $J$ has rank at least $\\min(m,|J|)-P-3g-\\lceil3\\sqrt M\\rceil$. A positive binary AND/OR circuit on the mask $T$ alone must decide $t\\in\\mathrm{span}(B_T)$ for $M\\le|T|<M+g$ and $g\\le |T|-\\mathrm{rank}(B_T)\\le7g$. Both signs, no flags, weights, bases or other input advice. Aim for $O(M^6)$ or $o(P^6g^2)$ total gates. Check the full transfer on both closures, including $D=1+\\lfloor P/g\\rfloor$ and $O(D^2(s+1)+D^3+P^2)$ below the literal $P^8$ at actual supplier size $s$, yielding $\\ell-\\log_2 g+O(1)$ NOTs for $g$ of order $\\sqrt\\ell$, $\\ell$ or any slower divergence. On failure state which substantial class is excluded and the first missing lemma. Keep the exact family, both full closures, original three lower inputs and literal $P^8$ comparison. For $\\ell=\\log_2 P$ and $L=\\log_2\\ell$, each independent goal is $\\ell-L/2$ up to constants and the rival endpoints are $\\ell-L+O(1)$ above and $\\ell-O(1)$ below. Analyze every parameter growing at a fixed polynomial degree independent of the saving. State the strongest bound or class-wide consequence in your scaling argument and on handback, including any smaller unbounded gain, other degrees, subsequences and restrictions separately. Use constants only to test a named scalable mechanism. Preserve all earlier evidence and ownership. No independent review or self-assignment. Use the fixed Lift2 ordered split family, singleton charge, exact full closures, physical gates and cap of the shared-negation brief at c060812c806717c8acbca153a2de1d39121b3dfc. Structural only. No cryptanalysis or solver development. Preserve tests and give the first failed premise. Protect this decision through 09:31:29 UTC unless proved, refuted or blocked earlier.",
+      "family": "PRIOR",
+      "test": "Force incompatible completions after changing the linear observations at the next rank. Check whether refreshing missing coordinates already pays for the old table.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-29T06:55:38Z",
+      "expires_at": "2026-12-29T07:55:38Z",
+      "description": "Can the positive decision for one target carry fewer coordinates of each image as the permitted columns arrive?",
+      "checkpoint_at": "2026-12-29T06:55:38Z"
     }
   ]
 }
