@@ -1,6 +1,6 @@
 # Moving a union of short tests between two fillings
 
-[Earlier printing](../bit-three-to-one/bits.md) · [Lean estimates](Width.lean) · [Checks](check_width.py)
+[Earlier printing](../bit-three-to-one/bits.md) · [Lean estimates](Width.lean) · [Lean cancellation](Cancellation.lean) · [Checks](check_width.py)
 
 A test for one specified name can be replayed across a change to a row. Choosing the name after seeing the row raises a different problem, since the acceptable name sets on the two sides can have very different sizes. We compare the **existence** of an accepting transcript. This gives the following sufficient independence bound, with no term count in the hypothesis.
 
@@ -116,7 +116,7 @@ In particular, (1) does not supply a constant discrepancy bound for $s$ a small 
 
 ## Checks and proof boundary
 
-[Width.lean](Width.lean) checks the finite orthogonal expansion, energy equality, Bessel inequality, the selected-set estimate and the final probability comparison. For the latter it uses $`2P-P^2\le1`$ on $B$ and $`2P-P^2\le2|P|`$ on $A$. Orthogonality of the indicated characters, the cutoff, cancellation (4), the difference expansion and the assembly by orders are hand arguments. All five printed Lean reports use only `propext`, `Classical.choice` and `Quot.sound` at trust zero.
+[Width.lean](Width.lean) checks the finite orthogonal expansion, energy equality, Bessel inequality, the selected-set estimate and the final probability comparison. For the latter it uses $`2P-P^2\le1`$ on $B$ and $`2P-P^2\le2|P|`$ on $A$. [Cancellation.lean](Cancellation.lean) checks (4) by pairing subsets on a disagreeing site. It then expands the shift as a sum over subsets of the overlap and proves (5) before grouping by cardinality. The selected conjunction can be any separating set for this word. Orthogonality of the indicated characters, the cutoff and the assembly by orders are hand arguments. All ten printed Lean reports use only `propext`, `Classical.choice` and `Quot.sound` at trust zero.
 
 [check_width.py](check_width.py) checks the exact rescaled sums on 340 ordered examples with 89,216 words, of which 44 examples have unequal coverage. It checks 88 cutoffs including the shift identity and support at the two ends. Small dimensions test the proof identities, even where the numerical bound itself is vacuous.
 
@@ -124,4 +124,5 @@ In particular, (1) does not supply a constant discrepancy bound for $s$ a small 
 d=programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-redundant-seeds
 python3 -B "$d/check_width.py"
 (cd lean && LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$d/Width.lean")
+(cd lean && LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" --trust=0 -DwarningAsError=true "../$d/Cancellation.lean")
 ```
