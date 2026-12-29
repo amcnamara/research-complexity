@@ -1,0 +1,42 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-bad-seeds",
+  "question": "For promise, keep exact-three same-colour inputs and the locality-two bit access model of bit-three-to-one. Require a source-valid target on each seed but allow up to $1/3$ failure probability per input, with no bound on multiplicity or colours on those bad seeds. Successful seeds must give one nonzero endpoint of the right colour. Does $p+4q+e=\\Omega(N)$ still follow in worst-case probes, or can a small exceptional set defeat that checking obstruction? Keep total printed length polynomial when claiming a transformation. Keep this structural on synthetic instances, with no solver development or cryptanalysis. Record exposure and an independent prediction before comparisons. Protected from claim to 08:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "UNIQUE",
+  "test": "Weighting every endpoint can give enormous mass on rare bad seeds. Test a deletion exchange with truncated counts and a family where distinct missing rows concentrate all failures on the same seed. Separate the check bound from an unrestricted separation.",
+  "verifies": null,
+  "summary": "At $K=2$, three-to-one reductions with one-third error still need $p+4q+e\\ge(1/6-o(1))N$ bit probes, even with unbounded multiplicity on failed seeds.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-three-to-one",
+    "extends=ppad-dec28/bit-free-completion",
+    "uses=ppad-dec28/bit-check-model"
+  ],
+  "subjects": [
+    "Randomized reductions",
+    "Unique End of Line"
+  ],
+  "significance": "Counting a fixed extra source bounds the number of successful neighbours of a failed target. A separate pointer exchange bounds success for randomized reductions from End-of-Line to Unique-End-of-Line even with arbitrary multiplicities on bad seeds.",
+  "prior": "Blais and Tan (2015), Theorem 7, give a weaker bound via approximate DNF width on the new parity cube. Kiselev (CCC 2026), end of Section 2.1, requires each component to preserve a restricted target. Here uniqueness itself may fail. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/evidence.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/directions.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/Directions.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/check_directions.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/replay.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/Replay.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/cube.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/Clock.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/check_cube.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/deletion.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/Deletion.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/stress.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-bad-seeds/check_events.py"
+  ],
+  "published": "2026-12-29T05:31:15Z",
+  "obligation": "promise",
+  "premises": "Synthetic mutual graphs on $m$-bit vertices, exactly three nonzero endpoints of one colour, $K=2$, two names and four table bits per record. Count worst-case input bit probes for shared setup $p$, one whole proposal $q$ after setup and report $e$. Source-valid target for every seed. Success requires exactly one correct nonzero endpoint. Input-independent coins, free computation, no input-dependent advice. Success at least $2/3$ even just on average over the printed cube suffices.",
+  "gap": "A full read pays this cost. There is no unrestricted time lower bound. The decoded-label inequality concerns whole-pointer access. Independently check the printed cube, replay at failed singletons, disappearance of a fixed extra source, and the control-name exchange."
+}
