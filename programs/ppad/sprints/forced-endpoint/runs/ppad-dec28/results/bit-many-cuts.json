@@ -1,0 +1,37 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-many-cuts",
+  "question": "For structure, allow any fixed number $q\\ge3$ of distinct marked balanced cuts in bit-approximate-cuts. On the same locality-two selector matchings of centre treewidth $k$, must $\\mathrm{TV}\\le1/10$ still require total real rank $2^{\\Omega_q(k)}$? Keep each component signed with no norm limit. Require a probability law only after summation. Resolve the three-cut boundary first, or exhibit a genuine change in achievable rank. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:17:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "WIDTH",
+  "test": "Compare the exact many-cut estimate to the two-cut projection argument. Test three different crossing matchings without a common opposite pair and determine whether a common projection can keep a constant fraction of mass. Keep the label law distinct from the easily read colour.",
+  "verifies": null,
+  "summary": "On selector matchings of centre treewidth $k$, error at most $1/10$ in total variation costs $\\log_2 R=\\Omega(k/q)$ on $q$ marked balanced cuts even with unlimited signed cancellation.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-approximate-cuts",
+    "uses=ppad-dec28/bit-limited-cuts",
+    "uses=ppad-dec28/bit-signed-width",
+    "uses=ppad-dec28/bit-width"
+  ],
+  "subjects": [
+    "treewidth",
+    "decomposable circuits",
+    "matrix rank"
+  ],
+  "significance": "For every fixed $q$ the optimal total rank is $2^{\\Theta_q(k)}$ over all allowed designs. The proof needs no pair crossing all cuts. Polynomial rank forces $\\Omega(k/\\log N)$ distinct cuts at printed length $N$. The rank lower bound also applies to physical gates with those stop partitions.",
+  "prior": "The WIDTH parents give the exact path and two-cut overlap tests. Alon and Füredi Theorem 1 underlies the repair lemma. Ball Theorem 2′ strengthens the fixed-cut exponent. Blaschke Section 10 and Zhang Theorem 7.2 treat related models. The common projections and individual thresholds are candidate contributions. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-many-cuts/proof.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-many-cuts/pairs.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-many-cuts/Avoid.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-many-cuts/Prices.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-many-cuts/check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-many-cuts/checks.md"
+  ],
+  "published": "2026-12-29T05:56:45Z",
+  "obligation": "structure",
+  "premises": "Mark data from the graph before choosing up to $q$ fixed unordered cuts from the full description. Charge the sum $R$ of ordinary real ranks on the respective cuts. Only the final sum must be a law. Either colour, with or without the source. For smooth decomposable circuits count the distinct stop partitions after any redesign and combine all incoming contexts at each physical stop.",
+  "gap": "For $q$ of order $k/\\log k$, polynomial numerical ranks pass all these inequalities on rotating cuts. Existence of such representations and the unrestricted circuit question remain open. A single table entry reveals the forced bit here. No conversion from arbitrary separators with free mixed answers to representations of the law is established."
+}
