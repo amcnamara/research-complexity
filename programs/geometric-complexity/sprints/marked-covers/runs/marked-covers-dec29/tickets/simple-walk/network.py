@@ -13,20 +13,10 @@ spec.loader.exec_module(routing)
 edge = routing.edge
 
 
-def host(n, wanted, *, small=True):
+def host(n, wanted):
     """Return the full data behind local-loops/check.py's universal test."""
     h = (n-1).bit_length()
     assert h and n >= 2
-    if small and n <= 9:
-        # A bounded hub with a two-edge justification per missing chord.
-        graph = routing.Host()
-        for _ in range(n-1):
-            graph.child(0)
-        for a, b in sorted(wanted):
-            if a:
-                graph.close([a, 0, b])
-        graph.audit(wanted, 2, 8)
-        return graph, list(range(n))
     stages = range(2*h + 1)
     graph = routing.Host()
     level = [[0]]
@@ -68,13 +58,61 @@ def host(n, wanted, *, small=True):
     term = level[0][:n]
     required = {edge(term[a], term[b]) for a, b in wanted}
     graph.audit(required, 3, 9+4*degree)
-    return graph, term
+    # Close backwards under earlier paths. Deleting retained chords in
+    # reverse order preserves connectivity, leaving a subtree of the old T.
+    keep = required.copy()
+    for p in reversed(graph.paths):
+        if edge(p[0], p[-1]) in keep:
+            keep.update(edge(i, j) for i, j in pairwise(p))
+    old = sorted({v for e in keep for v in e})
+    rename = {v: i for i, v in enumerate(old)}
+    slim = routing.Host()
+    for v in old[1:]:
+        a = graph.parent[v]
+        assert edge(a, v) in keep
+        slim.child(rename[a])
+    for p in graph.paths:
+        if edge(p[0], p[-1]) in keep:
+            slim.close([rename[v] for v in p])
+    term = [rename[v] for v in term]
+    slim.audit({edge(term[a], term[b]) for a, b in wanted}, 3, 9+4*degree)
+    return slim, term
+
+
+def on_arms(arms, idx, wanted):
+    """Cheap direct trial. Enforce a degree limit even on failed inputs."""
+    g = routing.Host()
+    root = {}
+    for w in sorted(arms):
+        first = idx[arms[w][0]]
+        prev = 0
+        for k in arms[w]:
+            prev = g.child(prev)
+            assert idx[k] == prev
+            root[prev] = first
+    budget = 4*len(g.parent)
+    for a, b in sorted(wanted):
+        if (a, b) in g.edges:
+            continue
+        if root[a] == root[b]:
+            route = list(range(a, b+1))
+        else:
+            route = list(range(a, root[a]-1, -1))+[0]+list(range(root[b], b+1))
+        budget -= len(route)-1
+        if budget < 0:
+            return None
+        g.chords(route)
+    limit = max(6, len(arms)+3)
+    if max(Counter(x for e in g.edges for x in e).values()) > limit:
+        return None
+    g.audit(wanted, 2, limit)
+    return g, list(range(len(g.parent)))
 
 
 class Router:
     """Each station has one turn, one predecessor and at most one successor."""
 
-    def __init__(self, arms, turns):
+    def __init__(self, arms, turns, *, force_network=False):
         # arms[neighbor] lists step numbers in common track order.
         order = [step for nbr in sorted(arms) for step in arms[nbr]]
         assert len(set(order)) == len(order)
@@ -83,7 +121,8 @@ class Router:
         want = {edge(idx[i], idx[j]) for i, j in turns}
         for arm in arms.values():
             want.update(edge(a, b) for a, b in pairwise([0]+[idx[k] for k in arm]))
-        self.graph, labels = host(len(order)+1, want)
+        trial = None if force_network else on_arms(arms, idx, want)
+        self.graph, labels = trial or host(len(order)+1, want)
         self.hub = labels[0]
         self.station = {k: labels[idx[k]] for k in order}
         self.arms, self.turns = arms, turns

@@ -92,6 +92,69 @@ def check(tets, walk, *, full=False, serial=False, wind=None):
           len(w)-1, len(new), n, peak, len(cycle)-1, full, wind)
 
 
+def forced_links():
+    """Check a hierarchy at both endpoints using packed incidence lists."""
+    from array import array
+    from stress import Ledger
+    m = Ledger()
+    vertices = array('I')
+    cycle = build(list(combinations(range(5), 4)), [0, 1, 0],
+                  lambda tet: vertices.extend(sorted(tet)), m, force_network=True)
+    n, size = len(m.image), len(vertices)//4
+    assert clean(m.image[x] for x in cycle) == [0, 1, 0] and len(cycle) == 15
+    head = array('i', [-1])*n
+    below = array('i')
+    mate = array('i', [-1])*len(vertices)
+    faces = {}
+    marks = {edge(a, b) for a, b in pairwise(cycle)}
+    for i in range(size):
+        t = list(vertices[4*i:4*i+4])
+        assert len(set(t)) == 4
+        for j, v in enumerate(t):
+            item = 4*i+j
+            below.append(head[v])
+            head[v] = item
+            x, y, z = t[:j]+t[j+1:]
+            key = (x*n+y)*n+z
+            k = faces.pop(key, None)
+            if k is None:
+                faces[key] = item
+            else:
+                mate[k] = item
+                mate[item] = k
+    assert not faces and min(mate) >= 0
+    parity = bytearray([2])*size
+    parity[0] = 0
+    todo = [0]
+    while todo:
+        i = todo.pop()
+        for j in range(4):
+            other, k = divmod(mate[4*i+j], 4)
+            bit = parity[i] ^ ((j+k+1) % 2)
+            if parity[other] == 2:
+                parity[other] = bit
+                todo.append(other)
+            assert parity[other] == bit
+    assert 2 not in parity
+    peak = 0
+    for v, p in enumerate(head):
+        link = []
+        while p >= 0:
+            i, j = divmod(p, 4)
+            t = tuple(vertices[4*i:4*i+4])
+            link.append(t[:j]+t[j+1:])
+            p = below[p]
+        assert len(link) == len(set(link))
+        sphere(link)  # Also excludes more than two tetrahedra at a triangle.
+        if v in cycle:
+            for t in link:
+                for x in t:
+                    marks.discard(edge(v, x))
+        peak = max(peak, len(link))
+    assert not marks
+    print("forced closed tets, vertex links, peak, length", size, n, peak, len(cycle)-1)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O")
@@ -103,3 +166,4 @@ if __name__ == "__main__":
     check(s3, [0, 1, 0, 1, 0, 2, 0, 3, 0])
     check(circle(), [0, 4, 8, 12, 0], full=True, wind=1)
     check(circle(), [0, 12, 8, 4]*2+[0], wind=-2)
+    forced_links()

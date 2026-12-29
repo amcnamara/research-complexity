@@ -23,9 +23,9 @@ def bottom(x, y):
 
 
 class Ball:
-    def __init__(self, m, arms, turns, order=None):
+    def __init__(self, m, arms, turns, order=None, *, force_network=False):
         self.m = m
-        self.router = router = Router(arms, turns)
+        self.router = router = Router(arms, turns, force_network=force_network)
         if order is not None:
             router.holes[router.hub][None] = [('a', arms[w][0]) for w in order]
         self.shared = defaultdict(m.fresh)

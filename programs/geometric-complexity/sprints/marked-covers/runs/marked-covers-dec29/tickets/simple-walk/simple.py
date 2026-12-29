@@ -97,7 +97,7 @@ def sleeve(m, left, right, p, q, wall, r, s, ports=()):
     return r, s, inner, track
 
 
-def build(tets, walk, emit, projection=None):
+def build(tets, walk, emit, projection=None, *, force_network=False):
     """Emit tetrahedra through a callback. Return the closed simple cycle."""
     steps, arms, turns = compile_walk(walk)
     if not steps:
@@ -122,7 +122,8 @@ def build(tets, walk, emit, projection=None):
         rings = [[m.fresh() for _ in range(4)] for _ in openings]
         outer = [m.strip(outside.rim(v, w), r) for w, r in zip(openings, rings)]
         data = m.contour(link+sum(outer, []), rings)
-        ball = Ball(m, arms[v], turns[v], [openings[j] for j in data[3]])
+        ball = Ball(m, arms[v], turns[v], [openings[j] for j in data[3]],
+                    force_network=force_network)
         for i, j in turns[v]:
             turn[j] = ball.passage(i, j)
         holes = [ball.stations[w][0] for w in openings]
