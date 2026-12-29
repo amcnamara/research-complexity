@@ -1,0 +1,52 @@
+# Does a growing saving make expensive pairs scarce?
+
+**GUARD · reuse · candidate, pending independent review.** No such implication holds uniformly across fixed polynomial degrees unless growing savings are themselves impossible. Given a separator with $`2^k=o(P)`$ at the eighth power, a coarse shift preserves that saving up to one NOT and forces many disjoint costly reversals on **every** large eligible product. The physical price of the redesign needs checking at the literal cap. This is a conditional obstruction to a proof method. It supplies neither a growing saving on the full promise nor a new unconditional bound on $K_8$.
+
+## Main decision
+
+Use [the brief](../../../../SPRINT.md) at `c060812c806717c8acbca153a2de1d39121b3dfc` with the ordered split graph fixed before the circuit, $`P=16v`$ ports, first-core singleton charge, both closures and zero error. Count binary AND, OR and unary NOT once per physical gate, including input complements. Constants, wires, fan-out and depth are free. Write $`\ell=\log_2 P`$, $`N=2^k`$ and fix a source of size $`s\le P^8`$.
+
+First choose a redesign. Then allow **any one** substitution by constants and positive wires realizing the $m$ independent tasks of [the product experiment](packing.md#objects-and-prices). Keep it through every comparison and every choice of exterior. At depth $j$ take $`n=2^j`$ labels of actual NOT inputs. For $`i\lt l`$ charge the minimum positive circuit accepting positives at $i$ and rejecting negatives at $l$. Let $`\tau(U)`$ be the largest number of pairs costing more than $U$ with disjoint integer boundary intervals $`(i,l]`$. This optimizes each test on the product without imposing a particular choice of gates. In particular, counting once per block that needs the same boundary would measure a different resource.
+
+**For every such source with $`N=o(P)`$** both the full CERT shift and the SPREAD grid obey the following inequality at every depth on every product whose individual monotone costs exceed $`4P^{10}`$.
+
+```math
+ \frac{(m+1)2^j}{1+\tau(P^8)}
+ \le 2^{j+1}+\frac{4P}{5\ell}.
+```
+
+The left side is precisely the effective count of the [earlier GUARD criterion](../l3-guard/result.md#measuring-exceptions-by-costly-pairs) at `d9f61cf0b99e5c0224f5c0ffd7f8e26e02f79fd3`. Hence it cannot guarantee a growing gain over $`P/\ell`$ at any depth with $`2^j=O(P/\ell)`$ on these implementations. At $`m\ge\eta P/\ell`$ with fixed $`0\lt\eta\le1`$ and $`12/\eta\le W\le n\le P/\ell`$, at least $`\eta n/6`$ disjoint costly pairs can be required **less than $W$ labels apart**. The short-pair statement holds for fixed integer $W$ already with block cost above $`(2+\binom W2)P^8`$. At literal block hardness above $`P^8`$, use $`U=\epsilon P^8/W^2`$ given source size at most $`(1-\epsilon)P^8`$. See [the derivation](packing.md#consequences-at-the-two-budgets) for the joint prices and cone variant.
+
+The [direct or raw block constructions](../l3-guard/bands.md#the-exact-host-input-and-scale) make these scales nonvacuous under the reviewed induced packing, fixed-alphabet rational Index lifting and rational Tseitin degree premises. At $`4P^{10}`$ one still gets $`m=\Theta(P/\ell)`$ with a larger constant in block size. These inputs supply examples of products. The obstruction on an arbitrary supplied product needs just its stated hardness and signs.
+
+## What can be afforded
+
+Let $b$ count distinct binary gates on paths between two original NOTs. The following are separate sufficient implementation budgets.
+
+| Construction | NOTs after redesign | Physical size sufficient | Depth of pair obstruction |
+|---|---:|---|---|
+| [Full shift or grid](cost.md#size-of-the-redesign) | At most $`k+1`$ | $`s+(k+1)b+O(P^2)`$ | Every depth, with the displayed $`2^{j+1}`$ term |
+| [Shift a prefix](first.md#extending-the-depth-when-some-repeated-gates-fit) | $`k+1`$ | $`s+1+(t+1)b_t+O(P\ell^2)`$ | Through $`t+1`$, counting repeated gates only between the first $t$ |
+| [Replace first NOT](first.md#the-physical-gate-replacement) | $`k+r-1`$ | $`s+2^{\lceil\ell\rceil}\lceil\ell\rceil(\lceil\ell\rceil+1)/2+8\cdot2^r-8`$ | Through $r$, for $`2^rN=o(P)`$ |
+
+Use the linked explicit tests to compare each price with $`P^8`$. Taking $`t=\min(k,\lceil\log_2(P/\ell)\rceil)`$ protects all depths through $`2^j\le P/\ell`$ present in the partial implementation. Taking $`r=1+\lfloor\log_2(P/N)/2\rfloor`$ in the last row protects a growing set of depths even with very little slack. Every old binary gate is then used once. The last row gives the short pairs even at $`M=P^8,\ U=P^8/W^2`$ without needing the old producer in the monotone block test.
+
+For a saturated source the first row yields $`O(P^8\ell)`$, eventually within any $`P^{8+\epsilon}`$ for fixed positive $\epsilon$. Over the union of fixed degrees the same transformation works with a higher fixed degree and corresponding block budget from [equation (1)](packing.md#objects-and-prices). From old degree $a$ choose any fixed $a'$ greater than both $a$ and two, use pair price $`P^{a'}`$ and block budget $`4P^{\max(a'+2,10)}`$. Then the redesigned circuit fits its advertised degree $a'$. Logarithmic pieces still suffice with the new constant. This preserves the original set of orders, including a subsequence. At **exactly eight** the first missing implication is enough size slack or a cheaper transformation. The physical price is paid before the product is chosen. Increasing block hardness cannot pay that price.
+
+## What the proof adds
+
+* [The moving cutoff](cost.md#one-traversal-for-all-the-flags) evaluates many tested cells with a **single** traversal of the old binary gates. The block argument needs no transcript minimum. A positive missed by a hit and by that cutoff must either move to a lower range or match its first passing flag. Comparable matches in one range have the same label. Counting actual port losses throughout a range survives rounding even if the word fails to decrease at a step.
+* [Repeated corrections](repeat.md#simultaneous-limit-on-the-shifted-orders) allow nonuniform ranges and unequal cells, then let the next correction operate on the compressed order. From $`Q_0`$ original positions down to $S$, at most $`Q_0(Q_0-S)/2`$ pair tests need be bought in total, with all cutoffs propagated into one traversal. For $`m=\Theta(P/\ell)`$ an unbounded gain would require at least $`(1-o(1))(m+1)/2`$ runs along the constructed descent. Very narrow cells and frequent changes remain a distinct possibility.
+* [The load control](load.md) uses either projected scalar decision separately. At identical NOT count $`\ell-\tfrac12\log_2\ell+O(1)`$ and cap $`P^8`$, two implementations agree on every input. On the same product one has every early label on both signs, maximum opening load and exactly one expensive pair. The other forces a positive fraction of disjoint pairs on every large eligible product. The first failed premise is the omitted full side of each target. This comparison does not install either scalar answer as a full separator.
+
+**Next decision.** Test a depth beyond $`2^j=\Theta(P/\ell)`$ on one fixed hard product. A gain by repeated corrections must combine many changes of range with a small final order, at the joint price in [equation (9)](repeat.md#the-block-budget). A proof at eight could instead exploit actual saturation of the source. No individual producer certificate, constant deletion or rigid shift is implied for an arbitrary optimum.
+
+## Evidence, prior art and scope
+
+[The earlier GUARD handback](../l3-guard/result.md) at `d9f61cf0b99e5c0224f5c0ffd7f8e26e02f79fd3` gives the packing criterion and the width-four example. [CERT](../l3-cert/shift.md) at `038ef2040fb81a9752f2a1f5005bf0b9f6d09a6c` and [SPREAD](../l3-spread/grid.md) at `f7c8aa470d11cd1dd699d990f23a11284ce563eb` already give the re-encodings and spacing for minimizing words. Those conclusions do not by themselves bound optimized reversal prices. [PROJECTED-BUDGET](../l3-projected-budget/scope.md) at `812d6c58bf954295bbc902deddfc45780f44b82a` and [PRODUCT](../l3-product/product.md) at `86682b0a0c758623998ecc4f32f4378a58c4789a` supply the two separate decision functions and the direct installations.
+
+The fixed comparison precedes these results. See [Xie, section 9, Lemma 17, page 11](https://zenodo.org/records/25224353/files/monotone_span_programs.pdf#page=11) after [Cruz TR26-361](https://eccc.weizmann.ac.il/report/2026/361/) and [Fathi, Lemmas 7–8 and Theorem 9, pages 8–10](https://zenodo.org/records/25582128/files/Computational_Arrow.pdf#page=8) for individual cuts, overlap and width addition. [Kardeş v1, Lemma 5.1](https://arxiv.org/pdf/2612.00464v1#page=10) precedes the projected interval simulations. [Batcher, Figure 6 and Appendix B](https://www.cs.kent.edu/`batcher/sort.pdf#page=3) gives the bitonic merge underlying the additive cost. [Lift2's global count](../../../../../beyond-monotone/runs/lift2-dec27/tickets/l2-joint-cost/bands.md) at the brief's pin already uses sorting to pay for positive thresholds.
+
+I checked the program and history indexes by phrase and vector searches for costly intervals, shifts, shared negations, direct sums and thresholds, and searched offline scholarly titles and citation links. The history index was stale. S2AG CS v2 is dated 10 November 2026 with citing years from 2020, Crossref to arXiv through July, arXiv metadata through 25 December and selected OpenAlex updates on 26 December. Batcher has a resolved DOI and corpus entry. Recent preprint, DOI and Zenodo concept records have citation gaps. I used the [indexed Xie and Fathi editions](../../../../../../../../metrics/2026-12-25-circuits/documents.tsv) already checked for the parent, the public Kardeş v1 and Batcher PDFs. Live Fathi retrieval failed and the Cruz endpoint returned temporary unavailability, so the Cruz attribution follows Xie. Priority and independent review are open.
+
+[Packing.lean](Packing.lean) and [Offset.lean](Offset.lean) give ten trust-zero lemma checks. [traverse.py](traverse.py), [cells.py](cells.py), [load.py](load.py) and [first.py](first.py) test the comparisons, composition, projected control and physical first-NOT replacement. The associated notes give commands, outcomes and scope. The block transfers, actual host circuits, global trajectories and asymptotic choices are hand proofs. The finite and formal checks do not certify the full theorem.
