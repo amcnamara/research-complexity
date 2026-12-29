@@ -1,0 +1,43 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-three-copies",
+  "question": "For lift, after bit-promised-copies keep the ordered input circuits, promised single paths with one to three edges, locality-two image, fixed layout and full agreement on all image endpoints. Permit three occurrences per source bit instead of two. Can target length be linear in the input length, or does superlinear expansion remain necessary? If the short-path test fails, isolate the strongest quantitative lower bound from a genuinely different family of unique-answer controls. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 09:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "LIFT",
+  "test": "A third observation can reveal all three table bits of the previous test. Account for actual slot use before each restriction. Keep arbitrary behaviour off promise. Distinguish projection costs from arbitrary computation.",
+  "verifies": null,
+  "summary": "Three copies per source bit suffice for linear printed length at locality $2$, preserving all endpoint labels and directions on source-valid ordered pairs.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-map-cost",
+    "uses=ppad-dec28/bit-single-copy",
+    "extends=ppad-dec28/bit-promised-copies"
+  ],
+  "subjects": [
+    "lift",
+    "projection",
+    "locality",
+    "uniqueness"
+  ],
+  "significance": "Together with the two-copy obstruction at 191f8a425603db48e66d077b27dc1308cface816 this gives a candidate sharp multiplicity threshold of three at linear length, even on unique-answer paths of one to three edges. A separate family of exactly eight edges with four-bit labels forces three occurrences in target names for all but $O(L/\\sqrt{\\log L})$ input positions at this budget. Exact projection and arbitrary decision remain distinct.",
+  "prior": "Rubinstein v2 Theorem 5.2 gives local validity tests. Liao, Sotiraki and Zampetakis v1 Theorem 3.11 treats exact search. Lee Lemmas 3.1, 3.3, 3.4 and Theorem 4.1(1b) give the veto, re-evaluation and locality-two comparison with a quadratic width guarantee. My earlier bounded transfer at ac81f0bd320c741d73f37078f42ad467de25d822 repeats names across slots. The proposed change is sharing a single printed read in each bank across all slots and certifying the reverse move. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/three.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/banks.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/channel.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/eight.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/Channel.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/Banks.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/Crossing.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/Eight.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/channel_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/banks_check.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-three-copies/overlay.py"
+  ],
+  "published": "2026-12-29T06:39:32Z",
+  "obligation": "lift",
+  "premises": "Joint ordered binary circuit pairs on $n$ input bits and $s=2^k\\ge3n$ wires with $L=(s-n)(2k+4)$. Require a valid source. Three evaluation banks use a common set of physical read registers across slots. Two banks read in the forward direction and one in reverse. Duplicating a checked record before retiring it supplies the old read. All $2m$ padded locality-$2$ records are charged, with $m=O(s)$ and $N=2m(2\\lceil\\log_2 m\\rceil+4)$. A uniform positive projection uses exactly three copies of each name bit and one of each truth bit. It preserves all nonzero endpoint labels as prefixes and both incidence flags, including on mixed inputs.",
+  "gap": "The optimum leading constant in $N/L$ is open. The bound concerns projection of descriptions. It gives no lower bound on an arbitrary separator with unrestricted inspection and sharing. Lean checks the channel, bank and guarded re-evaluation lemmas and the eight-edge control. Global compilation, exhaustiveness and the quantitative cover estimates are handwritten. The finite replay checks the variable records given the fixed circuit signals. Independent review pending."
+}
