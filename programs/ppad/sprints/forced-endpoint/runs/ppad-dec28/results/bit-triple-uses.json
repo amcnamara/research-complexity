@@ -1,0 +1,52 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-triple-uses",
+  "question": "For lift and promise, require exactly three nonzero endpoints with one common bit on unary maps. Determine at which joint use bound, if any, the deterministic batch cost reaches the unrestricted common-bit threshold. Account for the known count, tally all names across both maps, compare hidden and public tables, and identify the first failed step in transferring any probe obstruction to explicit printed access. Keep this structural on synthetic instances, with no cryptanalysis or solver development. Record exposure and an independent prediction before comparisons. Protected from claim to 10:32:48 UTC unless a proof or decisive counterexample warrants earlier handback.",
+  "family": "QUERIES",
+  "test": "At one use the colour can collapse to the first proposal. Test two uses against an adversary where both sides have exactly three, without an extra publicly readable vertex, and price every dummy copy. Separate a classification of the common bit from the complexity of any full witness.",
+  "verifies": null,
+  "summary": "With two uses across both unary maps and exactly three agreeing answers, linear cost needs three batches for the bit and four for full search. Public tables save one batch each.",
+  "outcome": "candidate",
+  "links": [
+    "extends=ppad-dec28/bit-bounded-unary",
+    "extends=ppad-dec28/bit-unary-batches",
+    "uses=ppad-dec28/bit-partition",
+    "uses=ppad-dec28/bit-conjugacy",
+    "uses=ppad-dec28/bit-parallel-labels"
+  ],
+  "subjects": [
+    "query complexity",
+    "forced endpoint",
+    "locality"
+  ],
+  "significance": "No use bound recovers the unrestricted colour threshold at exactly three. One joint use makes the first successor an answer. At two uses a full vertex still needs the extra batch even with the bit supplied. Uncertainty between one red answer and three blue ones restores the unrestricted bit threshold.",
+  "prior": "Extends bit-bounded-unary and bit-unary-batches. Uses bit-partition, bit-conjugacy and bit-parallel-labels for affine structure and count restrictions. The middle-table bound uses the Brégman inequality via Radhakrishnan 1997. Canonne and Gur CCC 2017 Lemma 8 and Huseynzade v5 Theorem 4.1 concern different query types. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/decision.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/colour.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/pair.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/search.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/hiding.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/boundary.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/coverage.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/triples.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/blocks.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/laws.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/boundary.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/verify.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/replay.py",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/Count.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/Projection.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/Chains.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/Choices.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/Pair.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/Colours.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-triple-uses/Signs.lean"
+  ],
+  "published": "2026-12-29T08:15:46Z",
+  "obligation": "lift",
+  "premises": "Exactly three agreeing endpoints besides zero. Unary maps with at most two named uses per coordinate across both maps, including private zeros. Deterministic exact map-bit tests at arbitrary vertices, free computation, worst promised total $\\Theta(m\\log m)$ below threshold and $\\Theta(m)$ from it. The paired colour inputs share the entire successor. Full search uses disjoint blue triples. The same thresholds hold at every larger use bound.",
+  "gap": "Whole observations cost $\\Theta(\\log m)$ then $\\Theta(1)$. Printed-bit access costs $\\Theta(N)$ even adaptively. No implication forces a polynomial-time separator to use $o(m\\log m)$ probes in two hidden lists or one public list. Seven Lean modules check finite results. The asymptotic counting and access comparisons are by hand."
+}
