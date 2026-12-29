@@ -1,0 +1,41 @@
+{
+  "program": "ppad",
+  "sprint": "forced-endpoint",
+  "run": "ppad-dec28",
+  "id": "bit-check-agreement",
+  "question": "For $n\\ge1$ let $S,P$ be acyclic Boolean circuits with fan-in at most two from $n$ bits to $n$ bits, and $L$ such a circuit with one output. Count $r$ as $n$ plus all their gates, with explicit gate lists and output references. Require $s=0^n$, $P(s)=s$, $S(s)\\ne s$, $P(S(s))=s$. An edge $u\\to v$ requires $S(u)=v$ and $P(v)=u$, with a loop counted both ways. An answer is any vertex other than the source with exactly one incident direction. Does a deterministic uniform polynomial-time transformation on these descriptions give two maps on $m=O(r)$ bits, each output an explicit table on at most an absolute constant $K$ named coordinates, in $O(r\\log(r+1))$ bits including wiring, satisfying the same source conditions at $0^m$, with a polynomial-time bijection in both directions between all answers preserving their source or sink type and making each image first bit equal to $L$ on its preimage? Require exact preservation without error, including disconnected components, mixed labels and arbitrary input occurrence. In particular, when all labels agree this would preserve both sides of the common-bit promise.",
+  "family": "CHECK",
+  "test": "Independent review of the stated map, scope, costs and all-answer guarantee. Structural only. No solver development or cryptanalysis.",
+  "verifies": "bit-agreement",
+  "summary": "The pinned construction preserves all answers, types and labels with $O(r)$ bits per vertex and locality at most $12$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "labelled endpoints"
+  ],
+  "significance": "Agreement, mixed labels and multiplicities survive the change of representation. Omitting one unused gate check can introduce another source.",
+  "prior": "Reviewed only bit-agreement/traces.md at b0788d5989d3f34732c4eefdc782c913de70b683. Earlier exposure to the baseline and parts of the Exact-EOL literature is in the freeze. The pin credits Lee, Lemma 3.1, for the triple update. Its round trip was checked independently. Priority open.",
+  "evidence": [
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-agreement/review.md",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-agreement/Agreement.lean",
+    "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-check-agreement/incidence.py"
+  ],
+  "published": "2026-12-29T03:30:36Z",
+  "obligation": "promise",
+  "premises": "Source-valid mutual graph on $n\\ge1$ bits. Acyclic fan-in-two $S,P,L$ with unrestricted occurrence and $r$ equal to $n$ plus gate count. Deterministic uniform construction with $m=O(r)$ and $O(r\\log(r+1))$ printed bits including wiring. Polynomial-time inverse maps on all answers preserve orientation and label without error.",
+  "gap": "No failure for the pinned claim. A transfer to the promise still needs a correct label on every original answer, including detached components. Lean checks the abstract transfer, with concrete path, label and wiring arguments in prose. No later improvements or hardness claims reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-29T03:06:03Z",
+      "test": "A projection can preserve existence yet give many preimages or spurious endpoints when auxiliary histories are wrong. Normalizing to the zero source could flip every label if L(0)=1. First stress a one-bit source with constant-one and opposite labels, testing P at the all-zero word as an actual vector and counting both directions at every expanded word including invalid ones. Then challenge detached extra sources and sinks, mismatched proposals, feedback through repeated output aliases and unused gates. Derive a global partition of expanded vertices by incidence, requiring a unique representative for each answer and two-sided inverse, and independently bound each printed support, total width, uniform construction and wiring without bounding fan-out.",
+      "exposure": "Same CHECK session as bit-check-model. Previously read the sprint and program notes, pinned CONTROL.md, proved the baseline endpoint and colour identities and tested small map pairs. Also saw Exact-EOL literature and search snippets, including Liao, Sotiraki and Zampetakis v1 Definition 3.7, Theorem 3.11 and parts of its local trace construction, and a lead on shifted traces. Aware of the agreement role and ticket name from earlier status. No prior inspection of the assigned parent proof or result. This is a statement-first check with that disclosed background."
+    },
+    "pin": {
+      "at": "2026-12-29T03:06:20Z",
+      "revision": "b0788d5989d3f34732c4eefdc782c913de70b683",
+      "files": {
+        "programs/ppad/sprints/forced-endpoint/runs/ppad-dec28/tickets/bit-agreement/traces.md": "dc9d793aea0cbf3224d59ceea92f14b7113cde4a8dc5fc8fd19e5a7bfb2808cc"
+      }
+    }
+  }
+}
