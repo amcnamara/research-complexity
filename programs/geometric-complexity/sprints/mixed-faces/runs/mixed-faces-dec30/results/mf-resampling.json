@@ -1,0 +1,34 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-resampling",
+  "question": "Use the fixed-section model of mf-common-kernel at $p=m$ and width $O(pm^{3/2})$. Fix a label, its chosen side and word. Resample the choices at other labels. Test the ranks of partial outputs from the same physical directions in (24) across these resamplings while permitting a fresh minimal-support joint decoder, cut and postcomposition. Can one force the inequality count to grow beyond this order, or exhibit a simultaneous obstruction to that argument? Use the actual shared directions across labels and tests. State separately any decoder stability assumption. Structural mathematics only. No cryptanalysis or solver development. Use only this run and published prior evidence. Protect this investigation to 00:06:51 UTC unless settled earlier by proof, decisive obstruction or exhaustion. Keep the ticket through sublemmas. Checkpoint immediately and at least every 20 minutes.",
+  "family": "INTERSECT",
+  "test": "Compare correlated resamplings with independent completions on the overlapping examples. Check whether a common cut and independent images can be required after reoptimization.",
+  "verifies": null,
+  "summary": "At $p=m$ and width $O(pm^{3/2})$, changing other winning words forces stacked partial rank $\\Omega(pm^{3/2})$ on residuals shared with unchanged labels.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mixed-faces-dec30/mf-common-kernel"
+  ],
+  "subjects": [
+    "geometry",
+    "extension complexity"
+  ],
+  "significance": "A common cut gives independent images of the same $\\Omega_k(m^2)$ directions across any fixed $k$ selected completions. Indispensable pairs reproduce this and the stacked change rank on $O(pm^{3/2})$ slots of a larger lift.",
+  "prior": "Extends the common kernel result (24) at 9dae1d80b1a5f21de2e80d5090e3b414667c238a. Uses simultaneous minors and elementary concentration to preserve the same physical inputs through support changes. The parent allowed replacement of the inputs. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-resampling/verification.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-resampling/fixed.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-resampling/independent.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-resampling/stack.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-resampling/example.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-resampling/Readings.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-resampling/replay.py"
+  ],
+  "published": "2026-12-30T23:02:25Z",
+  "obligation": "faces",
+  "premises": "At $p=m$, $b=O(pm^{3/2})$, a value-preserving real lift with free equations, affine output and possibly unbounded fibers uses one fixed atom section and exact joint mixed decoders at every test. Minimal supports may be reoptimized. A common cut for many tests follows the decoder choices. Independent images use any fixed number of cheap tests in a selected exponential subfamily.",
+  "gap": "A strict width gain follows under a uniform $o(m^2)$ rank cap on decoder changes for blocks of at most $\\lceil\\sqrt m\\rceil$ labels. This stability is unproved. The simultaneous example uses a cubic base, so the unrestricted width remains open. Independent review and priority comparison are incomplete."
+}
