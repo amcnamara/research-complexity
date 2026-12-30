@@ -4,7 +4,7 @@ Use [the fixed perfect matching benchmark](faces.md). There are two different qu
 
 ## Distinct physical comparisons across prices
 
-In any polynomial graph $G$ on $N$ labels select one compatible resolution on every full-dimensional open cell. Let $J$ contain the indices with $`\lambda_i\lt0`$ at some selected resolution. Then
+In any polynomial-size exact homogeneous graph with $G$ comparisons on $N$ labels select one compatible resolution on every full-dimensional open cell. Let $J$ contain the indices with $`\lambda_i\lt0`$ at some selected resolution. Then
 
 ```math
 |J|=\Omega(N). \qquad (21)

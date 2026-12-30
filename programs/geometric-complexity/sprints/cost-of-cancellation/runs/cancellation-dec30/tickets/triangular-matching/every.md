@@ -2,7 +2,7 @@
 
 The [individual comparison bound](individual.md) selects a price after seeing the graph. Here is a different guarantee for an adversary who can choose even an arbitrary representation of each vertex by real coefficient differences.
 
-Fix one graph for complete perfect matching support as in [the scalar model](faces.md), with polynomially many physical comparisons $G$ and $N$ even labels. For all but an $`\exp(-\Omega(N))`$ fraction of matchings $M$, **every** vector $d$ with $`M=v_0+\sum_i d_i v_i`$ satisfies
+Fix one exact homogeneous graph for complete perfect matching support as in [the scalar model](faces.md), with polynomially many physical comparisons $G$ and $N$ even labels. For all but an $`\exp(-\Omega(N))`$ fraction of matchings $M$, **every** vector $d$ with $`M=v_0+\sum_i d_i v_i`$ satisfies
 
 ```math
 \dim\left(\sum_{i:\,\min(d_i,\lambda_i-d_i)\lt0} V_i\right)

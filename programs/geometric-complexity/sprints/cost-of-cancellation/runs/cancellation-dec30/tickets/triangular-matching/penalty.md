@@ -1,6 +1,6 @@
 # How much negative contribution must one matching carry?
 
-**Candidate.** Fix exponents $a,c\gt0$. For all sufficiently large even $N$ and any single signed graph computing complete perfect matching support with $`G\le N^a`$ comparisons, all but a fraction less than $`N^{-c}`$ of perfect matchings have the property below. Constants may depend on $a,c$. The graph comes first and the exceptional set can depend on it.
+**Candidate.** Fix exponents $a,c\gt0$. For all sufficiently large even $N$ and any single exact homogeneous signed graph computing complete perfect matching support with $`G\le N^a`$ comparisons, all but a fraction less than $`N^{-c}`$ of perfect matchings have the property below. Constants may depend on $a,c$. The graph comes first and the exceptional set can depend on it.
 
 For each preactivation $`z_i`$ let $`L_{ie}`$ be the maximum absolute coefficient of edge $e$ among its actual linear pieces. Use any one [resolution (2)](faces.md#resolutions-and-a-signed-identity) representing that matching $M$. Then
 
