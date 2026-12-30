@@ -1,0 +1,37 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-rare-spans",
+  "question": "In the local two-word identity (13) of mf-one-product at $p=m$, with $d=m^2$, keep the quotient error of dimension at most $d/8$ and the two genuine translated word maps. Decide if the physical list of products with total support cost $O(m^{3/2})$ can realize the identity on all word pairs. Focus on overlapping rare supports with no direct-sum hypothesis. Test a universal signed grouping of cost $o(d)$ in (24) or a construction evading that charge on both banks. Separate any local obstruction from the existence of a lift satisfying all tests. Structural mathematics only. No cryptanalysis or solver development. Use only this run and published prior evidence. Protect this investigation to 00:06:51 UTC unless settled earlier by proof, decisive obstruction or exhaustion. Keep the ticket through sublemmas. Checkpoint immediately and at least every 20 minutes.",
+  "family": "NORM",
+  "test": "Test supports with small pairwise intersections and dense expansions in every sparse basis, allowing repeated spans and the same quotient error across all words. Inspect the first missing step back to full mixed faces.",
+  "verifies": null,
+  "summary": "Overlapping groups with bounded multiplicity, comparable support sizes and bounded overlap ratios on a degree-$\\Delta$ relation graph require $\\Omega(m^{5/3}/(1+\\Delta)^{1/3})$ local support cost",
+  "outcome": "candidate",
+  "links": [
+    "extends=mixed-faces-dec30/mf-one-product",
+    "uses=mixed-faces-dec30/mf-intersect",
+    "uses=mixed-faces-dec30/mf-relations"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Sparse interactions suffice even with unbounded collective relation dimension. Separate fourth moment and amplitude tests constrain lists with dense changes of basis.",
+  "prior": "Extends the signed grouping and sampling estimates of mf-one-product. Artstein-Avidan, Kaplan and Sharir Lemma 2.7 treats determinant scaling. Dvir, Saraf and Wigderson Theorem 1.3 treats rank from design parameters. The averaged projection and partial grouping estimates here are proved directly. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-rare-spans/checks.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-rare-spans/residual.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-rare-spans/grouping.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-rare-spans/entropy.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-rare-spans/projection.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-rare-spans/pairwise.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-rare-spans/graphs.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-rare-spans/Rare.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-rare-spans/replay.py"
+  ],
+  "published": "2026-12-30T23:01:54Z",
+  "obligation": "faces",
+  "premises": "One local identity at $p=m$ on every translated binary word pair with common output vectors and a fixed loss of at most $m^2/8$. Cost $s$ sums both support densities over the physical list. After projecting away slots with support sum above $16s/m^2$, one bank has a decomposition of bounded multiplicity, group densities bounded by a constant times each member density, and a generating relation graph of degree $\\Delta$ with bounded ratios of intersection to product density along edges.",
+  "gap": "The general local decision at $s=O(m^{3/2})$ remains open. Neither a universal cheap signed grouping nor a realizing list was found. The graph example fails on suffix directions. A local realization alone would leave the common decoder across labels, a fixed section and exact mixed faces for all mixtures unproved. Four supporting Lean declarations and exact finite controls supplement the hand proofs. Independent review pending."
+}
