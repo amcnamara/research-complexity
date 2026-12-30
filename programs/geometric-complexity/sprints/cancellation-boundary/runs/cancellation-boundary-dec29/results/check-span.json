@@ -1,0 +1,51 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cancellation-boundary",
+  "run": "cancellation-boundary-dec29",
+  "id": "check-span",
+  "question": "For positive $m$ divisible by four put $s=9m/2$. Use $m$ independent bits $x_i$, a partial matching on $s$ rows with pair indicators $E_{ab}$ and, at every unmatched row $a$, exactly one choice of label $\\alpha\\in[m]$ with indicator $Y_{a\\alpha}$. Matched rows have zero exit indicators. Labels may repeat. Fix $3m$ distinct designated rows $j(i,t)$ for $t\\in\\{1,2,3\\}$ and a set $T$ of $k$ bit labels. Put $z_{it}=x_i Y_{j(i,t),i}$. For $w=1$ or $w=2$, let $P$ be the convex hull in $\\mathbb R^D$ with coordinates all bits, all pair indicators, all exits, all $z_{it}$ with $t\\le w$ and one last coordinate $U=\\sum_{i\\in T}\\sum_{w\\lt t\\le3} z_{it}, \\qquad D=(1+w)m+\\binom{s}{2}+sm+1.$ Let $P+Q=R$ be a Minkowski sum identity of nonempty real polytopes. Suppose a polyhedron with $b$ inequalities and any number of equations projects affinely onto $R$. Coefficients and dimension are unrestricted, and the polyhedron need not be bounded. Write $F_A(u)$ for the entire maximizing face of a polytope $A$ at $u$ and $L_A(u)=\\mathrm{span}(F_A(u)-F_A(u))$. Define $W=\\sum_{u\\in\\mathbb Z^D,\\ \\lVert u\\rVert_\\infty\\le10,\\ u_U=4} \\bigl(L_P(u)\\cap L_Q(u)\\bigr).$ For integer $n\\ge3$ put $q=\\binom{n+1}{2}$, $h=s-2(q-1)$. Suppose $k\\ge2(n+1)(n-1)+2q$ and $b\\lt(3/2)^n$. For any $q$ disjoint row pairs and arbitrary fallback labels $\\alpha,\\beta$ at their endpoints, must the $q$ vectors $\\mathbf e_{E_{ab}}-\\mathbf e_{Y_{a\\alpha}}-\\mathbf e_{Y_{b\\beta}}$ be linearly dependent modulo $W$? Must $\\dim Q\\ge\\dim W\\ge\\binom h2+h(m-1)-(q-1)$ hold for every such choice of data?",
+  "family": "CHECK",
+  "test": "Test the stated claims with their full quantifiers.",
+  "verifies": "aggregate-ports",
+  "summary": "With one aggregate and $b\\lt(3/2)^n$, disjoint contrasts are dependent modulo $W$ and $\\dim W\\ge\\binom h2+h(m-1)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Even one aggregate with coefficient four forces the aligned directions to recover all pair and nonreference exit coordinates on the untouched rows. Corrections on discarded rows incur no dimension loss there.",
+  "prior": "The earlier row comparison supplied independent switches for individually priced products. The aggregate needs disjoint local losses to keep prices bounded. Kaibel and Weltge, Lemma 2 and Theorem 1, give the ordinary correlation threshold. Prior related exposure recorded. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-span/review.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-span/checks.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-span/Charge.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-span/Readout.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-span/Rows.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-span/contrast.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-span/replay.py"
+  ],
+  "published": "2026-12-30T02:48:16Z",
+  "obligation": "faces",
+  "premises": "In one real identity $P+Q=R$ with repeatable exits, distinct port rows and $w\\in\\{1,2\\}$, retain the first $w$ products and the single aggregate on $T$. For $n\\ge3$, $q=\\binom{n+1}2$, $k\\ge2(n+1)(n-1)+2q$ and a lift of $R$ with $b\\lt(3/2)^n$ inequalities, every $q$ disjoint contrasts with arbitrary fallbacks are dependent modulo $W$. Intersect directions at each common integer score with $\\lVert u\\rVert_\\infty\\le10$ and $u_U=4$ before summing. Equations are free and unbounded fibers are allowed.",
+  "gap": "The review proves $\\dim Q\\ge\\dim W\\ge\\binom h2+h(m-1)$ with $h=s-2(q-1)$. Dimension alone does not charge the cost of all alignments to one lift of $Q$. Lean covers local losses, switch selection, one-equation recovery and dimension under chart hypotheses. The construction and assembly are human proofs. Only the assigned claims at the pin are reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T02:35:01Z",
+      "test": "Try n=3 at minimum k with every requested endpoint on a different aggregated port and its own fallback, also equal fallback labels. Check both w against the mandatory positive U weight, including unused bits, coupons for forbidden pairings and exact coefficient ceilings. Test whether changing a face can isolate the requested pair directions modulo W despite correlations with auxiliary coordinates. In particular a small lift of a sum need not give a small lift of a summand, so require a genuine section or quotient on each whole face and simultaneous use of the same W. Stress the dimension step by taking a maximal disjoint family independent modulo W and counting all fallback-difference directions on untouched rows. Check free equations, unbounded fibers and the precise correlation lower bound at strict inequality.",
+      "exposure": "This session has reviewed the boundary, host, prices, depth, transfer and images questions in this run. I know the paired-row equality trick, direct correlation faces, masking by a common summand, restrictions of one pair and the correlation rectangle bound. Earlier reviews included searches, manifests and program summaries of related claims, including mention of codimension and shared directions. I have possible prior exposure to parts of related arguments. I do not recall a complete proof of this exact aggregate-coordinate and span statement."
+    },
+    "pin": {
+      "at": "2026-12-30T02:35:23Z",
+      "revision": "916648f8b8f3453f86e3ccb472c5aa48aba4cde7",
+      "files": {
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/aggregate-ports/Paired.lean": "529d04ddbf77dffd0a36bffdf0ccff75e654c1c37a25203ea90e9e271437321b",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/aggregate-ports/Span.lean": "391712907c1f3d3cb6790c4a15286fd95d60623a8e9185c251785aed23c0651c",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/aggregate-ports/paired.md": "5053864089bf0bd826e5f2bcad0d36bd3202ec875868c9fdbf2cfa124921d7b7",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/aggregate-ports/paired.py": "f2af41a62bedb2e9ac6f469fed7fa0fe3964eb001f80e906e8d51aa7f478a1bf",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/aggregate-ports/span.md": "503255b9773b01165ca602d28ddb6f3f94b5caa8cd87f021930d72f0c179099a",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/aggregate-ports/span.py": "694f2303ea2f458a4857612990fb44b0d0fa78f0027d0f4b65055ed71ab040bb",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/aggregate-ports/statement.md": "e061782df80af4b438da7dd41d88f8a14fb12b9aeb1dae46f14e75471ed568e4"
+      }
+    }
+  }
+}
