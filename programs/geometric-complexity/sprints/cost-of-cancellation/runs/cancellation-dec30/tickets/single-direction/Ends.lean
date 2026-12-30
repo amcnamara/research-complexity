@@ -73,6 +73,20 @@ theorem commonColumns {W B I J : Type} [Fintype I] [Fintype J]
     rw [h₂]
     linarith
 
+/-- At one group, arbitrary axial motion has a finite support bound
+exactly when the projected imbalance has zero axial component. -/
+theorem freeAxis (c drift : ℝ) :
+    (∃ m : ℝ, ∀ t : ℝ, c - t * drift ≤ m) ↔ drift = 0 := by
+  constructor
+  · rintro ⟨m, h⟩
+    by_contra hd
+    specialize h ((c - m - 1) / drift)
+    rw [div_mul_cancel₀ _ hd] at h
+    linarith
+  · rintro rfl
+    exact ⟨c, fun t => by simp⟩
+
+#print axioms freeAxis
 #print axioms sameContact
 #print axioms exclude
 #print axioms oneCut
