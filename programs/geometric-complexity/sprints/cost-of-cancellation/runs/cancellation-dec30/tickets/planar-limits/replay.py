@@ -138,9 +138,65 @@ def shadow(d, b):
           d, b, len(data), len(planes), len(seen), count)
 
 
+def retention():
+    d, b = 2, 4
+    n = 2**b
+    eps = F(1, 8*(d+1)*n)
+    forms = []
+    for i, j in product(range(d), range(n)):
+        bits = [int(a == i) for a in range(d)] + [(j >> a) & 1 for a in reversed(range(b))]
+        z = [F(0)]
+        for bit in bits:
+            z.append(1-eps*z[-1] if bit else eps*z[-1])
+        tau = sum(v/2**h for h, v in enumerate(z[d+1:], 1))
+        forms.append((i, j, z[1:d+1], tau))
+    for a in range(b+1):
+        m = 2**a
+        sites = [F(2*j, m)-1 for j in range(m+1)]
+
+        def cell(t):
+            dist = min(abs(t-q) for q in sites)
+            winners = tuple(q for q in sites if abs(t-q) == dist)
+            return winners, max(-1, max(winners)-F(1, m)), min(1, min(winners)+F(1, m))
+
+        for left, right in zip(sites, sites[1:]):
+            p = (left+right)/2
+            assert cell(p) == ((left, right), p, p)
+        groups = {}
+        total = 0
+        most = 0
+        for k in product(range(n+1), repeat=d):
+            x = [F(2*v-1, 2*n) for v in k]
+            key, low, high = zip(*(cell(t) for t in x))
+            left = [0]*d
+            right = [n]*d
+            omitted = [0]*d
+            for i, j, v, tau in forms:
+                lower = sum(p*q for p, q in zip(low, v))-tau
+                upper = sum(p*q for p, q in zip(high, v))-tau
+                if lower >= 0:
+                    left[i] = max(left[i], j+1)
+                elif upper <= 0:
+                    right[i] = min(right[i], j)
+                else:
+                    omitted[i] += 1
+            most = max(most, *omitted)
+            bound = 1
+            for l, r, s, u in zip(left, right, k, omitted):
+                assert l <= s <= r and r-l <= u <= 2*n//m+1
+                bound *= r-l+1
+            groups.setdefault(key, []).append(bound)
+            total += F(1, bound)
+        assert all(len(g) <= min(g) for g in groups.values())
+        assert total <= len(groups) <= 2**(d*(2*a+2))
+        print("retention: sites, faces, maximum omissions, midpoint ties",
+              len(sites), len(groups), most, m)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions are required")
     payments()
     shadow(2, 2)
     shadow(4, 2)
+    retention()
