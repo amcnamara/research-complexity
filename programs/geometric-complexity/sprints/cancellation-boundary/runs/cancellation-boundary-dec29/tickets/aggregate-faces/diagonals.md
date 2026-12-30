@@ -10,7 +10,7 @@ B_p=p!\prod_{j=1}^{p-1}(j!)^2
 
 distinct exposed simplices of dimension $`p^2`$. Each has exactly $`p^2+1`$ maximizing configurations. Only $`p^2`$ row-pair prices need to vary. The sum coefficient is positive and **the same** for all of them. All prices can be integral with $`O(\log m)`$ bits per entry. Every exposed simplex projects injectively on its own affine span to the same array of row-pair coordinates. None of their sets of winning configurations is obtainable from the old display.
 
-The construction uses the prefix-order idea in the assignment. Its large array is made from actual matching edges. It does not require a separate product reading or an extra label per cell.
+The assignment supplied the independent orders in [the supervisor's correlation construction](../../reports/2026-12-30-025116-prefix-faces.md) at `fe9030ddeae05df18f959085b8d8bd16d0da82c2`. [Castillo and Ferroni, v1, Theorem 3.1](https://arxiv.org/pdf/2608.27247v1#page=6) already use the triangular height and the equality test for permutation prefixes on a cube. The issue here is realizing many such orders simultaneously **inside the original matching display**. The array uses actual row pairs and needs no separate product reading or extra label per cell.
 
 ## Why the orders can coexist
 
