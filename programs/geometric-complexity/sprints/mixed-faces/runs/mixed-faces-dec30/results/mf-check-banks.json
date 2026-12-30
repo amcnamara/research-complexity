@@ -1,0 +1,42 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-check-banks",
+  "question": "Let $`p\\ge1`$ and $`m\\ge128`$ be integers. Let $P$ be the convex hull of binary words $`(s,X,Y)`$ of lengths $`p,m,m`$ lifted by all distinct selector products $`s_i s_j`$ for $i\\lt j$, all $`s_j X_a,s_j Y_a`$ and all $`X_aY_b`$, retaining the singles and no other coordinates. For each $j$ choose independently $`B_j\\in\\{X,Y\\}`$ and $`q_j\\in\\{0,1\\}^m`$. Minimize $`(\\sum_j s_j-1)^2+\\sum_{j,a}s_j(q_{ja}+(1-2q_{ja})(B_j)_a)`$ after replacing each $`s_j^2`$ by $`s_j`$. Suppose a single polytope $`K\\supseteq P`$ has exactly the same complete minimizing face as $P$ for every such choice. An arbitrary real polyhedron given by $b$ inequalities and free equations projects affinely onto $K$. Its fibers may be unbounded. Must $`b\\gt p\\,m^{3/2}/(1024\\sqrt{\\log_2(2b+2)})`$ hold? Assess separately the resulting asymptotic lower bound $`\\Omega(D^{5/4}/\\sqrt{\\log D})`$ at $p=m$, where $`D=(p+2m)(p+2m+1)/2`$.",
+  "family": "CHECK",
+  "test": "What inequality count is necessary for the stated family of exposed faces?",
+  "verifies": "mf-intersect",
+  "summary": "Preserving all one-block mixed faces forces $b\\gt p m^{3/2}/(1024\\sqrt{\\log_2(2b+2)})$ in any real outer lift",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Maximizing the union of touched rows gives a disjoint charge across selectors. Full face equality forces simultaneous product readings even when fibers contain lines. The balanced bound is $\\Omega(D^{5/4}/\\sqrt{\\log D})$.",
+  "prior": "Pinned two-bank report at 8e7b3be30e7f21f022d82383f89a891b633d44c5, sections 1–4. Braun et al. v3 Theorem 1 treats sandwich complexity. The given loss inequalities alone allow a false mixed winner. Kaibel and Weltge v6 Theorem 1 treats the full correlation hull. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-banks/review.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-banks/Exclusive.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-banks/Overlap.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-banks/check.py"
+  ],
+  "published": "2026-12-30T21:17:57Z",
+  "obligation": "faces",
+  "premises": "Integers $p\\ge1$, $m\\ge128$. The same $K\\supseteq P$ preserves each entire mixed minimizing face. One real affine lift with $b$ inequalities, free equations and possibly unbounded fibers. Fix one preimage per one-hot atom for all tests. No norm, degree or symmetry restriction.",
+  "gap": "One-block outer bound only. A changing optimizing translate can break common winning supports across replacements. Recover those supports or bound their variation before transferring the charge. No verdict on multiple blocks, the upper construction or subsequent work.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T21:08:04Z",
+      "test": "Try to defeat additivity across selectors by sharing one global matrix of product constraints and keeping only selector-conditioned one-bit marginals. Test whether mixed bank choices and unequal fixed words permit a wrong cross moment at an interior mixture even though each pure selector is exact. For arbitrary lifts, choose representatives of one-hot words once and examine which inequality slacks vanish on every branch of a chosen face. Check whether they must span the cross-moment identities there, and stress-test any per-selector count against a row usable in many branches and against fiber lineality. Check strict constants at small parameters and split off large b when removing the logarithm at p=m.",
+      "exposure": "No prior exposure to this claim, proof or evidence. Before freeze I saw the assignment, repository instructions, GOAL.md, the scoped researcher skill and workflow and the statement-only show and claim. Familiar with general polyhedral and slack arguments."
+    },
+    "pin": {
+      "at": "2026-12-30T21:08:20Z",
+      "revision": "8e7b3be30e7f21f022d82383f89a891b633d44c5",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/reports/2026-12-30-181502-two-banks.md": "18aaa3fb983070ecf57199a95d612b1e30b938cb3a06b7b880d2133d6d27a394"
+      }
+    }
+  }
+}
