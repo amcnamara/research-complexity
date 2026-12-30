@@ -47,8 +47,10 @@ noncomputable def price (t : P → ℝ) (ε : ℝ) (s : Option P) (i : P) :=
   | none => t i
   | some j => t i + if j = i then ε else 0
 
-/-- I indexes positions within a group, G groups, O pair orbits,
-P unordered group pairs, B pairs of nonreference positions. -/
+/-- I indexes positions within a group, G internal coefficient copies,
+O pair orbits, P unordered group pairs, B pairs of nonreference positions.
+This abstract implication permits the same copy for left and right.
+The actual geometric application is via byDistance below. -/
 theorem estimate (F : (P → B → ℝ) →ₗ[ℝ] W) (left right : P → G)
     (A : Option P → G → O → ℝ) (C : Option P → P → O → ℝ)
     (t : P → ℝ) (ε : ℝ) (he : ε ≠ 0)
@@ -78,5 +80,48 @@ theorem estimate (F : (P → B → ℝ) →ₗ[ℝ] W) (left right : P → G)
 #print axioms nonzero
 #print axioms reading
 #print axioms estimate
+
+/-- Under the circular stabilizer the internal coefficient is the same
+in every group, and every pair has a distance. At a given distance
+different group pairs have different tags. Allocate one copy per tag
+and specialize the step equations without increasing the rank of F. -/
+theorem byDistance {D : Type*} [DecidableEq D] [DecidableEq G]
+    (F : (P → B → ℝ) →ₗ[ℝ] W) (dist : P → D) (tag : P → G)
+    (unique : ∀ i j, dist i = dist j → tag i = tag j → i = j)
+    (A : Option D → O → ℝ) (C : Option D → D → O → ℝ)
+    (t : D → ℝ) (ε : ℝ) (he : ε ≠ 0)
+    (localized : ∀ x, F x = 0 → ∀ i, x i ≠ 0 →
+      ∃ (X : Table I I) (Z : O → Table I I), X ≠ 0 ∧ balanced X ∧
+      ∀ s : Option D, (∀ o u v, C s (dist i) o * Z o u v = 0) ∧
+        ∃ l r : I → ℝ,
+          row (price t ε s (dist i)) (-2) (-2) X +
+          (∑ o, row (C s (dist i) o) (A s o) (A s o) (Z o)) =
+            (fun u v => l u + r v)) :
+    Fintype.card P * Fintype.card B ≤ finrank ℝ W +
+      Fintype.card G * Fintype.card O * Fintype.card B := by
+  let select : Option P → G → Option D
+    | none, _ => none
+    | some j, g => if tag j = g then some (dist j) else none
+  have specialize (s : Option P) (i : P) :
+      price t ε (select s (tag i)) (dist i) = price (t ∘ dist) ε s i := by
+    cases s with
+    | none => rfl
+    | some j =>
+      by_cases ji : j = i
+      · subst j; simp [price, select]
+      by_cases h : tag j = tag i
+      · have d : dist j ≠ dist i := fun e => ji (unique j i e h)
+        simp [price, select, h, d, ji]
+      · simp [price, select, h, ji]
+  apply estimate (I := I) F tag tag (fun s g => A (select s g))
+      (fun s i => C (select s (tag i)) (dist i)) (t ∘ dist) ε he
+  intro x fx i nz
+  obtain ⟨X,Z,hx,hb,obs⟩ := localized x fx i nz
+  refine ⟨X,Z,hx,hb,?_⟩
+  intro s
+  rw [← specialize s i]
+  exact obs (select s (tag i))
+
+#print axioms byDistance
 
 end RankEstimate
