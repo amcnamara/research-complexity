@@ -3,6 +3,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 namespace SharedPanels
 
@@ -64,6 +65,26 @@ theorem separation (d l R A : ℝ) (hl : 0 < l) (hd : l/32 < d)
   have h := mul_le_mul_of_nonneg_left hu ha
   linarith [mul_lt_mul_of_pos_right hr hd']
 
+/-- In a conic sum the bound survives with the same A, irrespective of
+the number of generators. Fix a transported copy and an evaluation point. -/
+theorem conicBound {I : Type*} (s : Finset I) (w f l : I → ℝ) (A : ℝ)
+    (positive : ∀ i, 0 ≤ w i) (bound : ∀ i, |f i| ≤ A*l i) :
+    |∑ i ∈ s, w i*f i| ≤ A*(∑ i ∈ s, w i*l i) := by
+  apply (Finset.abs_sum_le_sum_abs _ _).trans
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [abs_mul, abs_of_nonneg (positive i), mul_left_comm A]
+  exact mul_le_mul_of_nonneg_left (bound i) (positive i)
+
+/-- A selected price and its image cannot both be selected once the
+wrong-transport inequality is known in both directions. -/
+theorem unique (l r x y : ℝ)
+    (left : x ≤ l/32) (right : y ≤ r/32)
+    (toRight : l/32 < y) (toLeft : r/32 < x) : False := by
+  linarith
+
+#print axioms conicBound
+#print axioms unique
 #print axioms counter
 #print axioms common
 #print axioms recover
