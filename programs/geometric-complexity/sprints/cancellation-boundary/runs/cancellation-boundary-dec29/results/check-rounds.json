@@ -1,0 +1,51 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cancellation-boundary",
+  "run": "cancellation-boundary-dec29",
+  "id": "check-rounds",
+  "question": "Let $D_n=n(n+1)/2$ and let $C_n$ be the hull of the binary singles and unordered pair products of $n$ bits. Consider deterministic protocols on all real prices in $D_n$ coordinates. Allow signed affine wiring, constants, biases, bypass and arbitrary sharing. Ordinary layers consist of finite nonempty maxima of affine forms of the available signals, with no dependence within a layer. Count each physical maximum of arity $s$ by $\\binom{s}{2}$ comparisons with repeated slots included. Interleave at most two adaptive batches with ordinary layers in any order. Each batch reads a finite list of affine forms of the available signals. On that path expand affine wiring in the raw scores and one formal variable per earlier maximum, ignoring constants. Charge each batch the incremental row rank modulo previously read forms padded by zeros. Only answers may steer any subsequent choices including stopping and supply arbitrary new constants with no regularity restriction. Every execution terminates. The output is affine in the signals plus an optional positive envelope chosen by the answers, the maximum of affine functions of the signals whose slopes and intercepts are affine maps of a variable ranging over a polyhedron. Require finite attained optima, with arbitrary auxiliary dimension and free equations. Require absolute error at most one on $h_{C_n}$ at every real price. If comparisons and envelope inequalities are polynomially bounded per execution and ordinary depth is uniformly $o(n/\\log^4 n)$, must the worst-path total incremental rank be at least $D_n-o(n^2)$?",
+  "family": "CHECK",
+  "test": "Determine the validity of the stated asymptotic implication with the specified costs.",
+  "verifies": "two-round-faces",
+  "summary": "At ordinary depth $o(n/\\log^4 n)$ with polynomial comparison and envelope budgets, two adaptive batches need worst-path rank at least $D_n-o(n^2)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A fixed fractional rank deficit leaves one exact transcript carrying a correlation problem on $\\Omega(n/\\log^3 n)$ bits. The stable block is selected after the second rows are known. At unit error its positive envelope needs exponentially many inequalities in that remaining order.",
+  "prior": "Earlier one-batch and adaptive bounds, register projections and signed group sums are related inputs. Beneš gives permutation routing. Kaibel and Weltge, proof of Theorem 1, give the disjoint-pair count. The review checks independent pricing of many blocks on one face and uses tight slacks for all rows. Prior exposure recorded. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-rounds/review.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-rounds/blocks.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-rounds/checks.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-rounds/Batch.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-rounds/Grid.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-rounds/Pack.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-rounds/Probe.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-rounds/adverse.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-rounds/replay.py"
+  ],
+  "published": "2026-12-30T03:23:59Z",
+  "obligation": "signed",
+  "premises": "For binary correlation support on all real prices with absolute error at most one, allow two adaptive affine batches amid shared signed affine wiring and ordinary maxima. Only the answers steer choices, constants and stopping. Charge row rank modulo padded earlier rows in raw and formal maximum coordinates. Assume termination, uniform ordinary depth $o(n/\\log^4 n)$ and polynomial per-path budgets for physical slot-pair comparisons and inequalities of one attained positive polyhedral envelope. Biases, real coefficients, auxiliary dimension and equations are free.",
+  "gap": "A single unrestricted observation of all $D_n$ prices can perform the remaining work for free. The rank bound does not charge that work, supply an input precision bound, or transfer to arbitrary pairs of lifts. Lean verifies the rank and transcript statements, uniform grid margins, selected packing estimates and terminal inequalities. The face construction, uniform inverse, adaptive induction and application of the rectangle count are written proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T03:05:49Z",
+      "test": "Try to encode a large set of winners cheaply through discontinuous choices at the first batch, followed by tailored second queries on nonlinear signals. Work with exact equal answers along a candidate hard family, not just equal leading coefficients under scaling. Test formal versus evaluated rank across tied gates, constants, dependent bypass queries and stopping. Try to destroy the hard residual by arranging later comparison boundaries arbitrarily close to every intended basepoint or by letting the final positive envelope exploit unbounded auxiliary directions. Check whether the scale needed to beat error one can be chosen without anticipating an unrestricted response and whether the two rounds really retain the claimed logarithmic depth margin.",
+      "exposure": "Returning reviewer from checks of boundary, host, prices, depth, transfer, images, span and defects in this run. Prior knowledge includes the sprint and related graph partition, adaptive direction, correlation face, lift, slope and row arguments. I have not sought the parent or further evidence for this assignment before freezing. I recall no proof of this precise two-batch assertion."
+    },
+    "pin": {
+      "at": "2026-12-30T03:06:14Z",
+      "revision": "963e48fe4da1343454330ae6d804aa947f4d8c4f",
+      "files": {
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/two-round-faces/Project.lean": "69ffc9ab1181f60a5e16b9e60bcace6bc5025e248c196a710f925782bc710725",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/two-round-faces/Select.lean": "144d6149969eae8fc3976194528f9550477e5910f3ac2dd452cb51533bbe710e",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/two-round-faces/fiber.md": "4e85bfaf5e58eb25d8553d3bc010450d687b08f42c0b9704639c2d10a2758f86",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/two-round-faces/packing.md": "ade5258e778b1e76522e24e72a81c89fcb9632de094e62f9762f6134a15071ff",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/two-round-faces/switches.py": "c39fb35b2ad5e3f07333994b43f2b788b5e3e8670e7c630020e58ba592e46def"
+      }
+    }
+  }
+}
