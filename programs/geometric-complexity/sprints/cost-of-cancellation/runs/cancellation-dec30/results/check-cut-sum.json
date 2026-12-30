@@ -1,0 +1,49 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-cut-sum",
+  "question": "For $n\\ge 1$ put $D=n(n+1)/2$. Let $p(x)$ list the singles and all distinct unordered pair products of $x\\in\\{0,1\\}^n$. A finite acyclic real circuit of affine maps and $G$ scalar binary maxima has one output $f$ satisfying $|f(u)-\\max_x u\\cdot p(x)|\\le B$ for every $u\\in\\mathbb R^D$, for a finite $B$ allowed to depend on the circuit. Arbitrary biases, depth, raw input access and sharing are allowed. Count each physical maximum once. Fix any topological order of the maxima and any order of the two inputs at each. Write its output as the second input plus the positive part $h_i$ of the difference $s_i$ of the first and second inputs. Collect affine operations treating earlier $h_i$ as formal symbols, so $s=c+Lu+Nh$ with strictly lower triangular $N$. Let $r_k$ be the real rank of $N$ in rows $k+1,\\ldots,G$ and columns $1,\\ldots,k$. Let $b$ be the treewidth of the undirected circuit wiring including internal scalar affine gates and maxima after deleting the raw input and constant vertices. With no size bound, assess separately whether there are absolute positive constants for the following lower bounds for all sufficiently large $n$, all such circuits and choices. (1) $\\sum_{k=0}^{G-1}r_k=\\Omega(D^2)$. (2) $G(b+1)=\\Omega(D^2)$.",
+  "family": "CHECK",
+  "test": "Assess each assertion separately in the given real circuit model.",
+  "verifies": "ordered-residuals",
+  "summary": "Confirmed $\\sum_{k=0}^{G-1}r_k=\\Omega(D^2)$ in every order and $G(b+1)=\\Omega(D^2)$ at wiring treewidth $b$ for signed scalar correlation support with bounded error on all real prices.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The rank sum and treewidth product hold without a size bound. Three ingredients have Lean checks, covering binary selection, the local simplex kernel test and the group dimension budget. The circuit and tree reductions are hand-proved.",
+  "prior": "Pernet v2 Definition 1, Kanté and Rao v5 Definition 4.1 and Zhang, Saxe and Latham v3 Theorem 1 cover the block ranks, directed cuts and isolated odd difference. The earlier scalar-records execution uses simultaneous raw-space avoidance for polynomial size. The review proves a separate selection lemma, a local test at arbitrary size and a direct tree argument. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-cut-sum/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-cut-sum/Choice.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-cut-sum/Odd.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-cut-sum/checks.py"
+  ],
+  "published": "2026-12-30T07:46:26Z",
+  "obligation": "signed",
+  "premises": "One finite acyclic circuit of signed real affine gates and $G$ physical binary maxima approximates correlation support in $D=n(n+1)/2$ to circuit-dependent finite absolute error on all real prices. Any topological and slot orders, biases, sharing and direct input access. Real ranks of the formal gap matrix across cuts. Treewidth $b$ includes internal scalar affine gates and maxima after deleting raw inputs and constants. Each proof fixes the layout before choosing one exposed simplex for its list of groups.",
+  "gap": "Separate proofs use local derivatives and the raw spans of small groups. A fixed face can lose avoidance after two slot swaps. Large width remains compatible with $O(D\\log D)$ gates. Extending the argument to a partition chosen after exposure would need simultaneous control of its raw spaces. No finite-price or unrestricted gate improvement is inferred.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T07:24:50Z",
+      "test": "Try to falsify (1) by serializing a running max with fresh affine inputs so all cuts have rank at most one, and by swapping the reference input to conceal propagated coefficients. Pass to the homogeneous limit and compare gradient differences along all pairs of exposed binary winners. Test whether many cuts must transmit independent directions even if suffix gates read all raw coordinates and prefix signs cancel. For (2) try a balanced tree of such comparisons with raw inputs repeated, including affine bypasses and alternating flow through a separator. Test a weighted separator directly on the scalar circuit, since treewidth need not bound ranks in a given order. Check the proposed bottlenecks on simplexes and small correlation lifts and distinguish a single cut bound from a summed cost.",
+      "exposure": "Same reviewer as check-four, check-triangular, check-incidence, check-edge-slack and check-winner-count. Prior sprint and register reading, including signed maxima, incidence, face and tied-gate bounds, direction/rank and cancellation arguments, and possible background mentions of cuts or separators. I know correlation-polytope neighborliness and recession scaling. I have not opened this parent for this assignment or received its proof or a verdict. This is a reused session."
+    },
+    "pin": {
+      "at": "2026-12-30T07:25:04Z",
+      "revision": "5c656217e2a859aea5b65923c7c8701a2c3900ef",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/ordered-residuals/Slots.lean": "7f502f12d408810a7dd66a9b7c186395f83daa8ad9414e380a060b7391ada9ff",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/ordered-residuals/Windows.lean": "e331c05474bac7ccf24f96b0bdeffdedad76e5906f681839603f6c68f88e7139",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/ordered-residuals/checks.py": "77d2dcd79bbd8fcd7c677c45ff4996ef81f42e7549ce5548824873feb7e05755",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/ordered-residuals/controls.md": "d5fc2faeeaaeef807314c1156ec90b2fb9e09bd5e1123249037a005019ef1bb7",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/ordered-residuals/cuts.md": "41a1af360bbd2ad9a574bdeeb1aa3edf7f140dd6fbeee3394a50835064766f2f",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/ordered-residuals/residuals.md": "4fd73ad415ce02ab0a8880c4ec74f4234ebb4ec90454a52aa519bc7281873414",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/ordered-residuals/result.md": "2c1784a20b4c47ff585285ef8deb0948b81ceb13d3d63a09bb47ca42957f72a2",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/ordered-residuals.json": "7220b394fed7b79cc8d2abd8f1b804e8625c1cce620216f5962491877d2326ce"
+      }
+    }
+  }
+}
