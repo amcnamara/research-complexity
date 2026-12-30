@@ -15,8 +15,8 @@
   "cutoff": "2026-12-31T02:06:51Z",
   "review": "2026-12-31T03:06:51Z",
   "status": "accepting",
-  "as_of": "2026-12-30T21:38:42Z",
-  "catalog_revision": 14,
+  "as_of": "2026-12-30T21:40:19Z",
+  "catalog_revision": 16,
   "tickets": [
     {
       "id": "mf-intersect",
@@ -76,8 +76,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-30T21:07:58Z",
       "expires_at": null,
-      "description": "Can the same factors pay for every new translated point when the optimizer changes?",
-      "checkpoint_at": "2026-12-30T21:38:28Z"
+      "description": "Can the same factors pay for every new translated point when the optimizer changes?"
     },
     {
       "id": "mf-red",
@@ -124,9 +123,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T21:30:15Z",
-      "expires_at": "2026-12-30T22:35:15Z",
+      "expires_at": "2026-12-30T22:40:19Z",
       "description": "At cubic width, can an outer lift force divergent mixed moment cost on most tests after optimizing the section?",
-      "checkpoint_at": "2026-12-30T21:35:15Z"
+      "checkpoint_at": "2026-12-30T21:40:19Z"
     },
     {
       "id": "mf-check-slots",
@@ -149,9 +148,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T21:31:30Z",
-      "expires_at": "2026-12-30T22:37:51Z",
+      "expires_at": "2026-12-30T22:40:10Z",
       "description": "Does preserving every numerical relation among available slack columns require a larger lift?",
-      "checkpoint_at": "2026-12-30T21:37:51Z"
+      "checkpoint_at": "2026-12-30T21:40:10Z"
     },
     {
       "id": "mf-active-radius",
@@ -175,9 +174,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T21:35:43Z",
-      "expires_at": "2026-12-30T22:37:30Z",
+      "expires_at": "2026-12-30T22:39:15Z",
       "description": "Can a small signed graph compute a convex outer support function agreeing with every prescribed mixed face?",
-      "checkpoint_at": "2026-12-30T21:37:30Z"
+      "checkpoint_at": "2026-12-30T21:39:15Z"
     },
     {
       "id": "mf-excess",
@@ -188,9 +187,35 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T21:37:18Z",
-      "expires_at": "2026-12-30T22:37:26Z",
+      "expires_at": "2026-12-30T22:39:25Z",
       "description": "Can stable affine payments on the fixed guarded block body cost only $o(pm^2)$ above its minimum extension size?",
-      "checkpoint_at": "2026-12-30T21:37:26Z"
+      "checkpoint_at": "2026-12-30T21:39:25Z"
+    },
+    {
+      "id": "mf-check-paid",
+      "question": "Let $p=m$, $n=3m$, $D=n(n+1)/2$, $d=m^2$, $k\\mid m$, $7\\le k\\lt \\lfloor m/2\\rfloor$. Display singles of binary words $(s,X,Y)$ of lengths $(p,m,m)$, distinct selector pairs $s_js_l$, all selector-bank products, and $X_aY_b$ as separate coordinates. Let $S=1-\\sum_j s_j+2\\sum_{j\\lt l}s_js_l$. Use the following bounded lift for $K$. Take the convex hull of two pieces by scaling each description by its own nonnegative weight, summing weights to one and adding the outputs. The first piece has the unit cube bounds, $S\\ge1$, and each selector-bank product at most its selector. In the second piece split each bank into blocks of $k$ bits. For each label $j$ and each left-right block pair use a nonnegative table on both block patterns of total mass $s_j$, with $\\sum_j s_j=1$. All copies of each block marginal at the label agree. Use zero distinct selector pairs, bank singles and mixed moments summed over labels, and selector-bank outputs equal to bank singles at that label. Only table nonnegativity and equations are needed here.\n\nKeep the projected $K$ and the original inequalities, allowing affine pullback through a feasible map to the original lift through which the output factors. Permit real variables, free equations, unbounded fibers and $h$ new inequalities. Before testing choose one preimage per atom $(e_j,x,y)$ with binary banks. Independently and uniformly choose at each label a bank $B_j$ and a binary word $q_j$ of length $m$. Put $L=S+\\sum_{j,a}(q_{ja}s_j+(1-2q_{ja})s_j(B_j)_a)$ and $A_{ab}=X_aY_b-\\sum_{j:B_j=X}q_{ja}s_jY_b-\\sum_{j:B_j=Y}q_{jb}s_jX_a$. For actual slacks $F_i$ require $L+\\langle\\theta,A\\rangle=\\sum_i(w_i+\\langle\\theta,v_i\\rangle)F_i$ on the entire lift with all multipliers nonnegative on one open box about zero for the test. At a successful label require $\\sum_i\\|v_i\\|_2\\|F_i(j,\\cdot,\\cdot)\\|_{L^2}\\le\\gamma d$ on the chosen preimages with independent uniform banks.\n\nFor $1\\le\\gamma\\le 2^k/(16k)$, if a fraction $\\delta$ of tests admits such a certificate with at least half the labels successful, is $2h/e\\ge\\delta(p/2)(3d/4)/(1024\\gamma\\ln(2e\\gamma))$? Does the same bound hold if the certificate condition is replaced by $\\sum_i v_{ij}\\mathbb E[f_{ij}Z^\\top]=I_d/4$ and $\\sum_i\\|v_{ij}\\|_2\\|f_{ij}\\|_{L^2}\\le\\gamma d$ on successful labels, where $Z=\\mathrm{vec}((2x-1)(2y-1)^\\top)$, only slots vanishing on all chosen preimages of atoms with $L=0$ are used and each real function $f_{ij}$ is supported in the product of the two bank projections of the support of that slack at that label? Can $8pd$ added inequalities suffice for all tests, labels and sections simultaneously with $\\gamma=1$, $\\|\\theta\\|_\\infty\\le1/(2d(p+1))$, the entire projected minimizing face preserved and the new rows with nonzero slope carrying mean payment $m/4$ out of $m/2$ at zero on each label? Does this give order $D^{3/2}$ additional inequalities for fixed $\\gamma\\ge1$, $k\\to\\infty$ and constant positive coverage?",
+      "family": "CHECK",
+      "test": "How many added inequalities permit stable affine loss certificates when the original block tables are retained?",
+      "verifies": "mf-payment",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-30T21:39:48Z",
+      "expires_at": "2026-12-30T22:40:13Z",
+      "description": "How many added inequalities permit stable affine loss certificates when the original block tables are retained?",
+      "checkpoint_at": "2026-12-30T21:40:13Z"
+    },
+    {
+      "id": "mf-mixed-motion",
+      "question": "For RED's paired body at $p=m$, can one prove $\\Omega(pm^2)$ after adding ANY nonempty polytope supported on the mixed entries, with real lifts and arbitrary replacement? Target arbitrary changes of minimizing vertex across coordinates. Test a cross-polytope and then coupled bodies. Try additional priorities or restrictions that preserve a large rectangle count. If cubic order remains unresolved, seek a precise obstruction defeating the strongest attempted transfer or a class strictly extending the simultaneous signed-coordinate condition. The supervisor separately handles selector-bank changes such as permutahedra by fixing reserved positions. Keep this decision on residual mixed motion, all prices and all sums. Structural mathematics only. No cryptanalysis or solver development. Use only this run and published prior evidence. Protect this investigation to 00:06:51 UTC unless settled earlier by proof, decisive obstruction or exhaustion. Keep the ticket through sublemmas. Checkpoint immediately and at least every 20 minutes.",
+      "family": "SWITCH",
+      "test": "Start with a mixed cross-polytope where a single point minimizes only one coordinate and test whether imposing additional face equations recovers many rows.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-30T21:40:00Z",
+      "expires_at": "2026-12-30T22:40:05Z",
+      "description": "Does adding any polytope supported on mixed coordinates leave a cubic cost for the paired outer body?",
+      "checkpoint_at": "2026-12-30T21:40:05Z"
     }
   ]
 }
