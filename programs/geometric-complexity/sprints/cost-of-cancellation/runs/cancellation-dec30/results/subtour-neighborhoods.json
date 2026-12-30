@@ -1,0 +1,34 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "subtour-neighborhoods",
+  "question": "Slack and faces, probe to 07:53:27 UTC. Challenge the quadratic paired table in paired-slack/trees.md at 78a4dee43 under joint redesign. For the established spanning-tree family, do exact entire faces at all unweighted subtour prices or in uniform open neighborhoods already require more than $O(N^2\\log N)$ positive inequalities with polynomial negative budget? Separate a bound for the given weighted-degree negative term from what must survive replacement. Require a single containing outer pair, compare the leaf test with its actual allowed objectives, and stop on a proved structural obstruction or a cheap common control. Name the precise transfer lost before applying any near-cubic ordinary lower bound. Structural lower bounds, reviews or counterexamples only. No cryptanalysis or solver development, including new algorithms for NP-hard or cryptographically hard problems. Constructive controls only on established tractable families such as matching. Preserve all ties and charge each physical maximum once under arbitrary redesign. Checkpoint promptly. Record the closest theorem, first gap and adverse case.",
+  "family": "RED",
+  "test": "Try a face with several forced leaves and later price refinements. Check whether shrinking the neighborhood or changing the negative image defeats the ordinary obstruction.",
+  "verifies": null,
+  "summary": "Every spanning-tree price retains all ties with $O(N^2\\log N)$ positive and $O(N^5)$ negative inequalities. A single one-leaf face still forces the ordinary cost on $N-1$ vertices for the prescribed weighted-degree term.",
+  "outcome": "candidate",
+  "links": [
+    "extends=cancellation-dec30/paired-slack",
+    "uses=cancellation-dec30/comparison-scope"
+  ],
+  "subjects": [
+    "geometry",
+    "spanning trees",
+    "extension complexity"
+  ],
+  "significance": "The near-cubic ordinary comparison for a weighted-degree image already follows on one allowed leaf face. With joint redesign even all neighborhoods and later refinements together admit a near-quadratic positive lift. This separates the positive budget from the sum of both budgets.",
+  "prior": "Hertrich and Loho section 4.3 records the scale-one matroid summand. Goemans Theorem 3 supplies the positive lift. The additional step is a polynomial lift for the complement. The earlier weighted-degree table at 78a4dee43 only tests the subtour entries. Pelleriti and Pokutta apply conditionally to the fixed-image case. Priority and independent review are open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/subtour-neighborhoods/result.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/subtour-neighborhoods/complement.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/subtour-neighborhoods/Prefix.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/subtour-neighborhoods/replay.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/subtour-neighborhoods/leaf.py"
+  ],
+  "published": "2026-12-30T06:39:56Z",
+  "obligation": "faces",
+  "premises": "For the complete graph on $N$ vertices use real lifts with free equations, one fixed pair and all real prices. Every sum can use one preimage across all rows. With $m=\\binom N2$ and a supplied $a$-inequality tree lift, the complementary lift costs at most $(m-1)(a+5m+1)$. Use $a=2Nm$ from rooted orientations. Lean verifies the pivotal fractional inequality. Two finite replays check ties and projections.",
+  "gap": "The projected positive leaf face retains a negative summand under arbitrary redesign. Without inexpensive recovery of the ordinary tree polytope, the ordinary preprint lower bounds do not transfer. The cost when both sides must be $O(N^2\\log N)$ remains open."
+}
