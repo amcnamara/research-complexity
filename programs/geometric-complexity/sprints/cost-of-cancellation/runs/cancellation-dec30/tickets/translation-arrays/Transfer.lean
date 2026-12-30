@@ -82,6 +82,74 @@ theorem telescope (raw leaf diff term : I → ℝ) (out inp : J → I → ℝ)
   exact ⟨h, h.symm ▸ add_nonneg (sum_nonneg fun i _ => leaf_ok i)
     (sum_nonneg fun j _ => gate_ok j)⟩
 
+
+/-- The common vector (20a). The same choice of lifts up and um is
+tested against every f. The index i stands for a selector/right pair. -/
+noncomputable def mixed (y : I → ℝ) (up um : I → J → ℝ) (j : J) : ℝ :=
+  ∑ i, ((1+y i/2)*up i j + (1-y i/2)*um i j)
+
+omit [Fintype J] in
+theorem mixed_support (y : I → ℝ) (up um : I → J → ℝ)
+    (hy : ∀ i, |y i| ≤ 1)
+    (hp : ∀ i j, 0 ≤ up i j) (hm : ∀ i j, 0 ≤ um i j) (j : J) :
+    0 ≤ mixed y up um j ∧
+    (0 < mixed y up um j ↔ ∃ i, 0 < up i j ∨ 0 < um i j) := by
+  have a (i : I) : 0 < 1+y i/2 := by
+    have h := (abs_le.mp (hy i)).1
+    linarith
+  have b (i : I) : 0 < 1-y i/2 := by
+    have h := (abs_le.mp (hy i)).2
+    linarith
+  have c (i : I) : 0 ≤ (1+y i/2)*up i j + (1-y i/2)*um i j :=
+    add_nonneg (mul_nonneg (a i).le (hp i j)) (mul_nonneg (b i).le (hm i j))
+  refine ⟨sum_nonneg fun i _ => c i, ?_, ?_⟩
+  · intro h
+    by_contra bad
+    have p (i : I) : up i j = 0 :=
+      le_antisymm (le_of_not_gt fun z => bad ⟨i, Or.inl z⟩) (hp i j)
+    have m (i : I) : um i j = 0 :=
+      le_antisymm (le_of_not_gt fun z => bad ⟨i, Or.inr z⟩) (hm i j)
+    simp [mixed, p, m] at h
+  · rintro ⟨i, hi⟩
+    apply lt_of_lt_of_le _ (single_le_sum
+      (f := fun k => (1+y k/2)*up k j + (1-y k/2)*um k j)
+      (fun k _ => c k) (mem_univ i))
+    rcases hi with h | h
+    · exact add_pos_of_pos_of_nonneg (mul_pos (a i) h) (mul_nonneg (b i).le (hm i j))
+    · exact add_pos_of_nonneg_of_pos (mul_nonneg (a i).le (hp i j)) (mul_pos (b i) h)
+
+theorem mixed_value (y z : I → ℝ) (up um : I → J → ℝ) (f : J → ℝ) (e : ℝ)
+    (hp : ∀ i, ∑ j, f j * up i j = e + z i)
+    (hm : ∀ i, ∑ j, f j * um i j = e - z i) :
+    ∑ j, f j * mixed y up um j =
+      2 * (Fintype.card I : ℝ) * e + ∑ i, z i * y i := by
+  unfold mixed
+  simp only [mul_sum]
+  rw [sum_comm]
+  have h (i : I) :
+      (∑ j, f j * ((1+y i/2)*up i j + (1-y i/2)*um i j)) = 2*e + z i*y i := by
+    calc
+      _ = (1+y i/2)*(∑ j, f j * up i j) + (1-y i/2)*(∑ j, f j * um i j) := by
+          rw [mul_sum, mul_sum, ← sum_add_distrib]
+          exact sum_congr rfl fun j _ => by ring
+      _ = _ := by rw [hp, hm]; ring
+  simp_rw [h]
+  rw [sum_add_distrib, sum_const, card_univ, nsmul_eq_mul]
+  ring
+
+/-- The fractional-label correction (21a), divided by the row sum. -/
+theorem fractional (a b t l : ℝ) (ha : a = 0 ∨ a = 1) (hb : 0 ≤ b) (hb' : b ≤ 1) :
+    (1-a)*b*(l+t) + a*(1-b)*(l-t) = l*|a-b| - (a-b)*t := by
+  rcases ha with h | h
+  · rw [h, abs_of_nonpos (show 0-b ≤ 0 by linarith)]
+    ring
+  · rw [h, abs_of_nonneg (show 0 ≤ 1-b by linarith)]
+    ring
+
+#print axioms mixed_support
+#print axioms mixed_value
+#print axioms fractional
+
 #print axioms edge
 #print axioms mix_support
 #print axioms oriented
