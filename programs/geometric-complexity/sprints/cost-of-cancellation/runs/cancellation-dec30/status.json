@@ -45,8 +45,8 @@
     "review": 33280
   },
   "status": "accepting",
-  "as_of": "2026-12-30T10:08:48Z",
-  "catalog_revision": 99,
+  "as_of": "2026-12-30T10:09:29Z",
+  "catalog_revision": 100,
   "tickets": [
     {
       "id": "scalar-records",
@@ -1161,9 +1161,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T09:33:24Z",
-      "expires_at": "2026-12-30T11:08:39Z",
+      "expires_at": "2026-12-30T11:09:01Z",
       "description": "Can the same pooled slots cancel the opposite-parity contribution and carry all the maps between different cosets?",
-      "checkpoint_at": "2026-12-30T10:08:39Z"
+      "checkpoint_at": "2026-12-30T10:09:01Z"
     },
     {
       "id": "check-weak-orders",
@@ -1199,9 +1199,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T09:50:54Z",
-      "expires_at": "2026-12-30T11:06:17Z",
+      "expires_at": "2026-12-30T11:09:29Z",
       "description": "Can every active price have an exact minimizing completion in the continuous subfamily, even when every continuous choice misses some prices?",
-      "checkpoint_at": "2026-12-30T10:06:17Z"
+      "checkpoint_at": "2026-12-30T10:09:29Z"
     },
     {
       "id": "shared-sources",
@@ -1225,9 +1225,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T09:58:51Z",
-      "expires_at": "2026-12-30T11:07:15Z",
+      "expires_at": "2026-12-30T11:09:16Z",
       "description": "Can the assigned comparisons alone span almost all mixed scalar directions at counting cost?",
-      "checkpoint_at": "2026-12-30T10:07:15Z"
+      "checkpoint_at": "2026-12-30T10:09:16Z"
     },
     {
       "id": "common-corrections",
@@ -1238,9 +1238,21 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T10:02:06Z",
-      "expires_at": "2026-12-30T11:07:09Z",
+      "expires_at": "2026-12-30T11:09:00Z",
       "description": "Can one common correction space serve a positive fraction of secondary exposures within the counting budget?",
-      "checkpoint_at": "2026-12-30T10:07:09Z"
+      "checkpoint_at": "2026-12-30T10:09:00Z"
+    },
+    {
+      "id": "check-visible-rank",
+      "question": "Determine whether the following assertion holds. Fix $0\\lt\\delta\\lt 1$ and $0\\lt\\alpha\\lt 1/5$. Partition $n$ labels into three selector groups and two payload parts $L,R$, each group and part of size at least $\\alpha n$. Write $y_i$ for selector bits, $u=\\sum_i y_i$, $x_v$ for payload bits and $c$ for the vector of all singles and unordered distinct pair products of one binary word, in dimension $D=n(n+1)/2$. Fix any $P\\gt(1+\\delta)\\lvert L\\rvert\\lvert R\\rvert$. Let $K$ consist of all price vectors $w$ defined by\n$w\\cdot c=P(1-(u-1)^2)+\\sum_{a\\in L,j\\in R} X_{aj}x_ax_j-\\sum_{i,v} y_i b_{iv} x_v$\nafter reducing bit squares. Here $X_{aj}\\in[1-\\delta,1+\\delta]$ vary independently. At each selector independently split each common edge weight $X_{aj}$ into arbitrary nonnegative amounts summing to that weight at its two ends and let $b_{iv}$ be the total assigned to endpoint $v$ at selector $i$. Use the entire simultaneous family of prices. Let $Q\\subset\\mathbb R^D$ be any nonempty polytope, $h_Q(w)=\\max_{z\\in Q}w\\cdot z$, and let $k$ be the rank of the bilinear pairing of $\\operatorname{span}(K-K)$ with $\\operatorname{span}(Q-Q)$. Suppose $f(w),g(c+z)\\in\\mathbb R^r_{\\ge0}$ satisfy $f(w)^\\top g(c+z)=P-w\\cdot c+h_Q(w)-w\\cdot z$ for every $w\\in K$, every word and every $z\\in Q$, with one column per visible sum and one row per price. The only cost is $r$, counting each coordinate once with arbitrary reuse. All data can be redesigned, without regularity or coefficient bounds. The assertion is that positive constants $\\gamma,\\lambda$ and $n_0$ depending only on $\\alpha,\\delta$ exist such that for all $n\\ge n_0$, $k\\le\\gamma n^2$ implies $r\\ge\\lambda n^3/\\log_2^3 n$.",
+      "family": "CHECK",
+      "test": "Return a scoped independent verdict with dependencies, exposure and verification coverage.",
+      "verifies": "overlapping-columns",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "How does the width of a common nonnegative table depend on the visible rank of an addition on a fractional price box?"
     }
   ]
 }
