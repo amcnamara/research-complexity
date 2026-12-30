@@ -1,0 +1,56 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-check-radius",
+  "question": "Let $p=m\\ge2$, $1\\le c\\le2$. Use selectors $s_j$, left and right arrays $X_{ja},Y_{jb}$ and a matrix $V_{ab}$, with label index in $[p]$ and both bank indices in $[m]$. At an atom of label $j$ and binary words $x,y$ of length $m$ set $s=e_j$, $X_{ia}=s_i x_a$, $Y_{ib}=s_i y_b$, $V_{ab}=x_a y_b$. A polytope contains every atom, with nonnegative selectors summing to one and $0\\le X_{ja},Y_{jb}\\le s_j$. At every label independently choose a bank $B_j$ and binary word $q_j$. Let $L$ sum $(B_j)_{ja}$ for prescribed zeros and $s_j-(B_j)_{ja}$ for prescribed ones over labels and positions. Define $A_{ab}=V_{ab}-\\sum_{j:B_j=X}q_{ja}Y_{jb}-\\sum_{j:B_j=Y}X_{ja}q_{jb}$. For every test require $\\sum_{ab}|A_{ab}|\\le cmL$ throughout the polytope and the complete minimizing face of $L$ to equal the hull of the atoms with their active bank prescribed. Allow a real polyhedron with $b$ inequalities, free equations, arbitrary fibers and affine projection onto that polytope. On one common choice of atom preimages assume each inequality slack at each label is affine in $x$ for fixed $y$ and affine in $y$ for fixed $x$. Must $b\\ge\\max(2,3-2c/3)pm^2$? Separately, for each fixed $c$ as $m$ grows, can one choose such a polytope and lift with $b\\le\\max(2,5-2c)pm^2+O(pm)$?",
+  "family": "CHECK",
+  "test": "Assess the two quantified inequalities separately.",
+  "verifies": "mf-active-radius",
+  "summary": "With a common separately affine section, the radius forces at least $\\max(2,3-2c/3)pm^2$ inequalities and admits $\\max(2,5-2c)pm^2+O(pm)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "extension complexity"
+  ],
+  "significance": "The two lower bounds improve by $2pm$ and $(pm+4p)/3$ respectively. Pairs plus one remainder give upper overhead at most $12pm$. For $3/2\\le c\\le2$ the optimum is $2pm^2+\\Theta(pm)$ in this class.",
+  "prior": "The pinned mf-active-radius argument groups product bounds and uses signed changes. The check uses signed coefficient kernels, positive spanning and cancellation between the two bank charges. Compare Gupte et al. (2), Punnen and Kaur (54) and Theorems 9–10, and Mallach Theorem 4 for product envelopes and binary consistency. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-radius/review.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-radius/Capped.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-radius/Charge.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-radius/Parts.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-radius/stress.py"
+  ],
+  "published": "2026-12-30T22:55:26Z",
+  "obligation": "faces",
+  "premises": "At $p=m\\ge2$ and $1\\le c\\le2$, one projected body contains all specified atoms with the selector and marginal bounds, preserves the complete minimizing faces and satisfies $\\sum_{a,b}|A_{ab}|\\le cm L$ for every test throughout. One common choice of atom lifts makes every inequality slack separately affine in the bank words at each label. Count real inequalities with free equations, affine projection and arbitrary fibers.",
+  "gap": "The optimal leading constant for $1\\le c<3/2$ remains open. Without the common separately affine section the kernel change and subcube count need new justification. The verdict excludes mask, sharpness and replacement results elsewhere in the pin. Lean verifies supporting lemmas.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T22:42:28Z",
+      "test": "Try to violate the radius with a signed affine combination of the common lifted atoms. Because the slacks are separately affine, one can vary just one label and a row or column of cross moments while keeping individual means fixed. Classify which nonnegative slacks exclude those perturbations at a binary boundary and price their reuse across other labels and complementary words. Check small m and both endpoints, including the transition at three halves. For the upper claim try fractional selector mixtures and concentrate the entire loss at one bit of one label, with a sign matrix adapted to all error entries. Test any interpolation on these worst rows and columns, checking the common affine slack section and rounding separately.",
+      "exposure": "Same session as the CHECK reviews of banks, stability, slots, paid cells, sharp sampling, motion and fibers. I know the brief, related assignments, search hits, file names and commit subjects, the rank and survival methods, the use of mixed readings with tight slacks, and the separate product upper bound. I may have seen related bounds in those searches. I have not deliberately read the proof of these two radius claims."
+    },
+    "pin": {
+      "at": "2026-12-30T22:42:49Z",
+      "revision": "2ba02db72840b61a076af41f1c56e122cc0a9350",
+      "files": {
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/Alternating.lean": "f5831a6530a7b0f09dbd9ec1b19e9365e44276144f4604eb036a7cc4b7dece62",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/Joint.lean": "9f4b8c224905317395a45dfe9d87a77ce28d8f8e16ccf0f8d79367df5515de4a",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/Lines.lean": "2e54fdd4dfccc7d622d70211e998c2733aabeebdae9bcb3691696ac811ff3732",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/Saturation.lean": "0f5004b716095aa876da667a708f6a22d7389d9210f61bfabe90f48483da916a",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/alternating.md": "e4bf0e14f4d0f992818cbad426a9c92806479e64e546dddbc7fb6777331560af",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/alternating.py": "1858e02b91e3dc595d344ed9f23d3355cd029919e4c90cd34a09cd098726b824",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/joint.md": "7443bf54bde986d24efc48048db4d7630e2fd46a8013edfc574526b5cd664476",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/joint.py": "9eb23eb422fadc010bbeea47c0b09f5ae381842f61de317945599f7af3de65ec",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/lines.md": "bc130a4a77044a6e7c0cbc0267d6023011cd7a37f3f0a9af5e7116d2ac6c226c",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/lines.py": "0991cd7068c10238159f9ef7ff15b381cc4b1adbd7fcff989b7ac2e7dc3ddaf0",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/saturation.md": "6d667e6ad0277b6de1bd4ec98cb9a80f6fa4cd030debccfca412f43dd032d42f",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/saturation.py": "fcee0d4862968219d4f4951cd58a92b5fc51835d018a2fe974e783cdccd8d1ee",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/results/mf-active-radius.json": "17f7db74b91a0e072a1646b1bb73e15c6523d628d7d9ee6afda141b8dcb02d8b"
+      }
+    }
+  }
+}
