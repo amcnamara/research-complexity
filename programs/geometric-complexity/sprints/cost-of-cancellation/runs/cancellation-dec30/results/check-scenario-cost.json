@@ -1,0 +1,71 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-scenario-cost",
+  "question": "Use finite acyclic circuits of real affine operations and binary maxima. Count each physical maximum once. Allow biases, arbitrary fan-out, depth, skips and signed reuse. Require a single scalar answer exactly on the indicated domain. For $n\\ge 1$ let $A(n)$ be the minimum cost on nonnegative reals $d_{uv}$ for distinct $u,v\\in[n]$, nonnegative $s_{iu},t_{iu}$ and real $c_i$ for $i,u\\in[n]$, of $\\max_i\\big(c_i-\\min_{B\\subseteq[n]}(\\sum_{u\\notin B}s_{iu}+\\sum_{u\\in B}t_{iu}+\\sum_{u\\in B,v\\notin B}d_{uv})\\big)$. The same directed $d$ is used for every $i$. For $b\\ge2$, take three disjoint sets of $b$ binary labels, selectors $i$, left $a$ and right $j$. A word lists all singles and all unordered distinct pair products. Fix one $b\\times b$ partial permutation matrix $M$ with $m$ ones and weights $W_{aj}\\in[1,1+1/1024]$. Put $P=4b^2$. A price has selector singles $P$, selector pairs $-2P$, left-right pairs $W_{aj}$, selector-left pairs $-(1-M_{ia})\\sum_j W_{aj}$, selector-right pairs $-(MW)_{ij}$, all others zero. Allow any polytope in these same coordinates containing all words, of support $P$ at this price, with every word attaining $P$ a vertex on the exposed face. Every point $g$ of this face must satisfy $g_i\\ge0$, $\\sum_i g_i=1$, $0\\le g_{ij}\\le g_i$ for each right $j$, and $g_{uv}\\le\\sum_i\\min(g_{iu},g_{iv})$ for each distinct same-side pair $u,v$ on either side. Let $J$ be the least cost over these polytopes of their support function on all real prices. Decide separately (i) whether $A(b)\\le J\\le A(4b)+O(b^2)$ uniformly in $M,W$, and (ii) whether every such support circuit of cost $G$ satisfies $(b!)^{b-m}((b-1)!)^m\\le\\sum_{j=0}^{G-A(b)}2^j\\binom Gj$, with the empty sum zero.",
+  "family": "CHECK",
+  "test": "Assess (i) in each direction and (ii) separately under all stated quantifiers.",
+  "verifies": "common-corrections",
+  "summary": "Confirmed $A(b)\\le J\\le A(4b)+8b^2$ for each fixed matching and weights. The factorial bound holds for every physical gate budget $G$ under the stated face conditions.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Every left-order test retains the complete scalar cut task on the remaining ties. The construction uses one scenario circuit with comparison overhead at most $8b^2$, uniform in the matching and weights.",
+  "prior": "The directed Lovász extension in Bach §6.2 and the pairwise graph-cut condition of Kolmogorov and Zabih Theorem 4.1 underlie individual cut identities. Grigsby, Lindsey and Rolnick Definition A.1 use ternary patterns. The simultaneous scalar comparison and reserved comparison count have open priority.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-scenario-cost/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-scenario-cost/proof.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-scenario-cost/Gates.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-scenario-cost/Orders.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-scenario-cost/Threshold.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-scenario-cost/Bounds.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-scenario-cost/replay.sh",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-scenario-cost/check.py"
+  ],
+  "published": "2026-12-30T11:31:29Z",
+  "obligation": "signed",
+  "premises": "Exact scalar answers, free affine wiring, signed reuse and one count per binary maximum. One primary face contains every winning word as a vertex and satisfies the selector simplex, right marginal boxes and both overlap bounds throughout. Scenarios have independent terminal inputs and one common directed capacity matrix.",
+  "gap": "No gap found in the assigned claims. Lean verifies the lower comparison and count from explicit coordinate and witness hypotheses. The geometric instantiation and outer construction are by hand. The growth of $A(n)$ and consequences requiring a particular stronger control remain open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T11:10:28Z",
+      "test": "For (i) try to beat the proposed lower bound by adding fractional optimizers at the designated price. Test whether projecting a directional derivative onto selector and right incidences and integrating common threshold sets still gives the shared directed cut cost without extra comparisons. For the converse try a support construction from an attractive quadratic relaxation, stress mixed-sign prices, unmatched selectors, and words with zero or multiple selectors. For (ii) vary selector-specific left orderings while retaining the full right-hand cut computation. Look for fractional points that break this argument since there are no stated box bounds on selector-left entries. Test b=2 and 3 with full, empty and partial matches. Check whether distinct orderings can share the same strict versus tied gates in a circuit with biases, fan-out and cancellations, and whether the residual gates still suffice on the full unbounded scenario domain.",
+      "exposure": "Reused reviewer after check-four, check-triangular, check-incidence, check-edge-slack, check-winner-count, check-cut-sum, check-tree-sum, check-dense, check-rank, check-finite-box, check-columns, check-weak-orders, check-visible-rank and check-image-faces. Prior exposure includes program and sprint records, signed maximum circuits, first-order restrictions, cut and tree sums, face and winner counts, ordering tests, partial matching and shared-cost questions. Earlier related estimates or summaries may be familiar. For this assignment I have opened no new evidence, program state, history or broader search before freezing."
+    },
+    "pin": {
+      "at": "2026-12-30T11:11:01Z",
+      "revision": "1a4b4d93628e55a5aeb510da1527ba44b7fa7788",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/Batch.lean": "b49c15441818da77a75760e94dff34fcaa90e54c724cd7e9434c72fca94af0f9",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/Orders.lean": "ad0f50ecb0edd9cca233d25e58ab9db4ae0db162c33f95ce2dafbed3d6a7a73d",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/Private.lean": "d9fbd481073c4fd636a7f331b5ef73e313653945501ab617cef6381db5e8dfd5",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/Routing.lean": "03cb304aeb8462a812373e8e567d8b6ffa921c7aead388f153cd7f32b3467252",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/Shared.lean": "a3d407929323e8a463ebbffb697e42e64f1a8537b382718149f895a571564445",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/Shift.lean": "3737567b93ae2e994c9770ff7e8346323e227bfae890c07549c828c65afa0bc9",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/Split.lean": "7aff65437ca191a5cfb95b5fb4918f1461f2169b3bf7ea8774b9e59f250ad60d",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/Tags.lean": "68cb1025e7a12c991452df811d99bb1110c92ea747b2e37393069be9665e75ba",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/batch.md": "f3c6f7df51a88f4330073ee1747b28f7c98e33e4d613c2f353d821476899efc1",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/batch.py": "a7bedb3d0e55b81dcea84309c10966daa88dae012b857d95942a4ea54e2dc15e",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/orders.md": "a52b21d5e3fedb7a907dfe81b7e03ece137c8b37ae5318173451c601de554773",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/orders.py": "2b8be97abdf67fcdc4e1b46c914edd243e7d8fdaf1543cc15e3a817c30db07dc",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/private.md": "81dfca736da21652da8a16f869697f2246be802d5a160a0f25c829d8f1708ad1",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/private.py": "3738f3ef04f045f730bc4f47059315399f81c1ca87ffa22b0ccb81c66e41a877",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/result.md": "9591875537e0f89eb1e7bde8f41d8fd4778fe3ce7ba589141c07cc017f2ab12d",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/routing.md": "e1566b98a4671e09e9f9a187706d9643ef51647ad0dcdae7833ec74d7d55fe61",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/routing.py": "959cd240b1d5720c94ce9f1fbde619a64ef46caded4152395d2dfa86ffce8926",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/shared.md": "0e42b1bfd93ceed7b48c362b1b98c3162b00f16bc2654ea093713c267e8f923d",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/shared.py": "cc9c354673ef72a91086d01bc7aa2e9479adb7770115e7b7a5eea496a0c11041",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/shift.md": "f8a596781ebf6ccaed4c81047f8bc8884be47078aed8ec82f514329a1d744212",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/shift.py": "61fcf7521d33815c0fe92a671b4c51197c4cb1b5bc4d3c8b82da5d97515487c0",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/split.md": "6b9d166ceb21dd2f8dae2a0303a384695359bf5f15729faac96c45dcbb60ef1f",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/split.py": "bf359b548bc7e1b98458da78fe8cb7e2a4ccbb315ea7b0cf78cd5421bff9b7ab",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/tags.md": "8f486f8469d804b7a480e98974c7801f1a7be1d8394cb0a28ba430103df84d2d",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-corrections/tags.py": "32e5a0c2ac66fea9ae5aad5b8db794933e83d4d6275973f984416322fb85205a",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/common-corrections.json": "103261f2eae66a23a69cea7a42e96e38e7b33cf4ebb26c3aaa1b69b18706ad0c"
+      }
+    }
+  }
+}
