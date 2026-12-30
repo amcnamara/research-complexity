@@ -1,0 +1,48 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-check-motion",
+  "question": "For integers $p,m\\ge1$ use real coordinates $s_j$, $X_{ja},Y_{jb}$, $V_{ab}$ and optionally bank singles and distinct selector pairs. A one-selector atom at label $j$ and binary $m$-bit words $x,y$ has $s=e_j$, $X_{ia}=s_ix_a$, $Y_{ib}=s_iy_b$, $V_{ab}=x_a y_b$, bank singles $x,y$ and zero selector pairs. Let $A$ be a polytope containing all these atoms. For some fixed set $E\\subseteq[m]\\times[m]$, suppose $V_{ab}\\ge\\sum_{i\\in I}(X_{ia}+Y_{ib}-s_i)$ holds throughout $A$ for all $(a,b)\\in E$ and all $I\\subseteq[p]$. Let $H$ be any nonempty polytope whose nonmixed coordinates are constant, so only $V$ may vary. Must every real polyhedral lift of $A+H$ have at least $2p|E|/(9\\sqrt{\\mathrm e})$ inequalities, allowing free equations, affine output, and unbounded fibers? Separately, does the same lower bound apply to fractional rectangle covers of the positive entries of the table $h_{A+H}(w)-\\langle w,z\\rangle$ over every real price $w$ and every distinct point $z\\in A+H$, where $h$ denotes the maximum value of the linear form? Rectangles may include only positive entries, have nonnegative weights and must cover each positive entry with total weight at least one. For $E=[m]^2$ and $p=m$ assess the consequence in terms of $D=(p+2m)(p+2m+1)/2$.",
+  "family": "CHECK",
+  "test": "How many inequalities are necessary when a polytope can be added freely on the mixed entries?",
+  "verifies": "mf-mixed-motion",
+  "summary": "Under the subset inequalities, additions varying only on mixed entries leave both lift size and fractional rectangle cost at least $2p|E|/(9\\sqrt{\\mathrm e})$",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A strict maximum of flagged prefix depths gives the stronger lower bound $2p|E|/(9(1-2^{-p}))$. Actual table weights allow duplicate descriptions and multiple decompositions. The minimum over admissible choices has order $D^{3/2}$ when $p=m$ and $E=[m]^2$.",
+  "prior": "Pinned mf-mixed-motion at d5f7256c7d16d74c5d64d6cd2d4f51a6fd6a374d. Earlier masks and common translates, the Kraft identity, Fiorini et al. equation (2), and Pelleriti and Pokutta Lemma 4.11 supply comparisons. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-motion/review.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-motion/Depth.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-motion/Cover.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-motion/Lift.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-motion/tables.py"
+  ],
+  "published": "2026-12-30T22:20:36Z",
+  "obligation": "slack",
+  "premises": "Let $p,m\\ge1$. The outer polytope $A$ contains every one-selector atom and satisfies the subset inequalities on every edge of $E$. The nonempty added polytope $H$ is constant outside the mixed entries. Count all real lift inequalities of $A+H$ with equations free, affine output and unbounded fibers allowed, or fractional positive rectangles on all prices and distinct points. One translate and one preimage per chosen point work throughout.",
+  "gap": "Changes in nonmixed entries can make the optimizing translate depend on the mask. Outer redesign can lose mask validity. This review gives no leading constant for the optimal choice, no uniform upper bound for arbitrary sums and no unrestricted cancellation result. The formal checks cover parts of the proof.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T22:07:47Z",
+      "test": "Try to destroy the cross zeros by taking a large mixed simplex whose coordinate minima occur at pairwise distinct vertices, with huge gaps on every other coordinate. Check whether rows for distinct edges can really share a translated atom, whether matching prices or coincident points can duplicate paid entries, and how a rectangle could exploit only one missing cross zero. Test an alternative witness law using a single random translated column and its whole tight set. Stress singleton and empty E, stars, full grids and one label. For fractional covers restrict first to a finite subtable and test the dual weights without integrality. Reconstruct the lift implication for unbounded fibers separately.",
+      "exposure": "Same session as mf-check-banks, mf-check-stability, mf-check-slots, mf-check-paid and mf-check-sharp. I read the brief, related listings and search excerpts, earlier two-bank and stability arguments, auxiliary and paid-cell constructions and the new fixed-preimage sampling bound. I know the fixed-support obstruction when optimizing translates move, as well as earlier rectangle, product survival and dimension techniques. I have not inspected a proof of this motion statement."
+    },
+    "pin": {
+      "at": "2026-12-30T22:08:10Z",
+      "revision": "d5f7256c7d16d74c5d64d6cd2d4f51a6fd6a374d",
+      "files": {
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-mixed-motion/Faces.lean": "8473f1f55ddd9c1b2695164d4e5328a3b5402bffc494fccf3a1a335173c934b1",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-mixed-motion/Motion.lean": "a5069b5a17754434bbe114886ab7ca8320155e8cc472d0a6e9c428df8e5f52f0",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-mixed-motion/prefix.md": "32e8a67ecab066bd17c534db9c48cda697d8750eb46bdde955d0df7971224d9f",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-mixed-motion/replay.py": "567a689c644a378ff49fef4f6c2821982665d520e2d2095b344e285d38229d76",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-mixed-motion/result.md": "e30573abfc7fac63fd42a8eb9e321b0d1634ef3fae4abf2dc3398e42d6b269a6",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/results/mf-mixed-motion.json": "a65f66ed7dbd8e60fd3e967921402bd2c47afc1cb2d24803c218f102ab90f86d"
+      }
+    }
+  }
+}
