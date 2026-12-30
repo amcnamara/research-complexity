@@ -26,10 +26,15 @@ def guards():
                     else:
                         a_level = 0 if a in key else 3
                         j_level = {y: 0, 3: 1, 4: 2, z: 3}[j]
-                        pay = weight/3 if a_level == j_level else weight*(a_level > j_level)
+                        pay = weight/2 if a_level == j_level else weight*(a_level > j_level)
                     totals[a] += pay
                     totals[j] += weight - pay
                 assert sum(totals) == sum(weights.values())
+                below = {a for a in left if totals[a] < weights[a, y] +
+                         sum(weights[a, j] for j in right)/2}
+                assert below == (set() if key is None else key)
+                threshold = sum(weights[x, j] for j in (*right, y)) + weights[x, z]/4
+                assert (totals[x] < threshold) == (key is None)
                 for subset in (masks if key is None else [key]):
                     for col in right:
                         shore = (subset | {y, *right}) - {col}
