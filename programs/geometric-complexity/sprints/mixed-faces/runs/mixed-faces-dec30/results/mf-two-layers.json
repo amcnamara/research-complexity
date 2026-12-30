@@ -1,0 +1,40 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-two-layers",
+  "question": "At $p=m$, for $B\\in[0,1]^{p\\times m}$ and a real matrix $Z$ with entrywise $\\ell_1$ norm one, require all outputs $T_j=q^\\top Z$ whenever $B_j=q$ is binary, with every other row arbitrary. Charge each physical binary maximum once and allow real affine operations, signs and reuse. Permit arbitrary separate preprocessing of each whole input, then two successive layers of parallel maxima with dense affine access to all earlier values and both inputs, then affine outputs. Can this interface beat $pm^2$ in order, ideally $o(pm^{3/2})$, or can you obtain a superquadratic obstruction? Test the effect of one shared first-layer signal feeding every second-layer comparison with independent table directions. Count only physical gates, never paths or multiple incidences of a gate. The change of decision is unrestricted interaction between the two mixed layers beyond independent scalar blocks. A narrow lower bound only concerns this interface. Check any upper bound against the convex completion reduction. Structural mathematics only. No cryptanalysis or solver development. Use only this run and published prior evidence. Protect this investigation to 00:06:51 UTC unless settled earlier by proof, decisive obstruction or exhaustion. Keep the ticket through sublemmas. Checkpoint immediately and at least every 20 minutes.",
+  "family": "BRIDGE",
+  "test": "Test shared first-layer slopes with conflicting second-layer table directions on fractional rows. Check both signs and all tied inputs.",
+  "verifies": null,
+  "summary": "Two mixed layers compute every intact row with $O(m^{2.6251})$ physical maxima at $p=m$, even when all other rows are fractional.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mixed-faces-dec30/mf-convex",
+    "uses=mixed-faces-dec30/mf-bridge"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Two fully charged copies and quadratic overhead give a convex majorant of projected support exact near all prescribed mixed prices in the same subcubic order. A separate $\\Omega(m^{5/2})$ lower bound applies to the grouped first-layer controls used here.",
+  "prior": "Alman et al. v2 Table 1 gives rectangular rank. Berinde et al. Proposition 6 supplies the graph comparison. Parekh et al. Theorem 4.9 uses bounded-bit threshold inputs. Continuous assignments to clipped table increments handle all fractional backgrounds here. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/result.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/routing.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/tiles.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/fanout.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/groups.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/circuit.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/routing.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/tiles.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/fanout.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/groups.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/Routing.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/Windows.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-two-layers/Groups.lean"
+  ],
+  "published": "2026-12-30T22:32:16Z",
+  "obligation": "signed",
+  "premises": "One nonuniform real graph at $p=m$, exact on every binary row with arbitrary other rows and a table in the entrywise unit box. Count every physical maximum including separate preprocessing. Two mixed layers, dense affine access and affine outputs. The numerical estimate uses $\\omega(1,2,1)\\le3.250035$ over the reals. The grouping lower bound permits unrestricted second comparisons but requires the first-layer grouping in (11)–(12).",
+  "gap": "Whether $o(m^{5/2})$ is possible with unrestricted first-layer controls remains open. The rank test loses force when the first layer spans the table. The convex wrapper is exact locally and can exceed support elsewhere. No unrestricted support lower bound or independent verdict follows."
+}
