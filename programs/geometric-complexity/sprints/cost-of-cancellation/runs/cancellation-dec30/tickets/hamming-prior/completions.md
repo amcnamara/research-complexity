@@ -6,6 +6,8 @@ The deduction uses [Hrubeš, CCC 2024, Theorem 13 and Appendix A](https://users.
 
 ## One linear system for all positions
 
+**Overlap.** The [joint completion argument](../hamming-width/completion.md#from-distance-to-one-forced-vector-of-bits) at `23f6e54445072be68fcdf78f60c0bae16dd5532b` already uses the distance fibers below, with box constraints and strict complementarity to complete both sides. For the count it suffices to enlarge one side and keep the actual column factors. This also allows interpolation directly on the sign table.
+
 Put $`b=tp`$. For a Boolean tuple $B$ the affine function
 
 ```math

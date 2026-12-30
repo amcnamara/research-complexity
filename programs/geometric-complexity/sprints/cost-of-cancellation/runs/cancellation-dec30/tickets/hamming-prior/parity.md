@@ -28,7 +28,7 @@ For $`B=0`$ all scores vanish. Otherwise the ratio is at most $`4qv`$. This stat
 
 ## Every parity cut is available
 
-The payment below specializes the [shared Boolean gate calculation](../translation-arrays/box.md#a-nonnegative-accounting-rule-for-shared-boolean-gates) to a parity chain. See also the [partial-pairs report](../../reports/2026-12-30-080827-partial-pairs.md#one-nonnegative-factorization) at `9516802e9` for the corresponding finite state calculation. The use here is to test **one allowance over all choices of the parity**.
+The [earlier affine word calculation](https://github.com/amcnamara/research-complexity/blob/4d94636c023e267f8c3f582a5a15621a51f85395/programs/algebraic-complexity/sprints/boolean-transfer/runs/alg-dec27/tickets/bt-linear/transfer.md#direct-prices-for-a-parity-layer) already gives the single parity payment at unit shift. Add back both orientations. This specializes the [shared Boolean gate calculation](../translation-arrays/box.md#a-nonnegative-accounting-rule-for-shared-boolean-gates) to a parity chain. See also the [partial-pairs report](../../reports/2026-12-30-080827-partial-pairs.md#one-nonnegative-factorization) at `9516802e9` for the corresponding finite state calculation. The use here is to test **one allowance over all choices of the parity**.
 
 Pick any nonempty subset $S$ of the $b$ bits. Order it and put $`z_i=A_i\mathbin{\mathrm{xor}} B_i`$ in that order, with prefix parity $`P_0=0`$, $`P_i=P_{i-1}\mathbin{\mathrm{xor}} z_i`$. Then
 
@@ -66,6 +66,8 @@ Only a single finite orbit is involved. There is no need to assume $Z$ itself is
 Define $T$ on $t$ copies of the ambient space with values in $p$ copies. At each column coordinate $y$ act by $`B_y^\top`$, and at each row coordinate $x$ by $`A_x^\top`$. Each scalar bit multiplier on the combined space is half the identity minus half the corresponding singleton sign operator. Thus $`T(Z^t)\subseteq Z^p`$. In each output copy the quotient by $G$ is represented by $`(u,w)\mapsto w-Wu`$. On graph inputs the resulting matrix is exactly $`L(W)`$. Restricting the domain first to $`(G\cap Z)^t`$ costs at most $`t\,d(G,Z)`$ in rank. On that restriction the image modulo $`G^p`$ has dimension at most $`p\,d(Z,G)`$. Their sum is at most $`v\delta(G,Z)`$, proving (7).
 
 ## Sharpness and scope
+
+**Later development.** The [common payment argument](../hamming-width/rank.md) at `9c6aaa587a49ea74266059c7b0ff1a8f2eb5743a` builds on this comparison. It supplies one short Hamming factorization meeting the summed restriction inequalities even for tests chosen after seeing it. This is stronger than the separate allowance in (7). A numerical obstruction would have to use more than those rank inequalities.
 
 For the [full rank-distance family](codes.md#two-classical-inputs) of $`N=2^v`$ tuples take one scalar test $`W=[1]`$ with weight one per ordered distinct pair. The numerator is $`q\min(t,p)N(N-1)`$. Each support is disjoint on the two sides because the diagonal of the distance vanishes. It charges at most $`N^2/4`$ tests. Equality is attained by a nonconstant tuple bit since the family is binary linear. The ratio approaches the constant in (7) for square tuples.
 
