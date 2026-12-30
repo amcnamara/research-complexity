@@ -140,6 +140,21 @@ python3 -m research serve
 
 Launch fixes start, cutoff and review in UTC. The host uses elapsed quarter hours, with staffing, alignment and hourly review. The cutoff prompts handback only. There is one closeout slot, no recurring work after review and a 15-minute delivery grace for that slot. It skips missed slots. Restarting the host preserves the clock. Duplicate deliveries have one usable token. Check `slots RUN` for missed receipts. A silent queue gets a replacement token after five minutes. A running slot holds ordinary dispatch for up to 20 minutes. Closeout and cutoff take precedence. Resolve failed deliveries by verifying session state. Use `stop RUN REASON` as supervisor on an explicit stop. Stop disables dispatch and admissions immediately. Owners may preserve existing work.
 
+### Pausing one run
+
+On the user's request, the supervisor or the initiating session registered with `--notify` can pause an accepting run now or at a specified time before the cutoff. Use whole seconds with a UTC offset. The run board applies the deadline even if the host is asleep.
+
+```sh
+python3 -m research pause RUN [--at TIME]
+python3 -m research status RUN
+```
+
+At `pause_at`, new assignments, claims and scheduled prompts stop. Keep open tickets for later. Current owners may still renew their own claims, record checkpoints, publish and hand back. Their leases continue on wall time. Review freezes, pins and receipts stay on the same board. While paused, `remaining_at_pause` gives the seconds left to cutoff and review. The displayed pre-pause deadlines do not trigger closeout.
+
+Only after the user asks to resume, use `python3 -m research resume-run RUN`. This retains the roster and shifts both deadlines by the actual time paused. Check the new deadlines with `status RUN`. If the single host exited for lack of active runs, start it once as at launch. Scheduled prompts continue at the next elapsed quarter hour without replaying a partial slot. The separate `ticket RUN resume` command only reads a researcher's recovery record.
+
+### Early closeout
+
 For an authorized early closeout, the supervisor or the initiating session registered with `--notify` can shorten an accepting run once.
 
 ```sh

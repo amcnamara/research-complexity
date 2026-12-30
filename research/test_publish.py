@@ -56,6 +56,14 @@ class Publication(Fixture):
             **kwargs,
         )
 
+    def test_owner_can_finish_during_pause(self):
+        board.pause(self.root, "one", "onelead")
+        self.assertTrue(self.finish("one")["closed"])
+        data = board.status(self.root, "one")
+        self.assertEqual(data["status"], "paused")
+        self.assertEqual(data["tickets"][0]["state"], "done")
+        self.assertEqual(self.git("rev-parse", "HEAD"), publish.remote(self.root))
+
     def test_parallel(self):
         with ThreadPoolExecutor(2) as pool:
             results = list(pool.map(self.finish, ["one", "two"]))

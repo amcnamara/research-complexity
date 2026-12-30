@@ -45,6 +45,12 @@ def main():
         help="request program-prefixed supervisor updates here",
     )
     commands.add_parser("status").add_argument("run")
+    pause = commands.add_parser("pause", help="hold admissions and dispatch until resume-run")
+    pause.add_argument("run")
+    pause.add_argument("--at", type=deadline, help="pause at this time with UTC offset (default now)")
+    commands.add_parser(
+        "resume-run", help="resume a paused run with its remaining time"
+    ).add_argument("run")
     wind = commands.add_parser(
         "wind-down", help="stop new work and move one run's closeout earlier"
     )
@@ -172,6 +178,10 @@ def main():
         return [board.status(root, run) for run in board.runs(root)]
     if args.action == "status":
         return board.status(root, args.run)
+    if args.action == "pause":
+        return board.pause(root, args.run, args.owner, args.at)
+    if args.action == "resume-run":
+        return board.resume_run(root, args.run, args.owner)
     if args.action == "wind-down":
         return board.wind_down(
             root, args.run, args.owner, args.cutoff, args.review, args.keep_review

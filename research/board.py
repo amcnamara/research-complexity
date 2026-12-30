@@ -84,6 +84,8 @@ def board(root, run, write=False):
 def phase(db, config, now):
     if db.execute("SELECT stopped FROM manifest").fetchone()[0] is not None:
         return "blocked" if config.get("blocker") else "stopped"
+    if "pause_at" in config and now >= config["pause_at"]:
+        return "paused"
     if now >= config["review"]:
         return "ended"
     return "draining" if "wind_down" in config or now >= config["cutoff"] else "accepting"
@@ -103,6 +105,16 @@ def snapshot(db, config, now):
     status = phase(db, config, now)
     result = {k: config[k] for k in ("program", "sprint", "run", "roles")}
     result.update({k: tickets.utc(config[k]) for k in ("start", "cutoff", "review")})
+    if "pause_at" in config and status in ("accepting", "paused"):
+        result["pause_at"] = tickets.utc(config["pause_at"])
+        result["remaining_at_pause"] = {
+            k: config[k] - config["pause_at"] for k in ("cutoff", "review")
+        }
+    if "pauses" in config:
+        result["pauses"] = [
+            {k: tickets.utc(v) for k, v in interval.items()}
+            for interval in config["pauses"]
+        ]
     if "wind_down" in config:
         result["wind_down"] = config["wind_down"]
     if status in ("stopped", "blocked"):
@@ -130,7 +142,11 @@ def snapshot(db, config, now):
             row["checkpoint_at"] = tickets.utc(last) if last is not None else None
         row.pop("owner")
         row.pop("handoff")
-        if row["state"] == "open" and not open_allowed(config, status, row, now):
+        if (
+            status != "paused"
+            and row["state"] == "open"
+            and not open_allowed(config, status, row, now)
+        ):
             row["state"] = "parked"
         rows.append(row)
     return dict(
@@ -190,7 +206,7 @@ def launch(root, program, sprint, run, roster, now=None, *, notify=None):
             raise ValueError("run ID already exists")
         for other in runs(root):
             with board(root, other) as (db, previous):
-                busy = phase(db, previous, checked_at) in ("accepting", "draining")
+                busy = phase(db, previous, checked_at) in ("accepting", "draining", "paused")
                 owners = (
                     set(previous["roster"].values())
                     if busy
@@ -260,19 +276,72 @@ def supervisor(config, owner):
         raise ValueError("wrong supervisor for this run")
 
 
+def clock_start(config):
+    """Shift the slot grid by completed pauses without changing the launch record."""
+    return config["start"] + sum(
+        p["resumed"] - p["at"] for p in config.get("pauses", ())
+    )
+
+
+def pause(root, run, owner, at=None, now=None):
+    """Register the deadline now so a sleeping host cannot miss the pause."""
+    with board(root, run, True) as (db, config):
+        now = int(time.time()) if now is None else now
+        if not owner or owner not in (config["roster"]["supervisor"], config.get("notify")):
+            raise ValueError("only the supervisor or initiating session may pause a run")
+        if phase(db, config, now) != "accepting" or "pause_at" in config:
+            raise ValueError("expected an accepting run without a pending pause")
+        at = now if at is None else at
+        if not now <= at < config["cutoff"]:
+            raise ValueError("pause must be at or after now and before cutoff")
+        config["pause_at"] = at
+        db.execute("UPDATE manifest SET config=?", (json.dumps(config),))
+        return snapshot(db, config, now)
+
+
+def resume_run(root, run, owner, now=None):
+    """Resume the original roster with exactly the unused admission and review time."""
+    with board(root, run, True) as (db, config):
+        now = int(time.time()) if now is None else now
+        if not owner or owner not in (config["roster"]["supervisor"], config.get("notify")):
+            raise ValueError("only the supervisor or initiating session may resume a run")
+        if phase(db, config, now) != "paused":
+            raise ValueError("expected a paused run")
+        at = config.pop("pause_at")
+        history = config.setdefault("pauses", [])
+        history.append({"at": at, "resumed": now})
+        config["cutoff"] += now - at
+        config["review"] += now - at
+        # The ticket ledger enforces its newest fixed window even after a long
+        # suspension. Append a continuation. Never edit the original fixed cutoff.
+        period = f"{run}-resume-{len(history)}"
+        db.execute(
+            "INSERT INTO research_windows(id, opened_at, closes_at) VALUES (?, ?, ?)",
+            (period, now, config["cutoff"]),
+        )
+        db.execute("INSERT INTO fixed_cutoffs(id) VALUES (?)", (period,))
+        db.execute(
+            "INSERT INTO supervised_windows(id, supervisor) VALUES (?, ?)",
+            (period, config["roster"]["supervisor"]),
+        )
+        db.execute("INSERT INTO information_windows(id) VALUES (?)", (period,))
+        db.execute("UPDATE manifest SET config=?", (json.dumps(config),))
+        return snapshot(db, config, now)
+
+
 def wind_down(root, run, owner, cutoff, review, keep_reviews, now=None):
     """Shorten one run. Keep its fixed launch limits and all active leases intact."""
     with board(root, run, True) as (db, config):
         now = int(time.time()) if now is None else now
         if not owner or owner not in (config["roster"]["supervisor"], config.get("notify")):
             raise ValueError("only the supervisor or initiating session may wind down a run")
-        if phase(db, config, now) != "accepting":
-            raise ValueError("wind-down requires an accepting run")
+        if phase(db, config, now) != "accepting" or "pause_at" in config:
+            raise ValueError("wind-down requires an accepting run without a pending pause")
         if not (now < cutoff <= config["cutoff"] and cutoff < review < config["review"]):
             raise ValueError(
                 "expected a future cutoff within the current limit and an earlier closeout"
             )
-        if any((t - config["start"]) % SLOT_SECONDS for t in (cutoff, review)):
+        if any((t - clock_start(config)) % SLOT_SECONDS for t in (cutoff, review)):
             raise ValueError("use quarter-hour slots relative to the run start")
 
         pending = db.execute("SELECT * FROM tickets WHERE state='open'").fetchall()
@@ -414,7 +483,7 @@ def operate(root, run, owner, argv, now=None, *, capture=None):
                 result["instruction"] = (
                     "Stop edits. Reclaim this exact ticket and use its new epoch."
                 )
-        if not accepting:
+        if not accepting and status != "paused":
             for row in result.get("tickets", [result]):
                 if row.get("state") == "open" and (
                     args.action == "release" or not open_allowed(config, status, row, now)

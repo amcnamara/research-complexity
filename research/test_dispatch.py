@@ -25,6 +25,99 @@ class Scheduling(Fixture):
             "same",
         )
 
+    def test_scheduled_pause_preserves_reviews_and_allows_handbacks(self):
+        self.issue("one")
+        self.reserve("review", 1)
+        self.reserve("pending", 2)
+        self.op("one", "onea", "claim", "same")
+        self.op("one", "onecheck", "claim", "review")
+        args = (self.root, "one", "onecheck", "review", 1)
+        with patch("time.time", return_value=self.start + 60):
+            reviews.checkpoint(*args, "freeze", exposure="none", test="try a boundary case")
+            with patch("research.reviews.sources", return_value={"proof.md": "digest"}):
+                reviews.checkpoint(*args, "pin", revision="1" * 40)
+        with board.board(self.root, "one", True) as (db, c):
+            c["notify"] = "initiator"
+            db.execute("UPDATE manifest SET config=?", (json.dumps(c),))
+            pins = reviews.record(db, "review")
+        at = self.start + 923
+        before = board.status(self.root, "one", at - 1)
+        scheduled = board.pause(self.root, "one", "initiator", at, now=at - 1)
+        self.assertEqual(before["tickets"], scheduled["tickets"])
+        self.assertEqual(scheduled["status"], "accepting")
+        self.assertNotIn("initiator", str(scheduled))
+        def send(root, uid, prompt):
+            return prompt
+
+        prompt = dispatch.dispatch(self.root, "one", send, at - 1)["delivery"]
+        self.assertIn(board.tickets.utc(at), prompt)
+        token = prompt.split("accept one ")[1].split()[0].rstrip(".")
+        with self.assertRaisesRegex(ValueError, "stale"):
+            dispatch.acknowledge(self.root, "one", "onelead", token, now=at)
+        for t in (at, self.start + 3600, self.start + 7200, self.start + 90000):
+            self.assertEqual(dispatch.dispatch(self.root, "one", send, t), "inactive")
+            self.assertEqual(board.status(self.root, "one", t)["status"], "paused")
+        self.assertEqual(board.status(self.root, "two", at)["status"], "accepting")
+        self.assertEqual(board.status(self.root, "one", at)["tickets"], before["tickets"])
+        with patch("time.time", return_value=at), self.assertRaises(ValueError):
+            dispatch.assign(self.root, "one", "onelead", "pending", send)
+        with self.assertRaisesRegex(ValueError, "admissions closed"):
+            self.op("one", "onecheck", "claim", "pending", offset=923)
+        with self.assertRaisesRegex(ValueError, "admissions closed"):
+            self.op(
+                "one", "onelead", "add", "new", "--seen", "3", "--family", "A",
+                "--question", "new", "--test", "test", offset=923,
+            )
+        self.op("one", "onecheck", "checkpoint", "review", "1", "still checking", offset=950)
+        row = self.op("one", "onea", "release", "same", "1", "progress", offset=960)
+        self.assertEqual(row["state"], "open")
+        with board.board(self.root, "one") as (db, c):
+            self.assertEqual(reviews.record(db, "review"), pins)
+
+    def test_resume_keeps_remaining_time_and_does_not_replay_partial_slot(self):
+        self.issue("one")
+        at = self.start + 1343
+        later = at + 86412
+        board.pause(self.root, "one", "onelead", at, now=self.start)
+        for owner in ("onea", "twolead", None):
+            with self.assertRaises(ValueError):
+                board.resume_run(self.root, "one", owner, now=later)
+        resumed = board.resume_run(self.root, "one", "onelead", now=later)
+        self.assertEqual(resumed["start"], board.tickets.utc(self.start))
+        self.assertEqual(resumed["status"], "accepting")
+        self.assertEqual(resumed["cutoff"], board.tickets.utc(later + 2257))
+        self.assertEqual(resumed["review"], board.tickets.utc(later + 5857))
+        self.assertEqual(dispatch.dispatch(self.root, "one", self.fail, later), "waiting")
+        with board.board(self.root, "one") as (db, c):
+            self.assertIsNone(dispatch.due(db, c, later + 456))
+            for offset, kind in [(457, "alignment"), (2257, "cutoff"), (5857, "closeout")]:
+                self.assertEqual(dispatch.due(db, c, later + offset), (later + offset, kind))
+            self.assertEqual(board.tickets.window(db, later)["closes_at"], resumed["cutoff"])
+            self.assertEqual(db.execute(
+                "SELECT closes_at FROM research_windows WHERE id='one'"
+            ).fetchone()[0], self.start + 3600)
+        self.op("one", "onea", "claim", "same", offset=later - self.start)
+        self.op(
+            "one", "onelead", "add", "after", "--seen", "1", "--family", "A",
+            "--question", "after", "--test", "test", offset=later - self.start,
+        )
+        with self.assertRaises(ValueError):
+            board.resume_run(self.root, "one", "onelead", now=later + 1)
+
+    def test_pause_guards(self):
+        for owner, offset in [("onea", 10), ("twolead", 10), (None, 10),
+                              ("onelead", -1), ("onelead", 3600)]:
+            with self.assertRaises(ValueError):
+                board.pause(self.root, "one", owner, self.start + offset, now=self.start)
+        board.pause(self.root, "one", "onelead", self.start + 60, now=self.start)
+        with self.assertRaises(ValueError):
+            board.resume_run(self.root, "one", "onelead", now=self.start + 59)
+        with self.assertRaises(ValueError):
+            board.pause(self.root, "one", "onelead", now=self.start)
+        board.stop(self.root, "one", "onelead", "explicit stop")
+        with self.assertRaises(ValueError):
+            board.resume_run(self.root, "one", "onelead", now=self.start + 90)
+
     def test_early_closeout_keeps_only_selected_reviews_and_current_work(self):
         self.issue("one")
         self.op("one", "onea", "claim", "same")

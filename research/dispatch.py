@@ -13,21 +13,25 @@ LEASE = 20 * 60
 
 
 def due(db, config, now):
-    if board.phase(db, config, now) in ("stopped", "blocked"):
+    if board.phase(db, config, now) in ("stopped", "blocked", "paused"):
         return None
-    elapsed = min(now, config["review"]) - config["start"]
+    start = board.clock_start(config)
+    elapsed = min(now, config["review"]) - start
     if elapsed < 0 or now >= config["review"] + board.CLOSEOUT_GRACE:
         return None
-    slot = config["start"] + elapsed // STEP * STEP
+    slot = start + elapsed // STEP * STEP
+    if config.get("pauses") and slot < config["pauses"][-1]["resumed"]:
+        # A partially elapsed slot belongs to the old grid. Never deliver it twice.
+        return None
     if slot == config["review"]:
         return slot, "closeout"
-    if slot == config["start"]:
+    if slot == start:
         return slot, "startup"
     if slot == config["cutoff"]:
         return slot, "cutoff"
     if slot > config["cutoff"]:
         return slot, "handbacks"
-    minutes = (slot - config["start"]) // 60
+    minutes = (slot - start) // 60
     return slot, (
         "audit"
         if minutes % 60 == 0
@@ -82,7 +86,7 @@ def assign(root, run, owner, key, send=queue):
             "Follow harness/skills/researcher/SKILL.md and harness/README.md in this checkout. "
             f"Program {c['program']}, sprint {c['sprint']}, run {run}, role {role}, ticket {key}. "
             f"{reading}Check ownership with python3 -m research ticket {run} show {key}. "
-            f"Claim only this ticket before {tickets.utc(c['cutoff'])}. If stale, stop. "
+            f"Claim only this ticket before {tickets.utc(c.get('pause_at', c['cutoff']))}. If stale, stop. "
             "Use the scoped workflow through publication. No legacy board. "
             f"Send handoffs only to supervisor thread {c['roster']['supervisor']} via "
             "send_message_to_thread. Keep private IDs out of publications."
@@ -96,6 +100,8 @@ def dispatch(root, run, send=queue, now=None):
         now = int(time.time()) if now is None else now
         current = due(db, c, now)
         if not current:
+            if c.get("pauses") and board.phase(db, c, now) == "accepting":
+                return "waiting"
             return "inactive"
         slot, kind = current
         old = db.execute("SELECT * FROM slots WHERE slot=?", (slot,)).fetchone()
@@ -131,6 +137,12 @@ def dispatch(root, run, send=queue, now=None):
             f"Inspect cross-team suggestions with python3 -m research leads {run} after blind freezes. "
             f"Finish with python3 -m research receipt {run} {token} 'summary or published SHA'."
         )
+        if "pause_at" in c:
+            prompt += (
+                f" User pause at {tickets.utc(c['pause_at'])}. Stop new assignments and "
+                "dispatch then. Preserve open tickets, claims and review pins. Existing "
+                "owners may finish, publish and hand back. No closeout or automatic resume."
+            )
         if c.get("notify"):
             settings = board.settings(root, c["program"], c["sprint"])
             title = board.read(settings.parents[1] / "program.json")["title"]
