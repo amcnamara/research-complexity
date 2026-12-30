@@ -86,7 +86,7 @@ For each $i$ choose the vertices whose first $d$ bits are the $i$th unit vector,
  \xi_i=(k_i-1/2)/2^b,\qquad 0\le k_i\le2^b,\quad k_i\text{ integral}.
 ```
 
-The error is strictly smaller than half the grid spacing. Any two distinct grid points give opposite strict signs in at least one of the selected forms. Its absolute value is strictly convex **between these two points at the midpoint** in the sense of a strict midpoint inequality. All other summands are convex. Adding affine functions, other convex supports or multiplying each displayed absolute value by its own positive constant preserves this strict inequality for the sum.
+The error is strictly smaller than half the grid spacing. Any two distinct grid points give opposite strict signs in at least one of the selected forms. Its absolute value has a strict midpoint gap on their segment. All other summands are convex. Adding affine functions, other convex supports or multiplying each displayed absolute value by its own positive constant preserves this strict inequality for the sum.
 
 If a lifted optimizer were common to the two prices, the support would be affine between them. Thus the $`(2^b+1)^d`$ test prices expose distinct nonempty faces. A polyhedron with $l$ inequalities and free equations has at most $`2^l`$ nonempty faces by the tight sets at relative interior points. LP attainment holds also for unbounded fibers. This proves the first part of (13) without specifying any individual multipliers or preimages.
 

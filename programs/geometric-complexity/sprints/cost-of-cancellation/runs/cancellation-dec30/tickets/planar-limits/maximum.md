@@ -47,7 +47,7 @@ If a nonzero planar vector evaluates to $\ell$, the same proof covers all prices
 
 ## Reserving just one selector
 
-On the [fractional box](payments.md) suppose a planar functional $\ell$ has $`A_i\gt0`$ for just one chosen selector $i$, allowing arbitrary coefficients at all others. Keep all weights and every other selector unchanged. Define two linear price maps $`R_+,R_-`$ replacing the payments at $i$ by the edgewise maximizing or minimizing payments for $\ell$. Choose a fixed end at ties. These are functions of the weights alone. Relative to even payment at $i$, the two evaluations differ from the midpoint value by
+On the [fractional box](payments.md) suppose a planar functional $\ell$ has $`A_i\gt0`$ for some selector $i$. There is no condition on its coefficients at other selectors. Keep all weights and every other selector unchanged. Define two linear price maps $`R_+,R_-`$ replacing the payments at $i$ by the edgewise maximizing or minimizing payments for $\ell$. Choose a fixed end at ties. These are functions of the weights alone. Relative to even payment at $i$, the two evaluations differ from the midpoint value by
 
 ```math
  \pm\tfrac12\sum_{a,j}X_{aj}|d_{iaj}|.
