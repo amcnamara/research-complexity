@@ -1,0 +1,53 @@
+# Scope, comparisons and replay
+
+**Verdict for the statement-only CHECK.** I confirm the [exact terminal support claim](review.md) at `f7446a038483b1a4890f45354b97ecf59c1e0b1e` for `small-defect`. I reviewed the ten default pinned files at that revision. The assigned statement uses the [row definition](https://github.com/amcnamara/research-complexity/blob/f7446a038483b1a4890f45354b97ecf59c1e0b1e/programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/defect.md#L7-L13), [rectangle argument](https://github.com/amcnamara/research-complexity/blob/f7446a038483b1a4890f45354b97ecf59c1e0b1e/programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/masks.md#L3-L51) and [polygon construction and defect bound](https://github.com/amcnamara/research-complexity/blob/f7446a038483b1a4890f45354b97ecf59c1e0b1e/programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/protection.md#L1-L94). The separate positive-lift, approximate, distributional and small-block results and later additions to the parent are outside this verdict.
+
+## Independence and adverse test
+
+I returned from earlier checks of the boundary, host, prices, depth, transfer, images and span. I knew the sprint setting, shared graph accounting, row constructions, restriction arguments and the earlier direction results. I did not recall a proof of this exact assertion. I froze that exposure and an adverse test before further reading. The [result record](../../results/check-defects.json) contains the original freeze and file hashes.
+
+The test challenged amplitude on the actual segment between two low-defect prices, in particular with a large common addition, very small jumps, or many jumps near a segment endpoint. It also challenged integrality after a nearly singular real map, the survival of an entire factor at all tied exposures, and the inference from pairs of rows to shattering. The scalar bound on the **whole** maximizing face of $Q$ controls the amplitude even if the two exposed points decompose differently. The proof in [the review](review.md#where-this-difference-must-go) forces a breakpoint at each interior half-grid tie. This keeps the original segment fixed and only needs exact support values.
+
+I also checked the [pinned rescaling argument](https://github.com/amcnamara/research-complexity/blob/f7446a038483b1a4890f45354b97ecf59c1e0b1e/programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/protection.md#L51-L90) at zero error. With the author's pivot, the first reading stays at least $`1/2`$ up to parameter $`1/(4B)`$. The ratio range has length at least $`1/(4B^3)`$, giving at least $`M+1`$ consecutive grid points after multiplication by $G$. The displayed inverse uses the sign of the determinant, so even for a negative determinant both coefficients are nonnegative, with sum at most $`2G|\Delta|`$. Thus each scaled defect lies between zero and $`2DG|\Delta|`$. Of the $`M/2`$ disjoint open two-step intervals at least one is free of removed knots. Continuity covers knots exactly at the endpoints. On that triple the second difference must be at least $`2KG|\Delta|`$, exceeding the sum of the two outer defect bounds. This verifies the necessary special case. The parent's balanced recursion also suffices, since $`n^{9/14}\sqrt{\log n}=o(n^{2/3})`$.
+
+## Reproduction
+
+From the repository root run
+
+```sh
+d=programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-defects
+python3 -B "$d/replay.py"
+```
+
+[The replay](replay.py) reads parent source bytes directly from Git. It ran all four Python scripts and five Lean modules successfully. Lean 4.19.0 used the sibling math workspace with mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, two jobs, trust zero and warnings fatal. Every printed list of axioms contained only `propext`, `Classical.choice` and `Quot.sound`.
+
+* [Ties.lean](Ties.lean) checks the adjacent maximizing indices, determinant jump, endpoint slope bounds, transfer between decompositions and the resulting strict symmetric difference.
+* [Grid.lean](Grid.lean) checks pivot bounds, ratio sweep, jump magnitude and the count by injection into the set of breakpoints given a hit at each half-integer.
+* [Cuts.lean](Cuts.lean) checks the half-cut count, averaging and full span bound given the per-cut rank estimate. The quotient in the review is the target space of this lemma.
+* The pinned [Chord.lean](https://github.com/amcnamara/research-complexity/blob/f7446a038483b1a4890f45354b97ecf59c1e0b1e/programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/Chord.lean) checks interpolation, a pivot bound, the ratio identity, curvature contradiction and the scalar collision estimate. The pinned [Defect.lean](https://github.com/amcnamara/research-complexity/blob/f7446a038483b1a4890f45354b97ecf59c1e0b1e/programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/Defect.lean) concerns grouping and sample arithmetic in the separate table comparison.
+
+The lift, choice of preimages and rectangles, one-cut rank estimate, construction of the two winning decompositions, continuity argument for every grid hit, graph partition and VC projection are written proofs. The Lean lemmas verify particular implications within them.
+
+### Finite stress tests
+
+[stress.py](stress.py) enumerates all 6,016 nonsingular two-by-two integer matrices with entries from $-4$ through $4$. It tests the first, middle and last half-grid crossings in the inner interval. Exactly 3,008 matrices have negative determinant. A control uses $`u(t)=1`$, $`v(t)=t/(4G)`$. Despite independent endpoint readings the ratio stays below the first half-integer and index zero wins everywhere. This control violates integrality. It illustrates the danger of arguing from independence alone.
+
+For $`m=4,5,6`$ and $`n=m+2`$, the script imposes two consecutive binary AND relations by maximizing the negatives of their three-bit penalties. Between them it drops one coordinate, divides another by $`2^{140}+1`$ and translates that coordinate. The final map changes the binary reference and adds large and small multiples of relations vanishing on the survivors. Every image is checked against the full terminal vertex set. Both short flips and unrestricted disjoint flips are tested.
+
+| Terminal labels | Rectangle occurrences, short and unrestricted | Distinct signed masks observed in those runs | Pairs of nonzero reading lines tested per run |
+|---|---|---|---|
+| 4 | 32 and 46 | 24 and 38 | 100 |
+| 5 | 200 and 396 | 96 and 260 | 735 |
+| 6 | 972 and 2,872 | 261 and 1,511 | 4,193 |
+
+These are 4,518 rectangle occurrences across the six runs, with overlap between runs. Each pair of lines uses one representative matrix. Including the initial matrix enumeration gives $`3(6016+2(100+735+4193))=48216`$ tested ties. For every $h$ the script includes zero readings in each candidate line family and checks all traces. The largest candidate VC dimension was two. The line families overestimate what a particular point can achieve. Each rank uses rational elimination and a separate right-to-left integer elimination. I corrected a stale row entry in the first version of the rational test, added two regression cases and obtained agreement on every rank.
+
+For comparison the pinned `chord.py` checked 2,720 matrices and 21,760 triples. The pinned `sparsetest.py` included 255 small nonempty tables, five sampled tables and 1,056 independent price pairs. The pinned `tables.py` checked the distinct grouped and sampling controls, including 1,024 grouped entries and 17,920 switch and cube cases.
+
+## Earlier results and priority
+
+The consecutive parabolic polygon lift is prior work. [Bogomolov, Fiorini, Maksimenko and Pashkovich, Lemma 1, version 2](https://arxiv.org/pdf/1401.8138v2#page=3) give the logarithmic inequality count. The review expands the fold to check every printed cost. For piece counting see [Montúfar, Ren and Zhang, Theorems 3.6 and 3.12 in the preprint](https://arxiv.org/pdf/2104.08135#page=8) on maxout regions and [Telgarsky, Lemma 3.6](https://arxiv.org/pdf/1602.04485#page=8) on one-dimensional gate compositions. The maxout formula in one dimension already gives one plus the sum of $`f-1`$ over the layer. The direct interval argument in the review handles signed affine reuse and the extra output list. These comparisons do not require any external assumption in the proof.
+
+In this run the [fold and common refinement](https://github.com/amcnamara/research-complexity/blob/bb5e533ce46c6439ec5c783fd82d2e5d04d83891/programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/deep-summand/depth.md), [alternating rectangles and integral readings](https://github.com/amcnamara/research-complexity/blob/3f4cf0acfbd04c10782285618089db6f81e4c054/programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/vary-selector/windows.md) and [residual plane argument](https://github.com/amcnamara/research-complexity/blob/52440b3f7756e1ac2bcaa0e2320109752d47e68a/programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/aligned-addition/planes.md) supply related mechanisms. A residual direction can have arbitrarily small amplitude. This check uses the two fixed endpoints and a bound on the slopes of all their intermediate winners to force a large amplitude in the removal. It counts the same quotient basis across all cuts.
+
+I searched the program and historical indexes by operation, including surviving planes, sparse masks, Hamming balls and semantic searches on chord defects and cyclic lifts. Literature checks included maxout networks, cyclic polytopes, reflection formulations and depth. I looked up references and citations under arXiv 1401.8138, 1011.3597, 1602.04485 and 2104.08135, and the publication identifiers 10.1007/s00454-015-9682-1, `10.1007/978-3-642-20807-2_23`, 10.48550/arXiv.1602.04485 and [10.1137/21M1413699](https://doi.org/10.1137/21M1413699). The last publication uses Theorem 3.13 for the deep upper bound. Its DOI did not resolve in the local citation slice. The cyclic paper had only two S2AG citations and zero references in that slice. The index covered selected S2AG CS through 2026-11-10, Crossref links through 2026-07 and arXiv snapshot 316 with updates through 2026-12-29. Citation sampling and editions are incomplete. Priority remains open.

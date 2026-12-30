@@ -1,0 +1,54 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cancellation-boundary",
+  "run": "cancellation-boundary-dec29",
+  "id": "check-defects",
+  "question": "For each sufficiently large integer $n$, let $C_n$ be the convex hull of singles and distinct unordered pair products of binary words of length $n$. Does there exist one rational polytope $Z$ in the same coordinates, with an affine linear lift of polynomial printed binary size (all inequalities, equations, variables, coefficients and output map included), satisfying the following? Choose any finite interleaving of whole maximizing faces and real affine maps taking $C_n$ exactly onto $C_m$ with $n-\\lfloor\\log_2 n\\rfloor\\le m\\le n$. Apply the same maximizing prices and the linear parts of those maps to $Z$ to get $Z'$. Take any nonempty polytope $Y$ in the terminal space and any actual Minkowski equality $Z'+Y=Q+\\sum_j S_j$ of nonempty polytopes, allowing an empty sum. Each $h_{S_j}$ is computed exactly on every real score by a finite graph of arbitrary real signed affine combinations and maxima with constants and unrestricted sharing, optionally a final free maximum of $L_j\\ge1$ outputs. Before that final maximum let $B_{ji}$ be the sum of $\\binom{f}{2}$ over physical maxima of arity $f$ at height $i$ in graph $j$, counting repeated slots. Height is the maximum number of maxima on a path ending there, including paths from constants. Require $\\sum_j (L_j\\prod_i(1+B_{ji})-1)\\lt 2^{n-1}$. For every integer $1\\le h\\le m$ and $A\\subseteq[m]$ of size at least $h$, let $w_A$ give price $2h-1$ to singles in $A$, $-2$ to pairs inside $A$, and zero elsewhere. For each such $h$ and each $q\\in Q$ must the family of all these $A$ satisfying $h_Q(w_A)-\\langle w_A,q\\rangle\\le n^2$ have VC dimension at most $n^{2/3}$? Here $h_X$ denotes support, every maximizing face keeps all ties and VC dimension is the largest size of a set on which all traces occur.",
+  "family": "CHECK",
+  "test": "Determine whether the statement holds with the given quantifiers and costs.",
+  "verifies": "small-defect",
+  "summary": "One polynomial lift keeps the VC dimension of rows with defect at most $n^2$ in $O(n^{9/14})$ after all specified restrictions and exact removals.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Two independent low-defect readings would force a large slope difference on the removed face at each of at least $B2^n$ interior ties. One shared addition can therefore defeat a low-defect test even after the specified restrictions and removals.",
+  "prior": "Bogomolov et al., Lemma 1, give the consecutive polygon lift. Montúfar, Ren and Zhang count maxout regions. Earlier work in this run supplied the fold, alternating rectangles and residual planes. The review uses the entire maximizing face on the price segment and averages over cuts. Prior exposure recorded. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-defects/review.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-defects/checks.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-defects/Ties.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-defects/Grid.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-defects/Cuts.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-defects/stress.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-defects/replay.py"
+  ],
+  "published": "2026-12-30T03:04:00Z",
+  "obligation": "slack",
+  "premises": "One rational $Z$ per sufficiently large $n$ has a polynomial printed lift including its readout. Allow all whole maximizing faces and real affine maps ending exactly at $C_m$ with $n-\\lfloor\\log_2 n\\rfloor\\le m\\le n$, using the same prices and linear parts on $Z$. For every actual $Z^{\\prime}+Y=Q+\\sum_j S_j$, assume exact all-real signed affine and maximum graphs with reuse, constants, repeated slots and $\\sum_j(L_j\\prod_i(1+B_{ji})-1)\\lt 2^{n-1}$. Use one $q\\in Q$ per family and any $1\\le h\\le m$, with defect at most $n^2$ on the specified rows.",
+  "gap": "The assigned claim at the pin holds. Allowing removal by printed lift size alone would permit removing $Z$ in full, leaving VC dimension $n-1$ for the zero residual at $h=1$. A test of general formulations must still account for arbitrary common additions. The exact review excludes the separate approximation and positive-lift claims. Lean checks scalar ties, counting and rank averaging under written geometric hypotheses.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T02:50:27Z",
+      "test": "Try to break uniform slack first on the chord between two prices whose sets disagree on a large trace, using a common q and allowing Y to absorb curvature. Many tiny breaks need not force a defect of n squared. Count distinct break locations after arbitrary signed shared graphs and their final ties, then bound the total surviving chord deficit quantitatively, including breaks near endpoints. Try a near-collapse of prices by a real affine projection after ties on C, including an intermediate face on which all cheap witness directions could be lost. Check what exact interpolation on surviving binary points forces on the transported chord and whether failure for pairs really excludes shattering, including fixed-size sets and varying h.",
+      "exposure": "Same session as earlier CHECKs of boundary, host, prices, depth, transfer, images and span. I have seen the sprint context and related proofs, including row constructions, signed graph costs, face and affine transport, and the shared direction span result. This is a returning reviewer. I have not sought this proof or any new evidence for this assignment before freezing. I recall no proof of this exact defect claim."
+    },
+    "pin": {
+      "at": "2026-12-30T02:50:45Z",
+      "revision": "f7446a038483b1a4890f45354b97ecf59c1e0b1e",
+      "files": {
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/Chord.lean": "57e542cee6bc193bdd9eb489d3561cb0238c9beb2372b78491c06ffe2232e4bd",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/Defect.lean": "ec641709957fc88790eb6aab212359708779caceacc43ff6b58dd2b9e27b1808",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/chord.py": "91a8b09ea27067a86e40c24ff6d878fd20eb27a4bdd2578cea116092b1864580",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/controls.md": "9d39130080f5cc25a29a3be41226ed760e5e0f742cc3508de7223897d486831b",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/defect.md": "da51a6197cf48bced6d9d060517bc8d86454618ba04017cac5221ea9668d1962",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/escape.md": "f5e116903ce57a3478b49518216eee4c296ed0f4ee771aed4e67b8b7db27c955",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/masks.md": "e3f82e82c81e0ea9bb7c6056fba738fb4c79937da58f3c6c5c88593a8225c2f9",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/protection.md": "820650c70cf2c9d24807039f2a912a1752ffc3e00b7f1d184bdd5142fb7551b6",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/sparsetest.py": "77186113e862f111f6d49f7a573bea71bf79e91b8742e9e78749b8031b8312d9",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/small-defect/tables.py": "95068a84191e23fd0f40794bed9d7ecd918a8b0ff870ca9d9a7ed33e4f5236e0"
+      }
+    }
+  }
+}
