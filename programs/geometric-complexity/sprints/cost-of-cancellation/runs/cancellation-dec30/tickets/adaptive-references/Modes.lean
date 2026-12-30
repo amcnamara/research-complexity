@@ -61,6 +61,27 @@ theorem verification {ι : Type*} (f d : ι → ℝ) (F G z : ℝ)
     · linarith [all j a]
     · linarith [dpos j]
 
+/-- Combine a certified lower bound with a fallback. Priority goes to
+the first on its strict domain, and to the second at equality outside. -/
+theorem combine (a b p f : ℝ) (ha : a ≤ f) (hb : b ≤ f)
+    (pass : 0 < p → a = f) :
+    let d := max 0 p
+    let y := b-d+max 0 (a-b+d)
+    y = max a b ∧ (0 < p → 0 < a-b+d) ∧ (p ≤ 0 → b = f → a-b+d ≤ 0) := by
+  dsimp only
+  rcases lt_or_ge 0 p with h | h
+  · rw [pass h, max_eq_right h.le, max_eq_right (by linarith), max_eq_left hb]
+    constructor
+    · linarith
+    · constructor <;> intros <;> linarith
+  · rw [max_eq_left h, sub_zero, add_zero]
+    refine ⟨?_, by constructor <;> intros <;> linarith⟩
+    rcases le_total a b with l | l
+    · rw [max_eq_left (by linarith), max_eq_right l, add_zero]
+    · rw [max_eq_right (by linarith), max_eq_left l]
+      linarith
+
+#print axioms combine
 #print axioms payload
 #print axioms extreme
 #print axioms separate
