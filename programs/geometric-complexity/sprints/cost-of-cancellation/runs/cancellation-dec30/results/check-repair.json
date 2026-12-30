@@ -1,0 +1,68 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-repair",
+  "question": "Let $C_n$ be the hull of displays of $n$ binary singles and all unordered pair products, $D=n(n+1)/2$, $C_n+Q_0=R_0$ for nonempty real polytopes, with a lift of $R_0$ of size $b$. Lifts charge inequalities, with free equations, arbitrary affine outputs and possibly unbounded fibers. Write $h_T$ for support and $F_T$ for the whole maximizing face. Take $M\\ge\\max(n^2,2^{10n}n\\,\\mathrm{diam}_1 R_0)$. Set $a_i(u)=-nu_i+\\sum_{l>i}u_{il}-\\sum_{l<i}u_{li}$, $w_Y\\cdot u=\\sum_{i\\in Y}a_i(u)$, and let $H$ have $0\\le u_i\\le M$, $|u_{il}|\\le M$, $\\sum_i\\max(0,a_i(u))\\le M$. Let $A$ be a nonempty real polytope and use $Q=Q_0+H+A$, $R=R_0+H+A$. An exact table of width $B$ has common nonnegative factors $f_w,Z(S)$ of length $B$ satisfying $h_R(w)-w\\cdot S=f_w Z(S)$ at every real price and every sum $S$ of a binary display with a point of $Q$, one column per distinct sum. Write $P_w(S)=\\mathrm{diag}(f_w)Z(S)$.\nTake $24\\le m\\le s<n$, a pool of $m$ labels and a disjoint core of $s-m+1$ labels with anchor $h$ in the core. Use $k=\\lfloor m/8\\rfloor$, the all-ones display $p$, $v\\in F_{Q_0}(-e_h)$ and $z\\in F_A(-e_h)$, using the single coordinate. For a pool $k$-set $X$ and $i\\in X\\cup\\{0\\}$ put $S_X^i=p+v+z+u_X^i$ with $(u_X^i)_j=M(k-2)[j\\in X]/n$ and $(u_X^i)_{lr}=M[l,r\\in X]([l=i]-[r=i])$ for $l<r$. Labels start at one. Listed changes are $S_X^0$ to $S_X^i$ for $i\\in X$, assigned to the split with outside set the core and the pool except $i$.\nTake $k$ disjoint ordered pairs in the pool and an extra pool label outside them. For $k$-bit words $x,y$ take $X$ to consist of label $i_j$ from pair $j$, first if $x_j=1$, second otherwise. Take $Y$ to be the extra label and the first labels with $y_j=1$. Put $\\lambda_y=(h_{R_0}(w_Y)-w_Y\\cdot(p+v)+h_A(w_Y)-w_Y\\cdot z)/M$. Independently in each position draw $00,10,01$ with probabilities $1/2,1/4,1/4$. Write $d_j=\\|P_{w_Y}(S_X^{i_j})-P_{w_Y}(S_X^0)\\|_1/(2M(1+\\lambda_y))$. Assess separately.\n(i) For arbitrary $A$ and fixed choices above, does every exact table satisfy $\\mathbb E[|y|/(k(1+\\lambda_y))]\\le 4\\ln(B+1)/t+t\\,\\mathbb E[\\sum_jd_j/k]$ for all integers $1\\le t\\le k$, with $|y|$ the number of ones?\n(ii) Can one choose $A$ of lift size $O(D)$ and a common exact table of width $b+O(D)$, with $\\lambda_y=O(n/\\log n)$ on all these rows and the following rule on all the listed translated changes, simultaneously over all pools, cores, anchor labels and choices of the optimizers? For every price and every finite signed real mixture of listed changes within a split, let $\\delta$ be the combined display difference and $u$ the combined payment difference. Require $\\|u\\|_1=\\sum_c |w_c|\\,|\\delta_c|$. No requirement on other changes.\nStructural review only. Record prior exposure and an independent first test before any other material. Return on decision or by 19:15:02 UTC.",
+  "family": "CHECK",
+  "test": "Separate scoped verdicts on the two numerical assertions only. Freeze prior exposure and first independent test before sources. No cryptanalysis or solver development.",
+  "verifies": "changing-splits",
+  "summary": "For fixed optimizers the motion bound holds for every allowed $t$. One $O(D)$ addition restores exact signed payments on the listed changes at width $b+O(D)$ and normalized loss $O(n/\\log n)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A common table can pay the specified changes exactly after an addition of linear size in the display dimension. Extending the rule to all changes introduced by that addition remains open here.",
+  "prior": "Braun and Pokutta revision 5 Lemmas 2.4 and 3.5 and Theorems 4.1 and 4.4 give the fixed-shift information method. Here the gap varies by row and payments move between columns. Outside switches (6) prices one split. Returning reviewer with prior related exposure. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-repair/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-repair/information.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-repair/addition.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-repair/Corners.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-repair/Blocks.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-repair/stress.py"
+  ],
+  "published": "2026-12-30T18:46:55Z",
+  "obligation": "slack",
+  "premises": "Assume $C_n+Q_0=R_0$ with a real lift of $R_0$ of size $b$, the stated $M,H$ and one nonnegative column per distinct sum. For arbitrary further $A$ and fixed optimizer choices, (i) holds for all $1\\le t\\le k$ under the specified disjoint law. In (ii) one common addition and one table for every price work simultaneously for all pools, cores, anchors and optimizer choices. Take signed mixtures within each split before taking absolute values. Free equations, affine outputs and unbounded fibers are allowed. The proofs use finite entropy and LP strong duality.",
+  "gap": "Only the listed translated changes are covered. The interval proof should keep endpoint order as separate fixed slacks after eliminating the point, costing at most $D$ extra slots within the claimed width. The independent construction enforces nonnegative capacities explicitly. No unrestricted lift bound or claim about all new changes. Lean covers local inequalities, cuts and signed mixing. Conditioning and lift construction are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T18:25:55Z",
+      "test": "For (i) try to invalidate the normalization by a row-dependent outside slack. Compute the true payments at disjoint and one-intersection corners, then test the one-coordinate rectangle identity under conditioning on all other pairs. Look for leakage when passing from local comparisons to many coordinates with a single random payment label, including very nonuniform row weights and zero entries. Track constants and the t tradeoff separately. For (ii) mix changes from different choices of anchors and translates, forcing cancellations of the same pair coordinate. A zero combined display difference must force a zero payment difference even if the sum has several decompositions. Test whether one section per sum can route the pair changes through independent channels while meeting the support price limit. Check the smallest k, signs, ties, unbounded fibers and both the lift size and common table width.",
+      "exposure": "Reused reviewer after eighteen earlier checks in this run through check-modes. I have seen program and sprint materials, supervisor reports and related work on common slack columns, disjointness, information and sign estimates, dense mixtures, simultaneous optimizers, lift duality and scoped payment identities. In particular earlier checks included check-edge-slack, check-dense, check-finite-box and check-columns. I cannot exclude exposure to related summaries. For this assignment I read only the allowed instructions and the statement before recording this test."
+    },
+    "pin": {
+      "at": "2026-12-30T18:28:51Z",
+      "revision": "08de8e0e83ea4a07980b7536e2396b2e87ec15d0",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/Axes.lean": "bbce1fa7e0b58fddb0737c3ad7c49c5b577a99daca8ae819a764a0742d67b715",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/Components.lean": "da1c8697a6c6ea945de9ca9d02026ac6ff7a4ac234eb8d562f80f532197e912e",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/Flags.lean": "cd5a16699299d65041e61e7c607ef96ed8757fe2208a2614b0caf03fdf059c1f",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/Neutral.lean": "2a462e5ebdaffa6928db75048a0c745da631513995cb9a09d13f3118514b7de1",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/Repair.lean": "c485da9b2ae756e5105b06a48e7a249c10b5e21116330c8abc782d7eef650348",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/Stack.lean": "606bc8b841d821fa6b14a8058b216014dc7d37c84d48899e7cf202f4e4b21abb",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/Walls.lean": "558543c9ac54ae98736f5a887ed7ceb0e62e963f41eaf0dc31a4028191d3d13d",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/axes.md": "fb8b31dc1b2e36c16de178e64545924dd0a400ada948795d4557101241f89bd8",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/axes.py": "bcd115663544f1af9153d46948f0432a4aa717d981078088da25fec642715d32",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/components.md": "d86a11c928095ca1d6ff9feed729c4c756af6942148e8226d32a798de0235fcb",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/components.py": "77594b3a192ff60858b535741080500830a07dc3036b128976e50c93cc651170",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/coupling.md": "4121bbfc766b4bca6bf8c89d0201a1306d88bb8b4315568b9a7d93a38674573c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/flags.md": "51449fac0fd82c4502e758237a69a5b3aaf766c113a55a3185ec34599396e6c4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/flags.py": "58cac10486225a7462e43027289aea66d7ece37525952ce92823b88da95a0d34",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/neutral.md": "ac0d07cd3354e8e916002c46adfe334ba0a1592e97b8437b81ba97f0d2b13e68",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/neutral.py": "f9baef20f1160cd6df0b8be59cd38c994bb8e93490ba33162b701eb73c792959",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/repair.md": "d8dd4db07d2b53df613f2f627fc4af7ef846efecdf339019d500cce5ccf8f54f",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/repair.py": "d3dd7ebe8029f69bb2ae47ed059b31e8d264be436608162c9debdf29d6197bb9",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/result.md": "202022a532f6aa53f7c9c9eed10b4a172e227cfb6d69c570b97557813f26ed86",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/stack.md": "332bb5cf7918613da672b12358ddfd5a6c1cd7a587d204536fec2fb7e2e68f61",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/stack.py": "86f918b11f579a7645ca483de778cb97e57042a79b7f01ffc237e5b7f13c0fed",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/statement.md": "70cebf0d256ca95b45f5cad9fa275a14ac374fb5e34c965c8f90f32b7fe25dc3",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/walls.md": "836be68b771ce56889739815ea356a7a2741ea7de2a213792cea1dfd97e96273",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/changing-splits/walls.py": "f88ed29941ddfb9db899dffc829374b8a54894906d7daa946fe6cf83cd226c75",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/changing-splits.json": "f1521a3eb6f70a46863672fd21f4a86aeb35780a857fe1f3c28083c51520df73"
+      }
+    }
+  }
+}
