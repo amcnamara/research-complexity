@@ -1,0 +1,70 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-finite-box",
+  "question": "Let $t,p,q$ be positive integers, $n=t+p+q$, $D=n(n+1)/2$, $0\\lt\\delta\\le1/128$ and $P\\gt pq(1+\\delta)$. Let $c(y,x)$ contain the singles and unordered pair products of a binary word with $t$ selector bits $y_i$ and payload bits $x_v$ indexed by the disjoint sets $L,R$ of sizes $p,q$. For each $a\\in L,j\\in R$ take a real $X_{aj}\\in[1-\\delta,1+\\delta]$. At every $i$, split each $X_{aj}$ into two nonnegative amounts assigned to its two endpoints, independently at each selector and edge. Let $b_{iv}$ be the total assigned to $v$ at $i$. The price set $W\\subseteq\\mathbb R^D$ consists of all coefficient vectors $w$ given on these words by\n$w\\cdot c(y,x)=P(1-(\\sum_i y_i-1)^2)+\\sum_{aj}X_{aj}x_a x_j-\\sum_{iv}y_i b_{iv}x_v$.\n\nPut $M=n^{(3+\\log_2 7)/2}\\log_2^2(2n)$. Is there an absolute constant $K$ such that for every finite $F\\subseteq W$ there are a relatively open neighborhood $U$ of $F$ in $W$, a nonempty polytope $Q\\subseteq\\mathbb R^D$ which is the affine image of a real polyhedron with at most $KM$ inequalities and free equations, and nonnegative vector functions $f,g$ of common length at most $KM$, satisfying\n$f(w)\\cdot g(c(y,x)+z)=P+\\max_{u\\in Q}w\\cdot u-w\\cdot(c(y,x)+z)$\nfor every $w\\in U$, every binary word and every $z\\in Q$? Each visible sum has one vector for all the prices. All ties are included. Allow the choices to depend on the finite set and impose no bound on coefficient sizes.",
+  "family": "CHECK",
+  "test": "Assess this statement with the specified quantifiers and costs.",
+  "verifies": "dense-mixtures",
+  "summary": "On a relative neighborhood of any finite fractional menu with $0\\lt\\delta\\le1/128$, one summand has lift size and shared factor width $O(n^{(3+\\log_2 7)/2}\\log^2(2n))$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "nonnegative rank",
+    "extension complexity"
+  ],
+  "significance": "No predetermined finite menu in this fractional box can force width $n^3/\\log^c(2n)$ for fixed $c$ against redesign. Test whether translated summands can stay bounded as the menu becomes dense.",
+  "prior": "Dense-mixtures (28) at 663628d15, with disclosure of previous exposure. The review uses a separate error bound and direct construction of common columns. Ajtai, Komlós and Szemerédi supply sorting. Compare Gold and Sharir v2, Theorem 14, Strassen pp. 354–355, and Hertrich and Loho v4, Proposition 4.2 and Theorem 4.1. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-finite-box/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-finite-box/cuts.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-finite-box/Correction.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-finite-box/Prefix.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-finite-box/Flows.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-finite-box/checks.py"
+  ],
+  "published": "2026-12-30T09:13:50Z",
+  "obligation": "slack",
+  "premises": "Positive $t,p,q$, $n=t+p+q$, $0\\lt\\delta\\le1/128$, $P\\gt pq(1+\\delta)$. Shared $X_{aj}\\in[1-\\delta,1+\\delta]$, arbitrary nonnegative endpoint splits at each selector. Choose one real polytope $Q$ after seeing finite $F\\subseteq W$. Its lift inequality count with free equations and the factor length each obey the same absolute bound. All words, $z\\in Q$ and ties use one vector per visible sum on all tested rows. Coefficient sizes are unrestricted.",
+  "gap": "The grid has a positive margin for a finite menu. It can fail at a boundary in the full continuum. There is no uniform scale bound here or equality of the outer lift with the whole sum. Only the finite neighborhood statement was checked.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T08:55:13Z",
+      "test": "Try to break neighborhood uniformity first at an all-tied price with arbitrarily many nearby changes of order and with fractional endpoint splits. Use a two-by-two payload with alternate decompositions giving the same totals, then an unbalanced split and repeated selectors. Test whether a local choice of winning auxiliary point or discrete comparisons can survive exact ties, zeros at both ends, and simultaneous opposite near-ties without a cost per price or per precision bit. Try to force a collision of two decompositions of one visible sum and check whether a fixed convex decomposition or an affine projection really gives one column on every row. For any proposed common lift, audit generator bounds, inequality signs, constants, and the count of physical comparisons including padding and nonintegral inputs. Contrast finite menus accumulating at the center with an open cover of the full box.",
+      "exposure": "Reused reviewer from check-four, check-triangular, check-incidence, check-edge-slack, check-winner-count, check-cut-sum, check-tree-sum, check-dense and check-rank. In particular check-dense exposed the dense-mixtures parent summary, statement and comparison material about the finite fractional box, a finite-menu ceiling, dominance blocking, threshold comparisons, contraction and Strassen's seven products, as well as the paired slack model and the separate sign and mean lower proofs. I know that a subcubic construction was claimed. Earlier program reading included related lift conversions. I have not opened new evidence for this assignment. This is a reused review with material prior exposure, not a fresh blind session."
+    },
+    "pin": {
+      "at": "2026-12-30T08:55:41Z",
+      "revision": "663628d156324a360a8616f0441af114a80999f9",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/Contraction.lean": "dcd37d66910a2c255748db44b69d1b6f77957c8bc7a9f4fc415599cda2fe212c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/Contrast.lean": "4ea304217e34524bc53d5b9afbbe805311959acda7e8c59ee0055145cb985a9f",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/Histogram.lean": "989add7ad03603f1a692fc44e60ccca7b8d8204e4591317b267c6ebdb5620320",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/Thresholds.lean": "1fff5b55a05c2ea66bfc94a6e0fbc57ddcef8653fb9826ab82f2ba8891c697d8",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/Variation.lean": "9f5d517d96c16b97c8161a06155a6a86ae727c9266687f1992f6e48ef046bafe",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/checks.py": "ae9675d57d176961bb48090be53cdd31d844c0cc4fceea678abac4426b2a6bb1",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/contraction.md": "e1aff9a19643c00f921608be8feafd7e495ed41009b1a248916b8a629e9e2364",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/contraction_check.py": "add2875d109aeda22e004de3ee2f7cb9de80bc027c6026886f3d0c99a2623aff",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/contrast.md": "f8fce78302efb272f312e05e9f361e463031d4d10cac9f52cb1cd595e11e5baf",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/contrast_check.py": "cefd37fc15f67002541b507359edb02580bf0ce36ec423e5d8a4dda56414b1d8",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/directions.md": "dde72fa9f755c780555a67b6ff23f432e92814d2a0f4106a619ce50c5163f189",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/evidence.md": "f3199c1b9738991f86f8f7a50cbf1e75eac7f0b8c12bb43a59d2dacd5cddc5d6",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/histogram.md": "71f74befac229c4a553c7dce21936638fbd063db28ab18e1777e59f4634cb96c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/limits.md": "59336667e2a268abaf4fe622d3c2b33f6ac8d865770d8d4a8968c32f32842bf4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/marker_check.py": "f66cbf57bb33c708f228edc5195503b58d5cd72a1f2b54d3b58ca9e4856a0b69",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/markers.md": "bf3d58eaf0063b97fe119316dc7e74e89949b21b7e01b743913fca45e153ac0c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/mean.md": "c7d1a80a16c861df0f85bbf9395af2a26162461ee271f9258186d631c38dc881",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/repeated.md": "aa366b8d6fd616e77c0a52d25997cdead6c3ab60a40a82375dbb0e4c36996674",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/result.md": "2c45556aa866cfae2df3c186ad78dbf1d6d5e5361597d0e03a3f6add38cb0254",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/threshold_check.py": "55d18d74743158d31e896594873ec9be5c5ec09eba1aaaefa14902d67f98548b",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/thresholds.md": "960ead3691379919a86602a339a549fe5a2e38d7e832ed99c7e37bd61050bb22",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/uniform.md": "ebb42c955adfe743be9e2c2ca1a9ba2dcf54e0168f9303933f219a52852e4926",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/variation.md": "28ef631482143116501aa37bfcfbceac9a3c7c309a1563f4777a1af8f07972a8",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/walls.md": "61157214f0ad4098882e697fe14e02370309373056053fb72e3fdf9092b9bf6d",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/dense-mixtures.json": "5d42a111c70f97db1a8c767f45ac8a33cf19b909d92529866c6e3a70a22f8335"
+      }
+    }
+  }
+}
