@@ -80,6 +80,46 @@ theorem separated (a b x y mid : ℝ) (ha : a < 0) (hb : 0 < b)
   · rw [abs_of_nonpos hr]
     linarith
 
+/-- If both flips are free at a zero, the mixed increment is nonnegative. -/
+theorem freeFlips (v l r both delta : ℝ)
+    (inc : both - l - r + v = delta) (h : 0 ≤ both)
+    (h0 : v = 0) (hl : l = 0) (hr : r = 0) : 0 ≤ delta := by
+  linarith
+
+/-- Pointwise moment inequality for the bilinear zero set in (22). -/
+theorem moment (p a b c : ℝ)
+    (hp : 0 ≤ p) (ha : 0 < a) (hb : 0 < b) (hc : 0 ≤ c)
+    (h : 1 ≤ a*b*c) :
+    3*p^2 ≤ p^3*a + p^3*b + c := by
+  have hs : 0 < a + b := add_pos ha hb
+  have hx := mul_nonneg (sq_nonneg (a-b)) hc
+  have hy := mul_nonneg (sq_nonneg (p*(a+b)-2))
+    (add_nonneg (mul_nonneg hp hs.le) (show (0:ℝ) ≤ 1 by exact zero_le_one))
+  apply le_of_mul_le_mul_right _ (sq_pos_of_ne_zero hs.ne')
+  linarith
+
+/-- Finite weighted averaging of the pointwise inequality.
+A and B include their zero-event indicator. -/
+theorem atom {I : Type} [Fintype I] (μ z A B C : I → ℝ) (p : ℝ)
+    (hp : 0 ≤ p) (pm : ∀ i, 0 ≤ μ i) (hz : ∑ i, μ i * z i = p)
+    (ha : ∑ i, μ i * A i ≤ 1) (hb : ∑ i, μ i * B i ≤ 1)
+    (pt : ∀ i, 3*p^2*z i ≤ p^3*A i + p^3*B i + C i) :
+    p^3 ≤ ∑ i, μ i * C i := by
+  have hs : 3*p^2 * (∑ i, μ i * z i) ≤
+      p^3 * (∑ i, μ i * A i) + p^3 * (∑ i, μ i * B i) + ∑ i, μ i * C i := by
+    rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib,
+      ← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i _
+    linarith only [mul_le_mul_of_nonneg_left (pt i) (pm i)]
+  rw [hz] at hs
+  have hpa := mul_le_mul_of_nonneg_left ha (pow_nonneg hp 3)
+  have hpb := mul_le_mul_of_nonneg_left hb (pow_nonneg hp 3)
+  linarith
+
+#print axioms freeFlips
+#print axioms moment
+#print axioms atom
 #print axioms capacity
 #print axioms pay
 #print axioms vanish
