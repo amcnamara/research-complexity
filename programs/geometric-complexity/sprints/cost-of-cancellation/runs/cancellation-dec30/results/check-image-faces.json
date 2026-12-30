@@ -1,0 +1,57 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-image-faces",
+  "question": "Let $N(P)$ count the nonempty faces of a nonempty polytope $P$, including $P$. Use binary logarithms. For integers $1\\le h<s$ set $V(s,h)=\\binom{s-\\lfloor(h+1)/2\\rfloor}{s-h}+\\binom{s-\\lfloor(h+2)/2\\rfloor}{s-h}$, with zero for an infeasible lower index. For $k\\ge1$ let $H_k=\\sum_{i=1}^{k}1/i$. Decide each statement. (i) Let $Z$ be any real polytope of dimension $d$ with exactly $s$ facets relative to its affine hull, and $P$ any affine image of $Z$ of dimension $k\\ge1$. With $h=s+k-d-1$, does $(N(P)-1)^2\\le V(s,d)V(s,h)\\binom{s+k-1}{k-1}2H_k/(k+1)$ hold? (ii) For any integer $D\\ge1$, let $P$ of dimension at most $D$ be the bounded affine image of a nonempty real polyhedron with $a$ inequalities and any number of equations. Allow unbounded fibers, arbitrary coefficients and lineality. Does an absolute constant $C$ independent of all these data give $\\log_2 N(P)\\le \\tfrac14\\log_2(27/4)\\,a+\\tfrac D2\\log_2(1+a/D)+CD$?",
+  "family": "CHECK",
+  "test": "Give separate verdicts on (i) and (ii) for the full stated ranges.",
+  "verifies": "negative-winners",
+  "summary": "Confirmed (i) with the exact harmonic factor for every positive-dimensional affine image of a polytope, and (ii) with $C=2$ for bounded polyhedral images, including unbounded fibers.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Using the polar section of the same lift controls all proper face dimensions together, with leading coefficient $\\tfrac14\\log_2(27/4)$ when $a/D\\to\\infty$.",
+  "prior": "Dewez, Gillis and Glineur Lemma 3.1 and McMullen’s theorem give the face comparisons. The archived regular-polygon rank-balance report, Theorem 4.2 and (15), already gives the coupled dimensions and exponential base for that family. General priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-image-faces/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-image-faces/proof.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-image-faces/Interpolation.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-image-faces/Faces.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-image-faces/Slack.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-image-faces/Scale.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-image-faces/check.py"
+  ],
+  "published": "2026-12-30T11:05:14Z",
+  "obligation": "faces",
+  "premises": "In (i) count all nonempty faces, including the image itself, and charge the actual relative facets of a fixed real lift. In (ii) charge $a$ inequality rows, allow free equations and lineality, and assume a nonempty bounded image of dimension at most $D$ with $D\\ge1$. The slack cap uses at most $a+1$ facets.",
+  "gap": "No mathematical gap found in either assigned statement. The polar section, face transfer, perturbation and incidences have written proofs. Lean checks separate implications. Any downstream use must still exhibit one bounded image at the charged cost and justify which objects inject into its faces.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T10:41:27Z",
+      "test": "For (i) try to violate the exact constant on identity images, simplex and cyclic cases, small shadows, many coplanar output vertices and highly nonsimple lifts. Compare each face with its full exposing preimage, test whether a perturbation can decrease total nonempty face count, and try to double-count via a dual slice or Gale transform and extremal face bounds. Check the harmonic factor, parity and endpoints by exact arithmetic. For (ii) test recession directions in the kernel, lineality and free equations, including points and zero inequalities. Try truncating all remaining rays by one inequality after quotienting lineality and preserving one fiber point per vertex. Independently maximize the product of the binomials in (i) over the lift dimension, especially k much smaller than a and boundary scales. Check whether an extra D log(a/D) term is needed.",
+      "exposure": "Reused reviewer after check-four, check-triangular, check-incidence, check-edge-slack, check-winner-count, check-cut-sum, check-tree-sum, check-dense, check-rank, check-finite-box, check-columns, check-weak-orders and check-visible-rank. Previous exposure includes face and prefix counts, projected faces, affine images and lifts, cancellation summaries, program and sprint documents, and general familiarity with polarity, the upper bound theorem and Gale transforms. I may have seen related estimates or summaries earlier. I have opened no new program, evidence, history or index for this review before freeze."
+    },
+    "pin": {
+      "at": "2026-12-30T10:42:01Z",
+      "revision": "6879ef46cbdd8272a5f5318c6a24e85335d4124b",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/Balance.lean": "e44227abefb3a6cf8cccd0d13638fbc086f9467e34d7825d600a4db8e4cb8b29",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/Transfer.lean": "940ee147e51647ced3699eebbfa0b6b2a0d555a0e315f69b010baac55e61812c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/check.py": "7f4d0026b8885b403b4e4dbebb5c4e3bef123f8ce2bd5a2561efe06e6ab0f8eb",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/coverage.md": "64b7edead430aaa1750cc14023d78684652c2eec3b79d2a886f0ce630d19f8dc",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/groups.py": "d802b70219bba7b37dcef33e12bdc12882fbec459d016690552756200fc42847",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/local.md": "cba106228cf64f002b98397da49567b63e66751873eb9c3a278bf6fd2b3996c4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/packing.md": "38a9645a9ebd10ad7836f6d1b08b364daa543158e44a84ec839b9f59818bcb19",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/paired.py": "d28d0a8478576191012c85cdd47cb4b68b27326b565e50da75ae9a99eb0e9034",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/polarity.md": "9207d930a24f2947605ca9cbef8baf777a692cae8a979cc2f5a16f8924f1014a",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/result.md": "9fcdc0ccb46b7072687c76f45b2e18b0578b3e29e95255d8c6e1317ddd55117b",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/shadows.md": "525663772da180a02cfdf399de72be7fabbae58ba4031f15e541f79a29d52c25",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/negative-winners/ties.md": "f9d26f273ff19fef3d8ef9389b08cdf15e2a368b732fa2c750cad17e26df8366",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/negative-winners.json": "e4d2081e2fe0298d5fa3c6e743b26019b4b25620b905526c0ac3148a604ee2ec"
+      }
+    }
+  }
+}
