@@ -27,7 +27,7 @@ Replace each new maximum by a variable bounded below by its two arguments. Minim
 K=\{B^\top v:A^\top v=\mathbf1,\ v\ge0\}.
 ```
 
-The dual set is feasible even at $w=0$ and its image is bounded since the support is finite everywhere. This costs $2G$ inequalities for $G$ physical maxima including shared and reused gates. The sign split and positive lift are standard, compare [Hertrich and Loho, Propositions 3.3, 3.5 and Theorem 4.1](https://arxiv.org/pdf/2411.03006v4#page=12) and the [local conversion comparison](../count-prior/conversion.md). The choice of what to sum matters here.
+The dual set is feasible even at $w=0$ and its image is bounded since the support is finite everywhere. This costs $2G$ inequalities for $G$ physical maxima including shared and reused gates. The sign split and positive lift are standard, compare [Hertrich and Loho, Propositions 3.3, 3.5, 4.2 and Theorem 4.1](https://arxiv.org/pdf/2411.03006v4#page=12) and the [local conversion comparison](../count-prior/conversion.md). The choice of what to sum matters here.
 
 On each vertex normal cone of $K$, $`h_K`$ is linear. Every convex summand is then affine there, since its nonnegative convexity gap is bounded by the gap of the sum. Hence both inputs and the result of each original maximum are affine there by induction. One of its inputs wins weakly throughout the cone. Strict wins for opposite sides at two points would contradict affinity of the maximum on their segment. We may therefore fix one weak branch at every gate on the whole cone. In a sorting network this gives one fixed permutation valid also on all boundaries. No external rule selecting one of several optimizers is imposed.
 

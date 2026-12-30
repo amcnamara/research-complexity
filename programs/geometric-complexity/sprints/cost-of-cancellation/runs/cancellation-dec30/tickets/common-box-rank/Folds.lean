@@ -83,6 +83,39 @@ theorem prefixGap (inside outside kγ γ margin score : ℝ)
     inside < outside := by
   linarith
 
+/-- Envelope of the three points over a prepared subset after the common
+    height and array terms are removed. The low and high tags are l and h. -/
+theorem clipTag (l u h μ δ : ℝ) (hl : l ≤ u) (hh : u ≤ h) (hd : 0 ≤ δ) :
+    let η := max (-δ) (min δ μ)
+    max (μ*u) (max (μ*l - δ*(u-l)) (μ*h - δ*(h-u))) =
+      η*u + min 0 (μ-η)*l + max 0 (μ-η)*h := by
+  dsimp only
+  rcases le_total μ (-δ) with hlo | hlo
+  · have ha := mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hlo)
+    have hb := mul_nonneg (sub_nonneg.mpr hh) (show 0 ≤ δ - μ by linarith)
+    have h1 : μ*u ≤ μ*l - δ*(u-l) := by linarith
+    have h2 : μ*h - δ*(h-u) ≤ μ*l - δ*(u-l) := by linarith
+    rw [min_eq_right (show μ ≤ δ by linarith), max_eq_left hlo,
+      min_eq_right (sub_nonpos.mpr hlo), max_eq_left (sub_nonpos.mpr hlo),
+      max_eq_left h2, max_eq_right h1]
+    ring
+  rcases le_total μ δ with hmid | hhi
+  · have ha := mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hlo)
+    have hb := mul_nonneg (sub_nonneg.mpr hh) (sub_nonneg.mpr hmid)
+    have h1 : μ*l - δ*(u-l) ≤ μ*u := by linarith
+    have h2 : μ*h - δ*(h-u) ≤ μ*u := by linarith
+    rw [min_eq_right hmid, max_eq_right hlo, max_eq_left (max_le h1 h2)]
+    simp
+  · have ha := mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hlo)
+    have hb := mul_nonneg (sub_nonneg.mpr hh) (sub_nonneg.mpr hhi)
+    have h1 : μ*u ≤ μ*h - δ*(h-u) := by linarith
+    have h2 : μ*l - δ*(u-l) ≤ μ*h - δ*(h-u) := by linarith
+    rw [min_eq_left hhi, max_eq_right (show -δ ≤ δ by linarith),
+      min_eq_left (sub_nonneg.mpr hhi), max_eq_right (sub_nonneg.mpr hhi),
+      max_eq_right h2, max_eq_right h1]
+    ring
+
+#print axioms clipTag
 #print axioms unfoldChoice
 #print axioms compareShifts
 #print axioms prefixGap
