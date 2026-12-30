@@ -28,6 +28,8 @@ For $`B=0`$ all scores vanish. Otherwise the ratio is at most $`4qv`$. This stat
 
 ## Every parity cut is available
 
+The payment below specializes the [shared Boolean gate calculation](../translation-arrays/box.md#a-nonnegative-accounting-rule-for-shared-boolean-gates) to a parity chain. See also the [partial-pairs report](../../reports/2026-12-30-080827-partial-pairs.md#one-nonnegative-factorization) at `9516802e9` for the corresponding finite state calculation. The use here is to test **one allowance over all choices of the parity**.
+
 Pick any nonempty subset $S$ of the $b$ bits. Order it and put $`z_i=A_i\mathbin{\mathrm{xor}} B_i`$ in that order, with prefix parity $`P_0=0`$, $`P_i=P_{i-1}\mathbin{\mathrm{xor}} z_i`$. Then
 
 ```math
