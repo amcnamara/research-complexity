@@ -4,7 +4,7 @@ from fractions import Fraction as Q
 from check import dot, reduce_rows
 
 
-def decode(u, q, s, scale, stop, equations):
+def decode(u, q, s, scale, stop, equations, local=False):
     # One left label. The known information supplies the chosen systems and
     # true right sides on uncorrupted rows, as in (12).
     t = len(u)
@@ -14,6 +14,7 @@ def decode(u, q, s, scale, stop, equations):
     while scale > stop:
         half = scale//2
         new = low.copy()
+        possible_errors = possible_hits = 0
         for start in sorted(set(low)):
             j = start+half
             assert j not in seen
@@ -28,11 +29,21 @@ def decode(u, q, s, scale, stop, equations):
             for i in active:
                 if i not in targets:
                     values[i] = truth[i]
-            keep = [r for h, r in enumerate(matrix) if h not in deleted]
+            use = list(range(len(matrix)))
+            if local and 0 < j < q:
+                # Select rows on the currently unknown columns BEFORE testing errors.
+                # Column pivots of the transpose give the required row indices.
+                use = reduce_rows([[row[i] for row in matrix] for i in targets],
+                                  len(matrix))[1]
+                assert len(use) == len(targets)
+                possible_errors += len(use)
+                possible_hits += len(active)
+                assert all(i in active for i in range(t) if u[i] == j)
+            keep = [matrix[h] for h in use if h not in deleted]
             rest = [[r[i] for i in targets] for r in keep]
             ix = reduce_rows(rest, len(targets))[1]
             extra = [i for h, i in enumerate(targets) if h not in ix]
-            assert len(extra) <= len(deleted)
+            assert len(extra) <= len(deleted.intersection(use))
             repaired += len(extra)
             for i in extra:
                 values[i] = truth[i]
@@ -47,6 +58,7 @@ def decode(u, q, s, scale, stop, equations):
             assert values == truth
             for i in active:
                 new[i] += half*(1-int(values[i]))
+        assert possible_hits <= t and possible_errors <= t
         low = new
         scale = half
     tail = [(v-s) % stop for v in u]
@@ -54,7 +66,7 @@ def decode(u, q, s, scale, stop, equations):
     return saved, repaired
 
 
-def check_grid(t, q):
+def check_grid(t, q, local=False):
     scale = 1 << q.bit_length()
     cases = gross = repair = 0
     for u in product(range(q+1), repeat=t):
@@ -71,7 +83,7 @@ def check_grid(t, q):
         for stop in [1,2,4]:
             total = 0
             for s in range(scale):
-                x, y = decode(u, q, s, scale, stop, equations)
+                x, y = decode(u, q, s, scale, stop, equations, local)
                 gross += x
                 total += x
                 repair += y
@@ -85,9 +97,12 @@ def check_grid(t, q):
                 w //= 2
             assert Q(total, scale) == mean
     assert gross > repair > 0
-    print("selectors, q, decodings, pivot hits, repairs", t, q, cases, gross, repair)
+    print("local minors, selectors, q, decodings, pivot hits, repairs",
+          local, t, q, cases, gross, repair)
 
 
 if __name__ == "__main__":
     check_grid(3, 5)
     check_grid(4, 4)
+    check_grid(3, 5, True)
+    check_grid(4, 4, True)
