@@ -1,0 +1,55 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-winner-count",
+  "question": "For an integer $n\\ge1$ put $D=n(n+1)/2$ and let $p(x)\\in\\mathbb R^D$ list the singles $x_i$ and all unordered products $x_ix_j$ for $i\\lt j$ of $x\\in\\{0,1\\}^n$. For a nonempty family $B$ write $P(B)=\\operatorname{conv}\\{p(x):x\\in B\\}$. Consider any sequence of such dimensions, nonempty families $A$ and prices $w\\in\\mathbb R^D$. Write $W=\\{x\\in A:w\\cdot p(x)=\\max_{y\\in A}w\\cdot p(y)\\}$ and $\\ell=\\log_2|W|$, assuming $\\ell\\to\\infty$. Assess the following statements separately. (1) For the number $N$ of nonempty faces of $P(W)$, including the whole polytope, must $\\liminf(\\log_2 N)/(\\ell^2\\log_2\\ell)\\ge1/8$? (2) Suppose a finite acyclic circuit of real affine operations and binary maxima returns $\\max_{x\\in A}u\\cdot p(x)$ exactly on every $u\\in\\mathbb R^D$. Allow arbitrary biases, depth, sharing and fan-out, and a different circuit for each member of the sequence. At $w$ let $k$ be the number of physical binary maxima whose two input values are equal, each counted once. Must $\\liminf k/(\\ell^2\\log_2\\ell)\\ge1/8$?",
+  "family": "CHECK",
+  "test": "Give separate verdicts for both statements under the stated hypotheses.",
+  "verifies": "downset-test",
+  "summary": "Confirmed the coefficient $1/8$ for both the log face count and physical ties at one price on the scale $\\ell^2\\log_2\\ell$, with exact support on all real prices for the circuit claim.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=cancellation-dec30/check-incidence"
+  ],
+  "subjects": [
+    "signed circuits"
+  ],
+  "significance": "A single quadratic lifting gives many independent choices of small projected winner sets. A branch and a basis of its tight rows recover the labels even when a substituted output is not a vertex. Lean checks the finite volume estimates under their geometric hypotheses and the exact branch count.",
+  "prior": "The earlier general estimate in identified-inputs lost a squared iterated logarithm. Hanneke, Theorem 11, supplies the majority path precedent. Bliss and Su study vertex covers by simplices. The independent count uses Brunn–Minkowski on enlarged sections and projection volumes. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-winner-count/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-winner-count/Branches.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-winner-count/Volume.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-winner-count/checks.py"
+  ],
+  "published": "2026-12-30T07:19:53Z",
+  "obligation": "signed",
+  "premises": "Price every Boolean single and unordered pair. Put $\\ell=\\log_2|W|\\to\\infty$ for the entire winning family at one price. The face count includes the whole polytope and holds for arbitrary families. For the circuit count require exact scalar support on every real input by a finite affine and binary maximum DAG. Count each physical comparison tied at that price once, with arbitrary biases, depth, signed sharing and fan-out.",
+  "gap": "Both assigned bounds hold. The circuit proof uses the small projected winning sets constructed in the face argument. It gives no additive charge over prices, optimality of the coefficient or claim about approximate circuits. Geometric inputs to the volume bounds and the passage from gates to branch cones remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T07:02:15Z",
+      "test": "First take A=W and price zero, so absolutely any binary family is allowed. Attack a cube-projection shortcut with low-weight layers, products of large one-hot blocks, parity codes and huge ambient dimension, and examine whether dimension alone supplies enough faces when VC dimension is small. Test elimination of redundant coordinates, a split by trace counts or random subfamilies, and whether forced selector prefixes remain genuine distinct faces in sparse families. Audit the leading constant at the transition between regimes and on alternating subsequences. For the circuit take exact one-sided directional responses, including dead gates, duplicated inputs, arbitrary signed reuse, nonzero biases and ties that disagree across directions. Check whether one common tie pattern determines a whole target face or loses information at a boundary, and whether the encoding really costs one bit per physical tied maximum.",
+      "exposure": "Same reviewer as check-four, check-triangular, check-incidence and check-edge-slack. I have read the program and sprint, reviewed the historical full-cube prefix-face count and the signed circuit count, and used prefix simplices, tight rows, covers and perturbations. I know the tie and directional restriction ideas. Earlier background searches or briefs may have mentioned winner families. I do not recall a proof of the stated arbitrary-family asymptotic bound. For this assignment I used only the startup files and the addressed statement before freezing."
+    },
+    "pin": {
+      "at": "2026-12-30T07:02:38Z",
+      "revision": "ea01e6db6a7f0d77b9806f6b36509466d0e81764",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/downset-test/Chains.lean": "ff14c6a3d3d13fc2e85e802ab992100288acf88065d89075b3ef868299e38794",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/downset-test/Lifting.lean": "05a1c70a8d232f3a2d8048ed827818e6f8dffba7168f588f1e1a63ea70bdb2e7",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/downset-test/Selectors.lean": "8256ac6dfc9b2dbda8e00a3381c1c0d93f055e5d05d04767e1208ad5b5b7632a",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/downset-test/Sums.lean": "7051a8c369582881600699cd5e22ca54cdfca30c09ad6b05667e0420e38a9b35",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/downset-test/chains.md": "26383fec732c6bcbabe48cc1b42aa8d2696840e8c02a79c21145f1e03fd96eaa",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/downset-test/chains.py": "6881d268ef0d7785d812ae5cb3ba56dedda861b0aae35b9044dc132c7b5c05e3",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/downset-test/fibers.md": "46298f03923f81f4ca8ce6ef20c69319dfaf1687a88231122477c0c2633c865e",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/downset-test/fibers.py": "575c283437856025a1766e2531e6b26674c1cf75ae54461f6655f5952132b689",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/downset-test/result.md": "6826ead7b3293c7547f90873925ae7ce19fa93da371f9e1dae54fbe67af3095b",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/downset-test/selectors.md": "8805512693a6188acc95d8a48863f4c076c103d89f0f659d5832fbddfe364316",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/downset-test/selectors.py": "484fc33cdfdac747efa6cd57c3ae8ee9d3ac04baf2b69c800efe70bd8c57c60a",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/downset-test.json": "8b3c6cd6b7385542acda17e0d2074a02b9eab420a8a447573647f79edf89f96f"
+      }
+    }
+  }
+}
