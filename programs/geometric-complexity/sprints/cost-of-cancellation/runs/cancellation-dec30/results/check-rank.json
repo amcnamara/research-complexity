@@ -1,0 +1,60 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-rank",
+  "question": "Fix $n\\ge16$ and $D=n(n+1)/2$. Let $C_n\\subset\\mathbb R^D$ be the convex hull of all vectors of the singles and unordered pair products of $n$ bits. Let $H$ be any nonempty real polytope in these coordinates, $X=C_n+H$ and $h_X(w)=\\max_{x\\in X}w\\cdot x$. Let the full permutation group on the $n$ labels act on prices by relabeling the singles and pairs, and on a finite set $J$ by any group action. Suppose there are nonnegative real functions $a_j(w)$ and $z_j(x)$ and an entrywise nonnegative real array $F(w,x)$ such that for every real price $w$ and every vertex $x$ of $X$,\n\n$h_X(w)-w\\cdot x=\\sum_{j\\in J}a_j(w)z_j(x)+F(w,x)$.\n\nRequire $a_{\\sigma j}(\\sigma w)=a_j(w)$ for every permutation $\\sigma$, slot $j$ and price $w$. The same functions are used throughout. No transformation law is imposed on $X,H,z$ or $F$. Write $r$ for the real rank of $F$, the dimension of the span of its columns as functions on price space. Assume $\\lvert J\\rvert\\lt\\binom n3$. For all integers $m\\ge3$ and $d\\ge2$ with $md\\le n$, must the following inequality hold?\n\n$\\binom m2(d-1)^2\\le r+m(d+(d-1)^2)\\lfloor \\lvert J\\rvert/\\binom n2\\rfloor$.",
+  "family": "CHECK",
+  "test": "Assess the inequality under exactly the stated hypotheses.",
+  "verifies": "broken-symmetry",
+  "summary": "For $C_n+H$ with equivariant row coefficients and a nonnegative remainder of rank $r$, the assigned bound holds even with $r+m(d-1)^2\\lfloor |J|/\\binom n2\\rfloor$ on the right.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "symmetry",
+    "extension complexity"
+  ],
+  "significance": "Cyclic reflections handle ordered pair slots. Weighting swapped price equations by the balanced output change removes the incident-sum constraints on the slot columns and saves $md\\lfloor |J|/\\binom n2\\rfloor$ in the upper estimate.",
+  "prior": "Kaibel, Pashkovich and Theis v3 Lemma 20 supplies the small-index input. Kaibel and Weltge v6 Theorem 1 concerns ordinary correlation-polytope lifts. Braun and Pokutta Theorem 6.2 uses invariant faces, and Pokutta v2 Theorem 1.1 treats symmetric tree lifts. These do not imply this residual-rank tradeoff after arbitrary addition.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-rank/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-rank/Switched.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-rank/Charge.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-rank/Estimate.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-rank/Transport.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-rank/checks.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-rank/verify.sh"
+  ],
+  "published": "2026-12-30T08:51:25Z",
+  "obligation": "faces",
+  "premises": "For $n\\ge16$, all prices and vertices of $C_n+H$ with arbitrary nonempty polytopal $H$ share one nonnegative table. Only the $J$ row coefficients are equivariant, $|J|\\lt\\binom n3$, and the nonnegative remainder has real column rank $r$. Use Kaibel, Pashkovich and Theis v3 Lemma 20. One fixed column decomposition and one rank charge cover all price steps and swaps.",
+  "gap": "Only (13) is reviewed. An unrestricted factorization need not have the required coefficient action. Independent prices for named group pairs can lose orientation symmetry. The hand steps include the small-support argument, price cell, placements and localization. Lean verifies $17$ declarations. Priority remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T08:35:12Z",
+      "test": "Partition $md$ labels into $m$ groups of $d$. Test prices whose correlation maximizers choose one label per group, and take mixed differences of the $d^m$ choices to isolate $(d-1)^2$ contrasts on each pair. Try to defeat this by a generic asymmetric summand splitting all ties or canceling projected column differences, and by parity-sensitive pair slots whose row functions depend on the rest of the price. Use prices constant along a family of base winners to force zeros of all used slots, then vary one test price and use nonnegative slacks or average over block relabelings on the row side alone. Compare the ordinary residual rank on a finite submatrix with contrast dimension after removing possible surviving pair slots. Test $d=2$, unused labels, $md=n$, and the strict index boundary.",
+      "exposure": "Reused reviewer from check-four, check-triangular, check-incidence, check-edge-slack, check-winner-count, check-cut-sum, check-tree-sum and check-dense. I have seen prior sprint, register, slack, correlation, rank, support-face and translated-column work. In particular I used small permutation orbits, the Kaibel–Pashkovich–Theis small-index lemma, least supports and two-block array contrasts in the tree-sum review. I may have encountered related statements or methods in earlier reading. This assignment has supplied only the statement. I have not opened its linked proof for this review."
+    },
+    "pin": {
+      "at": "2026-12-30T08:35:52Z",
+      "revision": "99aafda93981300a3951a9304f5c920f38526d2a",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/Circle.lean": "22fc37af4074e13b25011d7f3888450b076b099188be61cff4918c8fc6654b99",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/Exceptions.lean": "7bb495e00014fa18d6abbc7afbc875d9fa03ea89587c2bda77d860200f460611",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/Trace.lean": "61125a93fb52fc9a86322a875e3dede2b544cc188fe7a1574cc86e9945939c2f",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/addition.md": "14f03f1e05aea14d2b500feddd92fb96985060fa89a9511ed99a8a9e45148fbd",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/addition.py": "22f3aca8641e311598872d63388ab78975015edaca9d77fc567cb43e7b33a71a",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/circle.md": "e3755ccd69a6f815c7d7628a84231a6ba1787591e8d57dfe561c7391b823d892",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/circle.py": "01a448e1e537539da20a6c67ef9c6e1e10e0e309a5ac0d9266da2703bb518ade",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/cliques.md": "eeefa1701161081a316bd1f93c51df4991c199d4d705a81aa23e454aae44761b",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/descent.md": "837bc56ab10aab8394489267f9ba05321ce4a9173b525f838d9928096672fad4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/loss.py": "df32ee69f113b1ae2a85cee052709e877b9234c04c6adba13fae1c598b3a5381",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/packets.py": "32b3b0d22477098a3d8619d70d70e6e64d4790644fa3d0075be02bad76676965",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/result.md": "5b88b0d279b8b3a89885bacfb4d722d929c5a0b899fdcd6092517ccf4171e0c2",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/broken-symmetry/robust.md": "1c95dec5ae23689555a07b88af324f2427a0694ab568fdc27712e9f3486d81a2",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/broken-symmetry.json": "7ccf0ad0d9541d017cd77dae0f3e0b5c91ab5e6276bf48ef33da8b98847d1232"
+      }
+    }
+  }
+}
