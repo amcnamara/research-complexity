@@ -1,0 +1,56 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-check-fibers",
+  "question": "Let $p=m\\ge128$ be integers. Let $P$ be the convex hull of binary words $(s,X,Y)$ of lengths $p,m,m$, retaining all singles, all $s_i s_j$ for $i\\lt j$, all $s_j X_a,s_j Y_b$ and all $X_aY_b$ only. Independently at each label $j$ choose a uniform bank $B_j\\in\\{X,Y\\}$ and an independent uniform binary word $q_j$ of length $m$. Minimize $(\\sum_j s_j-1)^2+\\sum_{j,a}s_j(q_{ja}+(1-2q_{ja})(B_j)_a)$ after replacing each binary square by the corresponding single. Suppose one polytope $K\\supseteq P$ has exactly the same entire minimizing face $F$ as $P$ for every such test. Let a real polyhedron with $b$ inequalities and free equations project affinely onto $K$ by $\\pi$, with possibly unbounded fibers. Put $\\eta=b/(pm^2)$ and assume $0\\lt\\eta\\le2^{-12}$. Write $\\phi(a)=a\\log_2(2\\mathrm e/a)$, $h=pm/(16\\phi(32\\eta))$. With probability at least $1-2^{-pm/8}$ over the test, must both of the following hold simultaneously for every choice of one preimage of each winning atom, even a choice made after seeing the test? First, the convex hull $G$ of those preimages has affine dimension at least $p(m+1)-1+h$. Second, for every $z$ in the relative interior of $F$, the set $G\\cap\\pi^{-1}(z)$ has affine dimension at least $h$. Assess separately whether an $O(pm)$ bound on fiber dimension at some point of the relative interior of each of a fixed positive fraction of these faces forces $b=\\Omega(pm^2)$.",
+  "family": "CHECK",
+  "test": "How large must the fibers over the relative interiors of the prescribed minimizing faces be in a small lift?",
+  "verifies": "mf-relations",
+  "summary": "With full face equality and the stated width cap, almost every test forces the claimed dimension excess even inside every hull of winning preimages chosen after the draw.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=mixed-faces-dec30/mf-check-banks"
+  ],
+  "subjects": [
+    "geometry",
+    "extension complexity"
+  ],
+  "significance": "A single relative interior point of fiber dimension $O(pm)$ on each of a fixed positive fraction of faces forces $b=\\Omega(pm^2)$. The check gives excess $2h$ simultaneously for every side pattern, selection and relative interior point except on at most a $2^{-pm/8}$ fraction of word tuples.",
+  "prior": "The pinned mf-relations argument uses a maximal section. The check uses possible support on entire atom fibers, a triangular rank sum and an encoding of exceptional words. Grande, Padrol and Sanyal Corollary 2.2 charges face codimension. Pashkovich and Weltge Theorems 2.2 and 3.1 concern hidden vertices. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-fibers/review.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-fibers/Lists.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-fibers/Codes.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-fibers/Rows.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-fibers/stress.py"
+  ],
+  "published": "2026-12-30T22:40:12Z",
+  "obligation": "faces",
+  "premises": "One polytope containing the specified binary hull preserves every full minimizing face. One affine lift uses $b$ real inequalities with free equations and possibly unbounded fibers. Assume $p=m\\ge128$, uniform independent words and $0\\lt b/(pm^2)\\le2^{-12}$ for the finite bound. The same physical rows are used for all tests and all preimages.",
+  "gap": "This verdict covers the full-face conclusions of (16) and the positive-fraction implication. An unrestricted cubic bound would need another step, for example a constant-factor replacement admitting $O(pm)$ selected dimension on many faces. Value preservation alone does not justify the shared readings. Lean coverage is partial.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T22:23:52Z",
+      "test": "Try to collapse each winning cube by an affine section selected only after the test, even when the rest of the lifted face has large dimension or lineality. Compare two tests meeting at a single binary word per changed label and allow incompatible preimages there. Look for a certificate of low dimension that depends only on a small set of physical rows, then count how many different side and word assignments could share it. Check intersection dimensions directly by positive convex coordinates over any relative interior point, and test small-eta feasibility, rounding, repeated faces and the quantifiers in the asymptotic corollary.",
+      "exposure": "Same session as the CHECK reviews of banks, stability, slots, paid cells, sharp sampling and mixed motion. I know the brief, related assignments, search snippets, file names and commit subjects, and the fixed-section, survival, rank, recovery and prefix arguments from those reviews. I have seen the concern that changing preimages after a draw can invalidate support counting. I have not read the proof of this fiber-dimension statement."
+    },
+    "pin": {
+      "at": "2026-12-30T22:24:16Z",
+      "revision": "e99c5c0e7f032c51412f8de35670a33bd8e1228f",
+      "files": {
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-relations/Fibers.lean": "4350240b54ceffa244ad4fb88a34820bfe7ce11104e7aa1f969f176dcb913bd3",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-relations/Relation.lean": "2a2e61b32203f2db14883f40e43722721c2a8554e29bd602d4f79e0ce46a1c7b",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-relations/addresses.md": "9c6a3c235ca4f9612c7425cbc14dd70e2641491096229d44f953720029346614",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-relations/fibers.md": "b557f4f635b81e4c5173348f93b2d42107fa25df74c834070268d715ce7c0630",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-relations/finite.md": "3d9a43e79f5a226a275c20f6f93ec8f3a9457fded928d8e0fdfaf35f219c65a5",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-relations/lists.md": "563e02a864ffea78174c0a5d66e2bf65f1ff7061f764104262ef8d1844ab118a",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-relations/relations.md": "0ded89977fee91c66a0a9f8b6b61edbcf8227e0abd08160cfa9a07b1b33429fb",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-relations/replay.py": "373cf756a19bd4bcb67f2568f56ced0f38f7d04cd0baee3caae8a23776a3d19d",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-relations/spaces.md": "d6be7f49d93f68e4a0b08eadb1cb7e69d8b3fd98df6d2b5e26f42548e061d280",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-relations/verification.md": "a30f1761bfbac0bb2b5706b914fe7ea6d67adb9931f0a67ba6c6956b602f9fbd",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/results/mf-relations.json": "df317f9c5f4a56b93116cd47110a83561b8c268b3b70b81b5e490d8596e3d944"
+      }
+    }
+  }
+}
