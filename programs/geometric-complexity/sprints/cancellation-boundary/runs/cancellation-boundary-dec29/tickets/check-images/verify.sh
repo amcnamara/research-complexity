@@ -11,3 +11,4 @@ verify() {
 }
 verify --root="$here" -o "$scratch/Parity.olean" "$here/Parity.lean"
 verify --root="$here" "$here/Witness.lean"
+verify --root="$here" "$here/Faces.lean"
