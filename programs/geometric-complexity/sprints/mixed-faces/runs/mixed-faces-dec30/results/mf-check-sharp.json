@@ -1,0 +1,54 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-check-sharp",
+  "question": "For integers $p\\ge1$, $m\\ge128$, let $P$ be the hull of binary words $(s,X,Y)$ of lengths $p,m,m$ retaining all singles, distinct selector products $s_j s_k$, all $s_jX_a,s_jY_b$ and all $X_aY_b$ only. For every choice of a bank $B_j\\in\\{X,Y\\}$ and binary $m$-bit word $q_j$ independently at each label, minimize $(\\sum_j s_j-1)^2+\\sum_{j,a}s_j(q_{ja}+(1-2q_{ja})(B_j)_a)$ after replacing binary squares by singles. Suppose one polytope $K\\supseteq P$ has exactly the same entire minimizing face as $P$ at every such test. Count $b$ inequalities in any real polyhedral lift with free equations, affine projection and possibly unbounded fibers. Write $N=m^2+2pm+2m+p(p+1)/2$, $a=N-p(m+1)+1$, $T=(\\ln 2)(m/2-1)/(2\\sqrt{2^{1/(2m)}-1})$. Must $b\\ge\\max\\{a+pT,\\mathrm e pT\\}$ and $T\\gt m^{3/2}/5$ hold? Separately, does this imply $\\Omega(D^{5/4})$ at $p=m$ with $D=(p+2m)(p+2m+1)/2$?",
+  "family": "CHECK",
+  "test": "What finite lower bound holds for the width of one outer lift preserving every complete mixed face?",
+  "verifies": "mf-intersect",
+  "summary": "Every outer lift preserving all complete mixed faces has $b\\ge\\max\\{a+pT,\\mathrm e pT\\}$ with $T\\gt m^{3/2}/5$, hence $b=\\Omega(D^{5/4})$ at $p=m$",
+  "outcome": "confirmed",
+  "links": [
+    "uses=mixed-faces-dec30/mf-check-banks"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "An independent argument gives $b((p+w)/(p+1))^{p+1}\\ge wa+pU$ for every $0\\le w\\le1$ with $U\\gt\\sqrt{2}T$. It yields both requested bounds from one survival calculation and retains the exponent $5/4$ at balance.",
+  "prior": "The pinned mf-intersect proof removes the logarithmic loss in the two-bank estimate. Schaathun Theorem 1 gives a route to the slice diagram via product codes. Natarajan Ramamoorthy and Rashtchian Lemma 14 samples cells for binary queries. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-sharp/review.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-sharp/Slices.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-sharp/Expand.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-sharp/Joint.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-sharp/stress.py"
+  ],
+  "published": "2026-12-30T22:05:16Z",
+  "obligation": "faces",
+  "premises": "For $p\\ge1$ and $m\\ge128$, one polytope contains the binary display and preserves each complete mixed minimizing face. Count every inequality of an arbitrary real lift with free equations, affine output and possibly unbounded fibers. Choose one preimage per atom before testing. No norm or regularity hypothesis.",
+  "gap": "The verdict covers the finite bound and balanced consequence in sampling.md (1). It excludes saturation and common recovery claims. Changing the optimizing translate can invalidate the fixed slack probabilities. The geometry and application of the formal lemmas are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T21:52:33Z",
+      "test": "Attack possible double charging in the additive dimension term by counting rows hit on the winning atoms separately from rows forced to vanish on the entire lifted face. Allow hidden recession directions, different preimages and a row used across many labels. Condition on one exceptional label in an arbitrary fixed background, compare the resulting marginal influence with the full product, and optimize the per-row tradeoff at a single nonzero hit probability and at many tiny equal ones. Recheck the local one-bank information loss against the old weaker bound, the off-by-one dimension at p=1, the endpoint m=128 and the conversion at p=m.",
+      "exposure": "Same session as mf-check-banks, mf-check-stability, mf-check-slots and mf-check-paid. I reviewed the earlier two-bank bound and know its geometry and probabilistic argument, the mixed-moment support and stability estimates, the available-slot and retained-lift results, and the zero-hit charge. I have seen the sprint brief, related search snippets, ticket descriptions and commit subjects in these earlier reviews. I have not inspected the proof for this new sharpening."
+    },
+    "pin": {
+      "at": "2026-12-30T21:53:11Z",
+      "revision": "4e552f9a5d5b21cef1b8d9a4a370cd471b6cae7a",
+      "files": {
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-intersect/Sample.lean": "74367751f1c0c087373cc1ef96dcd93b8b2877bbbf375d51a28f8e4b0287672c",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-intersect/Shared.lean": "aea584131be8d706202b0dbf10700c56fffc5569b3e4756e090478d3038f1a76",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-intersect/common.md": "9593679661c1902eac32a00391705d51a3417ff6c0feb5fbaa398c340df0a354",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-intersect/groups.py": "ce72e6a51222ddeeb651da23b73a8624ca2be7487e4d9b878ced67f51411abe6",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-intersect/rank.md": "a1fff4709f07ac089b4a53ac7832539e5d80df3b2cf9f35a7a366575a6073277",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-intersect/replay.py": "f58bf80a5dac71f4d933a627f5f77a6c81988c0d3a1f80bdd2e4c1b0f834cbe0",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-intersect/sampling.md": "5c6c73d2371699b3842629b0e8e3ad3cdeb5c9413899aeff9ce766af8d725521",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-intersect/shared.md": "8f6237e61c4d06ee13c845e70dad4a11af45fc849ab75f7dc2dfa06e51fa1a9c",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-intersect/verification.md": "bfd43289d52c4b2e19ab58519c4713be468bb91a72b7aba7e8a0ccaa864da562",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/results/mf-intersect.json": "fe779435bfcd6d88dff7dfcc472717461b941f86e44ab224edb42666e321d7dd"
+      }
+    }
+  }
+}
