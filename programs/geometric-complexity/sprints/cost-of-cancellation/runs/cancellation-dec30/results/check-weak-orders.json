@@ -1,0 +1,63 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-weak-orders",
+  "question": "Let $t,p,q,r$ be positive integers, $n=t+p+q$, $D=n(n+1)/2$, $h=pq$, $0\\lt\\delta\\le1/128$, $P\\gt h(1+\\delta)$ and $L\\ge2$ an integer. Independently choose $X_{aj}$ uniformly from lists of $L$ real numbers in $[1-\\delta,1+\\delta]$ with separation at least $\\delta/L$, a possibly different list for each $a\\in[p],j\\in[q]$. Independently of $X$ and each other, let $A_i$ for $i\\in[t]$ equal $\\star$ with probability $1/2$ and otherwise a uniform subset of $[p]$.\n\nOn binary words with selector bits $y_i$, left bits $x_a$ and right bits $u_j$ let $c$ list all singles and distinct unordered pair products. Define the price $w$ by\n$w\\cdot c=P(1-(\\sum_i y_i-1)^2)+\\sum_{a,j}X_{aj}x_a u_j-\\sum_{i,a,j} y_i X_{aj} v_{iaj}$,\nwhere $v_{iaj}=u_j$ if $A_i\\ne\\star$ and $a\\in A_i$, and $v_{iaj}=x_a$ otherwise.\nTake any nonempty real polytope $Q\\subseteq\\mathbb R^D$, with $h_Q(w)=\\max_{z\\in Q}w\\cdot z$. Take nonnegative vector functions $f,g$ of length $r$ satisfying\n$f(w)\\cdot g(c+z)=P+h_Q(w)-w\\cdot(c+z)$\nfor every sampled price, all words and all $z\\in Q$, with one vector per visible sum across all prices.\n\nChoose any deterministic finite label $\\Gamma$ of the price. For each label and pair $i,j$, choose $z_{ij}\\in Q$ and $o_{ij}\\in\\mathbb R_{\\ge0}^r$. Write $c_{i,S,j}$ for the word vector with just selector $i$, left set $S\\subseteq[p]$ and right set $[q]\\setminus\\{j\\}$. Require $g(c_{i,S,j}+z_{ij})\\ge o_{ij}$ coordinatewise simultaneously for at least three quarters of all $S$ at each label and pair. Write $b(i,S,j)=(g(c_{i,S,j}+z_{ij})-o_{ij})_+$ using coordinatewise positive parts. Let $W_\\ell$ be the weak order including ties on all $(i,S)$ induced by $\\max_j b_\\ell(i,S,j)$ at the chosen label.\n\nFor $A_i=\\star$ put $R_{ij}=(h_Q(w)-w\\cdot z_{ij}-f(w)\\cdot o_{ij})_+$. Otherwise put $R_{ij}= f(w)\\cdot b(i,A_i,j)$. Set $d=\\mathbb E[\\sum_{i,j} R_{ij}]/(tq)$, $a_0=(\\mathcal H(\\Gamma\\mid A)+\\ln 2)/h$, $B=r+\\sum_{\\ell=1}^r\\mathcal I(A;W_\\ell\\mid X)$ and $K=\\ln(2^{20}rp(2+tq)L/\\delta)$, with natural logarithms for entropy and mutual information.\n\nDo absolute constants $c_0,C_0\\gt0$ exist such that for every choice above\n$B+C_0 t r K^3 d e^{3a_0}/(p\\delta^3)\\ge c_0\\delta^2 t h (e^{-2a_0}-C_0 e^{-t/18}-C_0/L^2)/K^3$?",
+  "family": "CHECK",
+  "test": "Assess the inequality under the stated hypotheses and quantifiers.",
+  "verifies": "common-certificates",
+  "summary": "The finite weak order bound holds for one shared factorization when label-dependent translations and offsets work on three quarters of queries per pair.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "nonnegative rank",
+    "entropy"
+  ],
+  "significance": "The estimate charges adaptive choices even when each pair loses a different quarter of its subset queries. A next test is whether overlapping selector sets at one matrix admit a common low-cost choice of translations.",
+  "prior": "The clipped sign estimate (25) in dense-mixtures fixes translations before the signs. The finite argument combines the conditional scales in common-certificates (11)–(12) with one threshold across cells. Steinke and Zakynthinou v3 Lemma 2.11 gives the related variational inequality, and Barman v3 Theorem 2 gives related sampling bounds. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-weak-orders/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-weak-orders/proof.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-weak-orders/Adaptive.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-weak-orders/Probes.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-weak-orders/Recovery.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-weak-orders/Charge.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-weak-orders/checks.py"
+  ],
+  "published": "2026-12-30T10:04:35Z",
+  "obligation": "slack",
+  "premises": "Independent selector symbols and separated uniform grids, $0\\lt\\delta\\le1/128$, $P\\gt pq(1+\\delta)$ and $L\\ge2$. One exact nonnegative vector per visible sum for all prices, words and translations in $Q$. A deterministic price label fixes each pair's translation and offsets with simultaneous coordinate validity on at least three quarters of subsets. Charge $r$, $\\mathcal H(\\Gamma\\mid A)$, $\\sum_\\ell\\mathcal I(A;W_\\ell\\mid X)$ with ties and mean residual $d$. The proof gives $c_0=2^{-64}$ and $C_0=2^{101}$. Selected steps are in Lean.",
+  "gap": "Only the finite whole-assignment inequality (19) is checked. Obtaining a reading with low conditional label entropy, low summed order information and small mean residual simultaneously for general factorizations remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T09:40:43Z",
+      "test": "Try exceptional offsets first. At different j let the quarters of disallowed left sets be disjoint, synchronize the largest coordinate across all rows, and let a free label reveal A, especially the stars that coincide in price with empty subsets. Look for extraction steps that would need a common good S, a strict order or the numerical size of a tied entry. Independently condition on X, charge the probability of a large weak-order prefix missing all sampled nonstar pairs by a product-space avoidance bound and conditional information, and contrast this with conditional variation in X at fixed A and label. Test near-zero mean residual by truncation, including giant unbounded individual factors and one exceptional coordinate. Audit the scaling of every loss in t,p,q,L,delta and the entropy term, especially rare labels, repeated stars and uneven grids. Try finite exact examples and small threshold ties.",
+      "exposure": "Reused reviewer after check-four, check-triangular, check-incidence, check-edge-slack, check-winner-count, check-cut-sum, check-tree-sum, check-dense, check-rank, check-finite-box and check-columns. Material prior exposure includes paired slack and translated word columns, the dense-mixtures sign and mean residual arguments, fractional mixtures, variations, stripping and comparison records, entropy and prior program and sprint summaries. The statement overlaps those topics closely. I cannot rule out earlier summary or technique exposure. I have opened no new proof, history or index for this task before freezing."
+    },
+    "pin": {
+      "at": "2026-12-30T09:41:19Z",
+      "revision": "f0542890059f7167a35f5e8ed9f0a2192ce4b6e3",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/Columns.lean": "3334de9ea8fde2902244fdedd3ebc1ad2961870f54ad9686426214a912ea5d71",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/Pyramid.lean": "3430912d2e2440b397d7a19a124b613f803749f89779176fc1841a8eb3726086",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/Slots.lean": "6ab479acebf46fee55327c66fccf92d1bfb2a991f6e2fa622096491e790859f1",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/checks.py": "75e6900b842541aa2e99dbde8bed47ba9761410fc4965a092ca78d8db940fb4f",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/columns.py": "2696271b3a08ff0486c9263cc192532401cbfbfaab48b5042f3b154708e984a8",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/control.md": "baef9b884ce596970251a9b56387b3dc795eb8f49b43147bb63b4cacfc485de1",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/entropy.md": "e85575675192d439cd7d4e7bf612e403dd6af60c3139ac475ae6ee9f72ed8f3c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/evidence.md": "b059d23b474f44e520dbc50891b95bbe67477295c9e4e438b01671161a3e9d99",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/extremes.md": "7912599414b2430363a62ecb33d1616c4731a4534d36ca0ace03ab2cfa2984d3",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/features.md": "d359ce033e0145943a6371e430d40ad4673b4194c7bee14bb2e5737ac01ce1df",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/fixed.md": "85720f0f42716b16dab6e3df225b5cfa69ed1d960e93ae442c750fb883a76cca",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/marginals.md": "4fd8ef24eca83176e7fdb0ef055e4b53c620878ee8118e9b5d86816b89caf071",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/minimum.md": "6063ab1b849f80420a68a81000e35d44ef4917a1bd497a40b20df19aba704398",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/result.md": "c95a550770e4fdb44a5cdec61e6d4827786e0f1e6e8b492116dc90e2f90c1844",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/trees.md": "38e6e03bcb9baa054b6726825ce72eafed733209559f0e148a53361f482523ae",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/common-certificates/weak.md": "e4018d9528927a72ad3ef5320236b9d5a318bdc5533d4733738ba41c87fee630",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/common-certificates.json": "21e4fa71c1f524509260464e7ddbce29d598e50bd4f0c2d941f26b4eacb01873"
+      }
+    }
+  }
+}
