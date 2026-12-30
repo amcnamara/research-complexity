@@ -1,0 +1,70 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-dense",
+  "question": "Let $t,p,q,r$ be positive integers with $p\\ge4$ and $pq\\ge100$. Put $n=t+p+q$, $D=n(n+1)/2$. For bits $y,x,v$ of lengths $t,p,q$, write $c(y,x,v)$ for their vector of singles and all unordered pair products. Take $0\\lt\\delta\\lt1$, $P\\gt pq(1+\\delta)$, and any nonempty polytope $Q\\subset\\mathbb R^D$. For every tuple of subsets $A_i\\subseteq[p]$ and $p$ by $q$ matrices $\\sigma$ of signs $\\pm1$ use $A_{ia}=\\mathbf1_{a\\in A_i}$, $X_{aj}=1+\\delta\\sigma_{aj}$. Define the price $w=w(A,\\sigma)$ by expanding the following score using square-free bits, with $u=\\sum_i y_i$.\n\n$w\\cdot c=P(1-(u-1)^2)+\\sum_{aj}X_{aj}x_av_j-\\sum_{iaj}X_{aj}y_i((1-A_{ia})x_a+A_{ia}v_j)$.\n\nLet $h_Q(w)=\\max_{z\\in Q}w\\cdot z$. Suppose nonnegative real vectors $f(A,\\sigma),g(c+z)$ of length $r$ satisfy $f(A,\\sigma)^\\top g(c+z)=P-w\\cdot c+h_Q(w)-w\\cdot z$ for every row, word and $z\\in Q$, with one column vector per sum. Write $g_\\ell(i,S,j,z)$ for coordinate $\\ell$ at $c(e_i,\\mathbf1_S,\\mathbf1-e_j)+z$, using unit vectors $e_i,e_j$ and any $S\\subseteq[p]$. Assess separately whether there are absolute positive constants in the following inequalities, using natural logarithms.\n\n1. Assume for each $A$ a point $z_A\\in Q$ maximizes $w(A,\\sigma)\\cdot z$ over $Q$ for at least $2^{0.99pq}$ signs. For any such choices let $M_\\ell$ count the distinct arrays $(\\mathbf1_{\\max_j g_\\ell(i,S,j,z_A)\\gt0})_{i,S}$ over $A$. Must $\\sum_{\\ell=1}^r(1+\\ln M_\\ell)\\ge c_1\\delta^2tpq/\\ln^3(4096rp/\\delta)$?\n\n2. Drop that optimizer hypothesis. For each $A,i,j$ fix any $z_{Aij}\\in Q$ and nonnegative offsets $a_{\\ell,Aij}$ independent of $S,\\sigma$ with $g_\\ell(i,S,j,z_{Aij})\\ge a_{\\ell,Aij}$ simultaneously for all $\\ell$ on at least three quarters of the subsets $S$. Put $b_{\\ell,A}(i,S,j)=\\max(0,g_\\ell(i,S,j,z_{Aij})-a_{\\ell,Aij})$. Let $N_\\ell$ count the distinct weak orders, including ties, of the entries of $(\\max_j b_{\\ell,A}(i,S,j))_{i,S}$ over $A$. Draw each $A_i$ independently as an equal mixture of the empty set and a uniform subset, with independent uniform $\\sigma$. Set $d=\\mathbb E_{A,\\sigma}\\sum_{i,j,\\ell} f_\\ell(A,\\sigma)b_{\\ell,A}(i,A_i,j)/(tq)$ and $K=\\ln(4096rp(tq+2)/\\delta)$. For $d\\le p/64$ must $\\sum_{\\ell=1}^r(1+\\ln N_\\ell)+trK^3d/(p\\delta^3)\\ge c_2\\delta^2tpq/K^3$?",
+  "family": "CHECK",
+  "test": "Give separate verdicts on parts 1 and 2 within the stated hypotheses.",
+  "verifies": "dense-mixtures",
+  "summary": "For dense sign queries, the support bound holds with $c_1=2^{-28}$ under the optimizer hypothesis. The weak-order bound holds with $c_2=2^{-56}$ under the offset and mean conditions.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "nonnegative rank",
+    "extension complexity"
+  ],
+  "significance": "Conditioning on queries and projecting away the listed directions controls arbitrary real coefficients. The clipped bound survives exceptions that remove the base and every one-bit addition, even when the good families have empty intersection.",
+  "prior": "Clifford, Grønlund and Larsen v1 Theorem 3 counts finite-field cell probes. Brugger v2 Theorem 3 concerns the hyperplane separation bound for one graphical zonotope. Braun et al. v3 Theorem 5 concerns shifts of unique disjointness. These comparisons give no direct implication for the two common-factor costs.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-dense/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-dense/Projection.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-dense/Envelope.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-dense/Levels.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-dense/Counts.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-dense/checks.py"
+  ],
+  "published": "2026-12-30T08:33:00Z",
+  "obligation": "slack",
+  "premises": "One exact real nonnegative factorization across every price, word and translation, with one column vector per sum. For $p\\ge4$, $pq\\ge100$ and $0\\lt\\delta\\lt1$, part 1 uses a shared maximizing point on at least $2^{0.99pq}$ signs per tuple. Part 2 uses fixed offsets simultaneously valid on three quarters of subsets per pair and $d\\le p/64$ under the specified mixture, with no optimizer assumption.",
+  "gap": "Only (20) and (25) are checked. Arbitrary redesign may lose large optimizer cells and incur large residuals or many orders. The finite conditioning, projector construction and assembly are manual. Lean checks $20$ new declarations. Priority remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T08:14:49Z",
+      "test": "First restrict to the base $S=A_i$ and additions $S=A_i\\cup U$ with $U$ disjoint from $A_i$, where the change should read the selected column of $X$ on $U$. Try to defeat the count by concentrating the admissible signs on an omitted set of positions or by making each active test exceptional at a single address. Compare Hamming packing with coding a random missing bit from the support pattern under random changes of $A_i$, including the all-empty and full cases. For the second claim try excluding the whole Hamming neighborhood of the base from the simultaneous three-quarter guarantee, hiding large positive factors by negative offset errors on that neighborhood, and concentrating the diagonal charge on a rare tuple. Test whether random large supersets or differences on the dense set still read the signs, and whether cutting all weak orders to thresholds can be charged using only the stated average. Track ties, $q=1$, $p=4$, arbitrarily small $\\delta$ and the logarithmic costs separately.",
+      "exposure": "Reused CHECK reviewer. I previously reviewed check-four, check-triangular, check-incidence, check-edge-slack, check-winner-count, check-cut-sum and check-tree-sum in this run. I have seen sprint and program records, slack and common-optimizer methods, signed numerical and support counting questions, correlation-polytope and changing-optimizer arguments. I may have encountered related statements, tests or methods there. This assignment has shown me the two statements only. I have not opened the linked proof for this review."
+    },
+    "pin": {
+      "at": "2026-12-30T08:16:39Z",
+      "revision": "663628d156324a360a8616f0441af114a80999f9",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/Contraction.lean": "dcd37d66910a2c255748db44b69d1b6f77957c8bc7a9f4fc415599cda2fe212c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/Contrast.lean": "4ea304217e34524bc53d5b9afbbe805311959acda7e8c59ee0055145cb985a9f",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/Histogram.lean": "989add7ad03603f1a692fc44e60ccca7b8d8204e4591317b267c6ebdb5620320",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/Thresholds.lean": "1fff5b55a05c2ea66bfc94a6e0fbc57ddcef8653fb9826ab82f2ba8891c697d8",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/Variation.lean": "9f5d517d96c16b97c8161a06155a6a86ae727c9266687f1992f6e48ef046bafe",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/checks.py": "ae9675d57d176961bb48090be53cdd31d844c0cc4fceea678abac4426b2a6bb1",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/contraction.md": "e1aff9a19643c00f921608be8feafd7e495ed41009b1a248916b8a629e9e2364",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/contraction_check.py": "add2875d109aeda22e004de3ee2f7cb9de80bc027c6026886f3d0c99a2623aff",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/contrast.md": "f8fce78302efb272f312e05e9f361e463031d4d10cac9f52cb1cd595e11e5baf",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/contrast_check.py": "cefd37fc15f67002541b507359edb02580bf0ce36ec423e5d8a4dda56414b1d8",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/directions.md": "dde72fa9f755c780555a67b6ff23f432e92814d2a0f4106a619ce50c5163f189",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/evidence.md": "f3199c1b9738991f86f8f7a50cbf1e75eac7f0b8c12bb43a59d2dacd5cddc5d6",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/histogram.md": "71f74befac229c4a553c7dce21936638fbd063db28ab18e1777e59f4634cb96c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/limits.md": "59336667e2a268abaf4fe622d3c2b33f6ac8d865770d8d4a8968c32f32842bf4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/marker_check.py": "f66cbf57bb33c708f228edc5195503b58d5cd72a1f2b54d3b58ca9e4856a0b69",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/markers.md": "bf3d58eaf0063b97fe119316dc7e74e89949b21b7e01b743913fca45e153ac0c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/mean.md": "c7d1a80a16c861df0f85bbf9395af2a26162461ee271f9258186d631c38dc881",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/repeated.md": "aa366b8d6fd616e77c0a52d25997cdead6c3ab60a40a82375dbb0e4c36996674",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/result.md": "2c45556aa866cfae2df3c186ad78dbf1d6d5e5361597d0e03a3f6add38cb0254",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/threshold_check.py": "55d18d74743158d31e896594873ec9be5c5ec09eba1aaaefa14902d67f98548b",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/thresholds.md": "960ead3691379919a86602a339a549fe5a2e38d7e832ed99c7e37bd61050bb22",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/uniform.md": "ebb42c955adfe743be9e2c2ca1a9ba2dcf54e0168f9303933f219a52852e4926",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/variation.md": "28ef631482143116501aa37bfcfbceac9a3c7c309a1563f4777a1af8f07972a8",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/dense-mixtures/walls.md": "61157214f0ad4098882e697fe14e02370309373056053fb72e3fdf9092b9bf6d",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/dense-mixtures.json": "5d42a111c70f97db1a8c767f45ac8a33cf19b909d92529866c6e3a70a22f8335"
+      }
+    }
+  }
+}
