@@ -1,0 +1,37 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-one-product",
+  "question": "At $p=m$ assume one section fixed before all tests. At each label each slack has the form $a_i(x)^\\top(1,y)+(1,x)^\\top c_i(y)+u_i(x)v_i(y)$ on all word pairs. All functions may depend on the slot and label, without a common signal space, and the sum is the actual nonnegative slack. Does cubic cost persist for complete mixed faces? Test first the product-only case under slot-dependent supports. Target a lower bound beyond $\\Omega(pm^{3/2})$, an admissible cheaper construction or a precise obstruction in this new regime. Keep the fixed section, unrestricted joint coefficients per test, all real lifts and simultaneous mixtures. Avoid duplicating generic numerical reassignment on prescribed masks. The new issue is joint dependence that has only one extra rank per slack but can have large aggregate dimension. Structural mathematics only. No cryptanalysis or solver development. Use only this run and published prior evidence. Protect this investigation to 00:06:51 UTC unless settled earlier by proof, decisive obstruction or exhaustion. Keep the ticket through sublemmas. Checkpoint immediately and at least every 20 minutes.",
+  "family": "NORM",
+  "test": "Compare arbitrary scalar product terms with the common signal space restriction. A rare rectangular support can now be created independently at every slot.",
+  "verifies": null,
+  "summary": "One product per slack still costs cubic width if either bank admits bounded group cost relative to support on a positive fraction of test and label pairs",
+  "outcome": "candidate",
+  "links": [
+    "extends=mixed-faces-dec30/mf-shared-digits",
+    "uses=mixed-faces-dec30/mf-relations",
+    "uses=mixed-faces-dec30/mf-intersect",
+    "uses=mixed-faces-dec30/mf-red"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "At $O(pm^{3/2})$ width each bank must pay $\\Omega(m^2)$ even after grouping basis directions by their joint support. An explicit product list passes the local nullity and expansion tests yet violates this group bound.",
+  "prior": "Extends the two-orientation interpolation test using the mixed-face sampling and fiber counts. Kalachev and Panteleev Lemma 6 treats the underlying tensor spaces, Lovitz and Petrov after Theorem 28 discuss the two-factor rank inequality, and Natarajan Ramamoorthy and Rashtchian Lemma 14 samples cells for binary outer-product queries. The group estimate here uses actual real factors and a common output quotient. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-one-product/product.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-one-product/basis.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-one-product/groups.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-one-product/example.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-one-product/checks.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-one-product/Product.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-one-product/Groups.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-one-product/replay.py"
+  ],
+  "published": "2026-12-30T22:34:15Z",
+  "obligation": "faces",
+  "premises": "At $p=m$ a single real outer lift preserves every complete mixed face including all mixtures. Count physical inequalities once, allowing free equations, affine output and unbounded fibers. One preimage per atom is fixed across tests. Each slack at each label is a sum of a term affine in each orientation with arbitrary opposite coefficients and one separated product. Joint reading coefficients are unrestricted per test. Cubic order follows if on a fixed positive fraction of test and label pairs either available support cost is at least $m^2/32$ or one bank of retained factors admits a bounded ratio in (22). This includes direct sums of groups of arbitrary dimension with support density comparable to each member.",
+  "gap": "The unrestricted one-product order is open. A cheap list would require many exact partner relations and dense expansions on both banks even after deletions. There is no general low-cost choice of signed combinations in (24) proved here. Test overlapping rare spans with small pairwise intersections and no direct sum. Six supporting Lean lemmas and exact finite checks cover parts of the author argument. Independent review pending."
+}
