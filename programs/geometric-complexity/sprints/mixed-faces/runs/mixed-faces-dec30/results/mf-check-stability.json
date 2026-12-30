@@ -1,0 +1,42 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-check-stability",
+  "question": "Let $n\\ge384$, $m=p=\\lfloor n/3\\rfloor$, $d=m^2$ and $D=n(n+1)/2$. Fix $B$ real functions $F_i(j,x,y)$ on $p$ labels and two binary words of length $m$. At each label choose independently a uniform side and a uniform word, fixing that word on the chosen side and leaving the other arbitrary. A hit for $i$ at a label means that $F_i$ is nonzero somewhere on that fiber. Let $U_{ij},V_{ij}$ be the projections of its full support at that label onto the left and right word spaces. For independent uniform words $x,y$ write $Z=\\mathrm{vec}((2x-1)(2y-1)^\\top)$. Fix $\\gamma\\ge1$, integer $r\\ge0$ and $0<\\eta\\le1$. On at least a fraction $\\eta$ of tests suppose one may select a subset $I$ depending on the test such that every selected feature hits at most $r$ labels and, at each of at least half the labels, there exist vectors $v_i\\in\\mathbb R^d$ and scalar functions $f_i$ for $i\\in I$, jointly chosen per test and label, satisfying $\\mathrm{supp}(f_i)\\subseteq U_{ij}\\times V_{ij}$, $\\sum_{i\\in I}v_i\\mathbb E[f_i Z^\\top]=I_d/4$ and $\\sum_{i\\in I}\\|v_i\\|_2(\\mathbb E f_i^2)^{1/2}\\le\\gamma d$. With $T=d/(8192\\gamma\\ln(2e\\gamma))$, must $B>\\eta pT/(8r+12)$ hold? Assess separately the resulting order for fixed positive $\\eta$ in terms of $D$, and whether, at $B\\le C D^{5/4}/\\sqrt{\\ln D}$ for fixed $C>0$, taking all features with zero hits forces on a positive fraction of tests at least half the labels to require $\\gamma$ of order at least $D^{1/4}/\\sqrt{\\ln D}$, allowing infinite minimum for infeasibility. Treat the feature, hit and recovery hypotheses as given.",
+  "family": "CHECK",
+  "test": "How many fixed features are needed to recover the mixed second moments under joint bounds on hits and norms?",
+  "verifies": "mf-norm",
+  "summary": "Fixed features with joint hit and recovery bounds require $B\\gt \\eta pT/(4(r+1))$ even with adaptive selection",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "At $B\\le C D^{5/4}/\\sqrt{\\ln D}$, using all zero-hit features forces minimum $\\gamma=\\Omega(D^{1/4}/\\sqrt{\\ln D})$ on more than half the labels of more than half the tests for large $D$.",
+  "prior": "Mixed readings section 4 at 29c0c5cb148a9b95a744984604b98397a033c986. Arratia and Baxendale Lemma 2.1 (15) and Example 5.5 imply the sampling estimate. Compare Ivanisvili and Tkocz Theorem 1 on sign moments. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-stability/review.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-stability/Selection.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-stability/Local.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-stability/stress.py"
+  ],
+  "published": "2026-12-30T21:28:45Z",
+  "obligation": "slack",
+  "premises": "Fixed list of $B$ real features, independent uniform side and word per label, $p=m=\\lfloor n/3\\rfloor$, $n\\ge384$. On fraction at least $\\eta\\gt 0$ the same test-dependent subset has at most $r$ hits per feature and recovers $I_d/4$ on at least half the labels. Allow joint replacements within the original support rectangles and norm sum at most $\\gamma d$ per recovered label.",
+  "gap": "The argument assumes the fixed features, hit cap and simultaneous recovery budget. It gives no transfer establishing them for changing optimizers, arbitrary lifts or signed graphs. Infinite minimum is allowed. No verdict on the later local author investigation.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T21:19:36Z",
+      "test": "Try to break the charge by adaptively selecting rare features after seeing all hits, and by assigning nearly all norm to a few large rectangles while using biased sign caps or thin unbalanced rectangles for the remaining directions. Test the first issue by an exact leave-one-label-out count of low-hit probabilities versus truncated hit counts. For the second, annihilate the large-rectangle output span and bound the restricted second moment as a tensor product of the two one-bank covariance bounds from sign tails. Check strict constants, odd label counts, threshold inversion and infeasible or unattained minima separately.",
+      "exposure": "Same reviewer as mf-check-banks. Before this assignment I read the sprint brief including its stability statement, target order, references and description of the auxiliary-variable issue, the program records, the two-bank sections 1–4 and the beginning of the support-spread report. I saw a search snippet for the mixed-readings report and related assignment descriptions. I know the advertised order and approach context. I have not read the stability proof or the local author investigation. This is prior statement exposure, not a fresh session."
+    },
+    "pin": {
+      "at": "2026-12-30T21:19:54Z",
+      "revision": "29c0c5cb148a9b95a744984604b98397a033c986",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/reports/2026-12-30-184502-mixed-readings.md": "ecb1b9a642f5b47dd38d27f25ede4b51cdb38e61889d58b7868dd488cbea0331"
+      }
+    }
+  }
+}
