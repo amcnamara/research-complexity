@@ -1,0 +1,40 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "hamming-prior",
+  "question": "Which published results already cover the finite signed perturbation of Hamming distance or its support constraints? Priority comparison only. At ff6899888e36814958d2dd2fe5b50cc579904cb4 compare reports/2026-12-30-075327-hamming.md (1) and (3) to the closest nonnegative-rank results on perturbations, support constraints and Hamming distance. Search precise primary statements, models, sizes and parameter quantifiers. Distinguish the small-index group input from the new use on membership functions. No independent verdict. Find a prior implication of the exact comparison or a lower bound uniform for arbitrarily small positive perturbations. Record the first missing premise and coverage limits. Respect the current throttling of the shared literature queue. Structural lower bounds, counterexamples and mathematical controls only. No cryptanalysis or solver development, including new algorithms for NP-hard or cryptographically hard problems. Constructive controls only on established tractable families such as matching. Compare the primary sources. First checkpoint promptly. Short probe through 08:53:27 UTC unless decided earlier. Report only to the supervisor.",
+  "family": "PRIOR",
+  "test": "Find a prior implication of the exact comparison or a lower bound uniform for arbitrarily small positive perturbations. Record the first missing premise and coverage limits. Respect the current throttling of the shared literature queue.",
+  "verifies": null,
+  "summary": "Hrubeš’s Lemma 3.9 gives $k\\le2s$. Applying the binary code bound to the supports gives $s,k\\gt 4.08m^2$ for all sufficiently large $t=p=q=m$, uniformly at every $0\\lt\\rho\\le1/m$. I found no full prior implication of (1).",
+  "outcome": "candidate",
+  "links": [
+    "uses=alg-dec27/bt-linear",
+    "uses=cancellation-dec30/tree-complement-prior",
+    "uses=cancellation-dec30/translation-arrays",
+    "uses=cancellation-dec30/dense-mixtures"
+  ],
+  "subjects": [
+    "geometry",
+    "nonnegative rank",
+    "Hamming distance"
+  ],
+  "significance": "The uniform support bound beats ordinary rank at balanced sizes. Random masks passing the pairwise test usually require nearly $m^2/2$ deletions per tuple to reach actual row supports. Self-scaled linear certificates lose the perturbation in the limit.",
+  "prior": "Hrubeš (2020) covers right limits, positive rank-one perturbations and prescribed cuts. The converse uses sign moments. Dawar and Wilsenach Theorem 15 gives two labels directly, leaving the application to predicate multisets and edit tails. McEliece et al. (1977) give the rate bound. Hrubeš (CCC 2024) counts separators. The related support completion at 23f6e5444 and stronger weighted test obstruction at 9c6aaa587 are credited in the notes.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/hamming-prior/comparison.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/hamming-prior/limits.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/hamming-prior/codes.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/hamming-prior/parity.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/hamming-prior/completions.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/hamming-prior/coverage.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/hamming-prior/Support.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/hamming-prior/Parity.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/hamming-prior/Completions.lean"
+  ],
+  "published": "2026-12-30T08:41:56Z",
+  "obligation": "priority",
+  "premises": "Real nonnegative rank on all signed blocks. The same slots pay Hamming distance and support the repeated difference maps in (3). The code bound uses only directed support separation. The edit test counts actual row supports on a full witness. No positive floor on $\\rho$, bit budget or symmetry assumption.",
+  "gap": "The code gain is quadratic. A stronger proof must constrain all admissible signed decompositions and their common Hamming residual for arbitrarily small shifts. No implication of $\\omega(D\\log D)$ or independent verdict on (1) or (3). Priority remains open, including gaps in late citation coverage."
+}
