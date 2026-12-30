@@ -1,0 +1,30 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-cubic-norm",
+  "question": "At $p=m$ take the same full-face outer experiment. For each fixed $C$ and each fixed real outer lift of width $b\\le Cpm^2$, does some single section work on a fixed positive fraction of uniform tests, at each such test admitting normalized joint mixed moment norm at most a constant on at least half the labels on the available support rectangles? Constants may depend on $C$. Or construct a cubic-width family violating this even after optimizing the section. The new decision is typical bounded recovery at cubic cost, where the previous endpoint price and large-block example do not decide it. A positive answer would join the reviewed hit-cap bound to give a matching outer order. First test whether concentrating hard blocks can affect this many labels at that cost. Keep unused auxiliaries, every real preimage and single-lift quantifiers. Stop on proof, counterexample or a precise quantitative bottleneck with a resumable test. Keep the same owner through the 00:06:51 UTC review unless settled. No cryptanalysis or solver development. Only published material from the paused run.",
+  "family": "NORM",
+  "test": "Compare the fraction of labels affected by forced high-cost blocks against their contribution to total width. Keep one section across tests and allow joint recovery on support rectangles.",
+  "verifies": null,
+  "summary": "A cubic outer lift forces mixed moment cost $\\Theta(\\sqrt{\\ln\\ln m})$ on every test, label and section",
+  "outcome": "refuted",
+  "links": [
+    "extends=mixed-faces-dec30/mf-norm"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "No constant norm works even at one label on any test along this family for large $k$. This blocks using the reviewed conditional stability estimate via a uniform constant for every cubic lift. Lean checks the two-copy product and residual support.",
+  "prior": "The private sign tables of mf-norm fail to give this obstruction. Cadambe, Huang, Jafar and Li, arXiv 1106.1250v1, section V.B, use a related digit operation for storage repair. Equations (3)–(5) enforce products on all real preimages. The covariance and incidence arguments are given in full. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-cubic-norm/proof.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-cubic-norm/checks.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-cubic-norm/Address.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-cubic-norm/address.py"
+  ],
+  "published": "2026-12-30T21:44:50Z",
+  "obligation": "slack",
+  "premises": "For $p=m=k^{2^k}$ a single real outer lift of width $(16+o(1))pm^2$ preserves the complete prescribed faces. Every section fixed before testing has the same relevant slacks. Allow one signed function on the support rectangle and one vector per available inequality, jointly chosen anew per test and label.",
+  "gap": "This refutes a universal bound for fixed descriptions. It leaves the minimum width open. Retaining the original slots, $\\Theta(pm^2)$ added inequalities restore typical bounded recovery. Replacement lifts, changes of optimizer and signed computations require separate arguments. The proof awaits independent review."
+}
