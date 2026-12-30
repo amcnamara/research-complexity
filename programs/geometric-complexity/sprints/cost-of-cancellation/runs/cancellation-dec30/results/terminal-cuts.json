@@ -1,0 +1,33 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "terminal-cuts",
+  "question": "What survives the known quadratic terminal compression tests? Match directedness, capacities, terminal deletion and every subset pair to the recent cut results. Use one graph on all tied directions and price any extra requirement for scalar evaluation. Structural mathematical work only. No cryptanalysis or solver development, including new algorithms for NP-hard or cryptographically hard problems. Limit constructive controls to established tractable families such as matching. Compare the closest theorem and exact cost model, first missing implication and adverse example by hour one. Separate ties, attribution and dependencies. Record a first checkpoint promptly.",
+  "family": "FLOW",
+  "test": "Match directedness, capacities, terminal deletion and every subset pair to the recent cut results. Use one graph on all tied directions and price any extra requirement for scalar evaluation.",
+  "verifies": null,
+  "summary": "Capello’s $k=2m$ example needs $m^2+m$ graph vertices, yet its entire cut table has a linear lift and all-real support with $O(k\\log^2 k)$ binary maxima.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "combinatorics"
+  ],
+  "significance": "A quadratic lower bound on any directed sparsifier for the paired family does not transfer at constant loss to the support circuit or the positive lift, even with every request and tie. Two copies per terminal suffice for a separate guarantee on all optimal exterior assignments.",
+  "prior": "Capello, Hexagon 2612.09890v1, Theorems 1, 2 and 12 supply the unit directed torso and paired graph lower bound. Sheng and Xiao, arXiv 2612.22821v1 Theorem 1.1, price undirected edge multicut by total terminal degree. Hertrich and Sering Theorem 2 supplies the general flow circuit. Priority for the table and tie comparisons is open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/terminal-cuts/comparison.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/terminal-cuts/proof.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/terminal-cuts/Deficit.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/terminal-cuts/check.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/terminal-cuts/traces.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/terminal-cuts/traces.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/terminal-cuts/rank.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/terminal-cuts/rank.py"
+  ],
+  "published": "2026-12-30T05:52:35Z",
+  "obligation": "transfer",
+  "premises": "Directed unit vertex cuts with deletable terminals and zero-step paths. One graph for all ordered subset pairs, including overlap. The request hull prices both membership vectors and the value independently. Real affine lifts and signed circuits with shared binary maxima. The paired upper bounds are uniform. The general $O(k^4)$ lift and doubled torso use Capello’s existence theorem, with a cubic-vertex fallback. The doubled test allows interface costs in $[0,1]$ and additive tolerance below one.",
+  "gap": "The graph lower bound requires simultaneous paths. No argument forces a scalar representation to realize paths, enumerate hidden cuts or provide a joint hull of optimal traces and request bits. Raw bits with unbounded secondary scores fail a Lipschitz test. The arithmetic count alone was checked in Lean. No independent verdict."
+}
