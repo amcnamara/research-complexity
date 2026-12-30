@@ -83,6 +83,27 @@ theorem unique (l r x y : ℝ)
     (toRight : l/32 < y) (toLeft : r/32 < x) : False := by
   linarith
 
+/-- One McCormick gate, compared at a target bit. -/
+theorem mask (x b y t : ℝ) (ht : bit t)
+    (u : y ≤ x) (v : y ≤ b) (l : x+b-1 ≤ y) (h : 0 ≤ y) :
+    |y-t*x| ≤ |b-t| := by
+  rcases ht with eq|eq <;> subst t
+  · simpa [abs_of_nonneg h] using (v.trans (le_abs_self b))
+  · rw [one_mul, abs_of_nonpos (sub_nonpos.mpr u)]
+    linarith [neg_le_abs (b-1)]
+
+/-- One block pays the true row by adding the mismatch budget to the
+sorted payment and the affine discrepancies. -/
+theorem blockPayment (o v r d e p q L : ℝ)
+    (sorted : r ≤ v) (input : |o-v| ≤ p*d)
+    (reports : |e| ≤ q*d) (d0 : 0 ≤ d)
+    (budget : p+q ≤ L) :
+    0 ≤ o-r+e+L*d := by
+  linarith [(abs_le.mp input).1, (abs_le.mp reports).1,
+    mul_le_mul_of_nonneg_right budget d0]
+
+#print axioms mask
+#print axioms blockPayment
 #print axioms conicBound
 #print axioms unique
 #print axioms counter
