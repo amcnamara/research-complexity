@@ -1,0 +1,38 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "full-reading",
+  "question": "When does one scalar answer force more work than reading all prices once? Give the full input and score directly to a shared graph. Test any inferred simultaneous summary on matching, then on separately priced copies versus their scalar sum. Charge only operations required on one input. Structural mathematical work only. No cryptanalysis or solver development, including new algorithms for NP-hard or cryptographically hard problems. Limit constructive controls to established tractable families such as matching. Compare the closest theorem and exact cost model, first missing implication and adverse example by hour one. Separate ties, attribution and dependencies. Record a first checkpoint promptly.",
+  "family": "QUERY",
+  "test": "Give the full input and score directly to a shared graph. Test any inferred simultaneous summary on matching, then on separately priced copies versus their scalar sum. Charge only operations required on one input.",
+  "verifies": null,
+  "summary": "One scalar sum of ordinary matching values on $k$ independently priced squares requires exactly $5k$ binary maxima with signed affine gates. Identical prices require five.",
+  "outcome": "candidate",
+  "links": [
+    "extends=cancellation-boundary-dec29/shared-readers",
+    "extends=cancellation-boundary-dec29/grid-faces",
+    "uses=cancellation-boundary-dec29/deep-summand"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "With full access to all prices, one scalar can require more binary comparisons than there are prices. The bound survives arbitrary sharing and common addition. Identifying prices defeats a transfer from separately requested answers.",
+  "prior": "Hertrich and Loho Theorem 4.1 compares maxout with virtual extension cost. Jain, Klauck and Santha Theorem 1 charges bit queries. Yao and Rivest Theorem 1 counts comparison faces. Gagneux et al. Proposition 6.3 gives the local convex switch sign. Frank supplies the elimination update and Bogomolov et al. Lemma 1 the parabolic reflection precedent. The single-input strict partition and its matching obstruction are author arguments.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/full-reading/result.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/full-reading/strict.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/full-reading/matching.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/full-reading/prior.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/full-reading/projection.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/full-reading/surplus.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/full-reading/Strict.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/full-reading/Capacity.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/full-reading/checks.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/full-reading/star.py"
+  ],
+  "published": "2026-12-30T06:02:31Z",
+  "obligation": "transfer",
+  "premises": "One fixed signed real affine and binary maximum graph with all inputs, arbitrary depth and sharing, no randomness, no free nonlinear processing and finite uniform absolute error on all real prices. Charge each physical maximum once. A perturbation realizes the strict comparisons together on one input. Ordinary matching allows empty matchings on simple graphs. Independent blocks have separate price coordinates. The positive support variant permits any common summand.",
+  "gap": "A full read with unrestricted processing or an arbitrary pair of lifts need not supply such a costed graph. Strict minima add on scalar sums. Equality with physical minima remains open here from surplus two onward. The specified forward face and product deductions cannot exceed $O(D\\log D)$ on binary hulls in $D$ coordinates. Independent review and priority remain open."
+}
