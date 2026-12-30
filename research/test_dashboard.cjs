@@ -37,7 +37,7 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
 
   await open('#tree', '.focus-grid');
   const cardIds = () => page.$$eval('.focus-card .map-heading', links =>
-    [...new Set(links.map(a => a.hash.split('/').pop()))]);
+    links.map(a => a.hash.split('/').pop()));
   const programs = await cardIds();
   const expected = await page.evaluate(() => {
     const visible = library.programs.filter(p => ['active', 'paused', 'stopped'].includes(p.status));
@@ -149,5 +149,27 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   await open('#proof-paths/uniformity-logic/decision', '.claim-focus');
   assert.equal(await count('.claim-rail[open]'), 0);
   assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+
+  // Keep the concurrent sprint case reproducible after the public snapshots close.
+  await page.evaluate(() => {
+    programsById.get('geometric-complexity').status = 'active';
+    library.runs.find(r => r.run === 'cancellation-dec30').status = 'accepting';
+    library.runs.find(r => r.run === 'mixed-faces-dec30').status = 'draining';
+  });
+  await open('#tree', '.focus-grid');
+  const geometry = '.focus-card:has(.map-heading[href="#tree/geometric-complexity"])';
+  assert.equal(await count(geometry), 1);
+  assert.match(await page.$eval(geometry + ' .map-objective', el => el.textContent), /cost of mixed faces/i);
+  const sprints = ['cancellation-dec30', 'mixed-faces-dec30'];
+  for (const id of sprints) assert.equal(await count(geometry + ' a[href="#archive/sprint/' + id + '"]'), 1);
+  await open('#tree/geometric-complexity', '.program-set');
+  assert.deepEqual(await page.$$eval('.program-set h2', els => els.map(el => el.textContent)),
+    ['Geometry and Topology of Computation']);
+  for (const id of sprints) assert.ok(await count('.branch-grid a[href^="#investigation/' + id + '/"]'));
+  await page.evaluate(() => { library.runs.find(r => r.run === 'mixed-faces-dec30').status = 'ended'; });
+  await open('#tree', '.focus-grid');
+  await open('#tree/geometric-complexity', '.program-set');
+  assert.equal(await count('.program-set a[href="#archive/sprint/mixed-faces-dec30"]'), 1);
+  assert.equal(await count('.branch-grid'), 1);
   assert.deepEqual(errors, []);
 });
