@@ -1,0 +1,38 @@
+# Attribution, coverage and decision
+
+[Findings](result.md) · Author work, 30 December 2026. No independent verdict on this ticket and no claim of priority. The arguments are structural. The only optimization controls are matching, segments and explicitly folded polygons.
+
+## What is inherited
+
+* The [program comparison](../../../../../../GLN.md) already gives the six-point example, the tree propagation test and the warning about imposing bijections. [Bartel and Dokchitser, Example 2.4](https://arxiv.org/pdf/1103.2047v6#page=8), v6 of 12 October 2015, gives the group relation at prime two. [Gao, Brodzki and Mukherjee, Section 2, Theorem 2.1](https://arxiv.org/pdf/1610.09051v3#page=12), v3 of 14 May 2019, concerns group-valued synchronization and holonomy. Triviality of all group transports differs from fixing one label. Neither setting imposes an inequality or scalar circuit budget. Here the change is to **realize** the relations from actual tied matching optimizers and to change a fixed projection while preserving scores.
+* [Olarte and Santos, Section 2, Theorem 2.2](https://arxiv.org/pdf/1906.05764v1#page=3), 13 June 2019, describe coherent subdivisions and credit the fiber polytope theorem to Billera and Sturmfels. [Pashkovich and Weltge, Theorems 2.2 and 3.1](https://arxiv.org/pdf/1404.2752v2#page=4), v2 of 11 January 2015, study hidden vertices in minimum-size extensions. The [edge argument](edges.md) uses simultaneous linear choices as a baseline. It minimizes the number of *base edges* with hidden vertices under prescribed incidence, including a constraint on **all induced chords**. A simplex lift forgetting the prescription defeats an inference to minimum extension size.
+* [Deza and Pournin, Lemmas 3.7 and 3.8](https://arxiv.org/pdf/1806.07643v1#page=9), 20 June 2018, give connectivity over each summand vertex and the adjacency comparison between such groups. [Masden, Theorem 14 and Lemma 16](https://arxiv.org/pdf/2207.07696v1#page=4), 15 July 2022, compares activation cells and sign data, with extra hypotheses for the dimension formula. [Barmak, Theorem 1.2](https://arxiv.org/pdf/1005.0538v1#page=2), 4 May 2010, supplies the poset implication, including the stronger simple homotopy statement. The [inverse-image calculation](result.md#principal-inverse-images) applies this standard method simultaneously to the two descriptions without requiring simple lifts, generic comparisons, or a costed list of lifted vertices. The deduction leaves the growth of minimum scalar work open.
+* [Bogomolov, Fiorini, Maksimenko and Pashkovich, Lemma 1](https://arxiv.org/pdf/1401.8138v2#page=3), v2 of 20 February 2015, gives the small consecutive polygon lift. The [box note](box.md#what-changed-and-what-was-checked) credits the normalized fold, the separating segments and the chord test at their respective revisions. In particular the earlier chord argument already used independence of **two** readings and a bound on removed line pieces. We replace the large family of possible masks by two integer readings preserving every independent pair on the original box. We get separation on all distinct rays including opposite rays, with matching upper and lower orders in inequalities and physical binary maxima. The earlier mask result accommodates restrictions that can annihilate the new pair of readings. No implication in that stronger order of choices is asserted.
+
+* The [scale bound](box.md#how-large-must-the-values-become) uses a standard convex packing idea. Compare [Har-Peled and Jones, Theorem 1.4 after Dudley](https://arxiv.org/pdf/1912.01977v3#page=1), 12 June 2024, on outer approximation by halfspaces. The exponent in the packing argument is classical. Here the hypothesis is a pairwise score margin and the dimensional factor is explicit. For the binary record count compare the [concurrent grid argument](../thin-cells/reflection.md) at `9a4a3304b06ffa7a704e21659ec5cadea713e376`. We use integral midpoints of equal-parity prices, without reflection or volume slicing.
+
+All reductions in this ticket can be read from the proofs themselves. The stronger simple homotopy conclusion specifically invokes the published finite-poset criterion. None of the geometric conjectures in the program or compilation preprints is a premise.
+
+## Repository comparisons
+
+The baseline for the program links here is `d4db31edbfa303d83a1a78e3e0998a5a488641fb`. The [marked-cover closeout](../../../../../marked-covers/runs/marked-covers-dec29/reports/2026-12-29-183405-closeout.md) preserves tied readings on a specified space. The [cancellation closeout](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-040616-closeout.md) and [publication comparisons](../../../../PRIOR-ART.md) distinguish supplied supports from their difference. The [paired torsion example](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/aggregate-cost/paired.md) varies a marked measurement at fixed orders. [Affine witnesses](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/witness-transfer/scope.md) and [matching redesign](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/redesign-control/scope.md) price stronger common rules on specified maps. Our six-label test requires neither those affine rules nor marked topological data. The separate contemporaneous marked comparison and its revision are recorded in [pairs](pairs.md).
+
+## Search limits and replay
+
+Queries in the local programs and history index included “loop fixed sets”, “tied optimizers”, “common optimizer”, “finite prices”, “distinct rays” and “zonotope”. Semantic searches included loop fixed sets and coherent subdivisions. Academic searches included Brauer relations, synchronization problems, polytope projections, hidden vertices, cyclic extensions, Quillen's theorem and normal fans. I consulted the primary versions linked above and searched for related and later results. The academic snapshot used arXiv 316 with changes through 29 December 2026, Crossref to arXiv through July 2026 and filtered S2AG CS v2 of 10 November 2026 with citing papers from 2020. Identifier searches used `scholar cite` in both directions under the arXiv IDs in the links and the corresponding DOI records listed below.
+
+```text
+1103.2047   10.4171/jems/563
+1610.09051  10.1007/s00454-019-00100-2
+1906.05764  10.1007/s00029-021-00722-6
+1404.2752   10.1016/j.orl.2015.01.004
+1806.07643  10.4153/s0008439518000668
+2207.07696  10.48550/arxiv.2207.07696
+1005.0538   10.1016/j.jcta.2011.06.008
+1401.8138   10.1007/s00454-015-9682-1
+1912.01977  10.48550/arxiv.1912.01977
+```
+
+The Masden and Har-Peled–Jones DOIs are repository DOIs. Other editions and corrections are incompletely covered. The shared queue added the Pashkovich–Weltge and Olarte–Santos texts. The first four DOI records in the list yielded incoming counts of $`30,57,16,10`$ respectively, but reported failure for outgoing references unsupported by the OpenAlex operation. Several filtered citation searches lacked corpus IDs. The Barmak and Har-Peled–Jones texts and additional incoming records for Barmak and Deza–Pournin were requested, with no reliance on their completion. Missing citations leave overlap unresolved.
+
+For exact tests run [the lifted generator and region checks](check.py), [the paired endpoints](pairs.py) and [the integer box check](box.py) with `python3 -B`. The two Lean replays and their precise limits are in [edges](edges.md) and [box](box.md). In particular the fan and poset proof, the geometric realization and the two-reading determinant bound are hand arguments. The finite checks are controls only.

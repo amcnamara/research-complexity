@@ -31,7 +31,7 @@ Now suppose the direct relations are permutations. In each connected component o
 
 ```sh
 d=programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tied-cycle
-(cd lean && "$`HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../`$d/Transport.lean")
+(cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Transport.lean")
 ```
 
 Lean 4.19.0 reported no axioms for `propagate`, `chord` and `triangle`.
