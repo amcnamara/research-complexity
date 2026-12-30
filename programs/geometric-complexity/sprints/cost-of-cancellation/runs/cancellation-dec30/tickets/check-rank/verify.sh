@@ -8,6 +8,7 @@ cd "$d"
 tmp="$(mktemp -d "$PWD"/.rank.XXXXXXXX)"
 trap 'rm -f "$tmp/Switched.olean" "$tmp/Charge.olean"; rmdir "$tmp"' EXIT
 export LEAN_PATH="$tmp:$lib"
+"$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true Transport.lean
 for f in Switched Charge; do
   "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true -o "$tmp/$f.olean" "$f.lean"
 done
