@@ -1,6 +1,6 @@
 # Three ties on one display, before and after changing the pair
 
-This is a finite test of [the local contact bound](contacts.md). Use the [simultaneous readings](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-host/review.md) at `bd8ae21306fee3b65393bfeaf35a3c0badacad3c` and the [full coordinate maps](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/one-host/faces.md) at `8e1ef549228e75845525898c0b52a5d73d57f770`. The host review covers the readings. The maps and this use of them have separate proof status. The two cubic directions come from [the boundary review](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-boundary/review.md) at `bf4e11d21a9b9b78b14fe65f55c219932a77f82f`.
+This is a finite test of [the local contact bound](contacts.md). Use the [simultaneous readings](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-host/review.md) at `bd8ae21306fee3b65393bfeaf35a3c0badacad3c` and the [full coordinate maps](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/one-host/faces.md) at `8e1ef549228e75845525898c0b52a5d73d57f770`. The host review covers the readings. The maps and this use of them have separate proof status. The two cubic directions come from [the boundary review](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-boundary/review.md) at `bf4e11d21a9b9b78b14fe65f55f219932a77f82f`.
 
 ## Use the same 3,003 coordinates
 
