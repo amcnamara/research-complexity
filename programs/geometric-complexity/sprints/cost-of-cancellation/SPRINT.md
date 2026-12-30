@@ -12,7 +12,30 @@
 
 Write $h_P(u)=\max_{x\in P}u\cdot x$. Then $h_{C_n}=h_{R_n}-h_{Q_n}$. A large cost for evaluating a supplied term can disappear from the difference. For example, adding the same polytope $H$ to both terms preserves the difference for **every** score. A proof that needs to remove $H$ must still bound the costs of the remaining descriptions.
 
-The [independent depth review](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-depth/review.md) gives a quantitative starting point. Suppose $C_m+Q'=R'$, $R'$ has a real lift with $b\ge1$ inequalities and $h_{Q'}$ is computed exactly on all real directions by one acyclic network of signed affine gates and maxima. Let $d$ be the largest number of maxima on any path from an input or constant. For each physical maximum of arity $s_g$, count all its input slots, including repetitions. With $B\ge1$ an upper bound on $\sum_g\binom{s_g}{2}$, the reviewed bound implies
+### First decision — what survives in the scalar difference?
+
+Start with the [ordered-prefix argument](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-025116-prefix-faces.md) at `fe9030dde`. Treat it as a **supervisor candidate** until an independent verdict covers the relevant part. For this count set $D=n(n+1)/2$, $t=\lfloor n/2\rfloor$ and $m=n-t$. Write $N(P)$ for the number of nonempty faces, including $P$ itself.
+
+| Claim to replicate | Failure to test |
+|---|---|
+| $N(C_n)\ge(m!)^t$ | Recover each of the $t$ independent orders from a single tied face. Test zero, one and several active selectors. Merely counting normals overcounts faces. |
+| Every ordinary real lift of $R_n$ has $b\ge t\log_2(m!)$ inequalities | Let $Q_n$ be arbitrary. Test whether two target faces can merge after addition or when normals are pulled back to an unbounded lift. No bound on the negative lift is assumed. |
+| Every signed affine and binary maximum circuit for the scalar difference needs $G\ge(1/4-o(1))n^2\log_2 n$ physical maxima | Permit arbitrary depth, shared gates, constants and bounded absolute error on all real scores. Test whether a comparison record fixes the whole face. Three outcomes per gate give a weaker constant. Test the claimed refinement to at most $2^G\sum_{j=0}^{\min(D,G)}\binom Gj$ records on lower-dimensional cones. Audit the bounded-error step separately. |
+| $N(P)\le(D+2)^D$ for every binary polytope in $D$ coordinates | Check the encoding of a relative-interior point of each face, including vertices and lower-dimensional examples. This would cap the logarithm of the face count at order $D\log D$. |
+
+**Beyond the count.** Seek a lower bound of $\omega(D\log D)$ on either the number of physical maxima or the number of inequalities in a lift of $R_n$. A better constant in the count cannot meet this target. Even the proposed superlinear bound is polynomial.
+
+The [follow-up audit](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-025116-audit.md#the-next-obstruction-must-use-more-information) gives a second candidate limit. All prefix rows for **one** selector and payload split, against all original binary generators, may have nonnegative rank only $O(tm\log(2m))$. Even a bounded number of such tables can be stacked at the sum of their costs. SLACK and COVER should vary the split over a growing family and test compatibility on one lift. With $p(x)$ the singles and products of $x$, keep one column $p(x)+q_x$ with $q_x\in Q_n$ across all price rows $w$. Its slack is
+
+```math
+\big(h_{C_n}(w)-w\cdot p(x)\big)+\big(h_{Q_n}(w)-w\cdot q_x\big).
+```
+
+Account for the second term. A lower bound on the first table alone does not transfer to the sum. Keep a counterexample if changing the common addition or sharing factors across splits defeats the proposed charge.
+
+### What depth adds
+
+Here $m$ denotes the number of bits retained by a restriction and can vary independently of the split above. The [independent depth review](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-depth/review.md) gives a quantitative starting point. Suppose $C_m+Q'=R'$, $R'$ has a real lift with $b\ge1$ inequalities and $h_{Q'}$ is computed exactly on all real directions by one acyclic network of signed affine gates and maxima. Let $d$ be the largest number of maxima on any path from an input or constant. For each physical maximum of arity $s_g$, count all its input slots, including repetitions. With $B\ge1$ an upper bound on $\sum_g\binom{s_g}{2}$, the reviewed bound implies
 
 ```math
 m\le d\left\lceil\log_2(2mB+1)\right\rceil+\log_{3/2} b .
@@ -20,7 +43,7 @@ m\le d\left\lceil\log_2(2mB+1)\right\rceil+\log_{3/2} b .
 
 Polynomial $b,B$ force $d=\Omega(m/\log m)$. The network allows arbitrary reuse. The lift allows real coefficients and free equations. Use the [corrected height argument](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-depth/review.md#repair-for-paths-that-skip-gates) for wires that skip comparisons. The step from a small formulation for $Q'$ to a shallow network is unproved. A deep network can have few gates.
 
-### Two opening tests
+### Two tests for a stronger bound
 
 **Select a face after seeing both lifts.** Fix $a$ and assume both descriptions cost at most $n^a$. Let $F_P(u)$ contain every maximizer over $P$. Choose $u$ and a linear projection $\pi$ with $\pi F_{C_n}(u)=C_m$. Then
 
@@ -28,9 +51,9 @@ Polynomial $b,B$ force $d=\Omega(m/\log m)$. The network allows arbitrary reuse.
 C_m+\pi F_{Q_n}(u)=\pi F_{R_n}(u).
 ```
 
-BRIDGE and RIGID may choose the retained labels after seeing both descriptions. Can they force $m\ge n^\alpha$ for some fixed $\alpha\gt0$, polynomial $b,B$ and $d=o(m/\log m)$, possibly after a change of pair whose cost they can bound? This would contradict the reviewed inequality. Identify a class of lifts for which the implication holds. RED should try to protect every allowed choice with **one** cheap addition fixed before the restriction.
+RIGID and RED may choose the retained labels after seeing both descriptions. Account for the cost of removing a shared summand. Can they force $m\ge n^\alpha$ for some fixed $\alpha\gt0$, polynomial $b,B$ and $d=o(m/\log m)$, possibly after a change of pair whose cost they can bound? This would contradict the reviewed inequality. Identify a class of lifts for which the implication holds. RED should try to protect every allowed choice with **one** cheap addition fixed before the restriction.
 
-**Count distinct gates across restrictions.** Allow a single directed acyclic graph with arbitrary fan-out, opposite signs, skip wires and raw inputs reaching late gates. Suppose each of $t$ restrictions requires a path through at least $L$ distinct original maxima. If each physical maximum belongs to at most $\rho$ of the selected paths, the graph needs at least $tL/\rho$ maxima. The open step for WALL and REUSE is to force $t/\rho$ to grow under redesign, or exhibit one chain that meets every charge. Trace each gate back to the original graph. Copies introduced by restriction or by expanding a shared expression earn no extra credit.
+**Count distinct gates across restrictions.** Allow a single directed acyclic graph with arbitrary fan-out, opposite signs, skip wires and raw inputs reaching late gates. Suppose each of $k$ restrictions requires a path through at least $L$ distinct original maxima. If each physical maximum belongs to at most $\rho$ of the selected paths, the graph needs at least $kL/\rho$ maxima. The open step for WALL and REUSE is to force $kL/\rho$ beyond the face-count scale under redesign, or exhibit one chain that meets every charge. Trace each gate back to the original graph. Copies introduced by restriction or by expanding a shared expression earn no extra credit.
 
 Distinguish three models. One network can return both supports, a circuit can return only their difference, or the representation can consist of two arbitrary lifts. Moving a bound between these models requires a proof with explicit costs.
 
@@ -42,10 +65,11 @@ Report the order of choices, ties, uniformity assumptions and costs in inequalit
 |---|---|
 | [Reviewed mixed configurations](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-boundary/review.md) and [common host](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-host/review.md) | Two interactions admit signed matching optimization. Three expose cubic stable-set polytopes. Keep the readings fixed. A projected point can have many tight completions. The host verdict covers the simultaneous readings. |
 | [Reviewed edge prices](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-prices/review.md) | Count every priced edge in an alternative. On the tested slice unrestricted edge pricing with zero common summand recovers all ties in one bipartite graph. Any proposed transfer must explain this escape. |
-| [Polygon on a matching pair](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/deep-summand/depth.md) and [fixed selectors](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/survival.md) | The first candidate makes both supplied terms deep while their difference has depth one. The second protects prescribed retained labels against many exposures. Let the adversary change the labels, the normal and the representation separately. |
-| [Mixed face transfer](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/result.md), [integer errors](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-29-192116-depth.md) and [coupled matching constraints](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-29-193616-matching-sections.md) | These extensions need their own verdicts. Separate exact real support, unit error on bounded integer scores, and a positive side with shared primal or dual matching constraints. |
+| [Matching and a polygon](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/deep-summand/depth.md) and [reviewed adaptive images](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-images/review.md) | The polygon candidate makes both terms deep while their difference uses one maximum. A separate review confirms that even adaptive images losing $O(\log n)$ bits can leave a specified addition deep. Removing that entire addition remains possible. |
+| [Reviewed mixed face](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-transfer/review.md) | The construction uses $n(n-3)$ third products. An arbitrary affine face projection needs $n-O(\log^2 n)$ for polynomially many labels. Check the dimension of the actual readout before calling a transferred bound superlinear. |
+| [Integer errors](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-29-192116-depth.md) and [coupled matching constraints](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-29-193616-matching-sections.md) | These extensions need their own verdicts. Bounded error on a finite box differs from bounded error on every real score. A matching support call has its own cost. |
 
-At launch, reconcile this snapshot of the spike's first four reviews with subsequent verdicts at their pinned revisions. Keep the [source register](../../LITERATURE.md), [second review](../../SECOND-LOOK.md) and [sparse test](../../PROBES.md#sparse-observations-and-the-price-of-cancellation) beside the controls. Check the closest antecedent before crediting a new step.
+At launch, reconcile these scope statements with subsequent verdicts at their pinned revisions. Keep the [source register](../../LITERATURE.md), [second review](../../SECOND-LOOK.md) and [sparse test](../../PROBES.md#sparse-observations-and-the-price-of-cancellation) beside the controls. Check the closest antecedent before crediting a new step.
 
 ## Opening assignments
 
@@ -64,10 +88,10 @@ The supervisor issues one decision per role. Sixteen seats in groups 1–3 and 7
 
 | Seat | Decision | First test |
 |---|---|---|
-| 5 · COVER | Can an optimizer cover stay small on one large restriction chosen after the lift is known? | Test movable anchors against the projected cube and segments varying every pair. Quantify retained dimension versus cover size for one common set of maximizing points. |
-| 6 · FACE | How many active third interactions are necessary for an arbitrary affine image onto $C_n$? | Check the proposed range $n-O(\log^2 n)$ to $n(n-3)$ for polynomially many labels. Try to force a superlinear lower bound with arbitrary fibers. Test the first step that uses a coordinate selector. |
-| 7 · RIGID | How many different retained sets can a small lift protect against shallow restriction? | After fixing the lift, vary both the exposed face and the retained coordinates. Compare a polynomial menu with all deletions of $\lceil\log_2 n\rceil$ labels. Charge common inequalities once. |
-| 8 · SLACK | Can many coupled matching constraints evade the depth bound on the other term? | Couple primal and dual blocks through a shared variable so that the section has a fractional vertex. Keep one joint lift per column. Bound the residual slack cover or exhibit where separate block decompositions lose compatibility. |
+| 5 · COVER | Can one small set of optimizers serve prefix rows from a growing family of different selector sets? | Test one point across all orders, then allow a cover. Vary the split after seeing the lift. Price the cover against projected cubes and account for the reviewed restrictions on low defects. |
+| 6 · FACE | How many active third interactions are necessary for an arbitrary affine image onto $C_n$? | Start from the reviewed range $n-O(\log^2 n)$ to $n(n-3)$ for polynomially many labels. Try to force a superlinear lower bound with arbitrary fibers. Test the first step that uses a coordinate selector. |
+| 7 · RIGID | How many different retained sets can a small lift protect against shallow restriction? | After fixing the lift, vary both the exposed face and the retained coordinates. Go beyond the reviewed logarithmic loss or allow removal of an entire common term. Charge common inequalities once. |
+| 8 · SLACK | Can compatibility of slack across different splits force more inequalities than the face count alone? | Audit the proposed factorization for one split. Test many splits with one lift per column. Allow a shared factorization and changes of optimizer. Bound the joint cost after cancellation or give a family defeating the extra charge. |
 
 ### Physical gates and joint witnesses
 
@@ -111,7 +135,7 @@ The supervisor issues one decision per role. Sixteen seats in groups 1–3 and 7
 |---|---|---|
 | 25 · FAN | Can changing the common refinement remove a depth obstruction on every large face? | Hold the difference fixed, alter the projection and add a shared factor. Compare two normals exposing the same target face. Charge only walls forced after the change. |
 | 26 · REUSE | Can many deep restrictions force more physical gates than a single deep path? | Mark which original gates survive on each restricted path. Bound the incidence of one physical gate or realize all marks by a reused chain. Include opposite signs and skip wires. |
-| 27 · BRIDGE | Can small lifts force shallow support on a large adaptively chosen face after cancellation? | Start with the polygon pair, then compare projected acyclic paths with general lifts. Allow a new pair for the same difference. Give a bound on $m,b,B,d$ or isolate the exact missing property. |
+| 27 · BRIDGE | Does the scalar lower bound survive arbitrary sharing, and what does one gate have to preserve across adjacent faces? | Replicate the lift bound with free equations and the scalar bound with the full tie count. Fix earlier gate outcomes and test how many changes of optimizing face one comparison can explain. Allow those outcomes to change under redesign. |
 | 28 · WILD | Can a joint invariant survive when every separate readout is cheap? | Allow separate preprocessing of vertex and summand, then one maximum of two joint affine forms. Test what remains of the affine witness bound. Require a reason scalar evaluation needs such a witness. |
 
 ### Attribution and adversarial review
@@ -120,28 +144,41 @@ The supervisor issues one decision per role. Sixteen seats in groups 1–3 and 7
 |---|---|---|
 | 29 · PRIOR | Which known depth results survive signed reuse and arbitrary projection? | Compare the quantifiers of V1–V4 and the closest restriction arguments. Check arity, bias, fan-out, signs, errors and whether the theorem concerns one term or a difference. Record versions. |
 | 30 · CROSS | Which adversarial examples already follow from earlier geometry or matching results? | Independently trace the polygon lift, matching readouts and depth estimates. Match every hypothesis of the proposed counterexample against earlier results. Isolate what still needs checking. |
-| 31 · RED | Can a cheap common addition defeat every proposed adaptive restriction at once? | Choose one addition before the face is chosen. Challenge BRIDGE and RIGID beyond a prescribed list, including a new selector. Try deleting the addition or changing both lifts. State exactly what still fails. |
-| 32 · CHECK | Do the assigned depth and lift estimates hold with shared gates? | Receive only the neutral statement for the assigned parent. Freeze a first test and prior exposure before any citation or broader reading. |
+| 31 · RED | Can a cheap redesign defeat the proposed extra cost of preserving face incidences? | Give SLACK and BRIDGE the same matching example. Add a deep common term, remove it and compare representations at every tie. Challenge claims that a target incidence must lift unchanged. |
+| 32 · CHECK | Do the proposed face counts, lift bound and scalar comparison bound hold? | Receive only the neutral statement for the assigned parent. Freeze a first test and prior exposure before any citation or broader reading. |
 
 ## Independent review
 
-For the first statement, register **BRIDGE** first and link CHECK to that local ticket. Use the [independent review workflow](../../../../harness/README.md#independent-review). Send only the parent identifier and the first statement below. The reviewer records a falsification test and prior exposure before seeing any proof, citation, program state or search result. The assignment description must also be neutral.
+Register **BRIDGE** first and link CHECK to that local ticket. Keep BRIDGE's own replication separate from CHECK's verdict. Follow the [independent review workflow](../../../../harness/README.md#independent-review). Send only the parent identifier and the neutral statement below. Freeze the reviewer's test and prior exposure before any citation, program documents or other evidence. Keep the assignment description neutral as well.
+
+> Write $D=n(n+1)/2$ and let $C_n$ be the convex hull of the vectors of $n$ binary singles and all their unordered pair products. Let $N$ count nonempty faces including the whole polytope. For $n\ge2$ put $t=\lfloor n/2\rfloor$ and $m=n-t$. Assess the following claims separately.
+>
+> 1. $N(C_n)\ge(m!)^t$.
+> 2. For every nonempty real polytope $Q$ in these coordinates, every polyhedron projecting affinely onto $C_n+Q$ requires at least $t\log_2(m!)$ inequalities, allowing free equations.
+> 3. Suppose a family of finite acyclic circuits of arbitrary real affine gates and binary maxima returns the scalar support of $C_n$ within a fixed finite absolute error on all real inputs. Allow biases, arbitrary depth, signed combinations, unrestricted fan-out and shared intermediate gates. If $G_n$ counts each physical binary maximum once, must $\liminf_{n\to\infty}G_n/(n^2\log_2 n)\ge1/4$?
+> 4. For every integer $k\ge1$ and nonempty polytope $P$ whose vertices are binary vectors of length $k$, is $N(P)\le(k+2)^k$?
+
+Only after freeze supply [the historical report](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-025116-prefix-faces.md) at `fe9030ddeae05df18f959085b8d8bd16d0da82c2`. Record a verdict on each assigned part. This pin covers the report alone. The finite integer box, simultaneous outputs, matching primitives, other transfers, later BRIDGE work and attribution are outside the assignment. If the spike already checked part of the statement, request only the outstanding parts. For a replication of a fully checked claim, record exactly which independent argument or adverse case is new.
+
+### Subsequent reviews
+
+Reserve the next review for a new claim exceeding the count or refuting a proposed transfer. If the matching control still matters and lacks a verdict, use **BRIDGE** with the following separate statement.
 
 > Let $A\subset\mathbb R^4$ be the convex hull of the two perfect matching incidence vectors of $K_{2,2}$. Does a family of rational polytopes $H_p$ in the same coordinates exist for integers $p\ge1$ satisfying both requirements below? First, $H_p$ and $A+H_p$ admit rational lifts of polynomial encoding length in $p$ with at most $2p+2$ and $2p+4$ inequalities respectively, with equations free. Second, for either support, every family of acyclic networks of real signed affine gates and finite maxima with polynomial comparison budget in $p$ needs depth $\Omega(p/\log(2p))$ to achieve absolute error at most one on all integer prices of infinity norm at most $3(2^p+1)$. Depth is the largest number of maxima on a path from inputs or constants. Charge $\binom{s}{2}$ per physical maximum of $s$ slots. Allow arbitrary reuse, including between outputs when approximating both supports to this accuracy.
 
 After freeze supply only [the registered historical file](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/deep-summand/depth.md) at `bb5e533ce46c6439ec5c783fd82d2e5d04d83891`. Check lift costs and the two output claims separately. The verdict covers only that file. A circuit returning only the difference falls outside this test.
 
-If an earlier review already covers that exact claim, start instead with **BITS** as the local parent and only this statement. Otherwise reserve it for a separate review if still open.
+For the finite integer question, use **BITS** as the local parent and only the following statement if the claim still needs independent review.
 
 > Let $C_n$ be the convex hull of the vectors of $n$ binary singles and their unordered pair products. Write $h$ for its support function. Take $G(w)=\max_{z\in Z}(c(z)+v(z)\cdot w)$ for affine $c,v$ on one polyhedron $Z$ with $b$ inequalities and free equations. Assume finite attained values on the tested inputs. Let $f$ be any acyclic network of real affine gates and finite maxima, with signed reuse, maximum depth $d$ counting maxima from inputs or constants, and integer comparison budget $B\ge1$ counting $\binom{s}{2}$ per maximum of $s$ slots. Set $K=4B+1$, $J=1+16(n+1)^2(nK)^2$, $T=16(n^2+1)(2+4n+2n^2)4^n$ and $m=n-d\lceil\log_2(4nB+1)\rceil$. For integers $n,m\ge1$, does $\lvert h(w)-G(w)+f(w)\rvert\le1$ on all integral $w$ with $\lVert w\rVert_\infty\le3TJ^d$ imply $b+2\ge(3/2)^m$?
 
-After that freeze use the [registered integer proof](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-29-192116-depth.md) at `720ed8d2bb853df6ec8e6e18545bbf2205740073`. If both historical claims are covered, take the strongest fresh local claim when published. Keep the [optimizer cover](../../CONTROL.md#a-cover-by-optimizing-faces) available under COVER for a separate check when a transfer depends on it. Give any new transfer across models first priority thereafter. Require a fresh freeze and immutable pin per claim. Record exposure to previous reviews. RED, CROSS and PRIOR cannot supply an independent verdict.
+After that freeze use the [registered integer proof](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-29-192116-depth.md) at `720ed8d2bb853df6ec8e6e18545bbf2205740073`. Keep the [optimizer cover](../../CONTROL.md#a-cover-by-optimizing-faces) available under COVER for a separate check when a transfer depends on it. Give any new transfer across models first priority thereafter. Require a fresh freeze and immutable pin per claim. Record exposure to previous reviews. RED, CROSS and PRIOR cannot supply an independent verdict.
 
 ## Use the window deliberately
 
 | Elapsed time | Supervisor decision | Evidence to protect |
 |---|---|---|
-| 0–3 hours | Put BRIDGE, RIGID and RED on the same proposed restriction. Have WALL and REUSE charge the same shared circuit independently. Exchange explicit examples with BUILD, FACE and MODEL after the first tests. | At hour one, publish the leading inequalities with quantifiers and a cheap counterexample to try. At hour three identify which steps need a shallow network, a fixed selector or separate outputs. |
+| 0–3 hours | BRIDGE replicates the bounds. SLACK and COVER test joint slack across splits. CHECK receives the neutral statement alone. Have RED challenge both with the same cheap redesign. WALL and REUSE test whether repeated restrictions charge distinct gates. | At hour one, separate replication from review. By hour three, require a proposed cost beyond counting faces, a specific failure of the candidate proof, or a counterexample to the proposed extra charge. |
 | 3–8 hours | Concentrate most new work on the strongest restriction and sharing arguments and their adversaries. Keep an outside method if it predicts a distinct cost under redesign. | By hour eight, show how far the bound extends under sharing or give a family falsifying the proposed transfer. Give the first unproved lemma and the resource it would charge. |
 | 8–13 hours | Cross-test the surviving claims on the same objectives with all pair entries varying. Permit all tied choices, shared inputs, arbitrary projections and complete redesign. Admit consequential reviews before cutoff. | Record exactly which quantifiers survive. Preserve examples where cheap computation defeats a proposed witness requirement. |
 | 13–16 hours | Close admissions. Existing owners finish proofs and already claimed reviews. At soft review follow the harness closeout procedure. | Publish the strongest statement per model, its proof dependencies, independent coverage, prior work and first remaining gap. No automatic renewal. |
