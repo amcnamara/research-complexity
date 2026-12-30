@@ -1,0 +1,18 @@
+# Finite and formal checks
+
+Run from the repository root with assertions enabled.
+
+```sh
+d=programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/planar-limits
+python3 -B "$d/replay.py"
+(cd lean && LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Plane.lean")
+```
+
+[Exact fractions](replay.py) gave the following checks.
+
+* In [the payment reduction](payments.md) take two payload labels per part, twelve selectors, and contrast $1/128$. The coefficient on the first centered weight reaches the allowed midpoint bound. There is one heavy selector. Blocks of sizes four, four and three passed 240 tests of the price maps and 14,080 checks of the single-selector word losses, including all payload subsets.
+* In [the two-scale example](shadow.md) take $(d,b)=(2,2)$ and $(4,2)$, corresponding to two by two and two by three weights. Both fast endpoints and both signs of the residual were included. All 16 and 64 parabolic vertices respectively won at the prescribed prices at a common finite scale for each example. The first-bit test gave 8 and 32 distinct interior hyperplanes. The grids gave 25 and 625 different strict sign signatures. For the smaller instance all 300 pairs had a strict midpoint gap in the sum of absolute values.
+
+[Lean 4.19.0](Plane.lean) with trust zero checked seven lemmas. `capacity` and `pay` cover the bound in (7), payment feasibility and aggregate cancellation in (8). `vanish` gives the zero remainder at a product optimizer in [the joint multiplier proof](sharing.md). `square` and `exposed` cover the parabolic recursion and the strict gap for distinct last coordinates. `persists` and `separated` cover the grid perturbation and strict midpoint inequality even with an additional convex term. All seven `#print axioms` commands returned only `propext`, `Classical.choice` and `Quot.sound`.
+
+Neither check is an independent review. The extraction and price transformations, Farkas and duality applications, construction of the joint lift, grid count and scope after redesign are written arguments.
