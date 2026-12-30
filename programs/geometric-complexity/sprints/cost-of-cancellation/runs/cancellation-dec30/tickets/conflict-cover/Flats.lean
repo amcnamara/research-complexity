@@ -45,4 +45,17 @@ theorem residual (h d m v a : ℝ) (hv : m ≤ v) (ha : 0 ≤ a) :
 #print axioms replace
 #print axioms residual
 
+/-- The two opposite support slacks give the constant on every lifted
+column. The statement here concerns their scalar evaluations. -/
+theorem constant (plus minus score a b extra : ℝ)
+    (width : 0 < plus + minus) (ha : a = plus - score)
+    (hb : b = minus + score) (he : 0 ≤ extra) :
+    0 ≤ extra / (plus + minus) ∧
+    extra / (plus + minus) * (a + b) = extra := by
+  refine ⟨div_nonneg he width.le, ?_⟩
+  rw [show a + b = plus + minus by linarith]
+  exact div_mul_cancel₀ _ width.ne'
+
+#print axioms constant
+
 end ConflictCover
