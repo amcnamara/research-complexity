@@ -1,0 +1,39 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-active-radius",
+  "question": "At $p=m$, on the one-selector piece with selector weights, zero selector pairs and the usual marginal equations and bounds, let the designer choose any body containing all one-selector atoms, preserving all complete mixed winning faces and satisfying $L\\ge \\rho\\sum_{ab}|A_{ab}|$ everywhere for every test. Count real lift inequalities. No affine multiplier selection, norm or common rule is required. Can one beat $2pm^2$ in leading order at $\\rho=1/(2m)$, or force cubic order from the geometric radius alone? Compare to the paired family and test whether small violations can be forced simultaneously rather than one mask at a time. Also isolate the full $1/m$ endpoint if it changes the conclusion. Give a new construction, a lower bound or the sharpest defeating example. Keep this distinct from PAYMENT's actual affine multiplier problem. Protect to 00:06:51 UTC unless settled. Use only this run and published prior evidence. No cryptanalysis or solver development.",
+  "family": "RED",
+  "test": "Compare the paired body with the half-unit violation examples at a fixed active radius, allowing different certificates at each corner of the perturbation box.",
+  "verifies": null,
+  "summary": "Alternating product bounds preserve all mixed faces with $2pm^2+O(pm)$ inequalities at active radius $2/(3m)$ and $3pm^2+O(pm)$ at $1/m$ for $p=m$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mixed-faces-dec30/mf-red",
+    "uses=mixed-faces-dec30/mf-payment"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "At $\\rho=1/(cm)$ the upper coefficient is $\\max(2,5-2c)$ and the separately affine section lower coefficient is $\\max(2,3-2c/3)$ on $pm^2$. Adding all lower masks gives matching $4-c$ in that class. The sharp simultaneous half-unit densities after pooled bounds are $0.47287339\\ldots$ at $1/(2m)$ and $0.27036814\\ldots$ at $1/m$. Test nonlinear slack restrictions at a single changed line next.",
+  "prior": "Extends the paired and mask results of mf-red at a43f110fe and uses the projected rectangles of mf-payment at daeb33e9c. Compare Punnen and Kaur v1 (54), Theorems 9–10 on binary aggregation, Braun et al. v3 Lemma 4 and Theorem 5 on shifted disjointness, and Cover Theorem 1 for the classical sign count. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/alternating.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/lines.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/joint.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/saturation.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/alternating.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/lines.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/joint.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/saturation.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/Alternating.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/Lines.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/Joint.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-active-radius/Saturation.lean"
+  ],
+  "published": "2026-12-30T22:13:39Z",
+  "obligation": "faces",
+  "premises": "One-selector atoms, $p=m$, one real lift with free equations and affine output, arbitrary fibers, all sides and words, tied mixtures and pointwise $\\|A\\|_1\\le cmL$ for $1\\le c\\le2$. The construction needs no multiplier selection. The section lower bound assumes separately affine slack values on one common choice of atom lifts. The sharper grouped-sum count also assumes all parity-zero lower masks. Simultaneous densities impose the four pooled bounds at $4m^2$ extra cost.",
+  "gap": "The unrestricted cost at both radii is open. An arbitrary lift may have nonlinear atom slacks. The signed line change and subcube count then need new justification. Independent subcubic intersections cannot force a uniform deficit on bounded patterns for every designer. Hand arguments with four exact replays and 23 supporting Lean statements. No independent review."
+}
