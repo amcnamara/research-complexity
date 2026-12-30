@@ -95,6 +95,20 @@ theorem diagonal {X : Type*} [TopologicalSpace X] (D : Set X)
     by_contra! he'
     exact hn (he.imp (fun hL => ⟨e, he'.le, hL⟩) (fun hR => ⟨e, he'.le, hR⟩))
 
+/-- In a binary carry the smaller answer accepts a lower candidate
+and the larger rejects a higher one. With 2γ r = gap + γ, the
+first clipping gate is max 0 r. At the mean trace its two slacks
+are r₁/2 and -r₀/2, even if the validation gate was removed. -/
+theorem carryRamp (g μ γ r₀ r₁ : ℝ) (hγ : 0 < γ) (hμ : γ ≤ μ)
+    (reject : 2*γ*r₀ ≤ -g-μ+γ) (accept : g+μ+γ ≤ 2*γ*r₁) :
+    g ≤ 4*γ * min (r₁/2) (-r₀/2) := by
+  rcases le_total (r₁/2) (-r₀/2) with h | h
+  · rw [min_eq_left h]
+    linarith
+  · rw [min_eq_right h]
+    linarith
+
+#print axioms carryRamp
 #print axioms checkCost
 #print axioms manyChecks
 #print axioms excess
