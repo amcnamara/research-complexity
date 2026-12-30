@@ -1,0 +1,51 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-triangular",
+  "question": "Let $P\\subseteq\\mathbb R^D$ be a nonempty polytope containing the origin. Let $G$ be the minimum number of physical binary maxima in a finite acyclic circuit of arbitrary real affine operations and binary maxima for $h_P(w)=\\max_{x\\in P} w\\cdot x$ on every real input. Allow biases, signed coefficients, arbitrary depth, free fan-out and skip wires. Count each maximum once. For a positive integer $k$, take real numbers $a_{ij}$ for $1\\le i<j\\le k$, common real $b_1,\\ldots,b_{k-1}$, and a common linear map $\\pi:\\mathbb R^k\\to\\mathbb R^D$. For $c=1,2$ set $b_k=c$ and define $T_c$ by $0\\le t_i\\le U_i=b_i+\\sum_{j>i}a_{ij}t_j$ for all $i$. Require $U_i\\ge1$ on every suffix satisfying all inequalities of index greater than $i$, in each system. Minimize $k$ subject to $P+\\pi(T_1)=\\pi(T_2)$ in Minkowski addition. Is this minimum finite and between $G$ and $G+1$ inclusive? Does the comparison remain true if the circuit may have any fixed finite uniform absolute error on all real inputs? Separately, for any such data do both $T_c$ have the face lattice of a cube and identical normal fans, and do their projected images have identical normal fans, including all ties?",
+  "family": "CHECK",
+  "test": "Assess the dimension comparison, bounded-error version and normal fans separately under the given hypotheses.",
+  "verifies": "uniform-cost",
+  "summary": "The least triangular dimension satisfies $G\\le K\\le G+1$ even with bounded absolute error on all real inputs. Both lifts are cubes combinatorially and both pairs of normal fans agree",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The exact structural comparison holds even with signed sharing and bounded error. Both endpoints are attained by segments. Independent Lean verification covers the projected normal cones for all prices.",
+  "prior": "Hertrich and Loho, arXiv 2411.03006v4, Theorem 4.1 and Proposition 4.2, and Black et al., Hexagon 2612.00451v1, Proposition 10.2 and equation (35), give size or encoded conversions. The latter dual uses a common projection with changing right sides. This review checks strict widths, one unit displacement, the reverse count and both fans. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-triangular/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-triangular/ProjectedFaces.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-triangular/endpoints.py"
+  ],
+  "published": "2026-12-30T06:09:11Z",
+  "obligation": "compile",
+  "premises": "Nonempty real polytope $P$ containing zero. Count each shared binary maximum once in a finite signed affine DAG with free bias, bypass wires, reuse and arbitrary depth on all real inputs. Both triangular systems have $U_i\\ge 1$ on every feasible suffix, one common linear projection and only $b_k$ changing from $1$ to $2$. The fan statements need no target identity.",
+  "gap": "The reverse conversion uses the specific strict triangular pair. No comparison for arbitrary real pairs, bounds on encoding, uniformity or finite boxes. Tied maximizing labels persist even when coincidences of projected points change.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T05:55:58Z",
+      "test": "Try to force a mismatch with a zero-output graph and a translated segment containing zero whose last affine readout must see both raw inputs and an earlier maximum. Enumerate endpoint choices for a small triangular system with a negative coefficient and a shared downstream contribution of opposing signs. Compare the change of support when the last cap doubles with a forward recurrence for the adjusted prices, including price ties and exact cancellations. Test whether one common set of offsets works at the worst suffix in both systems. Force a rank-deficient projection to collapse distinct vertices and expose a tied face, and test whether equality of projected faces can change by varying the cap even when the upstairs normal cones agree. Compare bounded bias errors along rays where the limiting comparison ties forever.",
+      "exposure": "Same reviewer as check-four. I read the sprint and program, the historical ordered-prefix report, related search results and the Hertrich–Loho comparison on that assignment. I used ray limits, dominated forms on weak comparison cones and a weighted LP relaxation for signed shared gates. This is relevant prior knowledge. I have not read a proof of this triangular claim or a proposed verdict. For this assignment I reopened only GOAL, the scoped skill and workflow, and show and claim before freezing."
+    },
+    "pin": {
+      "at": "2026-12-30T05:57:06Z",
+      "revision": "4448b49025b64b90868e8493df51e546f64e0346",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/uniform-cost/Density.lean": "a7a195614db2aa179d5244760bfd5dd366ab0b62448104e12bdfe1609f1ad9ad",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/uniform-cost/Probe.lean": "52937be052fde37ae3a5266cd4141ff7eafa08ed8d628a212120d0d08e9700c7",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/uniform-cost/Widths.lean": "bcebf264b3ac4b6f4cde6eda802b0b02fbc6943d6029bf491f2583b4735c616b",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/uniform-cost/audit.md": "56f8cdae1b81cb8d6dbbe0624885fc162168d467b739cf5a8a9e1c247be6a297",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/uniform-cost/checks.py": "d4e73c8e9996d71a62455283d483ffa68dfcc464683063fa968d0336ecd4fe1b",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/uniform-cost/cones.md": "f8150c2cfc7d5675f6b5b665912187654b4da96063f1a0ef6c2c0eaa07af71af",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/uniform-cost/cubes.md": "4d1457ae7494e3a9aa7a6ff3959257a5a27b2a34d8b69d5f6392667fcea45d79",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/uniform-cost/finite.md": "20fb01f33d1c197e7cc9fed5c550ca20fe31919378947f7ba435a9eab864db01",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/uniform-cost/result.md": "6274b2ac17eed3a8f7f92b5f12d5ae649efc2b5630feb89095146fddc348ea32",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/uniform-cost/sensitivities.md": "eba83238876b3b2fd4b71088ecb6257d159b48f6e698c47d09c2082ee8771ae7",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/uniform-cost.json": "62bc2141d5c98663051f677f97855043401a286a71eb703fe19ceb6bfb951971"
+      }
+    }
+  }
+}
