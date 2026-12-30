@@ -1,0 +1,37 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "thin-cells",
+  "question": "Does the polynomial-radius scalar work bound survive arbitrarily thin activation cells? Audit same-parity endpoints and tight rows in a lower-dimensional slice with real biases. Test shrinking the box after a change of coordinates. Price the older finite-depth restriction separately. Structural mathematical work only. No cryptanalysis or solver development, including new algorithms for NP-hard or cryptographically hard problems. Limit constructive controls to established tractable families such as matching. Compare the closest theorem and exact cost model, first missing implication and adverse example by hour one. Separate ties, attribution and dependencies. Record a first checkpoint promptly.",
+  "family": "BITS",
+  "test": "Audit same-parity endpoints and tight rows in a lower-dimensional slice with real biases. Test shrinking the box after a change of coordinates. Price the older finite-depth restriction separately.",
+  "verifies": null,
+  "summary": "Unit error on the integer cube of radius $n$ forces $(1/2-o(1))n^2\\log_2 n$ physical binary maxima despite arbitrary real biases and reuse",
+  "outcome": "candidate",
+  "links": [
+    "extends=cancellation-boundary-dec29/grid-faces",
+    "extends=cancellation-boundary-dec29/sparse-count",
+    "uses=cancellation-boundary-dec29/check-depth"
+  ],
+  "subjects": [
+    "geometry",
+    "circuits"
+  ],
+  "significance": "For fixed $0<\\gamma\\le1$ the integer test forces $G+(\\log_2\\varphi)B\\ge(\\gamma/2-o(1))n^2\\log_2 n$. This holds after adding an arbitrary convex function. The depth test concerns a separate model.",
+  "prior": "Cook et al. Theorem 2.1 uses dyadic reflections with rational encoding length. The earlier grid argument uses flatness and one split. The launch and overlapping orders already have the grouped all-real constant. Here bounded integer prices and normalized determinant contraction handle arbitrarily thin cells. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/thin-cells/result.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/thin-cells/reflection.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/thin-cells/groups.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/thin-cells/audit.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/thin-cells/calls.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/thin-cells/depth.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/thin-cells/checks.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/thin-cells/Reflection.lean"
+  ],
+  "published": "2026-12-30T05:55:43Z",
+  "obligation": "signed",
+  "premises": "One signed real affine DAG with arbitrary biases, sharing and depth. Unit absolute error on integer prices of radius $\\lfloor n^\\gamma\\rfloor$ for $0<\\gamma\\le1$. Count $G$ physical binary maxima and optionally $B$ inequalities summed over physical scalar envelope calls. All probes share one chart. Only the tighter call estimate uses McMullen. The separate depth result uses Braun et al. Lemma 4.",
+  "gap": "At radius $n^\\gamma$ the count already reaches the leading log of the input set. More work requires pricing how a single maximum realizes different restricted comparisons. Unimodular recoding can defeat a fixed box. The ternary terminal estimate still pays $J^d$ and a small negative lift need not supply a shallow graph."
+}

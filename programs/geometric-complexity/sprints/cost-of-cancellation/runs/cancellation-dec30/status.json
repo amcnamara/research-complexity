@@ -40,8 +40,8 @@
   "cutoff": "2026-12-30T17:53:27Z",
   "review": "2026-12-30T20:53:27Z",
   "status": "accepting",
-  "as_of": "2026-12-30T05:55:19Z",
-  "catalog_revision": 32,
+  "as_of": "2026-12-30T05:55:43Z",
+  "catalog_revision": 33,
   "tickets": [
     {
       "id": "scalar-records",
@@ -98,10 +98,10 @@
       "family": "BITS",
       "test": "Audit same-parity endpoints and tight rows in a lower-dimensional slice with real biases. Test shrinking the box after a change of coordinates. Price the older finite-depth restriction separately.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-30T04:54:48Z",
-      "expires_at": "2026-12-30T06:43:43Z",
+      "expires_at": null,
       "description": "Does the polynomial-radius scalar work bound survive arbitrarily thin activation cells?",
       "checkpoint_at": "2026-12-30T05:43:43Z"
     },
@@ -329,8 +329,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-30T04:55:00Z",
       "expires_at": null,
-      "description": "Does one fixed spin observation preserve all exposed faces across unbounded signed fields?",
-      "checkpoint_at": "2026-12-30T05:49:59Z"
+      "description": "Does one fixed spin observation preserve all exposed faces across unbounded signed fields?"
     },
     {
       "id": "rank-cuts",
@@ -447,6 +446,18 @@
       "expires_at": "2026-12-30T06:54:42Z",
       "description": "How many local price families can one cheap pair satisfy?",
       "checkpoint_at": "2026-12-30T05:54:42Z"
+    },
+    {
+      "id": "check-triangular",
+      "question": "Let $P\\subseteq\\mathbb R^D$ be a nonempty polytope containing the origin. Let $G$ be the minimum number of physical binary maxima in a finite acyclic circuit of arbitrary real affine operations and binary maxima for $h_P(w)=\\max_{x\\in P} w\\cdot x$ on every real input. Allow biases, signed coefficients, arbitrary depth, free fan-out and skip wires. Count each maximum once. For a positive integer $k$, take real numbers $a_{ij}$ for $1\\le i<j\\le k$, common real $b_1,\\ldots,b_{k-1}$, and a common linear map $\\pi:\\mathbb R^k\\to\\mathbb R^D$. For $c=1,2$ set $b_k=c$ and define $T_c$ by $0\\le t_i\\le U_i=b_i+\\sum_{j>i}a_{ij}t_j$ for all $i$. Require $U_i\\ge1$ on every suffix satisfying all inequalities of index greater than $i$, in each system. Minimize $k$ subject to $P+\\pi(T_1)=\\pi(T_2)$ in Minkowski addition. Is this minimum finite and between $G$ and $G+1$ inclusive? Does the comparison remain true if the circuit may have any fixed finite uniform absolute error on all real inputs? Separately, for any such data do both $T_c$ have the face lattice of a cube and identical normal fans, and do their projected images have identical normal fans, including all ties?",
+      "family": "CHECK",
+      "test": "Assess the dimension comparison, bounded-error version and normal fans separately under the given hypotheses.",
+      "verifies": "uniform-cost",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "How does the least dimension of the specified pair of triangular polytopes compare with shared scalar circuit size?"
     }
   ]
 }
