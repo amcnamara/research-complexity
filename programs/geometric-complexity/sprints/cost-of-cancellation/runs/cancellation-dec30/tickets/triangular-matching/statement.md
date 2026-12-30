@@ -23,6 +23,8 @@ An index contracts when $`\lambda_i\lt0`$. It meets an opponent $u$ when some sl
 
 For every homogeneous graph computing $h_P$ exactly at every real price, on every comparison cell there is a compatible mask such that the preactivation gradients at **strict** indices with $`\lambda_i\ge0`$ span the same space as all raw rows $`v_1,\ldots,v_G`$. In particular the number of distinct indices that contract or tie on this mask is at most $G$ minus the rank of the raw rows.
 
+More strongly, prescribe any nonnegative combination of the gradients of the strict magnitudes $`|z_i|`$ on the cell. There is a compatible mask and a full basis of these magnitude gradients at indices with $`\lambda_i\ge0`$ whose nonnegative cone contains the prescribed combination. The mask and basis may depend on that combination.
+
 ## B. One moving facet
 
 Take two real polytopes in $k$ coordinates defined by
