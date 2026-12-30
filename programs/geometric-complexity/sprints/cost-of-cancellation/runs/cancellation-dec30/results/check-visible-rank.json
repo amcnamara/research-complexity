@@ -1,0 +1,67 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-visible-rank",
+  "question": "Determine whether the following assertion holds. Fix $0\\lt\\delta\\lt 1$ and $0\\lt\\alpha\\lt 1/5$. Partition $n$ labels into three selector groups and two payload parts $L,R$, each group and part of size at least $\\alpha n$. Write $y_i$ for selector bits, $u=\\sum_i y_i$, $x_v$ for payload bits and $c$ for the vector of all singles and unordered distinct pair products of one binary word, in dimension $D=n(n+1)/2$. Fix any $P\\gt(1+\\delta)\\lvert L\\rvert\\lvert R\\rvert$. Let $K$ consist of all price vectors $w$ defined by\n$w\\cdot c=P(1-(u-1)^2)+\\sum_{a\\in L,j\\in R} X_{aj}x_ax_j-\\sum_{i,v} y_i b_{iv} x_v$\nafter reducing bit squares. Here $X_{aj}\\in[1-\\delta,1+\\delta]$ vary independently. At each selector independently split each common edge weight $X_{aj}$ into arbitrary nonnegative amounts summing to that weight at its two ends and let $b_{iv}$ be the total assigned to endpoint $v$ at selector $i$. Use the entire simultaneous family of prices. Let $Q\\subset\\mathbb R^D$ be any nonempty polytope, $h_Q(w)=\\max_{z\\in Q}w\\cdot z$, and let $k$ be the rank of the bilinear pairing of $\\operatorname{span}(K-K)$ with $\\operatorname{span}(Q-Q)$. Suppose $f(w),g(c+z)\\in\\mathbb R^r_{\\ge0}$ satisfy $f(w)^\\top g(c+z)=P-w\\cdot c+h_Q(w)-w\\cdot z$ for every $w\\in K$, every word and every $z\\in Q$, with one column per visible sum and one row per price. The only cost is $r$, counting each coordinate once with arbitrary reuse. All data can be redesigned, without regularity or coefficient bounds. The assertion is that positive constants $\\gamma,\\lambda$ and $n_0$ depending only on $\\alpha,\\delta$ exist such that for all $n\\ge n_0$, $k\\le\\gamma n^2$ implies $r\\ge\\lambda n^3/\\log_2^3 n$.",
+  "family": "CHECK",
+  "test": "Return a scoped independent verdict with dependencies, exposure and verification coverage.",
+  "verifies": "overlapping-columns",
+  "summary": "On the full balanced split family, pairing rank $k\\le\\gamma n^2$ forces shared nonnegative width $r=\\Omega(n^3/\\log_2^3 n)$ for sufficiently small fixed $\\gamma$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "nonnegative rank",
+    "VC dimension"
+  ],
+  "significance": "A small visible rank permits a common winning translation even with unbounded coefficients and arbitrarily many vertices. The next test is whether positive column supports can still agree across selectors when the rank is large.",
+  "prior": "The dense sign and weak order arguments charge a given reading. Pajor’s shattering count and elementary convex approximation supply ingredients. Pelleriti and Pokutta treat spanning-tree slacks. The simultaneous fixed-observation experiment requires its own argument. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-visible-rank/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-visible-rank/proof.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-visible-rank/section.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-visible-rank/Patterns.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-visible-rank/Signs.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-visible-rank/Corners.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-visible-rank/Routing.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-visible-rank/Signal.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-visible-rank/Reuse.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-visible-rank/checks.py"
+  ],
+  "published": "2026-12-30T10:31:22Z",
+  "obligation": "slack",
+  "premises": "Every selector simultaneously permits all fractional endpoint assignments at each common matrix of weights in $[1-\\delta,1+\\delta]$. All five parts have size at least $\\alpha n$, with fixed $0\\lt\\alpha\\lt1/5$, $0\\lt\\delta\\lt1$ and $P\\gt(1+\\delta)\\lvert L\\rvert\\lvert R\\rvert$. Rank pairs the price and added-polytope difference spans. One exact nonnegative factorization across every price, word and translation uses one vector per visible sum. Count each coordinate once. Constants depend only on $\\alpha,\\delta$.",
+  "gap": "Only the rank-restricted implication (28) is checked. With unrestricted rank, a common optimizer across all simultaneous tuples and independent weight choices is unproved. Lean covers selected lemmas.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T10:09:48Z",
+      "test": "Try to refute the dimension reduction by allowing a tiny visible rank with arbitrarily many exposed vertices or huge scale, and dense irrational directions distinguishing every discrete subset or sign choice. Rank alone gives no finite bound on the optimizer information. Instead test for a simultaneous affine section of the full price family on which all differences annihilate the paired directions. Vary unused selectors and unused payload edges continuously to absorb the rank constraints, and try inclined low-dimensional maps concentrated on specific selectors or matching edges where clipping at a boundary prevents compensation. Look for an entropy or volume argument retaining a large grid or conditional variation and many genuinely independent selector tests with the same winning translation. Check exact ranks of the difference spaces, constants uniform in the penalty, rank zero, codimension losses and physical column reuse. Try small exact adverse maps and compare to an independent dual or probabilistic construction.",
+      "exposure": "Reused reviewer. Prior checks include check-four, check-triangular, check-incidence, check-edge-slack, check-winner-count, check-cut-sum, check-tree-sum, check-dense, check-rank, check-finite-box, check-columns and check-weak-orders. Material prior knowledge of shared visible columns, price and wall conventions, fractional and dense tests, symmetry, conditional entropy, clipping and recovery methods. I read program and sprint summaries and saw common-certificates and its reports on an earlier assignment. Prior exposure to related strategies or summaries is possible. No proof, history or index opened for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-30T10:10:24Z",
+      "revision": "d7fe044e5952f3a7bb0bf08daf3a3dd2079c81f5",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/Fiber.lean": "3f7e76a26a0441454ae1c9c430358045c9d0998e7d992a720207a43fa454aa0f",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/Overlap.lean": "7169d653aa24c1fa3e221ff3f23dc0162836ebf4bdbcb30ea5c7b1ee071fce93",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/Phase.lean": "ebebdec50ec6264f09126dd7372f2cb194516901f288cd61594f5ce532ab0ba4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/Split.lean": "b0cf78ced8d0b1277a6365da12ab6bdef1d11b155f84760d3a8b806ee93c37ae",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/adaptive.md": "1dfc62d746352a400ea76907311d972cbc843ad4b529983d0b1b3d042e145607",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/checks.py": "666e112dfcebac6586ecc79d5f51357e4ebc4e63fb7422a100e13d6f252486f9",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/chords.md": "da50f1419d3df6d5f5a93ca04308b92ba02c97422de7bb8e7c6c3adaf0fc55b4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/drift.md": "232e35b6143e17a40c66422bbfda86005ffc8a2293183091dbf3f650e921b60e",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/evidence.md": "06fb4775f22643fd4208460302a6b624961757f2a821444a53487e99d6157386",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/fiber.md": "b93525ad0ea2338919bb72da319889c03e83e83f05a2f578f2647de573f1ef42",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/overlap.md": "d0b6d4f45d64d95704c4c849840c5b6b421de46ef35c92a8b34c95eb5d5dcfbf",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/phases.py": "3e2786f648179bde6bd1d6e375161b622a401f14dcbed852b731c79382a78f46",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/rank.md": "6782b6a5658135b586c186627500dcaddac44f2afcce444fd4611177cf58f98a",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/result.md": "82ba4301d217fae95c924a7d78052ee1d5b02ad7aa9ff16a8cccea02f94d85c3",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/split.md": "d28038dc81eb3cd1064c165c14dcca78669ccbff393d6ee6aa1e5cd3c66e112b",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/ties.md": "d5d2b76b1b1f786658aa44ab2cc0717920eed1ec884163362bc49618d103fc5c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/overlapping-columns/wings.md": "b601c4050d058077edb992ddf359ea33d24f4dde08f6aa45682b99305d5f5591",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/overlapping-columns.json": "f355a16e91f1a82d5d25aba9661a07b7456c9039547f62eb2874af0c4e289d95"
+      }
+    }
+  }
+}
