@@ -1,0 +1,62 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-tree-sum",
+  "question": "Let $N=n+1$ with $n\\ge16$, let $E$ be the edges of the complete graph on $N$ vertices and $P\\subset\\mathbb R^E$ the convex hull of its spanning tree incidence vectors. Fix one vertex. Let $H\\subset\\mathbb R^E$ be any nonempty real polytope. Let $L$ be a real polyhedron given by $b$ inequalities and any free equations, and $\\pi$ an affine map with $\\pi(L)=P+H$. Fibers may be unbounded. Assume that for each permutation $\\sigma$ fixing the chosen vertex there exists an affine automorphism $g$ of $L$ with $\\pi(gx)=\\sigma\\pi(x)$ for all $x\\in L$, using the induced permutation of edges. No compatibility among the chosen automorphisms is required. Must $b\\ge\\lfloor n/8\\rfloor\\binom n2$?",
+  "family": "CHECK",
+  "test": "Assess the inequality under exactly these assumptions.",
+  "verifies": "tree-complement-prior",
+  "summary": "For $n\\ge16$, a lift of the spanning-tree polytope of $K_{n+1}$ plus any polytope needs at least $\\lfloor n/8\\rfloor\\binom n2$ inequalities if every root-fixing permutation lifts.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "spanning trees",
+    "extension complexity",
+    "symmetry"
+  ],
+  "significance": "A common optimizer for nested edge sets can disappear. Comparing two tree continuations with one fixed added point still forces a unit gap in matching totals under the small-lift assumption.",
+  "prior": "Pokutta v2 Theorem 1.1 treats the original tree polytope with full vertex symmetry. Pelleriti and Pokutta v2 treat its general lifts. Pashkovich v3 Theorem 7 and Braun and Pokutta Corollary 6.5 concern permutahedra. I found no transfer of these statements to arbitrary added polytopes.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-tree-sum/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-tree-sum/Flag.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-tree-sum/Gap.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-tree-sum/Swaps.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-tree-sum/Transfer.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-tree-sum/checks.py"
+  ],
+  "published": "2026-12-30T08:12:41Z",
+  "obligation": "priority",
+  "premises": "$P$ is the spanning-tree polytope of $K_{n+1}$ with $n\\ge16$. Take any nonempty real polytope $H$ in edge space and one exact real polyhedral lift of $P+H$ with free equations and possibly unbounded fibers. Each root-fixing permutation has an affine lift automorphism. All equations share a witness. Uses Kaibel, Pashkovich and Theis v3 Lemma 20 with parameter $3$.",
+  "gap": "Only the tree line is checked. Without lift symmetry the passage to a small permutation action on slacks is missing. The polyhedral reduction, support and forest arguments and assembly are manual. Lean checks $18$ declarations under their local hypotheses. Priority remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T07:49:05Z",
+      "test": "Try to break symmetry on the lift by adjoining lineality and independently rescaling or permuting duplicate inequalities. Use intrinsic facet sets of inverse images of exposed faces and project stabilizers rather than assume an action or average unbounded fibers. Test whether a large symmetric added permutahedron can split the tight tree witnesses. Look for a chain of nested vertex subsets, perturb the spanning-tree face by permutations fixing at most two labels and test which facet orbits have to distinguish transitions. Compare stars, rooted paths and exchanged edges, and check orbit thresholds at n=16 and every rounding boundary. A proof using individual tree slacks must survive a change of optimizer in the summand.",
+      "exposure": "Reused reviewer from check-four, check-triangular, check-incidence, check-edge-slack, check-winner-count and check-cut-sum. Earlier sprint, register and review reading includes symmetric and numerical lift questions, references to recent spanning-tree lower bounds, support faces of sums, slack masking and unbounded lifts. I know the general small-orbit strategy for symmetric extensions and may have encountered nearby statements in earlier context. I have not opened a parent or been given a proof for this assignment."
+    },
+    "pin": {
+      "at": "2026-12-30T07:49:27Z",
+      "revision": "adf21efc1a074cdc299b91d3933c1190e49e55ca",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/JoinRank.lean": "22e03b075b08c1f316e2e82600360b8142d17865d4fc6dcd2f760e8bc6ece236",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/Matchings.lean": "310270b2f1a397002b2e9fb74a822a7135ea9e7459c091abffbc3c67f21cf8ee",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/PathSlack.lean": "ec4344054d5378d04ce7d395c36536bc5476014cf0bd7a0f61d49e3c9d4c0cf4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/Stages.lean": "1a74a588b39b0ad1ce783c1511b82eac79e9d65756365a9a4fa6ad11e27887ab",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/comparison.md": "4db45fdc943e36a9182dd8b4247826a8daf1c02b5dab2bd90cda85107f0c35e8",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/joins.md": "5efb75ae8e07b80014e11fdd3ea9675bb69103136aaef2e20e2659b90af6ba02",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/joins.py": "55ee5b8446e9f13913af220bdd4beee9baed79c9f7cb9fbcdfe1d8e7c1849264",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/matchings.md": "a8660020151d205815b5ebd8c7bc032aef3045226c32cac40482ef37891b8bcd",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/matchings.py": "89c326c6cd260afcfd19299b88bc05a2786a563adcfb69e20b67d866202632ad",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/paths.md": "b1d11503177ede09b6bad73d8c778f91c3fe20ce9216c9c46be95bc78adb7d4b",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/paths.py": "48e0e388c6b0fda9e51f88c3338736c97d6a2eb3378e9976d56162bce685f168",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/prior.md": "a92af501a1e336d28ecbc77aa9390aa66f250ec88b43ca2d10fb9f054335e6de",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/readouts.md": "d7d43052f7def734525948a51201af5eff669f53a57d300b54f67657499bca2a",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/readouts.py": "6a0c08913c9604419e5f48348ce93d7bd879e3db6eab2865e4d73da87b248ab4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/stages.py": "d990efed91a97aa051db0d9984c2d68faa509d49096500eac0857b89cfa23f89",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/symmetry.md": "1a3c15d4dd86bdac67684ee77ed9ec44cde2ff3b3e57d892753c888c550f8c40",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/tree-complement-prior.json": "7888da81882ce57eec2bd354ec8544bc7081eb103309e39f4de45b66d765a27c"
+      }
+    }
+  }
+}
