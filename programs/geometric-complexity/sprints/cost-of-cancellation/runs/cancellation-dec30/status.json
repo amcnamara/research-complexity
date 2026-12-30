@@ -51,8 +51,8 @@
     }
   ],
   "status": "accepting",
-  "as_of": "2026-12-30T17:17:33Z",
-  "catalog_revision": 112,
+  "as_of": "2026-12-30T17:26:17Z",
+  "catalog_revision": 114,
   "tickets": [
     {
       "id": "scalar-records",
@@ -1372,8 +1372,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-30T16:31:56Z",
       "expires_at": null,
-      "description": "What cost must one common slack factorization pay when the outside pair prices change which projected optimizer serves each word?",
-      "checkpoint_at": "2026-12-30T17:17:33Z"
+      "description": "What cost must one common slack factorization pay when the outside pair prices change which projected optimizer serves each word?"
     },
     {
       "id": "check-mixed-price",
@@ -1396,9 +1395,35 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T17:12:08Z",
-      "expires_at": "2026-12-30T18:15:32Z",
+      "expires_at": "2026-12-30T18:24:50Z",
       "description": "Does choosing the reference price after the signed graph is fixed force extra comparisons on dense changes of the winning selector?",
-      "checkpoint_at": "2026-12-30T17:15:32Z"
+      "checkpoint_at": "2026-12-30T17:24:50Z"
+    },
+    {
+      "id": "check-conditional",
+      "question": "Let $C_n$ be the hull of binary words recording $n$ singles and every distinct unordered pair product. Let $Q,R$ be nonempty real polytopes with $C_n+Q=R$. A lift of size $b\\ge1$ of $R$ is a real polyhedron with $b$ inequalities and free equations mapping affinely onto $R$, allowing unbounded fibers. Assume such a lift and no size condition on $Q$. Write $h_X$ for the support function, $F_X(a)$ for all maximizers of $a$ and $\\ell_X(a,W)=h_X(W)-h_{F_X(a)}(W)$.\nSplit the labels into $s$ outside and $f=n-s$ free. Use positive integers $g,t,r,L$ with $gt\\le f$, $r+tL+\\lceil\\log_2 g\\rceil\\le s$. Choose distinct free bits $y_{ji}$, $1\\le j\\le g,1\\le i\\le t$. Among outside bits take disjoint selectors $S_1,\\ldots,S_r$, $t$ banks of $L$ bits each representing integers $d_i$ in ordinary binary and $\\lceil\\log_2 g\\rceil$ tag bits with distinct prescribed codes for the $g$ groups. Put $N=gr$, $P=Nt$. For $e=(j,\\lambda)$ with $1\\le\\lambda\\le r$ and $v\\in\\{0,\\ldots,2^L-1\\}^t$, allow a price $a$ supported on outside singles and outside-outside pairs if all maximizing words of $C_n$ there have tag $j$, selector vector the unit vector at $\\lambda$ and bank vector $v$. Other bits may tie.\nAn array $A$ has $P$ independent uniform entries in $\\{0,\\ldots,2^L-1\\}$, with $A_e=(A_{j\\lambda i})_{i=1}^t$. Let $z_A$ be the crossing price giving $\\sum_{j,i} y_{ji}(d_i-\\sum_{\\lambda=1}^r A_{j\\lambda i}S_\\lambda)$, zero elsewhere. Let $m$ be the least positive integer with $(3/2)^m>b+1$. Write $k_*=m(m+1)/2-1$, $\\rho=1/(4b^2m^4t^3)$ and assume $t>k_*$. Assess the following separately.\n(i) For each $1\\le h\\le N$, is the probability at most $2^{2b-h(t-k_*)L}$ that there exist a single arbitrary price $w$ supported on outside singles and outside-outside pairs, a set $E$ of $h$ cells and allowed $a_e$ for $(e,A_e)$ with $\\sum_{e\\in E}\\ell_Q(a_e,w+z_A)\\le\\rho/(128b^3P\\,2^L)$? The pair and split are fixed, and $w,E,(a_e)$ may all depend on $A$.\n(ii) Choose once for each $e,v$ any allowed $a_{ev}$ and any target word $p_{ev}$ of $C_n$. Let $\\pi$ retain all outside-free crossings, $\\gamma=1/(N2^{tL})$ and $K=\\gamma\\sum_{e,v}\\pi(p_{ev}+F_Q(a_{ev}))$ with Minkowski addition. For any polytope $T$ containing $K$ with a size $B\\ge1$ lift in the same convention, $2B<N(t-k_*)L$, must some array give $h_T(z_A/2^L)-h_K(z_A/2^L)>\\gamma\\rho/(128B^3P\\,2^{2L})$ on those crossing coordinates?",
+      "family": "CHECK",
+      "test": "Independent statement-only review. Record prior exposure and an independent first test before accessing any other material. Freeze before any source designation. Give separate scoped verdicts and verification limits.",
+      "verifies": "outside-switches",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-30T17:18:45Z",
+      "expires_at": "2026-12-30T18:24:26Z",
+      "description": "What quantitative bounds hold for simultaneous face losses and outer approximation of an average of projected faces?",
+      "checkpoint_at": "2026-12-30T17:24:26Z"
+    },
+    {
+      "id": "changing-splits",
+      "question": "Numerical slack. Continue the one-split control in outside-switches/absorption.md at 7a9cbc9d6. With the same $C_n+Q=R$, all singles and pair products and every price including ties, now take a growing collection of balanced outside sets. Start with overlapping sets where labels trade sides, then test all fixed-size sets. Can one addition of cost $O(b+D)$ independent of the number of sets and one column per distinct sum simultaneously absorb separated changes at equal outside totals as in (4)–(6) for every split? Or must the slots that pay them change in a quantifiable way across splits? Keep the common table, simultaneous choices, arbitrary real lifts and unrestricted redesign. Distinguish failure of that specific absorption rule from a price on the positive inequalities. Seek a cost beyond $D\\log D$ even by a slow factor, toward $D^{3/2}/\\mathrm{polylog}\\,D$ and the full target. Preserve any supplied cost when changing both terms. This is a bounded structural probe in slack to 19:15:02 UTC or decisive evidence. For the 17:45:02 UTC review record the scaling in $D$, first missing lemma and adverse case. Prioritize proof records and verified handback before the 19:30:22 UTC pause. Report only to supervisor. No cryptanalysis or solver development, including algorithms for NP-hard or cryptographically hard problems.",
+      "family": "COVER",
+      "test": "Contrast two splits with one coordinate entering the other outside total against fresh independent copies per split. Check sums with conflicting decompositions and tests with no change of total. Reuse the prior comparison, do not duplicate the separate review of fixed-split losses and averages.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-30T17:20:17Z",
+      "expires_at": "2026-12-30T18:24:00Z",
+      "description": "Can the same table pay separated column changes when the outside labels move between balanced splits?",
+      "checkpoint_at": "2026-12-30T17:24:00Z"
     }
   ]
 }
