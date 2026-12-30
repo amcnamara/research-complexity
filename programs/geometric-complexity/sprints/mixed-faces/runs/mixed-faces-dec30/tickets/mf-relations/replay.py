@@ -98,6 +98,7 @@ def section_test():
     assert [[x > 0 for x in r] for r in bad] == [[x > 0 for x in r] for r in good]
     assert all(0 <= a < 48 for table in (bad, good) for row in table for a in row)
     broken = restrictions = 0
+    decoder_rows, products = [], []
     c = (-1, 3, -3, 1)
 
     def evaluate(row):
@@ -120,6 +121,25 @@ def section_test():
         available_bad = available(bad)
         available_good = available(good)
         assert rank(available_good + target) == rank(available_good)
+        # Construct one simultaneous decoder on the undoubled good rows.
+        for target_row in target:
+            coeff = [target_row[i] for i in ordinary] + [0] * 11
+            if test[0] == (0, zero):
+                t0, t1, t2, _ = [target_row[i] for i in special]
+                coeff[-3:] = [3*t0-t1-t2, t2-t0, t1-t0]
+            else:
+                h = next(i for i, j in enumerate(sentinels) if j not in winners)
+                for k, i in enumerate(special):
+                    coeff[len(ordinary) + 2*k + h] = target_row[i]
+                    coeff[ordinary.index(sentinels[h])] -= target_row[i]
+            assert all(not a or row in available_good for a, row in zip(coeff, good))
+            # Last three rows are given in sixteenths.
+            numerical = [16*a for a in coeff[:-3]] + coeff[-3:]
+            assert [sum(a*b for a, b in zip(numerical, column))
+                    for column in zip(*good)] == [16*b for b in target_row]
+            decoder_rows.append(numerical)
+            products.append(target_row)
+
         all_bad = available_bad + available(literals)
         fails = rank(all_bad + target) != rank(all_bad)
         assert fails == (test[0] == (0, zero))
@@ -142,6 +162,9 @@ def section_test():
                 restrictions += 1
     assert (broken, restrictions) == (8, 1024)
     print("64 tests, 1024 special restrictions per section, kernel failures 8 vs 0")
+    left, right, pairing = rank(good), rank(decoder_rows), rank(products)
+    assert pairing == 2**2 + 2*2*2 and left + right - pairing <= len(good)
+    print("Auxiliary rank, decoder rank, pairing rank:", left, right, pairing)
 
 
 def split_rows(u, v, bit, g, m):
@@ -212,7 +235,25 @@ def check_intersection():
     print(count, "mask bit tests on a three-bit bank")
 
 
+def check_fibers():
+    for m, k in ((4, 2), (6, 2), (6, 3), (8, 4), (9, 3)):
+        bank = cube(m)
+        rows = [[int(y[j:j+k] == pattern) for y in bank]
+                for j in range(0, m, k) for pattern in cube(k)]
+        assert all(sum(row) * 2**k == len(bank) for row in rows)
+        r = rank(rows)
+        assert r == 1 + (m // k) * (2**k - 1)
+        assert rank(rows + list(zip(*bank))) == r
+        units = [1 << (m - 1 - j) for j in range(m)]
+        residual = [[row[i] - row[0] - sum(y[j] * (row[u] - row[0])
+                     for j, u in enumerate(units)) for i, y in enumerate(bank)]
+                    for row in rows]
+        assert rank(residual) == r - m - 1
+    print("5 block examples attain the predicted residual rank")
+
+
 if __name__ == "__main__":
     section_test()
     check_split()
     check_intersection()
+    check_fibers()
