@@ -5,7 +5,7 @@ from itertools import product
 from math import comb
 
 
-# Only the tiny choice of products in product.md and rewiring.md.
+# Only the tiny choice of products in product.md, rewiring.md and folds.md.
 # Rows, columns, selectors and flags all have two possible indices.
 SIDE = (0, 1)
 PAIRS = tuple(product(SIDE, repeat=2))
@@ -34,7 +34,7 @@ def sub(x, y):
     return lin((1, x), (-1, y))
 
 
-def product_graph(modified):
+def product_graph(modified, folded_banks=False):
     # A signal is an affine combination of raw prices and earlier hinges.
     # Keep the same object for every shared signal.
     gates, first = [], {}
@@ -85,10 +85,41 @@ def product_graph(modified):
                 terms[col, k] = (b, hinge(b))
         return terms
 
-    left = offsets(u, 1)
-    right = offsets(v, Fraction(11, 2) if modified else 1)
+    def folded(bank):
+        # In (40), t = q = 2, hence the shifted folding scale is two.
+        def eval_fold(y):
+            value, labels = {}, {}
+            for h in (2, 1):
+                labels[3-h] = len(gates)  # boundaries k=1 and k=2
+                hinge_value = hinge(lin((1, y), (-2*h, bottom)))
+                value = add(value, lin((2*h-1, hinge_value)))
+                y = sub(y, lin((2, hinge_value)))
+            return value, labels
+
+        base, shift = {}, {}
+        for col in SIDE:
+            rank = add(*(minimum(hinge(bank[i, col]), bottom) for i in SIDE))
+            shift[col] = lin((3, bottom), (2, rank))
+            base[col], _ = eval_fold(shift[col])
+
+        def stage(x, col):
+            value, labels = eval_fold(add(shift[col], x))
+            return sub(sub(value, base[col]), x), labels
+
+        return stage
+
+    if folded_banks:
+        left, right = folded(u), folded(v)
+    else:
+        left = offsets(u, 1)
+        right = offsets(v, Fraction(11, 2) if modified else 1)
     total = lin(*((4, hinge(x)) for x in (*u.values(), *v.values())))
     for a, b in PAIRS:
+        if folded_banks:
+            y, labels = left(data[a, b], a)
+            first.update({(a, b, k): label for k, label in labels.items()})
+            total = add(total, right(y, b)[0])
+            continue
         y = {}
         for k in (1, 2):
             shift, base = left[a, k]
@@ -214,7 +245,7 @@ def banks(mask):
     return {h: (mask >> k) & 1 for k, h in enumerate(PAIRS)}
 
 
-def tables(graph, modified):
+def tables(graph, modified, folded_banks=False):
     gates, _, first = graph
     directions, records, slots = {}, {}, {}
     for left, right in product(range(16), repeat=2):
@@ -288,7 +319,12 @@ def tables(graph, modified):
                             return slots[i, j][label][p]
                         actual = get(l1, r1) - get(left, r1) - get(l1, right) + get(left, right)
                         auxiliary = sign*bit
-                        assert actual == total
+                        expected = total
+                        if folded_banks:
+                            a, b, k = next(key for key, g in first.items() if g == label[0])
+                            _, _, incoming = fold_record(2, sum(banks(l1)[i, a] for i in SIDE))
+                            expected *= incoming[3-k]
+                        assert actual == expected
                         changed += int(actual != auxiliary)
                         correct += (actual*sign > 0) == bit
                 gain += Fraction(correct, 2**len(group)) - Fraction(len(group), 2)
@@ -320,6 +356,89 @@ def paired_counts():
         print(f"best advantage for l={size}: {gamma}")
 
 
+def fold_record(cap, count, x=0):
+    # Compute the actual local derivative of (40) at L = 5.
+    # No linear extensions outside the specified tested open intervals.
+    B = 1 << (cap-1).bit_length()
+    y = (2*B-1+2*count)*5 + x
+    value = -(B-1)*x
+    word = {}
+    h = B
+    while h:
+        gap = y-10*h
+        assert gap
+        word[h] = gap > 0
+        y -= 2*max(0, gap)
+        value += (2*h-1)*max(0, gap)
+        h //= 2
+    incoming = {}
+    slope = 0
+    for h in reversed(word):
+        incoming[h] = (2*h-1) - 2*slope
+        slope += word[h]*incoming[h]
+        assert 1 <= incoming[h] <= 2*h-1 and incoming[h] % 2
+    assert slope-(B-1) == count
+    return value, word, incoming
+
+
+def folded_checks():
+    # Adjacent codes, exact slopes, unique mixed calibration and all sign
+    # patterns under both directions. Compare (43) with individual reversals.
+    edges = 0
+    for t in range(1, 65):
+        B = 1 << (t-1).bit_length()
+        for R in range(t+1):
+            base, word, incoming = fold_record(t, R)
+            for x in (-4, -1, 1, 4):
+                val, sign, weight = fold_record(t, R, x)
+                assert (sign, weight) == (word, incoming)
+                assert val-base == R*x
+            if R:
+                _, prev, before = fold_record(t, R-1)
+                wall = B+R-1
+                h = wall & -wall
+                assert [j for j in prev if prev[j] != word[j]] == [h]
+                assert incoming[h] == before[h] == 1
+                edges += 1
+    print(f"folds: {edges} adjacent count boundaries")
+
+    def benefit(t, R, step, k):
+        if not k:
+            return Fraction()
+        _, word, _ = fold_record(t, R)
+        _, other, _ = fold_record(t, R+step)
+        h, = (j for j in word if word[j] != other[j])
+        active = [fold_record(t, R+step*i)[1][h] != word[h] for i in range(k+1)]
+        optimum = Fraction()
+        for r in range(k+1):
+            plus = minus = 0
+            for a, b in product(range(r+1), range(k-r+1)):
+                if active[a+b]:
+                    mult = comb(r, a)*comb(k-r, b)
+                    plus += mult*(a > b)*(2*a-r)
+                    minus += mult*(b > a)*(2*b-(k-r))
+            gain = Fraction(abs(plus)+abs(minus), 2**k)
+            # Compare to direct individual prediction counts on every subset.
+            signs = (1,)*r + (-1,)*(k-r)
+            scores = [0]*k
+            for bits in product((0, 1), repeat=k):
+                delta = sum(bit*s for s, bit in zip(signs, bits))
+                _, new, weight = fold_record(t, R+step*sum(bits))
+                z = delta*weight[h]*(new[h] != word[h])
+                for p, sign in enumerate(signs):
+                    scores[p] += (2*bits[p]-1)*int(sign*z > 0)
+            assert gain == Fraction(sum(map(abs, scores)), 2**k)
+            optimum = max(optimum, gain)
+        return optimum
+
+    for l in range(1, 10):
+        best = max(benefit(l, R, 1, l-R)+benefit(l, R, -1, R)
+                   for R in range(l+1))/l
+        assert best**2 <= Fraction(1, l)
+        if l in (1, 2, 4, 8):
+            print(f"folded best advantage for t = l = {l}: {best}")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Checks require assertions enabled")
@@ -328,3 +447,7 @@ if __name__ == "__main__":
         grid(graph, option_bit)
         tables(graph, option_bit)
     paired_counts()
+    folded_graph = product_graph(False, True)
+    grid(folded_graph, False)
+    tables(folded_graph, False, True)
+    folded_checks()
