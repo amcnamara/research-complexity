@@ -102,6 +102,44 @@ theorem blockPayment (o v r d e p q L : ℝ)
   linarith [(abs_le.mp input).1, (abs_le.mp reports).1,
     mul_le_mul_of_nonneg_right budget d0]
 
+/-! Read the logical coordinates after cancelling the common order
+terms of the two bare tests. Here the payload has one or two labels. -/
+
+theorem bareSingles {I : Type*} (s : Finset I) (x : I → ℝ) (C : ℝ)
+    (hc : 1 < 2*C)
+    (rows : ∀ j ∈ s, 2*C*((∑ i ∈ s, x i)-x j)+x j=0) :
+    ∀ i ∈ s, x i = 0 := by
+  intro i hi
+  have all : ∀ j ∈ s, x j = x i := by
+    intro j hj
+    have e : (2*C-1)*(x j-x i)=0 := by linarith [rows j hj, rows i hi]
+    exact sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_left (ne_of_gt (sub_pos.mpr hc)))
+  have eq : ∑ j ∈ s, x j = (s.card : ℝ)*x i := by
+    rw [Finset.sum_congr rfl all, Finset.sum_const, nsmul_eq_mul]
+  have count : (1 : ℝ) ≤ s.card := by
+    exact_mod_cast Finset.card_pos.mpr ⟨i,hi⟩
+  have pos : 0 < 2*C*((s.card : ℝ)-1)+1 :=
+    add_pos_of_nonneg_of_pos
+      (mul_nonneg (by linarith) (sub_nonneg.mpr count)) one_pos
+  have h := rows i hi
+  rw [eq] at h
+  have e : (2*C*((s.card : ℝ)-1)+1)*x i = 0 := by linarith
+  exact (mul_eq_zero.mp e).resolve_left (ne_of_gt pos)
+
+theorem barePairs {I : Type*} (s : Finset I) (x : I → ℝ) (C : ℝ) (v : I → I → ℝ)
+    (hc : 1 < 2*C)
+    (rows : ∀ j ∈ s, 2*C*((∑ i ∈ s, x i)-x j)+x j=0)
+    (pair : ∀ i ∈ s, ∀ j ∈ s, i ≠ j →
+      2*C*((∑ a ∈ s, x a)-x i-x j)+x i+x j+2*v i j=0) :
+    ∀ i ∈ s, ∀ j ∈ s, i ≠ j → v i j = 0 := by
+  intro i hi j hj h
+  have zero := bareSingles s x C hc rows
+  have eq := pair i hi j hj h
+  rw [Finset.sum_eq_zero zero, zero i hi, zero j hj] at eq
+  linarith
+
+#print axioms bareSingles
+#print axioms barePairs
 #print axioms mask
 #print axioms blockPayment
 #print axioms conicBound
