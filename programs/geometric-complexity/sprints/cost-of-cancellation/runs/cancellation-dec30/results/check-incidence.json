@@ -1,0 +1,53 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-incidence",
+  "question": "For $n\\ge 4$ put $D=n(n+1)/2$, $C=\\operatorname{conv}\\{(x_i,x_ix_j)_{i,\\,i<j}:x\\in\\{0,1\\}^n\\}$, using each single and each unordered product once. Let $Q\\subset\\mathbb R^D$ be any nonempty polytope, $R=C+Q$ its Minkowski sum with $C$, and $F_P(w)$ the entire maximizing face for $w$ on a polytope $P$. Fix any edge $e=[u,v]$ of $C$. Put $U=\\{w:F_C(w)=e\\}$, let $T$ be orthogonal projection onto $(u-v)^\\perp$, and let $\\mathcal E$ consist of the distinct edges $f$ of $R$ for which $F_R(w)=f$ for some $w\\in U$. Let $Z$ be a real polyhedron specified with $b$ inequalities and arbitrary free equations and let an affine map $\\pi$ satisfy $\\pi(Z)=R$. Allow unbounded fibers. For each $f\\in\\mathcal E$ let $a_f$ count the defining inequalities tight throughout $Z\\cap\\pi^{-1}(f)$ and let $c_f$ be the rank of their normals restricted to the direction space of $\\operatorname{aff} Z$. Assess separately the following three statements. (1) Is $|\\mathcal E|$ the number of vertices of $TQ$ uniquely maximizing some $w\\in U$ on $TQ$? (2) Does an absolute constant $A$ exist such that $\\log_2(\\sum_{f\\in\\mathcal E}\\binom{a_f}{c_f})+(D/2)\\log_2(b/D)\\ge(D/4)\\log_2 D-AD$ for all such data? (3) Along any sequence with $n\\to\\infty$, suppose for some constant $B$ the number of vertices specified in (1) is at most $2^{BD}$ and $\\binom{a_f}{c_f}\\le 2^{BD}$ for every $f\\in\\mathcal E$. Must $b=\\Omega(D^{3/2})$?",
+  "family": "CHECK",
+  "test": "Assess the three statements separately with all stated quantifiers.",
+  "verifies": "merged-fan",
+  "summary": "Confirmed the projected vertex bijection and incidence inequality with $A=4$ at every edge. Both uniform multiplicity bounds imply $b=\\Omega(D^{3/2})$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Distinct projected winners count exactly the witnessing edges. Charging active row bases over those edges gives $b\\ge 2^{-8-4B}D^{3/2}$ under the two uniform bounds. The independent count allows overlapping cones.",
+  "prior": "Deza and Pournin v1, Lemmas 3.7–3.8, give summand adjacency. Castillo and Ferroni v1, Theorem 3.1, use permutation chains. Taking subfaces of the earlier prefix simplex localizes the count to one rank. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-incidence/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-incidence/WallCount.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-incidence/checks.py"
+  ],
+  "published": "2026-12-30T06:30:20Z",
+  "obligation": "faces",
+  "premises": "For $n\\ge4$ fix any edge of the correlation polytope $C$ in dimension $D=n(n+1)/2$. Use one exact real lift with $b$ inequalities of $C+Q$ for any nonempty polytope $Q$. Equations are free and fibers may be unbounded. Count rows tight throughout each witnessing edge preimage, with rank taken in the affine hull of the lift.",
+  "gap": "The growth conclusion uses both bounds $|\\mathcal E|\\le 2^{BD}$ and $\\binom{a_f}{c_f}\\le 2^{BD}$ for all $f\\in\\mathcal E$ at the same edge with fixed $B$. A sufficiently small cover for some edge of an unrestricted lift remains unproved. Lean checks the finite cone count only.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T06:12:03Z",
+      "test": "Try a segment parallel to the chosen edge plus a transverse segment with a tie inside the edge normal cone. Test recovery from the entire projected fiber, boundary prices approached from different chambers, and collisions at the same projected vertex. For the bound, force both endpoints into many prefix faces for the two extreme Hamming distances and arbitrary splits, checking whether they still encode independent orders. Then compare their incidence upstairs with the normal cone at the full lifted edge preimage. Try to break the rank charge using a product lift with lineality, implicit equations, duplicated active rows and a nonsimplicial cone. Test whether a triangulation by row bases covers the relevant price section and whether a dimension-D section recovers the half-dimensional exponent. Finally audit the sum-to-product, logarithm constants, and uniformity along subsequences.",
+      "exposure": "Same CHECK reviewer as check-four and check-triangular. I know the sprint and program, the historical prefix-face argument, active-row counting, the triangular parent and ties under projection. I reviewed the earlier face and circuit bounds and used rank compression and feasible perturbations. I have not seen a proof or verdict for this incidence assignment. I used only the authorized startup files and statement here before freezing."
+    },
+    "pin": {
+      "at": "2026-12-30T06:13:11Z",
+      "revision": "42e6ad27fc609c811288e93dcfa5b6c69aaf32fa",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/Records.lean": "95c0377978a73e47224f118be7115d1ec3e85b7d05669ee93a251fd27e20591f",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/Walls.lean": "b81eb965fd92bdc375fb01b006ab632ebb9c30603a2809017f22cafe98fc0290",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/adjacency.md": "9c820f20e528d94297388a60e6a8dda8f90ae576d9810ed8b4d37f931e9245c0",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/edge.md": "4ee1e2662da98af641d9ebad87ea9ee8901aa0ed21019a6319d69bc997029328",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/edge_check.py": "04b02b1d29504416ceb42c1c30d775635b288c4525758a96a494a16d4e137dc4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/incidence.md": "c50f18f2cf42ee45bf01cfbf2fc52978632e99ffb19130bce17cd34f2484b7f3",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/join.md": "ea597883bc0796df94a182a4a7528e96c3f06ef1f53a4fac716feab75fff8494",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/join.py": "29d275b47a3a95506be7477189d6b4e54df2ee0926152397ca6fda09cb0c39fa",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/polygon.py": "10624a248902d1554f12bcdf13795801584f2b18b0c07ba6f1e347fb57a93e0e",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/result.md": "09052f1861abf8f025656880b34f5a3341891e208d912a9a67e59bcd06e16f3e",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/reversals.md": "83291f108f59ce68f2576785f7a80f135bd32d198ac2dbde50aed579c343a2f4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/merged-fan/reversals.py": "a1b17c17d949a88c11a567fdedd95f9cddf811d828d8e5273fe2444633299c3f",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/merged-fan.json": "330c211274c3f48dcc4d8f808eb1b008282da4ace39723b72d11f6ffcd389a92"
+      }
+    }
+  }
+}
