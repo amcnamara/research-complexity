@@ -4,6 +4,10 @@
 
 These are proposed tests. Their novelty and feasibility remain open.
 
+**First test after [cancellation boundary](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-040616-closeout.md).** How often can one physical maximum serve deep restrictions of the same scalar difference? Keep the full signed graph fixed, including shared and bypass wires. The [prefix count](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-025116-prefix-faces.md) proposes a work bound of order $D\log D$ in correlation dimension $D$. Counting faces of a binary hull alone cannot improve this order. Test a growing family of selector splits together with [the negative face](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/negative-faces/rows.md). On the lift side, require the same lifted point per column across all tests. On the graph side, bound how often a surviving gate can be charged before adding costs.
+
+**Adverse controls.** A [polynomial outer polytope](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/negative-faces/controls.md) matches every prefix contact in one split and nearby prices with a single negative point. In [two-by-two matching](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/deep-summand/depth.md) one shared addition can be deleted wholesale. The [reviewed pyramid](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-images/review.md) shows why merely changing which large face to read can leave both supplied terms deep.
+
 The [second survey](SECOND-LOOK.md) adds two tests for the same pair. Try to approximate the extra summand on [sparse exposed faces](PROBES.md#sparse-observations-and-the-price-of-cancellation). Then ask how the lift supplies witnesses for every translation. One test uses a short list of points, the other uses affine rules on common pieces. A product of segments defeats naive lists. Matching defeats a universal claim about common rules. Find a dependency between the two tests that survives these controls.
 
 ## 1. Can all cheap summands hide the same hard family?

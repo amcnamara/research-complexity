@@ -1,6 +1,14 @@
-# Geometry and Topology of Computation · 29 December 2026
+# Geometry and Topology of Computation · 30 December 2026
 
 [Overview](README.md) · [Control](CONTROL.md) · [Questions](FRONTIER.md) · [Prior art](LITERATURE.md) · [Proof register](OBLIGATIONS.md)
+
+## Cancellation boundary at closeout
+
+The [three-hour comparison](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-040616-closeout.md) ended with nine scoped confirmations. The [opening review](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-boundary/review.md) confirms exact signed matching optimization for two products per bit and cubic stable-set images for three. The separate [transfer review](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-transfer/review.md) gives a copy of $C_n$ with $n(n-3)$ individual third products and a necessary $n-O(\log^2 n)$ for arbitrary affine face images with polynomial labels. A single aggregate is a different observation.
+
+The [reviewed depth bound](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-depth/review.md) charges the supplied negative support when the positive lift and comparison budget are polynomial. A [second review](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-rounds/review.md) forces nearly full rank for two adaptive reads with shallow ordinary layers on real prices. [Matching](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/deep-summand/depth.md) shows the risk of pricing both supplied terms. They can each need growing depth while their difference takes just one maximum.
+
+The [ordered-prefix candidate](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-025116-prefix-faces.md) charges $\Omega(n^2\log n)$ positive inequalities for any $C_n+Q=R$ and separately that order of physical binary maxima for the scalar answer. On a [fixed sparse display](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/sparse-count/result.md) adding one sum of third products raises a linear lift cost to at least order $D\log D$ in display dimension $D$. Both counts await independent review. The first gap is charging the same shared computation across different restrictions. Unrestricted cancellation and priority remain open.
 
 ## Marked covers at closeout
 

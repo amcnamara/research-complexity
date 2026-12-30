@@ -20,7 +20,7 @@ The [GLₙ comparison](GLN.md) turns one idea from the new Lean release into a f
 
 The [three-hour spike](sprints/marked-covers/SPRINT.md) uses [five-sheeted covers](PROBES.md) to encode every pairwise score at once. It asks for a single hyperbolic space and a transfer of the earlier planted-cover problem. The [second literature review](SECOND-LOOK.md) adds sparse tests, affine containment certificates and the limits of circuit bounds for formal boundary data. Neither sprint depends on completion of the other.
 
-The [second spike](sprints/cancellation-boundary/SPRINT.md) asks what changes when a score can use a third interaction per bit. Its [opening experiment](sprints/cancellation-boundary/EXPERIMENT.md) compares matching and correlation on the same marked space. The [first run's reviews](sprints/marked-covers/runs/marked-covers-dec29/reports/2026-12-29-173405-hour-02.md) establish the geometric ingredients separately. The proposed comparison awaits its own review.
+The [second spike](sprints/cancellation-boundary/SPRINT.md) asks what changes when a score can use a third interaction per bit. Its [opening experiment](sprints/cancellation-boundary/EXPERIMENT.md) compares matching and correlation on the same marked space. The [final review](sprints/cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-040616-closeout.md) separates the confirmed optimization transition and depth tests from the candidate bound on shared computation after cancellation. A common addition can make both supplied terms deep while leaving a difference that needs one maximum.
 
 ## What would count
 
