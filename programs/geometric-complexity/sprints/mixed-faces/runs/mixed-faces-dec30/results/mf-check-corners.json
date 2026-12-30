@@ -1,0 +1,57 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-check-corners",
+  "question": "Let $m\\ge2,p\\ge1$. A column is a label $j\\in[p]$ and two words $u,v\\in\\{0,1\\}^m$, neither all ones. Each row chooses a matrix $H\\in\\{-1,1\\}^{m\\times m}$ and, independently at each label, one of the two banks and a binary word $q_j$ of length $m$. If the first bank is chosen at $j$ put $(x,y,G)=(u,v,H)$, otherwise put $(x,y,G)=(v,u,H^\\top)$. The entry is $m\\,d(x,q_j)+(x-q_j)^\\top G y$ for Hamming distance $d$. In a nonnegative factorization each entry is the sum of $B$ products of a function of its row and a function of its column, all functions nonnegative and real. Must $p(m-1)^2\\le192000 B\\ln(64Bm)\\log_2 m$ hold? Does it still hold when equations are required only for rows where every prescribed word starts with zero, on columns with both initial bits zero and $d(x,q_j)\\le1$? Separately, at $p=m$ does the complete matrix have nonnegative rank $\\Omega(m^3/\\ln^2 m)$ and how does this compare with the following minimum? Choose any polytope with label weights $s_j\\ge0$ summing to one, $0\\le X_{ja},Y_{jb}\\le s_j$ and mixed matrix $V$ containing every atom $s=e_j$, $X_{ia}=s_i u_a$, $Y_{ib}=s_i v_b$, $V_{ab}=u_a v_b$, now allowing all words. For each prescribed test define $L$ as the sum over labels and positions of the chosen bank coordinate for bit zero and its complement within the label weight for bit one. Define $A$ by subtracting from $V$ the matrices $q_jY_j^\\top$ at first-bank labels and $X_jq_j^\\top$ at second-bank labels, summed in physical order. Require $\\sum_{ab}|A_{ab}|\\le mL$ on the whole polytope and require the minimum face of each $L$ to equal the convex hull of the corresponding winning atoms. Count the inequalities in a real lift, allowing free equations, affine output and unbounded fibers. Is that minimum between the nonnegative rank of the complete retained matrix and that rank plus $8pm$?",
+  "family": "CHECK",
+  "test": "What nonnegative rank is necessary for the matrix of signed mixed readings at active radius $1/m$?",
+  "verifies": "mf-corner-table",
+  "summary": "Winners and single changes with both initial bits zero already force $p(m-1)^2\\le25600 B\\ln(64Bm)\\log_2 m$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=mixed-faces-dec30/mf-endpoint"
+  ],
+  "subjects": [
+    "geometry",
+    "extension complexity"
+  ],
+  "significance": "At $p=m$ the retained rank $R$ is $\\Omega(m^3\\ln\\ln m/\\ln^2 m)$ and the active minimum is between $R$ and $R+8pm$. The check obtains constant $25600$ even with every prescription on the first bank and all free tails of weight $\\lceil(m-1)/2\\rceil$.",
+  "prior": "The pinned mf-corner-table proof combines sign averages, entropy and shared supports. The check uses a separating column at one weight and a product of geometric weights. Compare Rothvoss Lemma 5, Braun et al. Theorem 1 and the missing-column comparison of mf-endpoint. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-corners/review.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-corners/Code.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-corners/Signs.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-corners/Middle.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-corners/Reuse.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-corners/Restore.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-corners/stress.py"
+  ],
+  "published": "2026-12-30T23:15:42Z",
+  "obligation": "faces",
+  "premises": "One exact nonnegative factorization over the reals with common column functions across all labels and tests, $m\\ge2$ and $p\\ge1$. The lift comparison uses every price, all atoms including the omitted words, selector and marginal bounds, $\\sum_{a,b}|A_{ab}|\\le mL$ and full winning faces with free equations, affine projection and arbitrary fibers.",
+  "gap": "The partial identities suffice for the lower bound. Reconstructing the lift uses the complete retained matrix. It remains open whether factors with high simultaneous reuse can supply all first moments and close the logarithmic gap to cubic cost. Other layers and changing optimizers are outside this verdict. Lean coverage is partial.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T22:57:37Z",
+      "test": "First discard all distance-two and unspecified entries. Try to reuse a single column function across many labels by letting its row factor concentrate on extremely rare sign matrices. Work on one flipped bit at a time, compare a uniform free word to words chosen from that row of signs, and charge the change to the size and distribution of the column support. Check a repeated sign pattern across labels and the transpose explicitly. Test whether a dyadic split of very small or very large factor values loses an extra logarithm. For the comparison try to force an extra constant in the factorization and count the missing all-ones columns directly, including both omitted banks together, fractional selectors, bounded projection and the case of a single label.",
+      "exposure": "Same session as the eight CHECK reviews of banks, stability, slots, paid cells, sharp sampling, motion, fibers and radius. I have read the sprint brief and seen nearby assignments, search hits and filenames, including the radius problem, mentions of endpoint tests with a changed line and the all-ones opposite word, rank and survival arguments and polyhedral pair comparisons. I know the previous separately affine result and grouped constructions. I have not intentionally read a proof of the present numerical bound or rank comparison."
+    },
+    "pin": {
+      "at": "2026-12-30T23:03:08Z",
+      "revision": "1f87c28c1b4a13a482020e643a2d431b0f3a411f",
+      "files": {
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/Corner.lean": "4514bca1a86c7ec5be10e524af8cece4cedbe1ece8a72ae68b49c1913e77037b",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/Layers.lean": "f5d97f7f051249b9e2efda5542ea7c90a18f143cec1f724cff6a5707ef22463f",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/Sharing.lean": "3e91e32f93fc76586b450800d3a5a96d5de04053422ee92c8b79f3dbe0ddb7cd",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/corner.md": "0e656ee9ee58e5e943dbb2dd725612af3ff231950a9238b3e8d0b80981538c3f",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/corner.py": "77fbeba78cc75484309e3a7a48b28017a5153dedc5bda2a6558ef567eaa5161a",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/layers.md": "7316ef2d2fb4af709786f82b8dc66649ce6e62db50e95e8b406434b2f6208e9f",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/layers.py": "f66ec12b6115bd70ba48d4025075245802adfa9927bd8439477b0b39f044ff68",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/sharing.md": "97f9fb35c722451931b2df56c408a1eb0a84bb0873ec80e5ae47ae5d1e85d465",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/sharing.py": "1f904831441f1a34b902b9eb812b041e923a9cb7c917e526cc564aeccab24995",
+        "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/results/mf-corner-table.json": "45d225a7377d7f4609b223630235f62964e54c02a0c598cc97d93617bba40f00"
+      }
+    }
+  }
+}
