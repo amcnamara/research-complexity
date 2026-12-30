@@ -1,0 +1,45 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cancellation-boundary",
+  "run": "cancellation-boundary-dec29",
+  "id": "face-transfer",
+  "question": "Establish the fixed two-port matching comparison and three-port cubic stable-set face on the mixed configurations, including all signed coefficients, unused exits, padding and ties. Then seek a direct exposed-face projection to the full correlation polytope on $n$ bits. Quantify labels, number of active third interactions, directions, coordinates, equality restrictions, output bits and the limits on improving this scaling. Show the induced map on faces of an arbitrary common pair and price what survives projection. Identify the first unsupported implication to a lower bound. Structural work only, superseding any broader stretch goal. No cryptanalysis, solver development, new algorithms for NP-hard or cryptographically hard problems, or unrestricted cheap formulations. Constructive comparisons only in known tractable regimes such as matching. At three interactions study faces, geometric transfers, representation lower bounds and counterexamples only. Keep this investigation through substantial tests until decisive proof, counterexample or handback by 21:51:16 UTC. Checkpoint within 20 minutes, include resource and prior-work comparisons. Handoffs only to this run’s supervisor.",
+  "family": "FACE",
+  "test": "Test fixed disjoint labels, negative cross terms, an edge with neither endpoint selected and all tied completions. Require both inclusions and a scaling claim or a precise obstruction.",
+  "verifies": null,
+  "summary": "A mixed face with $n(n-3)$ third products transfers $C_n$ to one common pair. Polynomial positive lift size and comparison budget force exact negative support depth $\\Omega(n/\\log n)$.",
+  "outcome": "candidate",
+  "links": [
+    "uses=cancellation-boundary-dec29/signed-control"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "One linear selector transfers a single pair across all directions. Polynomial positive lift size forces negative codimension $O(n\\log n\\log\\log n)$ without a network assumption. Test adaptive retained sets beyond a prescribed polynomial menu before inferring any price for unrestricted cancellation.",
+  "prior": "The opening experiment proposed the matching and cubic controls. Aboulker et al. Observation 5 gives minor transfer. Kaibel and Weltge Theorem 1 supplies the terminal bound. Safran Theorem 1.1 restricts numerical maximum. The supervisor supplied the projected weighted register after the FACE shift argument. CANCEL at bb5e533ce supplies the polygon comparison. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/result.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/boundary.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/controls.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Ports.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/paths.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/paths.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/count.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Buckets.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/directions.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Shifts.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/shifts.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/rank.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/rank.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/projected.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Projected.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/projected.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/consequences.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/survival.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/survival.py"
+  ],
+  "published": "2026-12-30T02:04:32Z",
+  "obligation": "boundary",
+  "premises": "Fixed disjoint ports, repeatable exits, all signed scores and ties. For $n\\ge4$ one face of the mixed hull with $r=n(n-3)$ third products and $m=4\\lceil r/4\\rceil$ labels maps isomorphically to $C_n$. Use the same normal and selector on both sides of one common pair. Given $C_n+Q=R$, a signed affine and maximum DAG for $h_Q$ on all real inputs with reuse, depth $d$ including constants and physical slot-pair budget $B\\ge1$ forces every real lift of $R$ to have $b\\ge(3/2)^{n-d\\ell}$ inequalities for $\\ell=\\lceil\\log_2(2nB+1)\\rceil$ and $n-d\\ell\\ge1$. Equations are free.",
+  "gap": "Small lift size alone does not imply shallow support. One cheap addition survives every full-image face sequence with a fixed selector losing $O(\\log n)$ bits. A different pair can remove it. The separate codimension test gives no price for all such faces in one lift. General affine images still leave a linear to quadratic gap in active thirds. The two linked verdicts cover the opening assertions and the real-input inequality with the height correction only."
+}
