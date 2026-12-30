@@ -1,0 +1,32 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-red",
+  "question": "Can an outer formulation use fewer inequalities than separate product constraints at each selector? Start with the upper construction in §6 of the two-bank report. Try sharing constraints across labels with opposite fixed sides. Test fractional selector mixtures, the inactive-selector piece and every mixed entry. Return a uniform size estimate or the first spurious winner and the class of constructions it rules out. Use the exact common experiment and cost model in the brief. Structural mathematics only. No cryptanalysis or solver development. Use only published evidence from the paused run. Protect this investigation to the 00:06:51 UTC review unless settled earlier by proof, decisive obstruction or exhaustion. Keep the same ticket across sublemmas. Checkpoint immediately and at least every 20 minutes.",
+  "family": "RED",
+  "test": "Start with the upper construction in §6 of the two-bank report. Try sharing constraints across labels with opposite fixed sides. Test fractional selector mixtures, the inactive-selector piece and every mixed entry. Return a uniform size estimate or the first spurious winner and the class of constructions it rules out.",
+  "verifies": null,
+  "summary": "Pairing selectors preserves all mixed faces with $2pm^2+O((p+m)^2)$ inequalities, halving the leading count at balance.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "For the paired body every replacement costs at least $2pm^2$. Sharing $k$ entries per line gives leading active cost $4pm^2-2pmk$ and sharp radius $1/(m+k)$. The guard keeps full radius $1/(pm^2)$. A fixed gap below half a unit of violation on a fixed fraction of masks forces cubic order at balance.",
+  "prior": "Two banks §6 at 8e7b3be30, Gupte et al. v3 (2) and Punnen–Kaur v1 Theorems 9–10 give earlier bounds and aggregation. The mask proof extends the published mf-payment §2 at daeb33e9c to shifts, and the radius comparison uses 66e35d07b. Priority and independent verification open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-red/paired.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-red/masks.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-red/radius.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-red/Paired.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-red/Masks.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-red/paired.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-red/masks.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-red/radius.py"
+  ],
+  "published": "2026-12-30T21:30:58Z",
+  "obligation": "faces",
+  "premises": "One real lift for the projected mixed-face tests, arbitrary independent side choices and words, every tied mixture, all mixed entries, free equations and affine output. Pair labels, impose every subset lower bound and cap the common total. Mask violations are measured separately on the active slice. The interpolating family has $k$ shared entries per line and explicit affine payments for $m\\ge2$.",
+  "gap": "At balance the construction remains cubic. A subcubic redesign must allow violations approaching $1/2$ in mean square over the mixed masks even after cheap marginal constraints. These violations alone are feasible. Test recovery with nonlinear preimages sparse on both banks. No unrestricted cancellation or signed transfer."
+}
