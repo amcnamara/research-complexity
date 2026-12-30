@@ -34,8 +34,14 @@ def inspect_faces():
     perm = tuple(permutations(range(1, 5)))
     # Coupled face with a nontrivial tie after two priorities.
     other = ((0, 0, 2, 3), (0, 0, 1, 6), (0, 2, 0, -5), (1, -4, 2, 0))
-    for name, vertices in (("cross", cross), ("permutations", perm), ("coupled", other)):
+    # A first difference of 1 competes with a much larger negative tail.
+    thin = ((0, 0, 2, 3), (0, 0, 2, 5), (0, 1, -10**12, 4), (1, -4, 2, 0))
+    for name, vertices in (("cross", cross), ("permutations", perm),
+                           ("coupled", other), ("thin", thin)):
         v = min(vertices)
+        span = max(abs(h[i]-v[i]) for h in vertices for i in range(4))
+        base = 1 + len(EDGES)*span  # All nonzero first differences are at least 1.
+        weights = tuple(base**i for i in range(len(EDGES)-1, -1, -1))
         survivors = [len(vertices)]
         tests = entries = eligible = excluded = 0
         for index, (a, b) in enumerate(EDGES):
@@ -45,7 +51,7 @@ def inspect_faces():
             for rows in product(options, repeat=2):
                 tests += 1
                 best = v[:index+1]
-                for j, (left, right, u) in enumerate(rows):
+                for left, right, u in rows:
                     zero = False
                     for x, y in ATOMS:
                         live = x[:a] == left and y[:b] == right
@@ -64,10 +70,14 @@ def inspect_faces():
                             objective = tuple(h[i]+w for i, w in enumerate(losses))
                             assert objective >= best
                             assert (objective == best) == (not any(losses) and h in prefix)
+                            # Truncate ONE fixed vector at this target, including ties.
+                            gap = sum(weights[i]*(u0-v[i]) for i, u0 in enumerate(objective))
+                            assert gap >= 0 and (gap == 0) == (objective == best)
                             if h == v and live:
                                 eligible += 1
                                 excluded += objective != best
                                 assert (objective != best) == (x[a] == y[b] == u)
+                                assert gap == weights[index] * int(x[a] == y[b] == u)
                             entries += 1
                     assert zero
         assert 4*excluded == eligible
@@ -131,7 +141,7 @@ def inspect_supports():
             assert 8*sum(m for q, m in joint if q <= t) <= 9*t
     print("support pairs", 2**32, "score types", len(scores),
           "threshold types", len(bounds), "max slot payment", Fraction(best, 32**2))
-    assert 8*best <= 9*32**2
+    assert Fraction(best, 32**2) == Fraction(7, 32)
 
 
 if __name__ == "__main__":

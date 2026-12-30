@@ -1,0 +1,36 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-mixed-motion",
+  "question": "For RED's paired body at $p=m$, can one prove $\\Omega(pm^2)$ after adding ANY nonempty polytope supported on the mixed entries, with real lifts and arbitrary replacement? Target arbitrary changes of minimizing vertex across coordinates. Test a cross-polytope and then coupled bodies. Try additional priorities or restrictions that preserve a large rectangle count. If cubic order remains unresolved, seek a precise obstruction defeating the strongest attempted transfer or a class strictly extending the simultaneous signed-coordinate condition. The supervisor separately handles selector-bank changes such as permutahedra by fixing reserved positions. Keep this decision on residual mixed motion, all prices and all sums. Structural mathematics only. No cryptanalysis or solver development. Use only this run and published prior evidence. Protect this investigation to 00:06:51 UTC unless settled earlier by proof, decisive obstruction or exhaustion. Keep the ticket through sublemmas. Checkpoint immediately and at least every 20 minutes.",
+  "family": "SWITCH",
+  "test": "Start with a mixed cross-polytope where a single point minimizes only one coordinate and test whether imposing additional face equations recovers many rows.",
+  "verifies": null,
+  "summary": "Every mixed-only addition to the paired outer leaves at least $2pm^2/(9\\sqrt{\\mathrm e})$ inequalities in any lift of the sum.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mixed-faces-dec30/mf-switch",
+    "uses=mixed-faces-dec30/mf-red",
+    "extends=mixed-faces-dec30/mf-payment",
+    "uses=cancellation-dec30/dense-mixtures"
+  ],
+  "subjects": [
+    "geometry",
+    "nonnegative rank",
+    "extension complexity"
+  ],
+  "significance": "At $p=m$ the minimum over all mixed additions has order $D^{3/2}$ for the paired outer. The same proof gives $2p|E|/(9\\sqrt{\\mathrm e})$ using exact masks at any retained set $E$ of positions.",
+  "prior": "RED paired at 8d6aef0cd and PAYMENT cells at daeb33e9c give the original masks. SWITCH at 8fe07c16c required simultaneous minima. The earlier dense comparison at 25079de5e uses independent labels. The new step combines nested coordinate minima, forced prefix bits and two projection thresholds. Uses classical rectangle covering and a binary tree identity. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-mixed-motion/result.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-mixed-motion/prefix.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-mixed-motion/replay.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-mixed-motion/Faces.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-mixed-motion/Motion.lean"
+  ],
+  "published": "2026-12-30T21:59:28Z",
+  "obligation": "slack",
+  "premises": "For all $p,m\\ge1$, the active face of the paired outer contains every one-selector atom and satisfies every even mask inequality. Take arbitrary nonempty $H$ varying only on the mixed entries. Count exact real inequalities of the sum after any replacement, with equations and affine outputs free, arbitrary fibers and no charge for $H$. One translate and one column per distinct sum are fixed before all prices. The bound holds for fractional rectangle covers. Fifteen Lean declarations and exact small examples checked. General geometry and the probability reduction are hand proofs.",
+  "gap": "The restriction of a mask row to the added face must be independent of the mask. Selector-bank motion can break this step. Outer redesign can violate mask validity. Unrestricted costs and the leading constant for optimal mixed additions remain open. Test the leading count on the mixed permutahedron. Independent review pending."
+}
