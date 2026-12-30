@@ -1,0 +1,37 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-common-kernel",
+  "question": "In the exact relation model of mf-relations at $p=m$, keep one section, all test decoders common to the labels and both orientations. For each label take the span of the nonlinear residuals in (18) from fibers of both banks. Can their overlap in the common kernel be as large as required at width $O(pm^{3/2})$? Seek a strict asymptotic gain, a saturation example or a quantitative obstruction specific to reusing these directions across labels. Test whether both orientations force order $m^2$ directions per qualifying label, then charge only actual dimension after accounting for overlap. A large sum of individual dimensions alone is insufficient. Preserve all free lift and real coefficient choices. Structural mathematics only. No cryptanalysis or solver development. Use only this run and published prior evidence. Protect this investigation to 00:06:51 UTC unless settled earlier by proof, decisive obstruction or exhaustion. Keep the ticket through sublemmas. Checkpoint immediately and at least every 20 minutes.",
+  "family": "INTERSECT",
+  "test": "Start with labels using the same small auxiliary space and compare the two orders of exposing fibers. Separate joint overlap from pairwise intersections.",
+  "verifies": null,
+  "summary": "At $p=m$, reusing residuals of joint branchwidth $w$ requires $b\\ge e p m^2/(256(1+w)^{1/4})$ inequalities.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mixed-faces-dec30/mf-relations"
+  ],
+  "subjects": [
+    "geometry",
+    "extension complexity"
+  ],
+  "significance": "At $b=O(pm^{3/2})$, each qualifying label needs $\\Omega(m^2)$ residual dimensions. For any fixed $\\epsilon>0$, one test and cut give at least $(1-\\epsilon)p$ labels for which every nonempty subset of size $g$ requires $\\Omega(\\max(m^2,gm^{3/2}))$ actual joint dimensions on each side. The width bound gives a strict gain for $w=o(m^2)$.",
+  "prior": "Extends the one-bank bound (19) of mf-relations at e99c5c0e7f032c51412f8de35670a33bd8e1228f. Uses Dvir et al. Lemma 8 on multiplicity, the first-order Flanders–Atkinson argument and the cut dimension in Kashyap (23)–(24). The joint charge here uses partial decoders of both banks on one section. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-common-kernel/verification.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-common-kernel/local.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-common-kernel/overlap.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-common-kernel/orders.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-common-kernel/cuts.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-common-kernel/shared.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-common-kernel/Kernel.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-common-kernel/Entropy.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-common-kernel/Cuts.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-common-kernel/replay.py"
+  ],
+  "published": "2026-12-30T22:43:47Z",
+  "obligation": "faces",
+  "premises": "At $p=m$, one value-preserving real lift with $b$ inequalities, unrestricted equations, affine output and possibly unbounded fibers uses one section fixed before all price tests. At each test a single linear decoder on the available slacks recovers the mixed readings for all labels in their prescribed orientations. The joint residual space is the sum over labels and both banks. Its branchwidth $w$ uses physical inequality coordinates and no additive unit.",
+  "gap": "Quadratic or larger joint branchwidth remains possible. The examples exhibiting extensive overlap use a cubic base. The unrestricted range remains $\\Omega(pm^{3/2})$ to $O(pm^2)$. Next vary the other winning words while keeping the same physical residuals and allowing a fresh minimal decoder. Independent review remains open."
+}
