@@ -6,7 +6,7 @@ function measureNavigation(){
 measureNavigation();
 new ResizeObserver(measureNavigation).observe(atlasNav);
 function markPage(view){
- const tab={connections:'tree',work:'tree',investigation:'tree','proof-history':'proof-paths',
+ const tab={work:'tree',investigation:'tree','proof-history':'proof-paths',
   earlier:'archive',evidence:'archive',decision:'archive',doc:'archive',direction:'archive',
   case:'archive',cases:'archive',sensor:'archive'}[view]||view.split('?')[0];
  for(const a of atlasNav.querySelectorAll('a[href^="#"]')){
@@ -41,7 +41,7 @@ function earlierUI(id,part){
  const back=related.length===1?link(related[0].title,'#highlights/'+related[0].id):
   related.length?link('Research highlights','#highlights'):'';
  const crumb='<p class="crumb">'+(back?back+' ':'')+
-  link('Research graph','#tree')+' '+link('Linked results','#connections')+'</p>';
+  link('Research graph','#tree')+'</p>';
  markdownUI(library.earlier[path],{path,revision,route:fileUrl(path)},reference,crumb,path);
 }
 const workHref=t=>'#work/'+t.key;
@@ -99,8 +99,8 @@ function linkMarkdownCommits(element){
  }
 }
 // Commit links must be siblings of the card's main link, never nested anchors.
-function nodeCard(css,key,href,label,heading,body){
- const attrs=' class="'+esc(css)+'"'+(key?' data-node="'+esc(key)+'"':'');
+function nodeCard(css,href,label,heading,body){
+ const attrs=' class="'+esc(css)+'"';
  const target=' href="'+esc(href)+'"';
  if(!body.includes('class="commit-id"'))return '<a'+attrs+target+'>'+heading+body+'</a>';
  return '<div'+attrs+'><a class="card-target"'+target+' aria-label="'+esc(label)+'">'+
@@ -116,13 +116,13 @@ const relationPairs=t=>t.edges.map(edge=>{
  const i=edge.indexOf('=');
  return [edge.slice(0,i),workByKey.get(edge.slice(i+1))];
 }).filter(([,target])=>target);
-function workNode(t,side='right'){
- return {id:side+'-'+t.key,title:labelOf(t),label:t.family+' · '+statusOf(t),href:workHref(t),
+function workNode(t){
+ return {title:labelOf(t),label:t.family+' · '+statusOf(t),href:workHref(t),
          status:outcomeStyles[t.warning||t.outcome]||(t.state==='parked'?'park':'open')};
 }
 function graphNode(e){
  if(!e.href)return programRecord(e);
- return nodeCard('map-node '+e.status,e.id,e.href,e.title,'<small>'+esc(e.label)+'</small>',
+ return nodeCard('map-node '+e.status,e.href,e.title,'<small>'+esc(e.label)+'</small>',
   '<span class="node-title">'+prose(e.title)+'</span>');
 }
 function runGroups(run){
@@ -136,12 +136,12 @@ function runGroups(run){
   const sources=new Map();
   for(const t of tickets){
    for(const [name,path] of Object.entries(t.basis)){
-    sources.set(path,{id:'source-'+path,title:name,href:fileUrl(path),label:'Earlier work',status:'record'});
+    sources.set(path,{title:name,href:fileUrl(path),label:'Earlier work',status:'record'});
    }
-   for(const [,other] of relationPairs(t))sources.set(other.key,workNode(other,'left'));
+   for(const [,other] of relationPairs(t))sources.set(other.key,workNode(other));
   }
   const branch={key,role,run,tickets,current,title:run.directions[role]||role,description:current.description,active:current.state==='active',
-   href:'#investigation/'+key,sources:[...sources.values()],rows:tickets.map(t=>workNode(t))};
+   href:'#investigation/'+key,sources:[...sources.values()]};
   branchById.set(key,branch);
   if(!groups.has(title))groups.set(title,[]);
   groups.get(title).push(branch);
@@ -153,13 +153,15 @@ function selectedProgram(){
  const id=new URLSearchParams(location.search).get('program');
  return programsById.has(id)?id:'';
 }
+const updatedAt=run=>run.stopped_at||run.updated||run.as_of||run.start||'';
 function currentRuns(p){
- const runs=library.runs.filter(r=>r.program===p.id).sort(recentFirst);
+ const runs=library.runs.filter(r=>r.program===p.id&&r.run)
+  .sort((a,b)=>updatedAt(b).localeCompare(updatedAt(a))||recentFirst(a,b));
  const live=runs.filter(r=>r.status==='accepting'||r.status==='draining');
- return live.length?live:runs.filter(r=>r.run).slice(0,1);
+ return live.length?live:runs.slice(0,1);
 }
-function programPicker(selected,programs=library.programs,caption='All programs'){
- return '<label class="program-pick">Program<select id="research-program"><option value="">'+esc(caption)+'</option>'+
+function programPicker(selected,programs){
+ return '<label class="program-pick">Program<select id="research-program"><option value="">All programs</option>'+
   programs.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===selected?' selected':'')+'>'+esc(p.title)+'</option>').join('')+
   '</select></label>';
 }
@@ -175,22 +177,15 @@ function wirePicker(view='tree'){
   else location.hash=next;
  };
 }
-function graphPrograms(){
- const order=['active','paused','stopped'];
- return library.programs.filter(p=>order.includes(p.status)).sort((a,b)=>
-  order.indexOf(a.status)-order.indexOf(b.status)||
-  (currentRuns(b)[0]?.as_of||'').localeCompare(currentRuns(a)[0]?.as_of||''));
+function legacyTreeHref(id,key){
+ const branch=branchById.get(key);
+ if(branch&&branch.run.program===id)return branch.href;
+ return programsById.has(id)?'#tree/'+id:'#tree';
 }
-function graphHeader(view,p){
- const programs=graphPrograms();
- const tabs=[['tree','In focus'],['tree/all','All programs ('+programs.length+')'],
-  [p?'connections/'+p.id:'connections','Linked results']];
+function graphHeader(programs,p){
  const map=library.local?gitUrl(library.revision,'programs/README.md'):sourceUrl('programs/README.md');
- return '<div class="program-intro"><div><h1>Research graph</h1></div>'+
-  programPicker(p?.id,p&&!programs.includes(p)?[...programs,p]:programs,'Choose a program')+'</div>'+
-  '<div class="program-tools"><div class="program-tabs">'+tabs.map(([key,name])=>
-  '<a href="#'+key+'" '+(view===key||view==='connections'&&key.startsWith('connections/')?'aria-current="page"':'')+'>'+name+'</a>').join('')+
-  '</div><div class="resource-links">'+(library.programMap?link('How the programs connect',map):'')+
+ return '<div class="program-intro"><h1>Research graph</h1>'+programPicker(p?.id,programs)+'</div>'+
+  '<div class="program-tools"><div class="resource-links">'+(library.programMap?link('How the programs connect',map):'')+
   link('Earlier work','#archive')+blockedLink()+'</div></div>';
 }
 function progressLine(run,includeLink=false){
@@ -214,7 +209,7 @@ function runCard(run){
    '<span>'+esc(b.title)+'</span><small>'+esc(statusOf(t))+'</small></a></li>';
  });
  return '<section class="map-group focus-card"><div class="section-meta">'+programBadge(p)+runBadge(run)+
-  '<span>'+dateLabel(run.stopped_at||run.as_of)+'</span></div><a class="map-heading" href="'+href+'">'+
+  '<span>'+dateLabel(updatedAt(run))+'</span></div><a class="map-heading" href="'+href+'">'+
   '<h2>'+esc(p.title)+'</h2><span class="map-arrow" aria-hidden="true">→</span>'+
   '<p class="map-objective">'+esc(run.title)+'</p></a>'+progressLine(run,true)+
   '<div class="card-stats"><strong>Recent investigations</strong><span>'+totals+'</span></div>'+
@@ -225,38 +220,35 @@ function runCard(run){
 function investigationGrid(groups){
  function branch(b){
   const shown=b.tickets.filter(t=>t.state!=='parked').reverse();
-  const recent=[b.current,...shown.filter(t=>t!==b.current)].slice(0,5).map(t=>workNode(t));
+  const recent=[b.current,...shown.filter(t=>t!==b.current)].slice(0,5).map(workNode);
   const heading='<h3>'+esc(b.title)+
    (b.run?' <small class="staffed">'+esc(b.role)+(b.active?' · In progress':'')+'</small>':'')+'</h3>';
-  return '<section class="map-group">'+nodeCard('map-heading',null,b.href,b.title,heading,
+  return '<section class="map-group">'+nodeCard('map-heading',b.href,b.title,heading,
    '<span aria-hidden="true" class="map-arrow">→</span><p class="map-objective">'+prose(b.description)+'</p>')+
    '<ul class="map-nodes">'+recent.map(e=>'<li>'+graphNode(e)+'</li>').join('')+'</ul>'+
-   '<a href="'+esc(b.href)+'" class="more-link">All '+nLabel(b.rows.length,'record')+' and sources →</a></section>';
+   '<a href="'+esc(b.href)+'" class="more-link">All '+nLabel(b.tickets.length,'record')+' and sources →</a></section>';
  }
  return '<div class="atlas-grid branch-grid">'+groups.flatMap(g=>g.branches).map(branch).join('')+'</div>';
 }
 function researchTree(id){
- const programs=graphPrograms();
+ const programs=library.programs.filter(p=>['active','paused','stopped'].includes(p.status));
+ const runs=new Map(programs.map(p=>[p,currentRuns(p)]));
+ const latest=p=>updatedAt(runs.get(p)[0]||{});
+ programs.sort((a,b)=>Number(b.status==='active')-Number(a.status==='active')||
+  latest(b).localeCompare(latest(a)));
  const selected=id||selectedProgram();
  const p=programs.find(x=>x.id===selected);
  if(!p&&programsById.has(selected)){archiveHome('program',selected);return}
- const live=programs.filter(x=>x.status==='active');
- const all=selected==='all';
- const focus=all?programs:live.length?live:programs.filter(x=>x.status==='paused').slice(0,4);
- const intro=all?'Each program shows its latest sprint. Open a program to see every investigation.':
-  live.length?nLabel(live.length,'active program')+' · '+link('See all programs','#tree/all'):
-  'No sprints are running. Showing the '+(focus.length===1?'most recently updated paused program.':focus.length+' most recently updated paused programs.');
  function programRun(run){
   const s=archiveSprints.get(run.run);
   return '<section class="program-set"><div class="section-meta">'+programBadge(p)+runBadge(run)+
    '<span>'+s.period+'</span>'+link('Sprint history',programArchive(p))+'</div><h2>'+esc(p.title)+'</h2>'+
    '<h3>'+esc(run.title)+'</h3>'+stopDetails(s)+progressLine(run)+sprintLinks(s)+investigationGrid(groupsByRun.get(run))+'</section>';
  }
- const view=p?'program':all?'tree/all':'tree';
- area.innerHTML='<div class="portfolio">'+graphHeader(view,p)+
-  (p?currentRuns(p).map(programRun).join(''):focus.length?
-   '<p class="sub">'+intro+'</p><div class="focus-grid">'+focus.flatMap(currentRuns).map(runCard).join('')+'</div>':
-   '<p>No active or paused programs. '+link('Browse the archive','#archive')+'</p>')+'</div>';
+ area.innerHTML='<div class="portfolio">'+graphHeader(programs,p)+
+  (p?runs.get(p).map(programRun).join(''):programs.length?
+   '<div class="focus-grid">'+programs.flatMap(x=>runs.get(x)).map(runCard).join('')+'</div>':
+   '<p>No programs to show. '+link('Browse the archive','#archive')+'</p>')+'</div>';
  wirePicker();
 }
 function fullAssignment(t){
@@ -324,33 +316,6 @@ function workDetail(key){
   (later.length?'<h2>Later investigations and reviews</h2>'+later.map(x=>graphNode(workNode(x))).join(''):'')+'</div>';
 }
 
-let graphObserver;
-function connectionsHome(program,key){
- // Bookmarks for archived investigations still identify their original program.
- const p=programsById.get(program||selectedProgram())||graphPrograms()[0];
- if(!p){researchTree();return}
- const branches=currentRuns(p).flatMap(r=>groupsByRun.get(r).flatMap(g=>g.branches));
- const branch=branches.find(b=>b.key===key)||branches.find(b=>b.active)||branches[0];
- if(!branch){researchTree(p.id);return}
- const hubs=new Set([branch.key]);
- const sources=branch.sources.slice(0,5);
- const rows=branch.tickets.filter(t=>t.state!=='parked').slice(-5).reverse().map(t=>workNode(t));
- const nodes=[sources,[branch],rows];
- const edges=[...sources.map(s=>[s.id,branch.key]),...rows.map(r=>[branch.key,r.id])];
- const labels=['Earlier work','Investigation','Recent findings'];
- area.innerHTML='<div class="portfolio">'+graphHeader('connections',p)+
-  '<div class="connection-heading"><h2>'+link(p.title,'#tree/'+p.id)+'</h2>'+
-  '<label class="program-pick">Investigation<select id="branch-picker">'+branches.map(b=>
-   '<option value="'+esc(b.key)+'"'+(b===branch?' selected':'')+'>'+esc(b.title)+'</option>').join('')+'</select></label></div>'+
-  '<p class="sub">Lines trace cited work and assignments. They include unverified leads. '+link('All findings and sources →',branch.href)+'</p>'+
-  '<div class="graph-window"><div id="links-graph"><svg aria-hidden="true"></svg>'+
-  nodes.map((col,i)=>'<section><h2>'+labels[i]+'</h2><div>'+(col.map(e=>i===1?
-   '<a class="graph-hub" data-node="'+esc(e.key)+'" href="'+esc(e.href)+'">'+esc(e.title)+'</a>':graphNode(e)).join('')||
-    '<p class="sub">No entries yet.</p>')+'</div></section>').join('')+'</div></div></div>';
- wirePicker('connections');
- $('branch-picker').onchange=e=>{location.hash='connections/'+p.id+'/'+e.target.value};
- /* SVG renderer */
-}
 function researchHighlights(id){
  const all=library.highlights;
  const href=h=>'#highlights/'+h.id;

@@ -108,7 +108,10 @@ def collect(root, live=None):
             }
             for key, row in live.items():
                 if (row["program"], row["sprint"]) == (program["id"], path.name):
+                    # A live board's as_of is the time of the read, even for old runs.
+                    published = saved.get(key, {}).get("as_of")
                     saved[key] = deepcopy(row)
+                    saved[key]["updated"] = published or row.get("start")
             if not saved:
                 saved[""] = {
                     "status": "planned",
@@ -178,6 +181,15 @@ def collect(root, live=None):
                         t["label"] = labels[t["key"]]
                     if formulas := assignments.get(t["key"]):
                         t["displayQuestion"] = assignment_text(t["question"], formulas)
+                if key in live:
+                    dates = [snapshot["updated"]]
+                    if snapshot["status"] == "ended":
+                        dates.append(snapshot.get("review"))
+                    if snapshot["status"] == "paused":
+                        dates.append(snapshot.get("pause_at"))
+                    dates.extend(t.get(k) for t in snapshot["tickets"]
+                                 for k in ("claimed_at", "checkpoint_at", "published"))
+                    snapshot["updated"] = max(filter(None, dates), default=None)
                 runs.append(snapshot)
         program["status"] = program_status(
             program, [r for r in runs if r["program"] == program["id"]]
@@ -290,7 +302,7 @@ def replace_once(text, marker, replacement):
 
 
 def atlas_script(script, data):
-    # Keep the original evidence viewer, route names, old proof paths and SVG layout.
+    # Keep the original evidence viewer, route names and old proof paths.
     render_md = "element.innerHTML=markdown.renderer.render(tokens,markdown.options,env);"
     script = replace_once(script, render_md, render_md + "\n linkMarkdownCommits(element);")
     script = replace_once(script, "findingText(e.reason)", "prose(e.reason)")
@@ -313,16 +325,17 @@ def atlas_script(script, data):
     script = replace_once(script, "link(rev.slice(0,10),gitUrl(rev,p))", "commitLink(rev)")
     script = replace_once(
         script,
-        "if(h==='tree')treeHome();",
+        """if(graphObserver){graphObserver.disconnect();graphObserver=null;}
+ if(h==='tree')treeHome();
+ else if(h==='connections')connectionsHome();""",
         """if(view==='tree')researchTree(id);
+ else if(view==='connections'){location.replace(legacyTreeHref(id,suffix.join('/')));return}
  else if(view==='highlights')researchHighlights(id);
  else if(view==='proof-paths'||view.startsWith('proof-paths?'))programPaths(id,suffix[0]);
  else if(view==='earlier')earlierUI(id,suffix[0]);
  else if(view==='work')workDetail(h.slice(5));
  else if(view==='investigation')investigation(h.slice(14));""",
     )
-    script = replace_once(script, "if(h==='connections')connectionsHome();",
-                          "if(view==='connections')connectionsHome(id,suffix.join('/'));")
     script = replace_once(
         script, "if(g===gen)typesetProse(area);",
         "if(g===gen){typesetProse(area);markPage(view)}",
@@ -386,15 +399,8 @@ def atlas_script(script, data):
             f"""<label>{label}<select id="{control}"><option value="">{default}</option>'+options({collection})+'</select></label>""",
             f'<input type="hidden" id="{control}">',
         )
-    script = replace_once(script, "function programHeader(view){", "/* atlas start */")
-    before, rest = script.split("/* atlas start */")
-    draw = " const graph=$('links-graph'),svg=graph.querySelector('svg');"
-    if rest.count(draw) != 1:
-        raise ValueError("Missing historical graph renderer")
-    renderer, tail = rest[rest.index(draw) :].split("\n}\n\nfunction sensorHome(){")
-    renderer = replace_once(
-        renderer, "filter(key=>activeDirections.has(key))", "filter(key=>hubs.has(key))"
-    )
+    before, rest = script.split("function programHeader(view){")
+    tail = rest[rest.index("function sensorHome(){"):]
     extension = "\n".join(
         Path(__file__).with_name(name).read_text()
         for name in ("dashboard.js", "dashboard.archive.js", "dashboard.proofs.js")
@@ -407,8 +413,8 @@ def atlas_script(script, data):
         + "const library="
         + payload
         + ";\n"
-        + replace_once(extension, "/* SVG renderer */", renderer)
-        + "\nfunction sensorHome(){"
+        + extension
+        + "\n"
         + tail
     )
 
@@ -478,14 +484,12 @@ body>nav[aria-label="Atlas navigation"]{position:sticky;top:0;z-index:20}
 }
 .program-pick{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-weight:600}
 .program-pick select{max-width:100%;font-weight:400}
-.program-tools,.program-tabs{flex-wrap:wrap}
 .program-set{margin:24px 0 36px}
 .review-warning{color:#89351b;font-weight:600}
 .program-context{font-size:14px;color:#476462;margin-bottom:4px}
 .program-context span{color:#799792;margin:0 6px}
 .program-set>h2{font-size:23px;margin:0 0 4px}
-.program-set .program-columns{margin-top:14px}
-.program-set .map-node,.graph-hub,.work-item{overflow-wrap:anywhere}
+.program-set .map-node,.work-item{overflow-wrap:anywhere}
 #treehits .map-nodes{max-width:none;margin-bottom:18px}
 #archive-index summary{cursor:pointer;font-weight:600;margin-top:12px}
 @media(max-width:600px){.program-tools{align-items:flex-start}.program-pick{width:100%}}

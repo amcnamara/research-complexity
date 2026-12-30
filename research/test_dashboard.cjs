@@ -36,15 +36,26 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   assert.equal(await count('.evidence-files a[title]'), 7);
 
   await open('#tree', '.focus-grid');
-  assert.ok(await page.evaluate(() => {
-    const cards = [...document.querySelectorAll('.focus-card')];
-    const live = cards.some(card => card.querySelector('.program-badge.active'));
-    return cards.length && (live || cards.length <= 4) && cards.every(card =>
-      card.querySelector(live ? '.program-badge.active' : '.program-badge.paused') &&
-      card.querySelectorAll('.quick-branch').length <= 5);
-  }));
-  await open('#tree/all', '.focus-card .program-badge.stopped');
-  assert.equal(await count('.focus-card .program-badge.archived'), 0);
+  const cardIds = () => page.$$eval('.focus-card .map-heading', links =>
+    [...new Set(links.map(a => a.hash.split('/').pop()))]);
+  const programs = await cardIds();
+  const expected = await page.evaluate(() => {
+    const visible = library.programs.filter(p => ['active', 'paused', 'stopped'].includes(p.status));
+    const latest = p => {
+      const runs = library.runs.filter(r => r.program === p.id && r.run);
+      const active = runs.filter(r => ['accepting', 'draining'].includes(r.status));
+      return (active.length ? active : runs).map(r => r.stopped_at || r.as_of).sort().at(-1);
+    };
+    const ids = group => group.sort((a, b) => latest(b).localeCompare(latest(a))).map(p => p.id);
+    return [...ids(visible.filter(p => p.status === 'active')), ...ids(visible.filter(p => p.status !== 'active'))];
+  });
+  assert.deepEqual(programs, expected);
+  assert.deepEqual(await page.$$eval('#research-program option', options =>
+    options.map(o => o.value)), ['', ...programs]);
+  assert.equal(await count('.program-tabs, .graph-window, a[href^="#connections"]'), 0);
+  assert.ok(await page.$$eval('.focus-card', cards =>
+    cards.every(card => card.querySelectorAll('.quick-branch').length <= 5)));
+  assert.match(await page.$eval('.program-badge.paused', el => getComputedStyle(el, '::before').content), /⏸/);
   const stopped = await page.$$eval('.focus-card .program-badge.stopped', badges =>
     badges.map(b => b.closest('.focus-card').querySelector('.map-heading').hash.split('/').pop()).sort());
   assert.deepEqual(stopped, ['algebraic-complexity', 'ppad', 'uniformity-logic']);
@@ -53,6 +64,21 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   await page.waitForSelector('.branch-grid');
   assert.ok(await page.$$eval('.branch-grid ul', rows =>
     rows.length > 0 && rows.every(list => list.children.length <= 5)));
+  const branch = await page.$eval('.branch-grid .map-heading', a => a.hash);
+  await open(branch.replace('#investigation/', '#connections/nonmonotone-computation/'), '#investigation-work');
+  assert.equal(await page.evaluate(() => location.hash), branch);
+  await open('#connections', '.focus-grid');
+  assert.equal(await page.evaluate(() => location.hash), '#tree');
+  assert.deepEqual(await cardIds(), programs);
+  await open('#connections/nonmonotone-computation', '.branch-grid');
+  assert.equal(await page.evaluate(() => location.hash), '#tree/nonmonotone-computation');
+  await page.select('#research-program', '');
+  await page.waitForSelector('.focus-grid');
+  assert.deepEqual(await cardIds(), programs);
+  await page.select('#research-program', 'nonmonotone-computation');
+  await page.waitForSelector('.branch-grid');
+  await open('#tree/all', '.focus-grid');
+  assert.deepEqual(await cardIds(), programs);
 
   await open('#proof-paths', '#claim-search');
   await page.type('#claim-search', 'complete spectrum');
@@ -66,9 +92,8 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   await open('#proof-history', '.route-list');
   assert.equal(await count('.route-list li'), 5);
 
-  await open('#tree/representation-complexity', '.archive-page .program-badge.archived');
-  await open('#connections/representation-complexity', '.graph-hub');
-  assert.equal(await page.$eval('#research-program', e => e.value), 'representation-complexity');
+  await open('#connections/representation-complexity', '.archive-page .program-badge.archived');
+  assert.equal(await page.evaluate(() => location.hash), '#tree/representation-complexity');
   await open('#archive', '.archive-card');
   assert.equal(await count('.archive-card .program-badge.stopped'), stopped.length);
   for (const id of ['representation-complexity', 'information-transport', 'structural-barriers']) {

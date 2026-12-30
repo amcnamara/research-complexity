@@ -59,6 +59,19 @@ class Archive(unittest.TestCase):
 
 
 class Portfolio(Fixture):
+    def test_refresh_preserves_published_dates_and_counts_new_activity(self):
+        self.issue("one")
+        self.op("one", "onea", "claim", "same")
+        for name in ("one", "two"):
+            folder = board.plan(self.root, name, "test") / "runs" / name
+            board.save(folder / "status.json", board.status(self.root, name, self.start + 5))
+        self.op("one", "onea", "checkpoint", "same", "1", "progress", offset=10)
+        live = {name: board.status(self.root, name, self.start + 60) for name in ("one", "two")}
+        runs = {r["run"]: r for r in dashboard.collect(self.root, live)["runs"]}
+        self.assertEqual(runs["one"]["updated"], live["one"]["tickets"][0]["checkpoint_at"])
+        self.assertEqual(runs["two"]["updated"], board.status(self.root, "two", self.start + 5)["as_of"])
+        self.assertNotEqual(runs["two"]["updated"], live["two"]["as_of"])
+
     def test_published_runs_cannot_disappear_with_missing_settings(self):
         for run in ("one", "two"):
             folder = board.plan(self.root, run, "test") / "runs" / run
@@ -360,7 +373,9 @@ class Portfolio(Fixture):
         self.assertIn("archiveOwners.get('decision/'+e.id)", page)
         self.assertIn("function proofPathsUI(id)", page)
         self.assertIn('id="research-program"', page)
-        self.assertIn("graphObserver.observe(graph)", page)
+        self.assertNotIn("graphObserver", page)
+        self.assertNotIn("connectionsHome", page)
+        self.assertNotIn("In focus", page)
         self.assertIn("new ResizeObserver(measureNavigation).observe(atlasNav)", page)
         self.assertIn("All programs", page)
         self.assertIn("Planned sprint", page)
@@ -368,4 +383,4 @@ class Portfolio(Fixture):
         self.assertIn("Interactive sensor example", page)
         self.assertIn("sensorHome()", page)
         self.assertIn("Late null result", page)
-        self.assertIn('id="branch-picker"', page)
+        self.assertNotIn('id="branch-picker"', page)
