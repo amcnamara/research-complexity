@@ -155,7 +155,7 @@ def evaluate(forms, c, inputs):
     return dot(c, y), slacks
 
 
-def presentation(forms, c, slacks, side):
+def presentation(forms, c, slacks, side, flip=None):
     mass = c.copy()
     p = [None]*len(c)
     evals = [0]*5
@@ -163,6 +163,8 @@ def presentation(forms, c, slacks, side):
         assert 1 <= mass[j] <= 2*c[j]-1
         a, b = slacks[j]
         i = side if a == b else int(b < a)
+        if j == flip:
+            i = 1-i
         p[j] = (mass[j]*(1-i), mass[j]*i)
         if j >= len(c)-R:
             assert sum(p[j]) == 1
@@ -203,6 +205,12 @@ def paired_example():
         test = evaluate(forms, c, [2*u-1 for u in x])
         trials.append((test[1], 0))
     lifts = [presentation(forms, c, sl, j) for sl, j in trials]
+    # Blocks zero and four use identical inputs. Force the losing
+    # alternative at one or the other repeated terminal readout.
+    _, trial = evaluate(forms, c, [-1]*4)
+    for offset in (0, 12):
+        lifts.append(presentation(forms, c, trial, 0, len(c)-R+offset))
+    assert lifts[-1][1] == lifts[-2][1] and lifts[-1][0] != lifts[-2][0]
     gs = {word: column(word) for word in WORDS}
     cols = [{word: coupled_column(p, g) for word, g in gs.items()}
             for p, _ in lifts]
@@ -219,6 +227,8 @@ def paired_example():
             point = w + tuple(a*b for a, b in combinations(w, 2))
             key = tuple(t+2*P*u for t, u in zip(Z, point, strict=True))
             table[w] = cache.setdefault(key, col)
+    assert len(cache) <= len(WORDS)*(len(lifts)-1)
+    assert all(cols[-1][w] is cols[-2][w] for w in WORDS)
     print('presentations, distinct sum columns', len(WORDS)*len(lifts), len(cache))
     for p, z in lifts[:2]:
         assert means[0] == z[0]
