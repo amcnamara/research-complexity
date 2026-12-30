@@ -1,0 +1,45 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "tree-complement-prior",
+  "question": "Priority and transfer probe until 07:53:27 UTC. Compare subtour-neighborhoods/complement.md at f283e8b56 with the nearest published statements about real lifts of Minkowski differences, generalized permutahedra and graphic rank. For spanning trees with $m$ edges and an $a$-inequality tree lift distinguish existence of the summand from a bound of $(m-1)(a+5m+1)$ inequalities for that same unscaled complement. Search for a previously available smaller bound or a structural obstruction for this complement. Compare costs at both terms against the spanning-tree lower bounds. Check scales, ties and the designer's ability to change the pair. This is a primary source and transfer comparison, no independent verdict. Restrict constructive examples to the established spanning-tree family. Structural lower bounds, reviews or counterexamples only. No cryptanalysis or solver development, including new algorithms for NP-hard or cryptographically hard problems. Constructive controls only on established tractable families such as matching. Preserve all ties and charge each physical maximum once under arbitrary redesign. Checkpoint promptly. Record the closest theorem, first gap and adverse case.",
+  "family": "CROSS",
+  "test": "Does any published construction already cover the unscaled negative lift with polynomial cost? Check the change of sign, projection and every hypothesis behind a smaller bound.",
+  "verifies": null,
+  "summary": "For $K_N$ with $m$ edges, the unit complement has a $2m(m-1)$-inequality lift. Every vertex-symmetric positive lift costs $\\Omega(N^3)$ after arbitrary changes of pair.",
+  "outcome": "candidate",
+  "links": [
+    "extends=cancellation-dec30/subtour-neighborhoods",
+    "uses=cancellation-dec30/comparison-scope"
+  ],
+  "subjects": [
+    "spanning trees",
+    "extension complexity",
+    "symmetry"
+  ],
+  "significance": "Cuts the fixed negative upper bound from $O(N^5)$ to $O(N^4)$ while retaining sorting on the positive side. Under vertex symmetry the least positive cost over all exact decompositions of the tree value is cubic.",
+  "prior": "Hertrich and Loho v4 section 4.3 gives the unit matroid summand. Goemans Theorem 3 prices the permutahedron. Edmonds plus support duality already yields the assigned budget. Pokutta v2 Theorem 1.1 and the near-cubic Pelleriti and Pokutta preprints concern the original tree polytope. No earlier statement of the signed path lift or symmetric lower bound under arbitrary additions was located. Priority is open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/comparison.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/prior.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/paths.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/paths.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/PathSlack.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/readouts.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/readouts.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/joins.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/joins.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/JoinRank.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/symmetry.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/stages.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/Stages.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/matchings.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/matchings.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/tree-complement-prior/Matchings.lean"
+  ],
+  "published": "2026-12-30T07:46:08Z",
+  "obligation": "priority",
+  "premises": "For the spanning-tree polytope $P$ on $K_N$, $m=\\binom N2$, the fixed pair has $P+Q=\\Pi_m$ with levels $1,\\ldots,m$. One right inverse and pair allocations per lifted point work across all rows, at every real price including ties. Real lifts allow free equations and unbounded fibers. For $n=N-1\\ge16$, every lift of $P+H$ admitting an affine automorphism for each nonroot vertex permutation costs at least $\\lfloor n/8\\rfloor\\binom n2$ inequalities, for any polytope $H$. The bound for $Q+H$ and $\\Pi_m+H$ is $(\\lfloor n/4\\rfloor-1)\\binom n2$ under that symmetry.",
+  "gap": "Without symmetry the matching-class permutations need not act on the lift. A lift of $Q$ can omit both affine readouts. Whether both images can simultaneously cost $O(m\\log m)$ remains open. Large split-table rank alone does not price physical maxima. Five finite replays and nine selected Lean lemmas leave the full projection and symmetry arguments for independent review."
+}
