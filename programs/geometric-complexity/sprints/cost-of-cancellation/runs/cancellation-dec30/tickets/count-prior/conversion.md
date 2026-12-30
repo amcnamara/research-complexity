@@ -1,6 +1,6 @@
 # Where the factor four goes
 
-The [prefix argument](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-025116-prefix-faces.md) at `fe9030ddeae05df18f959085b8d8bd16d0da82c2` supplies the proposed face count. This comparison takes that count as input. **The leading coefficient depends on what we keep from the conversion.** Its published size inequality gives one quarter of the direct lower bound. Keeping just the positive side gives half. Keeping the two defining rows of each maxout unit recovers the entire leading coefficient by an extra counting argument below.
+The [prefix argument](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-025116-prefix-faces.md) at `fe9030ddeae05df18f959085b8d8bd16d0da82c2` supplies the proposed face count. This comparison takes that count as input. **The leading coefficient depends on what we keep from the conversion.** With elementary face counting, its published size inequality gives one quarter of the direct lower bound. Keeping just the positive side gives half. Keeping the two defining rows of each maxout unit recovers the entire leading coefficient by an extra counting argument below.
 
 Write $N(P)$ for nonempty faces including the whole nonempty polytope, $D$ for ambient dimension and $L=\log_2 N(P)$. Count $G$ physical binary maxima in one acyclic scalar graph. Allow arbitrary signed real affine gates, sharing, bypasses and depth. The output approximates $h_P$ with bounded absolute error on **all** real prices. For the correlation application put $D=n(n+1)/2$, $t=\lfloor n/2\rfloor$ and $m=n-t$. The input estimate $L\ge t\log_2(m!)$ gives the following lower bounds on $G$, with coefficients measured against $n^2\log_2 n$ up to $o(1)$.
 
@@ -11,7 +11,7 @@ Write $N(P)$ for nonempty faces including the whole nonempty polytope, $D$ for a
 | Keep which rows are tight at actual evaluations | $L\le G\log_2 3$ | $1/(4\log_2 3)$ |
 | Also use the rank in price space | $N(P)\le\sum_{j=0}^{\min(D,G)}\binom Gj 2^{G-j}$ | $1/4$ |
 
-The last two lines are deductions. The last line sharpens the finite right side of (4) in the prefix argument by omitting bits for selected ties. Its leading coefficient agrees with that argument. No priority or independent verdict is claimed.
+The [dimension-sensitive comparison](lifts.md) improves both size-only entries using the upper bound theorem. The last two lines are deductions. The last line sharpens the finite right side of (4) in the prefix argument by omitting bits for selected ties. Its leading coefficient agrees with that argument. No priority or independent verdict is claimed.
 
 ## The published bounds and their units
 
