@@ -9,13 +9,15 @@ The [two-batch review](https://github.com/amcnamara/research-complexity/blob/3d9
 
 ## Model
 
-Use deterministic, possibly nonuniform protocols. Each finite execution uses at most $p$ observation batches and terminates. The only inputs are real prices and constants.
+Use deterministic, possibly nonuniform protocols. Every execution terminates and uses at most $p$ observation batches. The only inputs are real prices and constants.
 
 * Signed real affine wiring, arbitrary biases, fan-out and bypass are free. Ordinary nonlinear operations are maxima of finitely many slots, charged $`\binom{s}{2}`$ for $s$ slots including repetitions, once per physical gate. Let $`B\ge1`$ bound the total on every execution. In each ordinary phase use maximum height from inputs, available signals and constants, counting every maximum on a path. Let $d$ bound each phase depth. A common bound on overall ordinary depth suffices. There are $`p+1`$ phases including the suffix.
 * In each batch observe a finite list of affine forms of the available signals. Expand affine wires treating raw prices and each prior physical maximum as separate formal coordinates. Drop constants. Charge the rank increase over previous rows padded by zeros. The answers may supply arbitrary functions as constants, redesign all later operations and decide stopping. Only these observations steer decisions. No regularity, precision or work bound is imposed on processing the answers. Empty batches allow padding.
 * Output an affine form of the signals, optionally plus one positive maximum over a nonempty polyhedron. Its intercept and coefficients on the signals are affine in the optimizing variable. The transcript chooses one such polyhedron with at most $`b_*\ge1`$ inequalities, any finite dimension and free equations. Values must be finite and attained. Error at most one is required only for the scalar output. A fixed finite error bound reduces to this case by positive scaling.
 
-The rank on one path may exceed the raw dimension. Reading all raw prices already costs $`D_n`$ and leaves subsequent answer processing free. There is no force on the work inside that step, or on the cost of a pair of unrestricted lifts. Adding then removing a common support changes none of the error tests.
+The rank on one path may exceed the raw dimension. Reading all raw prices already costs $`D_n`$ and leaves subsequent answer processing free. The bound leaves open both the work inside that step and the cost of a pair of unrestricted lifts. Adding then removing a common support preserves all scalar error tests.
+
+The [continuous box estimate](radius.md) replaces the all-real domain by an explicit bounded cube. The [integer extension](precision.md) separately assumes bounded height for the raw observation slopes.
 
 ## A finite sufficient condition
 
