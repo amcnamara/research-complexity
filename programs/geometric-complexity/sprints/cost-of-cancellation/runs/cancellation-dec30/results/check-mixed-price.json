@@ -1,0 +1,53 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-mixed-price",
+  "question": "Let $B\\ge2,m,h,p\\ge1$ be integers. Block $s=2,\\ldots,B$ has $k_s=(s-1)m$ distinct modes $\\alpha$, with $s(\\alpha)=s$. Put $M=\\sum_s k_s$, $T=hp^2$ and $L=(B-1)T$. Inputs are real $b_\\alpha$, private arrays $X_{\\alpha e i},Y_{\\alpha e j}$ and shared arrays $C_{seij}$ for $1\\le e\\le h$, $1\\le i,j\\le p$. Extend private arrays by zero at index zero and each table by zero when either index is zero. Define\n$f=\\max(0,\\max_\\alpha(b_\\alpha+\\sum_{e=1}^h\\max_{0\\le i,j\\le p}(X_{\\alpha e i}+Y_{\\alpha e j}+C_{s(\\alpha)eij})))$.\nUse a finite real signed linear circuit with arbitrary fan-out, skips and depth normalized as $s'=Uw+Nh'$, $h'=[s']_+$, $f=l^\\top w+o^\\top h'$ on all inputs $w$, where $N$ is strictly lower triangular and each of the $G$ physical positive parts counts once. For a circuit with biases and uniformly bounded absolute error on all real inputs take the graph with biases removed. At locally fixed branches use bits for active positive parts, with either fixed choice on a locally identical tie.\n\nDecide separately (i) whether there exist a baseline and one price $v=(\\alpha,e,i,j)$ for each positive cell differing from it only in $X_{\\alpha e i},Y_{\\alpha e j}$, all arbitrarily near the origin and in open cells of locally fixed branches, such that the changes $J$ of the output gradients in $C$ are the corresponding positive coordinate rows, and $J=ZS$. Here $S$ is the baseline matrix of gap derivatives in $C$, $t$ the baseline bits, $u^v$ the price bits agreeing with $t$ on persistent price ties, $a^v=o+N^\\top\\operatorname{diag}(u^v)a^v$, $Z_{vg}=a^v_g(u^v_g-t_g)$. Let $E_s$ be the coordinate subspace on the $T$ columns of block $s$.\n\n(ii) For any such choices, let $d_g$ count modes with at least one nonzero row $Z_{vg}S_{g,*}$. For any gate set $H$ let $U_H$ be the row space of $Z_{*,H}S_{H,*}$. Decide whether $\\sum_s k_s(T-\\dim(U_H\\cap E_s))\\le\\sum_{g\\notin H}d_g$. For $\\ell=\\lceil\\log_2 n\\rceil$, $B=\\ell$, $m=\\Theta(n/\\ell)$, $h=\\Theta(\\ell^3)$, $p=\\Theta(n/\\ell^5)$ and $G=O(n^2\\log n)$, decide whether $H=\\{g:d_g>r\\}$ satisfies $\\sum_s\\dim(U_H\\cap E_s)=(1-o(1))L$ for every nonnegative $r=o(n/\\ell^7)$.\n\n(iii) Separately set $h=1$ and all $b_\\alpha=0$. For exact computation on a neighborhood of zero by a terminal binary maximum reduction, with arbitrary sharing of alternatives $A_j(X)+B_j(Y)+D_j(C)$ where the three functions are unrestricted, decide whether at least $Mp^2$ alternatives and $Mp^2-1$ physical maxima in that reduction are necessary.",
+  "family": "CHECK",
+  "test": "Independent statement-only review. Record prior exposure and an independent first test before accessing any other material. Freeze before any source designation. Give separate scoped verdicts and verification limits.",
+  "verifies": "paired-chains",
+  "summary": "Confirmed the common probes and net rank bound for signed circuits. With one pair and zero offsets, separated terminal reductions need $Mp^2-1$ binary maxima.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "For total missing dimension $R$ at threshold $r$, the independent finite estimate $mR(R+T)\\le2TGr$ controls loss even on the smallest blocks. A next test is whether actual crossed-input adjoints can rule out sharing that persists on all compatible inputs.",
+  "prior": "Cartwright and Chan, arXiv:0912.1411v1 Proposition 1, gives the alternative count via a clique in the deficiency hypergraph on the negated marker grid. Root and slot counting gives the binary cost. Ordered residuals (2)–(4) uses a related two-slot identity. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-mixed-price/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-mixed-price/proof.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-mixed-price/comparison.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-mixed-price/stress.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-mixed-price/Recession.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-mixed-price/Branches.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-mixed-price/Charge.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-mixed-price/Terminal.lean"
+  ],
+  "published": "2026-12-30T16:51:26Z",
+  "obligation": "signed",
+  "premises": "Independent real private scores and one shared table per block and pair, zero axes. One finite signed graph with each positive part counted once, exact or with uniformly bounded absolute error on all real inputs followed by bias removal. One baseline and simultaneous two-entry changes. For every gate subset use its actual product row space. The stated growth rates and $G=O(n^2\\log n)$ apply to the asymptotic claim. The terminal count assumes $h=1$, zero offsets, local exactness and a binary maximum of alternatives additive across the three groups.",
+  "gap": "The dimension requirement allows a gate to serve many modes. Charging incompatible choices to distinct physical gates after general signed combinations remains open. No verdict on geometric realization, schedules, other cost claims or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T16:32:28Z",
+      "test": "Try a strictly inactive baseline with negative private entries and offsets, then switch just two entries by fixed translations. Check simultaneous genericity for the common baseline against all translated branch walls, including dead gaps, biased recession and changes on open ties. Verify the orientation of the product by telescoping the forward equations on a shared signed graph. For the incidence inequality project each mode into a quotient by the heavy aggregate row space, and stress cancellation of equal and opposite contributions. Test the scaling by concentrating all missing directions on the smallest blocks, including the regime where the minimum multiplicity alone loses a logarithm. For the terminal question try a finite additive fooling family with one high entry in each of X, Y and C. Pairwise swap one varying input group, checking collisions when the mode or table is shared or a row or column is identical. Test whether binary sharing or duplicated leaves can evade the resulting count.",
+      "exposure": "Reused reviewer after check-four, check-triangular, check-incidence, check-edge-slack, check-winner-count, check-cut-sum, check-tree-sum, check-dense, check-rank, check-finite-box, check-columns, check-weak-orders, check-visible-rank, check-image-faces and check-scenario-cost. Prior reading includes program and sprint records, signed circuits, directional restriction and ties, shared label charges, rank and projection arguments, cut and tree sums, and cost comparisons. Earlier related summaries cannot be excluded. I know generic perturbation, reverse-mode differentiation and fooling-set arguments. No new program material, evidence, history or broader search was opened for this assignment before freeze."
+    },
+    "pin": {
+      "at": "2026-12-30T16:35:38Z",
+      "revision": "b0756cfbadd5e33e413c54979c9e52bd39c4b310",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-chains/Paired.lean": "c065f33bbff06b7aea58a3bd3cb5c1fa96b049acd666491e97bfceac643feaf3",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-chains/control.md": "3e72bb0ea3f62783abc7dd963dade5d9795d11bc0efba3e0b4b71557fe8f110d",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-chains/orders.md": "0db89f4ae8ced6a65e76423ff4a1f0ac673486b624e88846d1b407198d7e7378",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-chains/pairs.py": "7cb6be0f0287a31ba4cba69f804eac7e3ea6b4bc51a702ce9e1231df052795d7",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-chains/probes.py": "26b99763d4d9d7ef56361ab46605016c9a463e0d0c0488fdb6eb12f1aaa71edd",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-chains/result.md": "73d90c1b5876865b45997a56b31aadef6b5868f6186ccab34ff121e025df31d7",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-chains/reuse.md": "924ba1e8e20d5a2355313dc3e9f3394d719f1c27afda906b14161875d4690759",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/paired-chains.json": "883c68cb87a6c8358712a954d2494bc83baf407a1148fb58a14c52450983745b"
+      }
+    }
+  }
+}
