@@ -21,7 +21,7 @@ There are absolute constants $`c,C_0\gt0`$ such that, for sufficiently large $n$
 \rho\le C_0/n,\qquad p_1\le C_0/n^2. \qquad (1)
 ```
 
-Empty rectangles are harmless. The proof needs a lower bound for **common information**. A rank theorem on the full table alone would not justify restricting both sides. For zero shift an independent route on a subsequence is in [the three-layer calculation](mixing.md#an-exact-rank-consequence-using-the-three-layer-witness).
+Empty rectangles are harmless. The proof needs a lower bound for **common information**. A rank theorem on the full table alone would not justify restricting both sides. For zero shift an independent route including the size reduction is in [the three-layer calculation](mixing.md#an-exact-rank-consequence-using-the-three-layer-witness).
 
 ### External input and its conditioning
 
