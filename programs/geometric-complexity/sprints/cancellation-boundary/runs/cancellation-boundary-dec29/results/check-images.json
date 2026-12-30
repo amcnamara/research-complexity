@@ -1,0 +1,50 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cancellation-boundary",
+  "run": "cancellation-boundary-dec29",
+  "id": "check-images",
+  "question": "Let $C_n$ be the convex hull of binary singles and unordered distinct pair products, $D=n+\\binom n2$, $0\\le k\\le n-2$, $m=n-k$, $p\\ge1$ integers. Does there exist one full-dimensional Minkowski indecomposable rational polytope $T$ in those $D$ coordinates with an ordinary rational lift using at most $2D+2+(2p+2)J$ inequalities and free equations, where $J=3^{k+1}7^{2k+4}$ for $n\\ge3k+5$ and $J=2^{4n}$ otherwise, with polynomial total description length for $k=O(\\log n)$ and polynomial $p$, such that the following holds? Take any finite sequence of taking whole maximizing faces and applying real linear maps, chosen even after seeing $T$, taking $C_n$ exactly to $C_m$. Apply the same operations with the same face scores to $T$ to obtain $T'$. For every other nonempty terminal polytope $S$, any finite real signed affine and maximum network with biases, constants, arbitrary reuse, and free last maximum over $L\\ge1$ outputs computing $h_{T'+S}$ to unit absolute error at all integer scores of infinity norm at most $12\\cdot2^p+6$ obeys $1+2^{p-1}\\le L\\prod_{i=1}^d(1+B_i)$. Here $d$ is maximum depth in maxima before the free last maximum, measured from inputs and constants, and $B_i$ sums $\\binom{s}{2}$ over physical maxima with $s$ slots at longest incoming maximum depth including that gate equal to $i$.",
+  "family": "CHECK",
+  "test": "Assess the exact statement under the given quantifiers.",
+  "verifies": "vary-selector",
+  "summary": "One small indecomposable addition forces the depth bound after every allowed image losing $O(\\log n)$ bits, even at unit error.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=cancellation-boundary-dec29/deep-summand"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Allowing the output map to depend on the addition does not guarantee shallow support after losing logarithmically many bits. An independent parity test gives an odd output minor.",
+  "prior": "Bogomolov et al., Lemma 1, Wang and Yost, Theorem 2(i), and the maxout region bounds of Montúfar, Ren and Zhang supply known comparisons. Earlier project controls handle a single polygon and a prescribed selector. Here the list precedes arbitrary real output maps. Related prior exposure is recorded. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-images/review.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-images/checks.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-images/Parity.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-images/Witness.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-images/Faces.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-images/images.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-images/verify.sh"
+  ],
+  "published": "2026-12-30T02:33:35Z",
+  "obligation": "signed",
+  "premises": "For $0\\le k\\le n-2$ and $p\\ge1$, one full-dimensional indecomposable rational pyramid with at most $2D+2+(2p+2)J$ inequalities and free equations precedes every sequence of whole maximizing faces and linear images taking $C_n$ exactly to $C_{n-k}$. The description is polynomial for $k=O(\\log n)$ and polynomial $p$. For any nonempty terminal summand and unit error throughout the integer box of radius $12\\cdot2^p+6$, signed affine and maximum networks with reuse obey $1+2^{p-1}\\le L\\prod_i(1+B_i)$, counting physical slot pairs and paths from constants as well as inputs.",
+  "gap": "The bound applies to the specified terminal support. It does not price subtraction, changing the pair or removing an entire common addition. Lean covers the parity minor, probes, apex comparison, error margin and face identities. Assembly, lift and circuit counts are human proofs. No verdict on later parent additions.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T02:19:03Z",
+      "test": "Attack the quantifier over sequences by pulling scores back one step at a time and asking whether a tie preserving enough source words can still select a single apex of the added polytope, discard its curved part or flatten the surviving directions by a real shear. Test the small target m=2, k=0 automorphisms and the threshold n=3k+5 separately. Seek an explicit finite witness using preimages of affinely independent binary outputs and integral probes dual to their differences. Check whether two separated discrete second differences can be charged to the same breakpoint at unit error, including p=1, ties, free outputs and constant-only chains. Verify indecomposability independently from edge or triangular face relations and recount inequalities and bit lengths.",
+      "exposure": "I have reviewed the opening boundary, host, price, depth and direct transfer claims in this run. I know the support depth piece-count technique, common additions, matching and correlation faces. In those reviews I saw parts of the face-transfer directory and summaries, including mention of a cheap addition surviving fixed-selector whole-image restrictions and loss of a logarithmic number of bits. I saw the names of later survival files and the parent result summary. I have prior exposure to related strategies, including any snippets surfaced by prior search, and do not recall a full reading of the proof of this exact statement."
+    },
+    "pin": {
+      "at": "2026-12-30T02:19:28Z",
+      "revision": "3f4cf0acfbd04c10782285618089db6f81e4c054",
+      "files": {
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/vary-selector/Moments.lean": "250f954eeeca8791d7466574cdf21b47a498995daaa4221faa3c2bdfee913fdc",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/vary-selector/Rectangles.lean": "f58b35cde70aab6f4d86e82c57ab4b121d672da3d6935e1f578c56b1c8bbbfd0",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/vary-selector/windows.md": "9c8190534a0da910c2794f74f1a40c429d4f19a04a7af38f012b22fb9a13e3ba",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/vary-selector/windows.py": "8b1425d572e8b00b909e9486853ace847714a42483324f53121d6a3787afac0d"
+      }
+    }
+  }
+}
