@@ -1,0 +1,35 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "finite-reversal",
+  "question": "Signed, exploratory to 07:53:27 UTC. Test the strict two-price reversal conclusion in merged-fan/reversals.md at 42e6ad27f when only integral inputs in a polynomial box have error at most one, with arbitrary biases and thin cells. Use the actual physical graph at tested points with exactly the same output winners. Seek $\\Omega(D\\log D)$ reversals at budget $O(D\\log D)$, or identify the missing margin by a cheap tractable control. Quantify radius and where homogenization would fail. This is a joint hidden-sign test, separate from counting cells or affine sections. Structural lower bounds, reviews or counterexamples only. No cryptanalysis or solver development, including new algorithms for NP-hard or cryptographically hard problems. Constructive controls only on established tractable families such as matching. Preserve all ties and charge each physical maximum once under arbitrary redesign. Checkpoint promptly. Record the closest theorem, first gap and adverse case.",
+  "family": "BITS",
+  "test": "On one fixed wall test whether integer midpoint probes preserve strict incompatibility despite ties. Record what changes at smaller radius.",
+  "verifies": null,
+  "summary": "With unit error on integer prices of radius $n^{1/2+\\eta}$, fixed $\\eta\\gt0$, each edge forces $\\Omega(D\\log D)$ strict reversals on one pair of same-winner prices at budget $G=O(D\\log D)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=cancellation-dec30/merged-fan",
+    "uses=cancellation-dec30/thin-cells"
+  ],
+  "subjects": [
+    "geometry",
+    "circuits"
+  ],
+  "significance": "A constant fraction of center pairs force simultaneous strict reversals in the actual biased graph. At radius $n^2$ some pair reverses $(1-o(1))G$ gates if $G=(1/2+o(1))D\\log_2 D$. Lean verifies the incidence-to-mean implication in natural units.",
+  "prior": "The exact local wall proof uses relatively open sign cells. The per-branch integer reflection cap replaces that assumption. Broder et al. Lemmas 1–3 imply the graph entropy step. Balla et al. Lemma 9.4 and Hinrichs et al. Theorem 1.1 precede the energy and covering estimates. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/finite-reversal/result.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/finite-reversal/records.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/finite-reversal/wall.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/finite-reversal/radius.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/finite-reversal/obstruction.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/finite-reversal/Reversals.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/finite-reversal/checks.py"
+  ],
+  "published": "2026-12-30T06:39:22Z",
+  "obligation": "signed",
+  "premises": "One signed real affine graph of $G=O(D\\log D)$ physical binary maxima with biases, arbitrary sharing and depth, unit absolute error on the integer cube of radius $\\lfloor n^{1/2+\\eta}\\rfloor$ for fixed $0\\lt\\eta\\le1/2$. Here $D=n(n+1)/2$. Each edge has its own fixed centers and off-wall reflections. Both tested centers expose exactly the edge. Ties count zero.",
+  "gap": "At $R\\le n^{1/2+o(1)}$ the complementary wall has only $o(D\\log D)$ bits of price entropy. This limits counting, leaving the two-price conclusion there open. The result does not sum charges across walls or count only gates feeding a negative term."
+}
