@@ -30,7 +30,7 @@ For every label choose $v_A,w_A$ with $w_A^\top v_A\ne0$ in any way, and write $
 
 To see this, order the $r$ factors uniformly at random. A label succeeds if every element of its first set precedes every element of its second. Its probability is the displayed reciprocal. Sort all successful labels by the last position of their first sets. For any earlier label $A$ and later label $B$, the first set of $A$ misses the second of $B$, also in the case of equal last positions. Hence $w_B^\top v_A=0$. The matrix of dot products on the successes is triangular with nonzero diagonal, so has rank the number of successes and at most $q$. Taking expectation proves (7). When the two directions are common across all labels the same proof gives one on the right.
 
-This is the permutation proof of the Bollobás set-pairs inequality with a rank allowance for crossed orthogonality. Compare [Bollobás, Theorem 3.1.2 and proof](https://www.math.ucdavis.edu/`deloera/MISC/LA-BIBLIO/trunk/Bollobas/Bollobas.pdf#page=21). Ordinary set pairs require all crossed intersections. Here directions may be tailored separately at each label.
+This is the permutation proof of the Bollobás set-pairs inequality with a rank allowance for crossed orthogonality. Compare [Bollobás, Theorem 3.1.2 and proof](https://www.math.ucdavis.edu/%7Edeloera/MISC/LA-BIBLIO/trunk/Bollobas/Bollobas.pdf#page=21). Ordinary set pairs require all crossed intersections. Here directions may be tailored separately at each label.
 
 ## Simultaneous cost
 
