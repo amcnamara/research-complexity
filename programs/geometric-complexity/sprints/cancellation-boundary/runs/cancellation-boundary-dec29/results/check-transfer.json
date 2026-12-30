@@ -1,0 +1,59 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cancellation-boundary",
+  "run": "cancellation-boundary-dec29",
+  "id": "check-transfer",
+  "question": "Let $m$ be a positive multiple of four and $s=9m/2$. Take $m$ binary bits $x_i$, a partial matching on $s$ rows, and one exit label in $[m]$ per unmatched row, with repetition allowed and no exit on a matched row. Write $y_{ji}$ for the indicator of exit $i$ on row $j$. Fix $3m$ distinct port rows $j(i,a)$ for $1\\le i\\le m$ and $1\\le a\\le3$, and $T\\subseteq[m]$. Let $P_T$ be the convex hull of all such records in the bits, row pair indicators, exit indicators, and the products $x_i y_{j(i,a),i}$ for $a=1,2$ and also for $a=3$ exactly when $i\\in T$. Let $C_n$ be the convex hull of all binary singles and products of unordered distinct pairs on $n$ bits. For every $n\\ge4$, $r=n(n-3)$, $m=4\\lceil r/4\\rceil$, all port choices and all $T$ of size at least $r$, does a polynomially printable integer direction of coefficient magnitudes at most three expose a face of $P_T$ admitting a coordinate selection onto $C_n$ with an affine inverse on all displayed coordinates, preserving all ties under pulled-back secondary scores? Conversely for arbitrary allowed $m,T$ and $n\\ge4$, if some face admits any real affine projection onto $C_n$, must $2^n\\le2^{|T|}\\sum_{0\\le j\\le n,\\;3^j\\le K2^j}\\binom nj$ hold for $E=2(\\binom s2+sm+3m)+s+m$ and $K=1+E+\\binom E2+8m$, hence $|T|\\ge n-O(\\log^2 n)$ for polynomial $m$?",
+  "family": "CHECK",
+  "test": "Assess the direct quantitative projection and its converse for the stated costs and quantifiers.",
+  "verifies": "face-transfer",
+  "summary": "A face with $n(n-3)$ third products gives $C_n$ with all ties. Every affine face projection needs $|T|\\ge n-O(\\log^2 n)$ for polynomial $m$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Even unrestricted affine fibers require nearly one visible third product per target bit at polynomial label cost. The direct construction preserves all secondary ties on one exposed face.",
+  "prior": "Aboulker et al., Observation 5, and Fiorini et al., Lemma 8, give related correlation transfers. Edmonds, Theorem P, Yannakakis after Corollary 4, Kaibel and Weltge, Theorem 1, and Sauer, Theorem 1, supply the matching and counting ingredients. The mixed proof needs uniform row links and fixed column matchings. Prior exposure disclosed. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-transfer/review.md",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-transfer/trees.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-transfer/audit.py",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-transfer/Certificates.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-transfer/Slacks.lean",
+    "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-transfer/verify.sh"
+  ],
+  "published": "2026-12-30T02:17:24Z",
+  "obligation": "third",
+  "premises": "For $n\\ge4$, fixed distinct ports, repeatable exits and $r=n(n-3)$, take $m=4\\lceil r/4\\rceil$ and $|T|\\ge r$. One integer normal of magnitude at most three and one selector give an affine isomorphism for all secondary scores and ties. Conversely for every allowed $m,T$ and one real affine face projection with arbitrary fibers, the stated finite bound with $E,K$ holds. The proof fixes a column matching before any row, uses Edmonds and LP duality, and counts within each fixing of the $T$ bits.",
+  "gap": "The minimum number of third products under general affine projection remains between a nearly linear necessary count and a quadratic construction for polynomial $m$. This checks the direct face and converse at the pin only. The Lean proof assumes the geometric slack identity. No conclusion follows here on the cost of cancelling lifts.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T02:01:31Z",
+      "test": "Try n=4 with no spare active port and n=5 with padding, arbitrary relabelings and extra third products. Give each logical bit a tree of n−3 copies, consume two ports per equality link and assign one remaining port per other logical bit. On a cross-pair force only one exit to its own bit and check all four states at the other end. Audit signs, collisions of coefficients, free rows, spurious equality cases and every secondary tie. Conversely try to break the uniform rectangle count with nonunique fibers and signed real projections whose optimizing two-port matchings require different dummy choices on different rows. Test one fixed column lift or a row-independent local slack split, odd cut certificates, and shattering with an empty row. Track the precise K before taking logs.",
+      "exposure": "This session reviewed the opening boundary, host, price and depth statements. I know the signed two-port matching and paired-row equality mechanisms and the correlation rectangle bound. During the depth review I saw the face-transfer manifest, paths.md title and section headings, the end of count.md, Buckets.lean including the shattering and bucket argument, and the depth discussion of the mixed projection. I have prior exposure to these ingredients and to the lower-bound strategy. I do not recall reading the whole paths or counting proof."
+    },
+    "pin": {
+      "at": "2026-12-30T02:02:05Z",
+      "revision": "ba12fc3c5e637c344a42e707c530ef53d5877021",
+      "files": {
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Buckets.lean": "c5a9a8178a44cce1e941cac7d91455bfa1aca0dc5c89258973cd1b12e2a5ca68",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Ports.lean": "1ac6189e4247bf676af4ccf9cbd53083e3cf2650d87066f984d755c436093a99",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Projected.lean": "3eedeaa998c9f427d68dffd1fa19bdc40c9336b40c8c74130ab92caaacefaf61",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/Shifts.lean": "1317b6d320f9d5f96a00823bbb463a93d10ea796404a5c5f03f75d918420c7d3",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/boundary.md": "50e6f597a6a0dd3fc5333a4ba8447d8fac165c4905043193969e4e1941807735",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/consequences.md": "66d148b74114b6b2677886c374886c813cde5d3d4170f232ead5c999d246b54c",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/controls.py": "986e965bbe6aea4809a451f04d78ed0c7e61e8b268d84e03c04fd51de82e635c",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/count.md": "9f5d601bb9b269c283fdd2b5ae0823863b0a8a18f58236f79f59a1bb73840ce6",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/directions.md": "675a10e24135aef6f536d8409d4d6ac4bfdfe19988dc7a6b39e7f2f0a0844ccf",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/paths.md": "d45f162407ea8c96ec0846a6d38677528a4e244837f817b1152e808cd6ab2fc6",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/paths.py": "34227444bb5fd4d3baed0adc4f38471326c96220ef9e416da5434b9473a8f420",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/projected.md": "e11abe4169a4751f72fc11f7b3a3b7d948d60de46e2242471530b479bcbc0917",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/projected.py": "e5b13119dc6830215feeda65dab0e9b9637f6a9912ece2f60bb77efee1e31c62",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/rank.md": "b62be885f782867ad03139463d0727d309433d78203f1ace7a0cd093c5794389",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/rank.py": "96e50569c09707c2b0aaf61f7de0d22adf6723fff5da17ba7cc3564615614558",
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/shifts.py": "25fc3c9ee98ade94aeef2858efe3d581a494c69ffe4d09e42731772f200c6175"
+      }
+    }
+  }
+}
