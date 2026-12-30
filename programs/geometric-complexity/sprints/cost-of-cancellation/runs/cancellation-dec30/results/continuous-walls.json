@@ -1,0 +1,46 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "continuous-walls",
+  "question": "What does one polytope bending on every connected cut wall cost when all fractional allocations vary continuously? Slack. On your full independent weight box and all fractional allocations, use the positive-only wall equivalence (17)–(19). Test nested simultaneous contacts across different selectors under arbitrary subdivision of each open wall. What quantitative restriction on reused inequality rows remains in every redesign? Include both large and tiny allowable contrast. The repeated tuples alone are treated separately. Do not develop an optimization or separation algorithm. Force a growing cost for one lift from incidences on intersecting wall patches or give a structural control showing why that incidence count cannot add. Test one split with independent weights, all ties and unbounded fibers. Structural lower bounds, counterexamples and mathematical controls only. No cryptanalysis or solver development, including new algorithms for NP-hard or cryptographically hard problems. Constructive controls only on established tractable families such as matching. Count each physical maximum once or each positive inequality once in one common numerical factorization over the same prices, with fixed columns, arbitrary reuse and redesign. Seek any diverging gain above $D\\log D$, toward $D^{3/2}/\\mathrm{polylog}\\,D$ and full targets. Compare actual prior theorems, model, adverse example, first gap and dependencies. Record a first checkpoint promptly. Protected through 10:53:27 UTC unless proved or decisively refuted. Keep one ticket through subtests. The user pause at 11:38:47 UTC permits existing owners to finish and hand back normally, no further assignment. Report only to your supervisor.",
+  "family": "SLACK",
+  "test": "Force a growing cost for one lift from incidences on intersecting wall patches or give a structural control showing why that incidence count cannot add. Test one split with independent weights, all ties and unbounded fibers.",
+  "verifies": null,
+  "summary": "On a balanced independent box, $O(D\\log D)$ inequalities force $\\Omega(D)$ independent multiplier rows each serving $\\Omega(n/\\log n)$ selectors across pair splits, even under arbitrary wall subdivision.",
+  "outcome": "candidate",
+  "links": [
+    "extends=cancellation-dec30/dense-mixtures",
+    "uses=cancellation-dec30/paired-slack"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "At fixed contrast a polynomial patch count over one balanced parent forces $\\Omega(n^3/\\log^4 n)$. At tiny contrast the reuse tests survive. The entire compatible wall family at one deepest contact costs $O(D)$. The unrestricted improvement over counting remains open.",
+  "prior": "The parent wall equivalence and contrast estimate supply the tested model and sign-cell argument. Fiorini et al. Theorem 2.12 concerns the face lattice. Goemans Theorem 3 and Bogomolov et al. Lemma 1 give controls. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/result.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/evidence.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/contact.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/flag.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/Flag.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/flag_check.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/compatible.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/counts.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/incidence.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/templates.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/branches.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/coordinates.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/cycles.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/splits.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/patches.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/levels.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/Median.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/fractional.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/continuous-walls/refinement.md"
+  ],
+  "published": "2026-12-30T08:26:54Z",
+  "obligation": "slack",
+  "premises": "One balanced bipartite split, all fractional payments and independent positive weight intervals, exact supports, arbitrary ties and unbounded fibers. Count each inequality once in one positive lift, or each coordinate once with all fixed word and translation columns. No negative budget. Independence refers to one linear representation of parent weight changes.",
+  "gap": "Compatible chains can mix many directions per row. Cheap extra summands can refine the patches. No bound yet limits how the best common nonnegative certificates change across incompatible contacts after every redesign."
+}
