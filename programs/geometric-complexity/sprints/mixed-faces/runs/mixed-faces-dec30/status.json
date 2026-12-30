@@ -12,11 +12,19 @@
     "CHECK"
   ],
   "start": "2026-12-30T21:06:51Z",
-  "cutoff": "2026-12-31T02:06:51Z",
-  "review": "2026-12-31T03:06:51Z",
-  "status": "accepting",
-  "as_of": "2026-12-30T22:55:26Z",
-  "catalog_revision": 32,
+  "cutoff": "2026-12-30T23:21:51Z",
+  "review": "2026-12-30T23:36:51Z",
+  "wind_down": {
+    "at": "2026-12-30T22:56:20Z",
+    "original_cutoff": "2026-12-31T02:06:51Z",
+    "original_review": "2026-12-31T03:06:51Z",
+    "reviews": [
+      "mf-check-corners"
+    ]
+  },
+  "status": "draining",
+  "as_of": "2026-12-30T22:56:24Z",
+  "catalog_revision": 33,
   "tickets": [
     {
       "id": "mf-intersect",
@@ -327,9 +335,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T22:30:48Z",
-      "expires_at": "2026-12-30T23:53:49Z",
+      "expires_at": "2026-12-30T23:56:17Z",
       "description": "Can a near-minimum block lift reuse a common list of cells for both mask parities at growing block size?",
-      "checkpoint_at": "2026-12-30T22:53:49Z"
+      "checkpoint_at": "2026-12-30T22:56:17Z"
     },
     {
       "id": "mf-overlap",
@@ -340,9 +348,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T22:34:05Z",
-      "expires_at": "2026-12-30T23:53:04Z",
+      "expires_at": "2026-12-30T23:56:24Z",
       "description": "Can overlapping groups of rows beat the five-halves bound for an exact product on every binary row?",
-      "checkpoint_at": "2026-12-30T22:53:04Z"
+      "checkpoint_at": "2026-12-30T22:56:24Z"
     },
     {
       "id": "mf-rare-spans",
@@ -353,9 +361,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T22:35:26Z",
-      "expires_at": "2026-12-30T23:53:41Z",
+      "expires_at": "2026-12-30T23:55:36Z",
       "description": "Can a sparse list of products on overlapping word sets reproduce the matrix of mixed entries modulo a small subspace?",
-      "checkpoint_at": "2026-12-30T22:53:41Z"
+      "checkpoint_at": "2026-12-30T22:55:36Z"
     },
     {
       "id": "mf-corner-table",
@@ -380,8 +388,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-30T22:42:17Z",
       "expires_at": null,
-      "description": "What leading inequality counts are possible at a fixed mixed radius with separately affine atom slacks?",
-      "checkpoint_at": "2026-12-30T22:55:12Z"
+      "description": "What leading inequality counts are possible at a fixed mixed radius with separately affine atom slacks?"
     },
     {
       "id": "mf-resampling",
@@ -408,6 +415,18 @@
       "expires_at": "2026-12-30T23:55:12Z",
       "description": "Does a full geometric radius still cost nearly cubic width after adding an arbitrary polytope on mixed entries?",
       "checkpoint_at": "2026-12-30T22:55:12Z"
+    },
+    {
+      "id": "mf-check-corners",
+      "question": "Let $m\\ge2,p\\ge1$. A column is a label $j\\in[p]$ and two words $u,v\\in\\{0,1\\}^m$, neither all ones. Each row chooses a matrix $H\\in\\{-1,1\\}^{m\\times m}$ and, independently at each label, one of the two banks and a binary word $q_j$ of length $m$. If the first bank is chosen at $j$ put $(x,y,G)=(u,v,H)$, otherwise put $(x,y,G)=(v,u,H^\\top)$. The entry is $m\\,d(x,q_j)+(x-q_j)^\\top G y$ for Hamming distance $d$. In a nonnegative factorization each entry is the sum of $B$ products of a function of its row and a function of its column, all functions nonnegative and real. Must $p(m-1)^2\\le192000 B\\ln(64Bm)\\log_2 m$ hold? Does it still hold when equations are required only for rows where every prescribed word starts with zero, on columns with both initial bits zero and $d(x,q_j)\\le1$? Separately, at $p=m$ does the complete matrix have nonnegative rank $\\Omega(m^3/\\ln^2 m)$ and how does this compare with the following minimum? Choose any polytope with label weights $s_j\\ge0$ summing to one, $0\\le X_{ja},Y_{jb}\\le s_j$ and mixed matrix $V$ containing every atom $s=e_j$, $X_{ia}=s_i u_a$, $Y_{ib}=s_i v_b$, $V_{ab}=u_a v_b$, now allowing all words. For each prescribed test define $L$ as the sum over labels and positions of the chosen bank coordinate for bit zero and its complement within the label weight for bit one. Define $A$ by subtracting from $V$ the matrices $q_jY_j^\\top$ at first-bank labels and $X_jq_j^\\top$ at second-bank labels, summed in physical order. Require $\\sum_{ab}|A_{ab}|\\le mL$ on the whole polytope and require the minimum face of each $L$ to equal the convex hull of the corresponding winning atoms. Count the inequalities in a real lift, allowing free equations, affine output and unbounded fibers. Is that minimum between the nonnegative rank of the complete retained matrix and that rank plus $8pm$?",
+      "family": "CHECK",
+      "test": "What nonnegative rank is necessary for the matrix of signed mixed readings at active radius $1/m$?",
+      "verifies": "mf-corner-table",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "What nonnegative rank is necessary for the matrix of signed mixed readings at active radius $1/m$?"
     }
   ]
 }
