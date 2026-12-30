@@ -1,0 +1,59 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-columns",
+  "question": "Let $a,q,G$ be positive integers and $\\mathcal U=\\{0,\\ldots,q\\}^a$. For $u\\in\\mathcal U$ and $1\\le j\\le q$ write $L_j(u)=\\sum_{i=1}^a 2^{i-1}\\mathbf1\\{u_i\\lt j\\}$. For each $g=1,\\ldots,G$ let $s_g:\\mathcal U\\to\\{-1,0,1\\}$. Let $x_{g,l}(j,u)$ and $y_{g,l}(k,v)$ be real numbers for $l=1,2$, $1\\le j,k\\le q$ and $u,v\\in\\mathcal U$, and define\n$T_g((k,v),(j,u))=\\sum_{l=1}^2 y_{g,l}(k,v)x_{g,l}(j,u)$.\nSuppose $x_{g,1}(j,u)x_{g,2}(j,u)=0$ always and $y_{g,l}(k,v)x_{g,l}(j,u)=0$ whenever $s_g(u)=s_g(v)$, for every choice of the remaining indices. Assume\n$\\sum_g T_g((k,v),(j,u))=\\mathbf1\\{k=j\\}(L_j(u)-L_j(v))$.\nForm $O_g$ by setting all entries of $T_g$ with $k=j$ to zero and keeping all others. Let $E$ be any set of indices for which $(O_g)_{g\\in E}$ is a basis for the real linear span of all $O_g$. Let $h$ be the Shannon entropy in bits of $(s_g(U))_{g\\in E}$ for $U$ uniform on $\\mathcal U$, with empty record of entropy zero. Must $8(G-|E|)\\ge a((q+1)2^{-h/a}-1)$ always hold?",
+  "family": "CHECK",
+  "test": "Assess the displayed inequality under exactly the stated hypotheses.",
+  "verifies": "aligned-columns",
+  "summary": "For every basis $E$ of the off-column masks, the joint sign entropy $h$ satisfies $8(G-\\lvert E\\rvert)\\ge a((q+1)2^{-h/a}-1)$ under the stated two-branch assumptions.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "entropy",
+    "combinatorics"
+  ],
+  "significance": "Every basis restricts how many position words can share its record. For a class of size $m$ the proof gives $m\\le\\binom{a+2(G-\\lvert E\\rvert)}{a}$. Test whether minimizing record entropy over bases can reveal large classes hidden by an arbitrary basis choice.",
+  "prior": "Aligned-columns (25), first line, at f3b947c9f. The frozen scalar test overlaps the parent’s median argument. The separate Lean proof uses prefix ranks. Compare the bipartite covering code in Mubayi and Vishwanathan’s introduction, Littlestone’s Algorithm 1, and Weiß (5) for the ordinal entropy. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-columns/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-columns/Columns.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-columns/Branches.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-columns/Ranks.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-columns/Estimate.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-columns/lean_check.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-columns/checks.py"
+  ],
+  "published": "2026-12-30T09:36:06Z",
+  "obligation": "signed",
+  "premises": "Positive integers $a,q,G$. On $\\lbrace 0,\\ldots,q\\rbrace^a$ use the fixed powers-of-two threshold readings. Each gate has two real products with disjoint input supports. Each vanishes individually on equal gate signs. Their joint sum is the stated matched difference array. The record consists of ternary signs on a basis $E$ of the off-column masks, with joint entropy $h$ in bits under the uniform law. Each gate is counted once.",
+  "gap": "The proof starts from the arrays. It does not establish their realization, a low-entropy spanning record for any given graph, or an unconditional lower bound for an unrestricted circuit.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T09:16:39Z",
+      "test": "Try to violate the constant with a very uneven basis record, repeated or rescaled off-diagonal terms, or cancellation between the two rank-one pieces. Restrict both axes to one large joint record fiber. Check whether every remaining gate really has at most two active diagonal labels when the first factors have disjoint support. Try to break the conversion from ternary distinctions at one label to the whole grid by correlated coordinates, long jumps, and rare branches in the conditional distribution. Independently bound the sum of binary threshold entropies via distance to a conditional median and a two-sided geometric comparison distribution. Test the constant by exact enumeration of small grid subsets and strongly skewed laws. Include zero basis, one label, and a nearly injective record. Check explicitly which hypotheses prevent cancellation in this restriction.",
+      "exposure": "Reused CHECK session with prior work on check-four, check-triangular, check-incidence, check-edge-slack, check-winner-count, check-cut-sum, check-tree-sum, check-dense, check-rank and check-finite-box. I have seen program and sprint discussions of comparison records and sharing, zero sets, entropy, tied orders, rank and off-diagonal cancellation, and the dense-mixtures comparison maps and sign experiments. This is related exposure. I cannot rule out prior summary-level overlap. I have not consulted any proof, parent or index for this assignment before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-30T09:29:24Z",
+      "revision": "f3b947c9fa4466bb130342dbd6fb838bc00831b8",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/Border.lean": "0fbe8b9b2e88c460f72f71b69d2aef0f4ea5f77ea987881aac309d1ecfb4bcb9",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/Fiber.lean": "bb93ecc83ebee02df11cf016b6d27625b2f91d5d186451dcdfa9131d46d6acf5",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/First.lean": "67b1887443386b2f24a6647f9a5dac35c1959b5d746249cefa36a519789f8bf8",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/Groups.lean": "e2613c01b43ed9cc775f8265283d8890c703804f24c0d37cfa6c7a20929e43c7",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/checks.py": "02669f49a5d4ad324a2272e5ccd1311fe52bc0a5402368b762c3635fd2b427a3",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/control.md": "e3d02b1b6d8509155540f16e2239c0b139d7b89a17c5bcf4f400ff34b666e5ee",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/fibers.md": "e9f7845c21201c129ce1cdfe1ff58691e6fa3d58d9c4788f5d5657053038370c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/grid.py": "198bb9b1f00c2f356746a280b7eb629d8717c484d7e629c4bae83d0d6899bf24",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/groups.md": "7deceb34d174d0df33e74bc1eef2d8292316defb4205c34fa88c8c2e03ab9bfe",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/marks.md": "f5f91b6c8e1428c646d25a00fa0362de0f2ab30c6aeb88d48e299d1809427fd8",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/prefix.md": "aa6a3b3e2642d768d4872008c20b6a8a6e54e181b61ecc76091c2a50f178b79c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/aligned-columns/result.md": "3feb2b3341793a2878ff547590bd190cb7a8d2571b38dde5a83bfb07e5f08423",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/aligned-columns.json": "f1c5c6f93b79d10d6745065d359e45579427f39fcdef16e50a2cdb483e553f63"
+      }
+    }
+  }
+}
