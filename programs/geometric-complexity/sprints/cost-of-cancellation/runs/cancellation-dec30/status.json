@@ -45,8 +45,8 @@
     "review": 33280
   },
   "status": "accepting",
-  "as_of": "2026-12-30T11:09:51Z",
-  "catalog_revision": 105,
+  "as_of": "2026-12-30T11:12:39Z",
+  "catalog_revision": 106,
   "tickets": [
     {
       "id": "scalar-records",
@@ -1303,12 +1303,25 @@
       "family": "REUSE",
       "test": "Challenge the ordered cumulative rank test using independent small blocks and nearly coincident prefixes. Track the same slot loads under every cut, optimize the topological order and state what survives arbitrary redesign.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-30T10:44:39Z",
-      "expires_at": "2026-12-30T12:09:09Z",
+      "expires_at": null,
       "description": "Can many ordered cuts transmit low rank while one graph realizes all the required numerical slacks on a single edge wall?",
-      "checkpoint_at": "2026-12-30T11:09:09Z"
+      "checkpoint_at": "2026-12-30T11:12:39Z"
+    },
+    {
+      "id": "check-scenario-cost",
+      "question": "Use finite acyclic circuits of real affine operations and binary maxima. Count each physical maximum once. Allow biases, arbitrary fan-out, depth, skips and signed reuse. Require a single scalar answer exactly on the indicated domain. For $n\\ge 1$ let $A(n)$ be the minimum cost on nonnegative reals $d_{uv}$ for distinct $u,v\\in[n]$, nonnegative $s_{iu},t_{iu}$ and real $c_i$ for $i,u\\in[n]$, of $\\max_i\\big(c_i-\\min_{B\\subseteq[n]}(\\sum_{u\\notin B}s_{iu}+\\sum_{u\\in B}t_{iu}+\\sum_{u\\in B,v\\notin B}d_{uv})\\big)$. The same directed $d$ is used for every $i$. For $b\\ge2$, take three disjoint sets of $b$ binary labels, selectors $i$, left $a$ and right $j$. A word lists all singles and all unordered distinct pair products. Fix one $b\\times b$ partial permutation matrix $M$ with $m$ ones and weights $W_{aj}\\in[1,1+1/1024]$. Put $P=4b^2$. A price has selector singles $P$, selector pairs $-2P$, left-right pairs $W_{aj}$, selector-left pairs $-(1-M_{ia})\\sum_j W_{aj}$, selector-right pairs $-(MW)_{ij}$, all others zero. Allow any polytope in these same coordinates containing all words, of support $P$ at this price, with every word attaining $P$ a vertex on the exposed face. Every point $g$ of this face must satisfy $g_i\\ge0$, $\\sum_i g_i=1$, $0\\le g_{ij}\\le g_i$ for each right $j$, and $g_{uv}\\le\\sum_i\\min(g_{iu},g_{iv})$ for each distinct same-side pair $u,v$ on either side. Let $J$ be the least cost over these polytopes of their support function on all real prices. Decide separately (i) whether $A(b)\\le J\\le A(4b)+O(b^2)$ uniformly in $M,W$, and (ii) whether every such support circuit of cost $G$ satisfies $(b!)^{b-m}((b-1)!)^m\\le\\sum_{j=0}^{G-A(b)}2^j\\binom Gj$, with the empty sum zero.",
+      "family": "CHECK",
+      "test": "Assess (i) in each direction and (ii) separately under all stated quantifiers.",
+      "verifies": "common-corrections",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-30T11:10:15Z",
+      "expires_at": "2026-12-30T12:11:58Z",
+      "description": "How does the cost of a scalar support with the specified exposed face constraints compare with that of a scalar maximum over scenarios of directed cut values?",
+      "checkpoint_at": "2026-12-30T11:11:58Z"
     }
   ]
 }
