@@ -1,0 +1,60 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-edge-slack",
+  "question": "Let $t\\ge1,m\\ge2$ be integers, $N=\\binom{m}{2}$. Rows are $(e,\\sigma)$ where $e$ is an unordered pair in $[m]=\\{1,\\dots,m\\}$ and $\\sigma\\in e^t$. Columns are $(i,S)$ for $i\\in[t]$ and $S\\subseteq[m]$. Let $V(e,\\sigma;i,S)$ equal one if $\\sigma_i\\in S$ and $e\\not\\subseteq S$, and zero otherwise. For any ordering of the rows let $I$ range over its prefixes including the empty prefix, $W_I=2^{-t}|I|$ and $Y_{I,i}(S)=2^{-t}\\sum_{(e,\\sigma)\\in I}V(e,\\sigma;i,S)$. Assess separately whether each assertion holds with an absolute constant $C>0$. (1) For every such ordering, is $\\sum_i\\mathbb E_S\\max_I(Y_{I,i}(S)-9W_I/10)\\le C$ for uniform $S$? (2) For any entrywise nonnegative real table $E$ of this shape, let $r$ be the nonnegative rank of $V+E$ and $\\delta=\\mathbb E[E(e,\\sigma;i,S)\\mid V=0]$ for independent uniform row and column. Must $Cr/(tN)+27\\delta/40\\ge1/40$?",
+  "family": "CHECK",
+  "test": "Evaluate the two statements separately.",
+  "verifies": "paired-slack",
+  "summary": "Confirmed both statements with $C=2$. Every common order satisfies the prefix bound, giving $2r/(tN)+27\\delta/40\\ge1/40$ even with unbounded excess on ones.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A discrete sum of positive prefix probabilities gives an explicit constant. Lean checks the maximal estimate from the cut moments and the passage from a prefix bound to arbitrary nonnegative factors using the two cell totals.",
+  "prior": "Lemma 4 of Braun, Fiorini, Pokutta and Steurer v3 uses the largest product on two fixed intersection layers. Sinha v1, Theorem 1.3, assumes a pointwise gap for lopsided disjointness. Here capping and one shared row order control mean excess at original zeros. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-edge-slack/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-edge-slack/Records.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-edge-slack/Transfer.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-edge-slack/checks.py"
+  ],
+  "published": "2026-12-30T06:56:46Z",
+  "obligation": "slack",
+  "premises": "Use $t\\ge1$, $m\\ge2$, $N=\\binom{m}{2}$, all edges and independent endpoint words, and all selector and subset columns. The prefix order is shared across columns, with a separate maximizing length per column. For any $E\\ge0$, take one nonnegative factorization of $V+E$, and $\\delta=\\mathbb E[E\\mid V=0]$ under independent uniform rows and columns. No restriction on overpayment at ones.",
+  "gap": "Both table statements hold. Here $\\delta\\le1/54$ suffices for $r\\ge tN/160$. A lift application would have to control the conditional excess. The sign moment estimates are by hand. No verdict on other price families or unrestricted lifts.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T06:34:57Z",
+      "test": "Try a star, a dense bipartite block and very many pairs ordered by matching successive coordinates of sigma so tiny prefixes can favor many i at once. Test nested optima at different scales and the extremal single pair. Compare the cost of forcing a large bias over the independent endpoint choices against the probability that a random cut orients most of the weighted edges correctly. Try a geometric discretization of prefix masses with orthogonality or entropy within each pair and a concentration bound for heavy cuts, watching for a log N loss. For (2) allow arbitrarily large overpayment at ones and concentrate false positives at selected columns. Test whether clipping individual factors before thresholding preserves coverage, gives one common row order for all columns of a factor, and yields the exact conditional-zero constant even at ties.",
+      "exposure": "Same CHECK reviewer as check-four, check-triangular and check-incidence. I have seen the program, sprint, earlier results on ordered prefix scores, projected ties, face and rank counts, and references to slack, rectangle and menu arguments including in merged-fan. I cannot exclude incidental exposure in earlier background reading. I do not recall a proof or verdict for these two assertions. I used only the authorized startup files and addressed statement on this assignment before freezing."
+    },
+    "pin": {
+      "at": "2026-12-30T06:35:31Z",
+      "revision": "78a4dee43789f983ea8a8558456de85fb10e7b5c",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/Gates.lean": "e311bf626ce247efe8e3b5470ba2b4da0e774c1d7970919bc215ca7a79ead762",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/Moments.lean": "9da34441bb82586010e3c9ed023fa20bad8d60fdaf291d70e0c1004173cde7b2",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/Prefix.lean": "5ff5bb2e5dcba62be1da8b8b7231f059fc56a82483bf078baec367661e6d9856",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/Scale.lean": "e1d810a0f3342d65d858394d63f3dc70c5e44ece7c11456720a6b596cae6f303",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/balanced.md": "cbae565210d760c55a18ac75a62c8777e88bb67700d67b6f441dec1acc3003e3",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/balls.md": "bce8304c40b1c2ba188eac6d00853b73c47c382fd0cd20c6f64e8ff8679684a9",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/checks.py": "d0c09fb76690e174d233b4cae8504254a2e4e1fd9c81224423d321143c9bb088",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/cone.md": "73cf8300874e518af0a57d180d324b5b56f756764645c176638ff6fa630d0c7d",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/conflict.md": "2b0082e93315435699d28901b509cf00671040e5e3066d4a3ab0fc3f141ec9b4",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/edges.md": "546b9790240a87a069f5e6c3945af4321ce6d5a730785fa3a4ee58fe0cd71e5e",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/layouts.md": "d52ad8c24e246ebe5af1bdf9048e162f2d63d215a9b73ab0fe384042ce5ddf2b",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/mixtures.md": "1527ee309190194c5802f45e703ee05a75044960cf468d712ccda4aba987f948",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/prefix.md": "65d2ea4ddeebbd9e1ce7bb5c7c9e077d13c435aaf0605f36fb6bd7d4bfa3b384",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/result.md": "b88f07cc46fad4d15114e3d5a0d9256a89f34dc49ca60047ec63ba3edebbfd72",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/routing.py": "0d4d13478c79c0023ca4830bc866f21d6185521f3dfc36027aa03fa7ee59d2d5",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/stars.md": "47964be66db3a7ebc91482fccbd11bbb286b7f28886a2180a37f68aa9bd033c3",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/sunflowers.md": "59d02d8c05981f76e7657f263a0c583668a04f6cbcf11f8dfac5448dee3cba85",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/paired-slack/trees.md": "b82e9460cb90da7a06afe68b8b9d00f8c904f7154f177218f6613aa47c97bc5a",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/paired-slack.json": "b5174c2d9458c6db9a5b5a2b08f3abe9e166595b3accf0f812a84b6a96bcdc25"
+      }
+    }
+  }
+}
