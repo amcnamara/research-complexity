@@ -1,0 +1,37 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-corner-table",
+  "question": "At $p=m$ and active radius $1/m$ keep the full numerical matrix $mL+\\langle H,A\\rangle$ of mf-endpoint on rows indexed by every mixed test and every sign matrix, retaining exactly the atom columns with neither bank all ones. Decide whether its nonnegative rank exceeds $pm^{3/2}$ by a diverging factor or admits a subcubic upper bound. Exploit joint values over both bank choices and mixtures. Give the sharpest transfer to projected cost under arbitrary real lift replacement. Structural mathematics only. No cryptanalysis or solver development. Use only this run and published prior evidence. Protect this investigation to 00:06:51 UTC unless settled earlier by proof, decisive obstruction or exhaustion. Keep the ticket through sublemmas. Checkpoint immediately and at least every 20 minutes.",
+  "family": "RED",
+  "test": "Compare words with one, few and a fixed proportion of zeros, including costs of sharing their factors. Require one simultaneous nonnegative factorization on all retained columns.",
+  "verifies": null,
+  "summary": "At $p=m$ and active radius $1/m$, the retained numerical table and every admissible active real lift cost $\\Omega(m^3\\ln\\ln m/\\ln^2 m)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mixed-faces-dec30/mf-endpoint",
+    "uses=mixed-faces-dec30/mf-active-radius",
+    "uses=mixed-faces-dec30/mf-check-sharp"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The lower bound already holds at winners and single changes with a fixed zero in each bank, and separately at matched fixed-proportion layers by swaps. The minimum active cost equals augmented rank and differs from retained rank by $O(m^2)$ at balance. Matched layers with $1\\le k\\le4$ zeros per bank have a simultaneous $O(m^{8/3})$ upper bound. The sharper sharing estimate is in sharing.md.",
+  "prior": "Extends the endpoint comparison at b6f72de65. Compare the reviewed sampling bound at 6dd708330 and the upper construction at 7f718b6a8. Related ingredients include Rothvoss Lemma 5, Braun et al. v3 Theorem 1, Kautz and Singleton and Raab and Steger Theorem 1. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/corner.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/sharing.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/layers.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/corner.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/sharing.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/layers.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/Corner.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/Sharing.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-corner-table/Layers.lean"
+  ],
+  "published": "2026-12-30T23:01:23Z",
+  "obligation": "faces",
+  "premises": "At $p=m$ keep all mixed tests, every common sign matrix and exactly the one-selector columns with neither bank all ones. Use one exact nonnegative factorization. The active projection contains all one-selector atoms with the scaled marginal rules and satisfies $\\|A\\|_1\\le mL$ at every feasible point for every test. Any real lift, free equations, affine output, arbitrary atom preimages and unbounded fibers are allowed. Independent certificates at each price suffice.",
+  "gap": "No independent review. A logarithmic saving over cubic cost remains possible. Transfer needs the numerical radius on the active section. Mere equality of faces, cancellation and signed computations remain separate. The sparse upper bound requires at least $k$ prescribed zeros at every label. Three finite replays and thirteen Lean lemmas support the hand proofs. The entropy, probability and full lift arguments are not formalized."
+}
