@@ -2,7 +2,7 @@
 
 from collections import Counter
 from functools import reduce
-from itertools import combinations, permutations, product
+from itertools import combinations, combinations_with_replacement, permutations, product
 from math import prod
 from operator import xor
 
@@ -290,6 +290,27 @@ def projections():
     print("projection: exact covariance, mixed mean and 5 even moments")
 
 
+def partitions():
+    # Transpose symmetry and the continuous envelope by integer powers in (29).
+    def count(xs, width):
+        return 2**width + sum(2**(x+i) for i, x in enumerate(xs))
+
+    total = 0
+    for r in range(1, 9):
+        for s in range(r, 9):
+            for increasing in combinations_with_replacement(range(s+1), r):
+                ks = increasing[::-1]
+                h = sum(ks)
+                transposed = [sum(x >= j for x in ks) for j in range(1, s+1)]
+                size = count(ks, s)
+                assert size == count(transposed, r)
+                assert (size-2**r)**s <= (2**s-1)**s * 2**h
+                if set(ks) <= {0, s}:
+                    assert size == 2**r + (2**s-1)*2**(h//s)
+                total += 1
+    print(f"one bank free: {total} partitions and transposes")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Checks require assertions enabled")
@@ -300,3 +321,4 @@ if __name__ == "__main__":
     tiny_walks()
     exterior()
     projections()
+    partitions()
