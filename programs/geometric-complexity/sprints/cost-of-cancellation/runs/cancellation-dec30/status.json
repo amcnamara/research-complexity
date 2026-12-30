@@ -45,8 +45,8 @@
     "review": 33280
   },
   "status": "accepting",
-  "as_of": "2026-12-30T09:39:37Z",
-  "catalog_revision": 93,
+  "as_of": "2026-12-30T09:41:53Z",
+  "catalog_revision": 94,
   "tickets": [
     {
       "id": "scalar-records",
@@ -1053,9 +1053,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T08:51:54Z",
-      "expires_at": "2026-12-30T10:38:42Z",
+      "expires_at": "2026-12-30T10:40:01Z",
       "description": "Can changes of the incident continuations hide the matched bit readings at every reference?",
-      "checkpoint_at": "2026-12-30T09:38:42Z"
+      "checkpoint_at": "2026-12-30T09:40:01Z"
     },
     {
       "id": "check-finite-box",
@@ -1078,9 +1078,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T08:57:34Z",
-      "expires_at": "2026-12-30T10:39:27Z",
+      "expires_at": "2026-12-30T10:41:49Z",
       "description": "Can a small sign record force low joint incoming rank on a large part of the interleaving grid?",
-      "checkpoint_at": "2026-12-30T09:39:27Z"
+      "checkpoint_at": "2026-12-30T09:41:49Z"
     },
     {
       "id": "even-directions",
@@ -1103,9 +1103,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T09:05:32Z",
-      "expires_at": "2026-12-30T10:39:21Z",
+      "expires_at": "2026-12-30T10:40:10Z",
       "description": "Can overlapping large selector sets control the residual at low label cost on one nonuniform weight matrix?",
-      "checkpoint_at": "2026-12-30T09:39:21Z"
+      "checkpoint_at": "2026-12-30T09:40:10Z"
     },
     {
       "id": "row-cone",
@@ -1113,12 +1113,12 @@
       "family": "RIGID",
       "test": "Use the smallest cone face containing each column and compare joint reassignment with merely merging proportional rows. Test on simultaneous chains after an addition.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-30T09:12:43Z",
-      "expires_at": "2026-12-30T10:38:38Z",
+      "expires_at": null,
       "description": "What nonlinear variation is unavoidable after recombining the columns of the same nonnegative representation?",
-      "checkpoint_at": "2026-12-30T09:38:38Z"
+      "checkpoint_at": "2026-12-30T09:41:53Z"
     },
     {
       "id": "check-columns",
@@ -1167,9 +1167,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T09:33:24Z",
-      "expires_at": "2026-12-30T10:38:14Z",
+      "expires_at": "2026-12-30T10:39:47Z",
       "description": "Can the same pooled slots cancel the opposite-parity contribution and carry all the maps between different cosets?",
-      "checkpoint_at": "2026-12-30T09:38:14Z"
+      "checkpoint_at": "2026-12-30T09:39:47Z"
+    },
+    {
+      "id": "check-weak-orders",
+      "question": "Let $t,p,q,r$ be positive integers, $n=t+p+q$, $D=n(n+1)/2$, $h=pq$, $0\\lt\\delta\\le1/128$, $P\\gt h(1+\\delta)$ and $L\\ge2$ an integer. Independently choose $X_{aj}$ uniformly from lists of $L$ real numbers in $[1-\\delta,1+\\delta]$ with separation at least $\\delta/L$, a possibly different list for each $a\\in[p],j\\in[q]$. Independently of $X$ and each other, let $A_i$ for $i\\in[t]$ equal $\\star$ with probability $1/2$ and otherwise a uniform subset of $[p]$.\n\nOn binary words with selector bits $y_i$, left bits $x_a$ and right bits $u_j$ let $c$ list all singles and distinct unordered pair products. Define the price $w$ by\n$w\\cdot c=P(1-(\\sum_i y_i-1)^2)+\\sum_{a,j}X_{aj}x_a u_j-\\sum_{i,a,j} y_i X_{aj} v_{iaj}$,\nwhere $v_{iaj}=u_j$ if $A_i\\ne\\star$ and $a\\in A_i$, and $v_{iaj}=x_a$ otherwise.\nTake any nonempty real polytope $Q\\subseteq\\mathbb R^D$, with $h_Q(w)=\\max_{z\\in Q}w\\cdot z$. Take nonnegative vector functions $f,g$ of length $r$ satisfying\n$f(w)\\cdot g(c+z)=P+h_Q(w)-w\\cdot(c+z)$\nfor every sampled price, all words and all $z\\in Q$, with one vector per visible sum across all prices.\n\nChoose any deterministic finite label $\\Gamma$ of the price. For each label and pair $i,j$, choose $z_{ij}\\in Q$ and $o_{ij}\\in\\mathbb R_{\\ge0}^r$. Write $c_{i,S,j}$ for the word vector with just selector $i$, left set $S\\subseteq[p]$ and right set $[q]\\setminus\\{j\\}$. Require $g(c_{i,S,j}+z_{ij})\\ge o_{ij}$ coordinatewise simultaneously for at least three quarters of all $S$ at each label and pair. Write $b(i,S,j)=(g(c_{i,S,j}+z_{ij})-o_{ij})_+$ using coordinatewise positive parts. Let $W_\\ell$ be the weak order including ties on all $(i,S)$ induced by $\\max_j b_\\ell(i,S,j)$ at the chosen label.\n\nFor $A_i=\\star$ put $R_{ij}=(h_Q(w)-w\\cdot z_{ij}-f(w)\\cdot o_{ij})_+$. Otherwise put $R_{ij}= f(w)\\cdot b(i,A_i,j)$. Set $d=\\mathbb E[\\sum_{i,j} R_{ij}]/(tq)$, $a_0=(\\mathcal H(\\Gamma\\mid A)+\\ln 2)/h$, $B=r+\\sum_{\\ell=1}^r\\mathcal I(A;W_\\ell\\mid X)$ and $K=\\ln(2^{20}rp(2+tq)L/\\delta)$, with natural logarithms for entropy and mutual information.\n\nDo absolute constants $c_0,C_0\\gt0$ exist such that for every choice above\n$B+C_0 t r K^3 d e^{3a_0}/(p\\delta^3)\\ge c_0\\delta^2 t h (e^{-2a_0}-C_0 e^{-t/18}-C_0/L^2)/K^3$?",
+      "family": "CHECK",
+      "test": "Assess the inequality under the stated hypotheses and quantifiers.",
+      "verifies": "common-certificates",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-30T09:40:29Z",
+      "expires_at": "2026-12-30T10:41:19Z",
+      "description": "Does the displayed inequality hold for the stated common numerical table with varying labels and weak orders?",
+      "checkpoint_at": "2026-12-30T09:41:19Z"
     }
   ]
 }
