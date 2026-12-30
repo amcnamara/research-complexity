@@ -31,7 +31,7 @@ Here $w_i$ are the singles of the row. The image of the signed unit cube by the 
 
 On a split this forces $t\ge m^2\lambda$. Use $t=P\lambda$ on the given rows.
 
-3. For each label $i$ use an $n$-vector $d_i$ in the $\lambda$-scaled permutahedron of $(1,3,\ldots,2n-1)$. At a tested selector put the $m$ prescribed odd costs at its payload positions and distribute the remaining odd costs over the remaining labels, all times $\lambda$. Nonselectors have arbitrary allowed vectors. These cones cost $O(n^2\log(2n))$ inequalities total by [Goemans, Theorem 3 and the following paragraph](https://math.mit.edu/`goemans/PAPERS/permutahedron.pdf#page=4) using an AKS network, an affine change of coordinates and homogenization. The projected recession cone is zero by boundedness.
+3. For each label $i$ use an $n$-vector $d_i$ in the $\lambda$-scaled permutahedron of $(1,3,\ldots,2n-1)$. At a tested selector put the $m$ prescribed odd costs at its payload positions and distribute the remaining odd costs over the remaining labels, all times $\lambda$. Nonselectors have arbitrary allowed vectors. These cones cost $O(n^2\log(2n))$ inequalities total by [Goemans, Theorem 3 and the following paragraph](https://math.mit.edu/~goemans/PAPERS/permutahedron.pdf#page=4) using an AKS network, an affine change of coordinates and homogenization. The projected recession cone is zero by boundedness.
 4. Impose the following conditional equations by linear inequalities. A selector condition on $i$ has mismatch $\lambda-s_i$, a payload condition has mismatch $s_i$. Bound the absolute difference in each equation by $8(n^2+1)$ times the sum of the specified mismatches. Use both orientations of the cross case.
 
 | Conditions | Equation |

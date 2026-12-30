@@ -49,7 +49,7 @@ Write a given factorization as $U V$. Use variables $u\ge0$ of length $r$. For e
 
 The condition $z\ge h_H(w)$ has a homogeneous description by LP duality with one nonnegative multiplier per defining inequality of a lift of $H$. Equality multipliers are free. We justify the count including the singleton convention.
 
-For non-singleton $H$ choose a price with strictly positive width. Add optimal dual certificates for the price and its opposite. This gives zero objective coefficients and strictly positive dual value. Rescale and add to any optimal certificate to realize arbitrary larger $z$. Thus equality to the dual value suffices with exactly the claimed count. For a singleton, simply impose $z=w\cdot a$. For each test use the row of $U$ and an optimal certificate. At exact $z$ the equations give $t\ge w\cdot p$ by choosing a maximizing $q$. This proves admissibility. Only counts of inequalities are claimed, and a basis suffices for the equations.
+For non-singleton $H$ choose a price with strictly positive width. Add optimal dual certificates for the price and its opposite. This gives zero objective coefficients and strictly positive dual value. Rescale and add to any optimal certificate to realize arbitrary larger $z$. Thus equality to the dual value suffices with exactly the claimed count. For a singleton with sole point $a$, simply impose $z=w\cdot a$. For each test use the row of $U$ and an optimal certificate. At exact $z$ the equations give $t\ge w\cdot p$ by choosing a maximizing $q$. This proves admissibility. Only counts of inequalities are claimed, and a basis suffices for the equations.
 
 ## Using several absolute values
 
