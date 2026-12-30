@@ -65,7 +65,7 @@ W&=8tN, & U&=Wk,\qquad A=5HUt,\\[0pt]
 Here $`\log`$ denotes natural logarithm. Assume
 
 ```math
-k\ge(64NtB)^2,\qquad t=1\quad\text{or}\quad g\ge2^{28}N^2t^2, \qquad (3)
+k\ge(64NtB)^2,\qquad \big(t=1\quad\text{or}\quad g\ge2^{28}N^2t^2\big), \qquad (3)
 ```
 
 where the condition on $k$ always applies. Let $h$ be the rank on $X$ of the joint sequence at the center after pulling back each direction. If the whole maximum approximates the target uniformly with error at most $`k\lambda\eta/16`$ in original units, then
@@ -230,7 +230,7 @@ J_0=\left\lceil 256H D^2\Lambda/\eta\right\rceil,\qquad\space
 J_1=64kD^2 J_0 .
 ```
 
-It suffices to require error at most $`k\lambda\eta/256`$ on the price grid with denominator $`J_1`$ in the corresponding box. This is one grid, not a choice among all smaller denominators.
+It suffices to require error at most $`k\lambda\eta/256`$ on the price grid with the single denominator $`J_1`$ in the corresponding box.
 
 Adjoin the row constraints of $X$ and clear each question row by multiplying its denominators, leaving entries at most $`2^{bD}`$ in absolute value. Choose independent equations and a nonsingular square column minor on them. For each free variable set it to the determinant, the other free variables to zero, and solve for the pivot variables by determinants. This gives a basis of $Y$ of integer vectors bounded coordinatewise by $`\Lambda`$, including the identity basis when there are no constraints. Rounding each coefficient of a point in that basis both ways to multiples of $`1/J_0`$ gives a convex hull containing the point, with corners within
 
