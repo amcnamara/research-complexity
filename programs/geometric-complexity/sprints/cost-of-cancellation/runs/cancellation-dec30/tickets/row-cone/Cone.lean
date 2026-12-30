@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Module.Submodule.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -57,6 +58,57 @@ theorem swap (x y i p q d : ℝ)
   have h : d * (x-y) = 0 := by linarith
   exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left nz)
 
+/-- The error on an entire box at a price outside the selected set.
+The scalar d already includes the box width N. -/
+theorem residual (h w g d : ℝ) (guard : 10*d ≤ h)
+    (size : w ≤ 2*d) (paid : g ≤ 4*d) : 4*d ≤ h-w-g := by linarith
+
+/-- Norm comparison for the signed path transport. The two given scales
+are multiplied by the largest path weight h. -/
+theorem positiveScale (a b t : ℝ) (pos : 0 < t) (large : t ≤ a)
+    (base : -a/32 ≤ b) (close : |a - (|b|)| ≤ 5*t/32) :
+    0 < b ∧ |a-b| ≤ 5*t/32 := by
+  have lo := (abs_le.mp close).2
+  have p : 0 < b := by
+    by_contra! hn
+    rw [abs_of_nonpos hn] at lo
+    linarith
+  rw [abs_of_pos p] at close
+  exact ⟨p, close⟩
+
+open Module LinearMap
+
+/-- Removing lost edge readings from the class array. A whole subspace
+is charged once, even if its coordinates enter several orders. -/
+theorem rankTransfer {X Y Z : Type*} [AddCommGroup X] [Module ℝ X]
+    [AddCommGroup Y] [Module ℝ Y] [AddCommGroup Z] [Module ℝ Z]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Z]
+    (f : X →ₗ[ℝ] Y) (g : X →ₗ[ℝ] Z) (U : Submodule ℝ Z)
+    (kill : ∀ x, f x = 0 → g x ∈ U) :
+    finrank ℝ (range g) ≤ finrank ℝ (range f) + finrank ℝ U := by
+  let r := g.domRestrict (ker f)
+  have small : range r ≤ U := by
+    rintro _ ⟨x, rfl⟩
+    exact kill x x.property
+  have dim := Submodule.finrank_mono small
+  let inclusion : ker r →ₗ[ℝ] ker g :=
+    { toFun := fun x => ⟨x.val.val, x.property⟩
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  have inj : Function.Injective inclusion := by
+    intro a b he
+    apply Subtype.ext
+    apply Subtype.ext
+    exact congrArg (fun z : ker g => z.val) he
+  have size := finrank_le_finrank_of_injective inj
+  have er := r.finrank_range_add_finrank_ker
+  have ef := f.finrank_range_add_finrank_ker
+  have eg := g.finrank_range_add_finrank_ker
+  omega
+
+#print axioms residual
+#print axioms positiveScale
+#print axioms rankTransfer
 #print axioms pin
 #print axioms products
 #print axioms signed
