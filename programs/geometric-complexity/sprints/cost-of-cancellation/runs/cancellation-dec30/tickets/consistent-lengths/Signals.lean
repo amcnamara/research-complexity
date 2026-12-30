@@ -102,6 +102,45 @@ theorem net {ι T : Type*} [AddCommMonoid T]
   exact sub_le_iff_le_add.mpr (total ▸
     (subadd _ _).trans (add_le_add le_rfl ((aux I).trans cap)))
 
+/-- Equations (11) and (12). Both residual table norms are at most t.
+Any competing score excess bounded by U + P*t loses by at least t
+as soon as the guard is at most t. -/
+theorem shield (U P t loss : ℝ) (h : max 0 (U + (P+2)*t) ≤ t)
+    (excess : loss ≤ U + P*t) : loss ≤ -t := by
+  have h' := (le_max_right 0 (U + (P+2)*t)).trans h
+  linarith
+
+/-- The two hinge slots of the clipping identity. -/
+theorem clamp (H x : ℝ) (h : 0 ≤ H) :
+    -H + max 0 (x+H) - max 0 (x-H) = max (-H) (min x H) := by
+  rcases le_total x (-H) with h₁ | h₁
+  · rw [max_eq_left (show x+H ≤ 0 by linarith), max_eq_left (show x-H ≤ 0 by linarith),
+      min_eq_left (by linarith : x ≤ H), max_eq_left h₁]
+    ring
+  rw [max_eq_right (show 0 ≤ x+H by linarith)]
+  rcases le_total x H with h₂ | h₂
+  · rw [max_eq_left (by linarith : x-H ≤ 0), min_eq_left h₂, max_eq_right h₁]
+    ring
+  · rw [max_eq_right (by linarith : 0 ≤ x-H), min_eq_right h₂,
+      max_eq_right (by linarith : -H ≤ H)]
+    ring
+
+/-- The admissible cases at a probe are zero adjoint or passing bits.
+At a suppressed baseline the bits agree. The two individual contributions
+sum to the true difference, their product vanishes and the coefficient
+passed back into the guard is zero. -/
+theorem concentrate (z t u v : ℝ) (base : t = 0 ∨ t = 1)
+    (probe : z = 0 ∨ (u = 1 ∧ v = 0)) :
+    z*(u-t) + (-z)*(v-t) = z ∧
+    (z*(u-t))*((-z)*(v-t)) = 0 ∧
+    -z + z*u + z*v = 0 := by
+  rcases probe with rfl | ⟨rfl, rfl⟩
+  · simp
+  rcases base with rfl | rfl <;> simp
+
+#print axioms shield
+#print axioms clamp
+#print axioms concentrate
 #print axioms clipped
 #print axioms tent
 #print axioms read
