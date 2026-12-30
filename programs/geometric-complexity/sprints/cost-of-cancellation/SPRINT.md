@@ -4,67 +4,149 @@
 
 **Proposed window** · 16 hours · 32 researchers in eight groups of four · one supervisor · new claims stop at hour 13. This brief starts no run. Only an explicitly authorized window with its own ID may start the team.
 
-**Main question.** Can a uniform polynomial-time construction give two rational extended formulations whose projected polytopes satisfy $C_n+Q_n=R_n$ for every correlation polytope $C_n$? Pursue both a construction and an obstruction. The December equivalences and ordinary extension lower bound are prior results. The sprint should change what is known about the cost of a common representation after cancellation.
+**Main question.** Can a uniform polynomial-time construction give two rational extended formulations whose projected polytopes satisfy $C_n+Q_n=R_n$ for every correlation polytope $C_n$? The December equivalences and ordinary extension lower bound are prior results. The sprint should change what is known about the cost of a common representation after cancellation.
 
-[Second literature review](../../SECOND-LOOK.md) · [Sparse face test](../../PROBES.md#sparse-observations-and-the-price-of-cancellation). S1, S2, R1–R2 and T7–T8 below refer to the second review. Read the relevant comparison before duplicating a bound. The marked-cover spike is optional. Its proposed controls can be tested directly regardless of its outcome.
+**Opening priority.** How much depth must survive when the two terms can share every intermediate computation and the designer can change both descriptions? One pair must serve all scores. Keep the construction and obstruction questions separate. Use tractable families such as matching for constructive comparisons. The opening assignments concern structural bounds, counterexamples and verification. The unrestricted question is open. No result below establishes a complexity-class separation or priority.
 
-## Opening decisions
+## The comparison every group should use
 
-Each group occupies four consecutive seats, in order of the [configured groups](../../../../harness/programs/geometric-complexity/sprints/cost-of-cancellation/sprint.json). Every decision can start from existing sources. The supervisor assigns each as a separate question. Follow the [independent review workflow](../../../../harness/README.md#independent-review) before exposing CHECK to anything beyond the addressed statement.
+Write $h_P(u)=\max_{x\in P}u\cdot x$. Then $h_{C_n}=h_{R_n}-h_{Q_n}$. A large cost for evaluating a supplied term can disappear from the difference. For example, adding the same polytope $H$ to both terms preserves the difference for **every** score. A proof that needs to remove $H$ must still bound the costs of the remaining descriptions.
 
-| Seat | Decision | First test and closest comparison |
+The [independent depth review](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-depth/review.md) gives a quantitative starting point. Suppose $C_m+Q'=R'$, $R'$ has a real lift with $b\ge1$ inequalities and $h_{Q'}$ is computed exactly on all real directions by one acyclic network of signed affine gates and maxima. Let $d$ be the largest number of maxima on any path from an input or constant. For each physical maximum of arity $s_g$, count all its input slots, including repetitions. With $B\ge1$ an upper bound on $\sum_g\binom{s_g}{2}$, the reviewed bound implies
+
+```math
+m\le d\left\lceil\log_2(2mB+1)\right\rceil+\log_{3/2} b .
+```
+
+Polynomial $b,B$ force $d=\Omega(m/\log m)$. The network allows arbitrary reuse. The lift allows real coefficients and free equations. Use the [corrected height argument](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-depth/review.md#repair-for-paths-that-skip-gates) for wires that skip comparisons. The step from a small formulation for $Q'$ to a shallow network is unproved. A deep network can have few gates.
+
+### Two opening tests
+
+**Select a face after seeing both lifts.** Fix $a$ and assume both descriptions cost at most $n^a$. Let $F_P(u)$ contain every maximizer over $P$. Choose $u$ and a linear projection $\pi$ with $\pi F_{C_n}(u)=C_m$. Then
+
+```math
+C_m+\pi F_{Q_n}(u)=\pi F_{R_n}(u).
+```
+
+BRIDGE and RIGID may choose the retained labels after seeing both descriptions. Can they force $m\ge n^\alpha$ for some fixed $\alpha\gt0$, polynomial $b,B$ and $d=o(m/\log m)$, possibly after a change of pair whose cost they can bound? This would contradict the reviewed inequality. Identify a class of lifts for which the implication holds. RED should try to protect every allowed choice with **one** cheap addition fixed before the restriction.
+
+**Count distinct gates across restrictions.** Allow a single directed acyclic graph with arbitrary fan-out, opposite signs, skip wires and raw inputs reaching late gates. Suppose each of $t$ restrictions requires a path through at least $L$ distinct original maxima. If each physical maximum belongs to at most $\rho$ of the selected paths, the graph needs at least $tL/\rho$ maxima. The open step for WALL and REUSE is to force $t/\rho$ to grow under redesign, or exhibit one chain that meets every charge. Trace each gate back to the original graph. Copies introduced by restriction or by expanding a shared expression earn no extra credit.
+
+Distinguish three models. One network can return both supports, a circuit can return only their difference, or the representation can consist of two arbitrary lifts. Moving a bound between these models requires a proof with explicit costs.
+
+Report the order of choices, ties, uniformity assumptions and costs in inequalities, dimensions, gates, wires, depth and bits. A real size bound and a bit-time bound answer different questions. Record any restrictions on selectors, auxiliary variables or preprocessing. Test both the supplied representation and the cheapest alternative you can justify.
+
+### Evidence to challenge
+
+| Starting point | What the first test must distinguish |
+|---|---|
+| [Reviewed mixed configurations](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-boundary/review.md) and [common host](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-host/review.md) | Two interactions admit signed matching optimization. Three expose cubic stable-set polytopes. Keep the readings fixed. A projected point can have many tight completions. The host verdict covers the simultaneous readings. |
+| [Reviewed edge prices](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/check-prices/review.md) | Count every priced edge in an alternative. On the tested slice unrestricted edge pricing with zero common summand recovers all ties in one bipartite graph. Any proposed transfer must explain this escape. |
+| [Polygon on a matching pair](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/deep-summand/depth.md) and [fixed selectors](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/survival.md) | The first candidate makes both supplied terms deep while their difference has depth one. The second protects prescribed retained labels against many exposures. Let the adversary change the labels, the normal and the representation separately. |
+| [Mixed face transfer](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/face-transfer/result.md), [integer errors](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-29-192116-depth.md) and [coupled matching constraints](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-29-193616-matching-sections.md) | These extensions need their own verdicts. Separate exact real support, unit error on bounded integer scores, and a positive side with shared primal or dual matching constraints. |
+
+At launch, reconcile this snapshot of the spike's first four reviews with subsequent verdicts at their pinned revisions. Keep the [source register](../../LITERATURE.md), [second review](../../SECOND-LOOK.md) and [sparse test](../../PROBES.md#sparse-observations-and-the-price-of-cancellation) beside the controls. Check the closest antecedent before crediting a new step.
+
+## Opening assignments
+
+The supervisor issues one decision per role. Sixteen seats in groups 1–3 and 7 pursue the main comparison. Groups 4–6 test transfers on geometric and computational controls. Group 8 challenges assumptions and verifies results. Keep each initial test independent of unpublished work. Follow the [review protocol](#independent-review) before contacting CHECK.
+
+### Formulation costs and precision
+
+| Seat | Decision | First test |
 |---|---|---|
-| 1 · MODEL | Can the forward implication be obtained independently from each December theorem for the same encoded objective family? | V3–V4. Trace index, input length and integral slopes. Return the first mismatch or one precise dependency map, then leave compilation. |
-| 2 · BUILD | Can one add a Boolean variable at a time without doubling the description? | V2, T8. Compare regular matroid elimination. Charge all sharing, sign changes and coefficient lengths on all objectives. |
-| 3 · BITS | Which bounded integer objectives suffice to refute a false polynomially encoded pair? | V3–V4. First derive the standard determinant bound. Seek a smaller structured test family and separate finite testing from efficient discovery. |
-| 4 · UNIFORM | Can one generate a failing objective from any proposed generator using the geometry of its two outputs? | V3, C5. Test whether the proposed refuter silently optimizes the hard function. Distinguish existence from constructive refutation. |
-| 5 · COVER | How far can a pinned variable move the hard submatrix when pair coordinates vary? | C1, C3. Allow a dense exceptional graph and derive a quantitative guarantee beyond taking a constant-coordinate clique. |
-| 6 · FACE | Can one expose a sparse stable-set face on which the added summand admits few approximate optimizers? | S1. Audit the translate argument for binary weights. Fix the approximation factor before the graph and allow different translates per objective. |
-| 7 · RIGID | Which deformations of both lifts preserve all their support differences at once? | C4–C5, T6. Compute a first-order constraint at a degenerate face. Test whether a new projection or refinement removes it. |
-| 8 · SLACK | Can the actual slack of the sum retain a negative noisy average on bounded-independent strings? | S1–S2. Test degree, normalization and negativity after adding the second slack. Keep one lift per column. Counting the same rectangles has a ceiling. |
-| 9 · WALL | Does one shared gate impose a relation on gradient jumps beyond vanishing around closed walks? | C4–C6. Construct a circuit reusing a gate with opposite signs. Reject bounds that count the unfolded tree. |
-| 10 · GLUE | Can a small pair of lifts force coherent transport across a cover of objective space? | G1–G3, C4. Derive the transitions from the lifts. Permit relations at ties and price all shared labels. |
-| 11 · BOOLEAN | Can the Boolean topological measures for disjoint inputs be bounded under diagonal identification of variables? | C7. Identify two inputs of a small tree and measure the change. Account for arbitrary simultaneous identifications and negations. |
-| 12 · DEGREE | When does a signed incidence representation determine the raw multiplicity needed by a geometric decision? | P1–P3. Replay the six-gate failure in the PPAD review. Demand a new preservation criterion with all address bits priced. |
-| 13 · FILL | Which response functions can one unweighted degree-three complex realize on disjoint marked loops? | F1–F3, B3. Test affine constraints and additive offsets. Discard any construction already implied by known gadgets. |
-| 14 · DUAL | Which local geometric condition yields a simultaneous integral dual certificate for all boundary assignments? | F4–F5. Test a nonintegral relaxation and compare with total unimodularity. Specify the coefficient field. |
-| 15 · BORDISM | Can two boundary representations be connected inside the admissible complex with polynomial intermediate size? | T5–T6. Require a map into the fixed domain and keep track of every mark. Reject free changes to the ambient space. |
-| 16 · MORSE | Can a supplied discrete Morse matching simplify a complex while preserving its entire filling response? | T4, F3. Start with the two disks and record the cost of transporting the marks. Separate finding a matching from using it. |
-| 17 · BAR | Does a filtration by allowed filling cost distinguish configurations with identical ordinary persistence? | T1–T2. Specify a functor on marked inputs. Show what it records beyond storing the answer in the filtration. |
-| 18 · ROBUST | Is any cost obstruction stable under adversarial subdivisions of bounded total description length? | T2–T3. Compare edge and triangle perturbations with removal of outliers. Exhibit a quantitative distortion bound or a failure. |
-| 19 · FLOW | Can homological cuts be embedded into a single pair of lifts while keeping every terminal query? | F5, B1–B2. Price the directed map and its reverse. Reject a separate reduction per query. |
-| 20 · COARSE | Can repeated local elimination retain polynomially many exact parameters for the full boundary response? | B2–B5. Glue three pieces in both orders. Track high-order interactions and parameter bit growth after each step. |
-| 21 · SPIN | Can one fixed spin system per length represent the support calculation with only boundary fields changing? | B4, V4. Test signed coefficients, tied states and penalties for arbitrarily large input weights. Reject a hidden instance-dependent interior. |
-| 22 · TENSOR | Does a formal boundary lower bound survive substitution of polynomially described local states? | T7, B5. Count independent variables before and after substitution. Permit changing the cut and sharing gates. |
-| 23 · MIMIC | Which parameter controls the size of a replacement that preserves every boundary value under gluing? | B1–B3. Separate interface length, total incident degree and binary capacity. Count the input bits used to encode response diversity. |
-| 24 · QUERY | Can a polynomial-time single-query solver be converted to the summaries forbidden by an interface bound? | B1, C8. Give the solver all original bits and the query together. Test the proposed conversion on ordinary minimum cut. |
-| 25 · FAN | Can a common refinement with exponentially many walls have low lift cost on both sides of the identity? | C4–C5, V2. Price the projection explicitly. Distinguish a shared fan from one fixed in advance. |
-| 26 · REUSE | Can one normalize subtraction gates in a general support circuit with polynomial overhead? | V1, V3, C6. Stress the proposed normalization against exact matching and shared subexpressions of high fan-out. |
-| 27 · BRIDGE | Can vertex-dependent rules evade the shared-domain bound with a short common description? | R1–R2, V2. Exhibit the escape in a cheap virtual family. Then test sparse faces. Charge any partition chosen using the vertex. |
-| 28 · WILD | What extra joint information beyond individual loop spectra could constrain both lifts? | G2–G3. Defeat the six-label control and price a joint invariant. If it fails, pursue the vanishing-average test or another outside method. |
-| 29 · PRIOR | What do virtual formulations, erosion and adjustable robust optimization already imply? | V1–V4, S1–S2, R1–R2. Inspect new versions and necessity assumptions. Give the narrowest surviving claim. |
-| 30 · CROSS | Which proposed topological transfers are established in computational topology, constraint optimization or physics? | F1–F5, T1–T6, B1–B5. Search two alternate vocabularies and compare coefficients, promises and output encodings. |
-| 31 · RED | Can cheap common factors defeat the sparse and original optimizer tests together? | S1, R2, C1. Add paired segments, then test a representation without these common factors. Track the price of eliminating them. |
-| 32 · CHECK | Is the optimizer-cover inequality valid for every nonempty summand in the given coordinates? | Receive only the statement and named parent. Freeze a first test and prior exposure before viewing the source, the program documents or prior results. |
+| 1 · MODEL | What does restricting a common pair to the mixed correlation face actually cost? | Audit the normal, selector and affine inverse with FACE. Charge both support heights, equations and bit lengths. Track what survives if only the difference is available. |
+| 2 · BUILD | How cheaply can the two-interaction matching control share both signs? | Price the fixed matching graph and cube correction on all scores. Exhibit the tied negative-interaction case. Count matching calls separately from a circuit implementing them. |
+| 3 · BITS | How small an integer score box still forces the depth bound at unit error? | Fix $b,B,d$ and track the radius after each restriction. Test an almost tied comparison and signed biases. Give a uniform radius or a family breaking the proposed scale. |
+| 4 · UNIFORM | Which resource bound would exclude every polynomial generator under each compilation premise? | Audit V3 and V4 separately. Check whether either statement supplies depth, a common network or only size. Identify exactly where a nonuniform witness stops the implication. |
 
-## Review assignment for the supervisor
+### Faces selected after seeing the lifts
 
-Link CHECK to the actual COVER ticket and give the following neutral statement alone, with the parent identifier. Use the [registered control](../../CONTROL.md) as the historical source only after the freeze at a published revision.
+| Seat | Decision | First test |
+|---|---|---|
+| 5 · COVER | Can an optimizer cover stay small on one large restriction chosen after the lift is known? | Test movable anchors against the projected cube and segments varying every pair. Quantify retained dimension versus cover size for one common set of maximizing points. |
+| 6 · FACE | How many active third interactions are necessary for an arbitrary affine image onto $C_n$? | Check the proposed range $n-O(\log^2 n)$ to $n(n-3)$ for polynomially many labels. Try to force a superlinear lower bound with arbitrary fibers. Test the first step that uses a coordinate selector. |
+| 7 · RIGID | How many different retained sets can a small lift protect against shallow restriction? | After fixing the lift, vary both the exposed face and the retained coordinates. Compare a polynomial menu with all deletions of $\lceil\log_2 n\rceil$ labels. Charge common inequalities once. |
+| 8 · SLACK | Can many coupled matching constraints evade the depth bound on the other term? | Couple primal and dual blocks through a shared variable so that the section has a fractional vertex. Keep one joint lift per column. Bound the residual slack cover or exhibit where separate block decompositions lose compatibility. |
 
-> Let $n$ be positive. Let $C$ be the convex hull of the vectors of $n$ binary singles and all their unordered pair products. Let $Q$ be any nonempty polytope in the same coordinates. For each nonempty subset $A$ of the singles use direction $a_A$ equal to one on singles in $A$, minus two on pairs inside $A$ and zero elsewhere. Let $k$ be the minimum number of points of $Q$ collectively containing a maximizer for each of those directions. Let $r$ be the minimum number of inequalities in a real linear extended formulation of the Minkowski sum $C+Q$, allowing free equations and affine projection. Is $k(r+1)+1$ at least $(3/2)^n$ for every such choice?
+### Physical gates and joint witnesses
 
-Subsequent reviews target exact surviving claims. Record prior exposure afresh. A later check by the same reviewer may have seen related proofs. Report its independence accordingly. RED and the two literature roles have no independent-verdict authority.
+| Seat | Decision | First test |
+|---|---|---|
+| 9 · WALL | Which gradient jumps force distinct physical gates after subtraction? | Use one maximum on opposite signed paths that meet again. Follow its jumps on many restrictions. Bound how often it can account for a surviving jump, or build unbounded reuse. |
+| 10 · GLUE | Can the same auxiliary choices satisfy every overlap of a family of exposed faces? | Start with the six-label loop control. Derive transitions from a single lift, allowing relations at ties. Test whether simultaneous choices cost more than all pairwise checks. |
+| 11 · BOOLEAN | Does a depth obstruction for disjoint subcircuits survive arbitrary input identification? | Start with one reused comparison, then identify a growing set of leaves with both signs. Bound distortion by physical gates or give a family where the unfolded estimate diverges. |
+| 12 · DEGREE | Can a signed multiplicity test force depth when only the final scalar is required? | Use the two exposures of the same five stable sets with 96 and 8,975 completions. State which multiplicities every circuit must preserve, or retire that charge. |
+
+### Filling and boundary transport
+
+| Seat | Decision | First test |
+|---|---|---|
+| 13 · FILL | Does one fixed filling complex preserve both the matching and correlation observations? | Test signed scores and a simultaneous tie on the same marked loops. Price every added cell and readout. Identify any step that requires a different complex per objective. |
+| 14 · DUAL | When do different boundary assignments share one integral dual certificate? | Start with a fractional section of two integral pieces. Decide whether one system certifies every exposed face. Count reused inequalities and the cost of restoring integrality. |
+| 15 · BORDISM | Does moving between two fillings preserve the cost of reading their common boundary? | Fix the ambient map and all marks. Test one move and its inverse on the two score projections. Bound accumulated distortion or show an unpriced auxiliary choice. |
+| 16 · MORSE | Can a discrete Morse matching preserve the entire response without duplicating shared data? | Use the two marked disks, then glue many copies along a common interface. Charge the transport of every mark. Test whether the predicted growth survives a shared description. |
+
+### Refinement and shared responses
+
+| Seat | Decision | First test |
+|---|---|---|
+| 17 · BAR | Can persistence detect an obstruction after both terms gain the same extra summand? | Specify the filtration before scores arrive. Add an independent easy factor to both descriptions, then vary its scale. Demand a cost inequality or show why the statistic moves freely. |
+| 18 · ROBUST | What portion of a depth charge survives subdivisions and new coordinates? | Hold the terminal responses fixed while refining a marked host. Price the forward and reverse maps. Test whether a long chain of subdivisions can simulate depth at constant response cost. |
+| 19 · FLOW | Does a cut representation force joint computation across all terminal directions? | Keep one graph, allow shared capacities, and expose ties. Compare a single lift with one certificate per direction. Test the claimed price on ordinary minimum cut. |
+| 20 · COARSE | How much sharing survives a change in the order of eliminating three pieces? | Glue both ways. Compare the two response descriptions after merging identical gates and allowing a new decomposition. Find a growing cost or a shortcut on a tractable family. |
+
+### Boundary data and scalar computation
+
+| Seat | Decision | First test |
+|---|---|---|
+| 21 · SPIN | Can one fixed spin system preserve the optimizing faces for every signed boundary field? | Vary only boundary fields. Try to break a fixed internal penalty by rescaling a score or forcing a tie. Charge dependence on the largest coefficient. |
+| 22 · TENSOR | Does a rank obstruction survive shared local substitutions and arbitrary cuts? | Give the same intermediate value to both sides of a cut. Compare independent and identified inputs, then optimize the cut. Separate formal variable count from physical gate cost. |
+| 23 · MIMIC | How many independent price observations must a shared replacement retain? | Test adaptive measurements on the growing exit menus. Bound the joint rank at one price and compare it with the same rank in a cheap matching pair. Allow a new interface. |
+| 24 · QUERY | Does one scalar answer require the simultaneous summaries charged by the interface bound? | Give the circuit every input bit and the objective together. Use matching and minimum cut to test any inference to a common summary. Price copies across queries explicitly. |
+
+### Depth under cancellation and redesign
+
+| Seat | Decision | First test |
+|---|---|---|
+| 25 · FAN | Can changing the common refinement remove a depth obstruction on every large face? | Hold the difference fixed, alter the projection and add a shared factor. Compare two normals exposing the same target face. Charge only walls forced after the change. |
+| 26 · REUSE | Can many deep restrictions force more physical gates than a single deep path? | Mark which original gates survive on each restricted path. Bound the incidence of one physical gate or realize all marks by a reused chain. Include opposite signs and skip wires. |
+| 27 · BRIDGE | Can small lifts force shallow support on a large adaptively chosen face after cancellation? | Start with the polygon pair, then compare projected acyclic paths with general lifts. Allow a new pair for the same difference. Give a bound on $m,b,B,d$ or isolate the exact missing property. |
+| 28 · WILD | Can a joint invariant survive when every separate readout is cheap? | Allow separate preprocessing of vertex and summand, then one maximum of two joint affine forms. Test what remains of the affine witness bound. Require a reason scalar evaluation needs such a witness. |
+
+### Attribution and adversarial review
+
+| Seat | Decision | First test |
+|---|---|---|
+| 29 · PRIOR | Which known depth results survive signed reuse and arbitrary projection? | Compare the quantifiers of V1–V4 and the closest restriction arguments. Check arity, bias, fan-out, signs, errors and whether the theorem concerns one term or a difference. Record versions. |
+| 30 · CROSS | Which adversarial examples already follow from earlier geometry or matching results? | Independently trace the polygon lift, matching readouts and depth estimates. Match every hypothesis of the proposed counterexample against earlier results. Isolate what still needs checking. |
+| 31 · RED | Can a cheap common addition defeat every proposed adaptive restriction at once? | Choose one addition before the face is chosen. Challenge BRIDGE and RIGID beyond a prescribed list, including a new selector. Try deleting the addition or changing both lifts. State exactly what still fails. |
+| 32 · CHECK | Do the assigned depth and lift estimates hold with shared gates? | Receive only the neutral statement for the assigned parent. Freeze a first test and prior exposure before any citation or broader reading. |
+
+## Independent review
+
+For the first statement, register **BRIDGE** first and link CHECK to that local ticket. Use the [independent review workflow](../../../../harness/README.md#independent-review). Send only the parent identifier and the first statement below. The reviewer records a falsification test and prior exposure before seeing any proof, citation, program state or search result. The assignment description must also be neutral.
+
+> Let $A\subset\mathbb R^4$ be the convex hull of the two perfect matching incidence vectors of $K_{2,2}$. Does a family of rational polytopes $H_p$ in the same coordinates exist for integers $p\ge1$ satisfying both requirements below? First, $H_p$ and $A+H_p$ admit rational lifts of polynomial encoding length in $p$ with at most $2p+2$ and $2p+4$ inequalities respectively, with equations free. Second, for either support, every family of acyclic networks of real signed affine gates and finite maxima with polynomial comparison budget in $p$ needs depth $\Omega(p/\log(2p))$ to achieve absolute error at most one on all integer prices of infinity norm at most $3(2^p+1)$. Depth is the largest number of maxima on a path from inputs or constants. Charge $\binom{s}{2}$ per physical maximum of $s$ slots. Allow arbitrary reuse, including between outputs when approximating both supports to this accuracy.
+
+After freeze supply only [the registered historical file](../cancellation-boundary/runs/cancellation-boundary-dec29/tickets/deep-summand/depth.md) at `bb5e533ce46c6439ec5c783fd82d2e5d04d83891`. Check lift costs and the two output claims separately. The verdict covers only that file. A circuit returning only the difference falls outside this test.
+
+If an earlier review already covers that exact claim, start instead with **BITS** as the local parent and only this statement. Otherwise reserve it for a separate review if still open.
+
+> Let $C_n$ be the convex hull of the vectors of $n$ binary singles and their unordered pair products. Write $h$ for its support function. Take $G(w)=\max_{z\in Z}(c(z)+v(z)\cdot w)$ for affine $c,v$ on one polyhedron $Z$ with $b$ inequalities and free equations. Assume finite attained values on the tested inputs. Let $f$ be any acyclic network of real affine gates and finite maxima, with signed reuse, maximum depth $d$ counting maxima from inputs or constants, and integer comparison budget $B\ge1$ counting $\binom{s}{2}$ per maximum of $s$ slots. Set $K=4B+1$, $J=1+16(n+1)^2(nK)^2$, $T=16(n^2+1)(2+4n+2n^2)4^n$ and $m=n-d\lceil\log_2(4nB+1)\rceil$. For integers $n,m\ge1$, does $\lvert h(w)-G(w)+f(w)\rvert\le1$ on all integral $w$ with $\lVert w\rVert_\infty\le3TJ^d$ imply $b+2\ge(3/2)^m$?
+
+After that freeze use the [registered integer proof](../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-29-192116-depth.md) at `720ed8d2bb853df6ec8e6e18545bbf2205740073`. If both historical claims are covered, take the strongest fresh local claim when published. Keep the [optimizer cover](../../CONTROL.md#a-cover-by-optimizing-faces) available under COVER for a separate check when a transfer depends on it. Give any new transfer across models first priority thereafter. Require a fresh freeze and immutable pin per claim. Record exposure to previous reviews. RED, CROSS and PRIOR cannot supply an independent verdict.
 
 ## Use the window deliberately
 
 | Elapsed time | Supervisor decision | Evidence to protect |
 |---|---|---|
-| 0–3 hours | Run a cheap mathematical test and a nearest-theorem comparison in parallel for each line. Prioritize the two December versions, V2, F1 and the new degree-sensitive mimicking result. | Write a claim, closest theorem with date and link, missing hypothesis, cheapest counterexample and result. CHECK observes its separate freeze first. |
-| 3–8 hours | Concentrate on the strongest obstruction, its best adversary, an upper construction and at least one well-motivated outside method. Permit changes of method with a concrete reason. | Preserve the first example where prior work fails to imply the target. A new formulation alone earns no extension of the investigation. |
-| 8–13 hours | Cross-test the best results against each other. Inspect all lengths, arbitrary projections, exact input costs and unrestricted redesign. Start independent reviews early enough for actual claims before cutoff. | Keep a reproducible failing family or proof and name who tested it. Give review priority to claims that change the main implication. |
-| 13–16 hours | No fresh assignments or claims. Active owners complete their existing work and already claimed reviews. At the soft review enumerate remaining gaps and stop recurring activity per the harness. | Publish the strongest supported statement with scope, novelty, disconfirming evidence, dependence on external results and a decision for each protected investigation. |
+| 0–3 hours | Put BRIDGE, RIGID and RED on the same proposed restriction. Have WALL and REUSE charge the same shared circuit independently. Exchange explicit examples with BUILD, FACE and MODEL after the first tests. | At hour one, publish the leading inequalities with quantifiers and a cheap counterexample to try. At hour three identify which steps need a shallow network, a fixed selector or separate outputs. |
+| 3–8 hours | Concentrate most new work on the strongest restriction and sharing arguments and their adversaries. Keep an outside method if it predicts a distinct cost under redesign. | By hour eight, show how far the bound extends under sharing or give a family falsifying the proposed transfer. Give the first unproved lemma and the resource it would charge. |
+| 8–13 hours | Cross-test the surviving claims on the same objectives with all pair entries varying. Permit all tied choices, shared inputs, arbitrary projections and complete redesign. Admit consequential reviews before cutoff. | Record exactly which quantifiers survive. Preserve examples where cheap computation defeats a proposed witness requirement. |
+| 13–16 hours | Close admissions. Existing owners finish proofs and already claimed reviews. At soft review follow the harness closeout procedure. | Publish the strongest statement per model, its proof dependencies, independent coverage, prior work and first remaining gap. No automatic renewal. |
 
-At hourly reviews, use **[Geometry]** on user-facing supervisor updates. Give the strongest changed mathematical statement, the nearest publication, its actual difference, independent coverage and the next decisive test. Keep workload statistics separate. Follow the [supervisor standards](../../../../harness/skills/supervisor/STANDARDS.md) for protected investigations and early closeout.
+Use **[Geometry]** for supervisor updates. At each hourly review give the strongest change, nearest publication, actual difference from it and next decisive test. Report workload separately. Follow the [supervisor standards](../../../../harness/skills/supervisor/STANDARDS.md) for protected work and early closeout.
 
 ## Keep discoveries searchable
 
@@ -72,7 +154,4 @@ For every useful paper, including leads outside this sprint, search the [local i
 
 ## Reasons to continue or stop
 
-* Continue a lower-bound line when it constrains both sides of an identity for a wider class of summands, or a costed simulation reaches unrestricted computation. Test a hard case where all pair entries vary.
-* Continue a construction when it works for every objective of a growing family with an explicit recurrence for bits and generation time. A long list of solved small dimensions is insufficient.
-* Continue a topological line when the chosen invariant makes a falsifiable prediction for a change in cost and survives an adversarial change of representation. A counterexample revealing a specific missing condition can justify the next test.
-* If the remaining results are known implications or representation-specific estimates with no path to a priced transfer, recommend early closeout. Preserve useful controls and the literature comparison even when no route survives. No further run is automatic.
+A follow-up should identify the asymptotic bound it would imply or the class of arguments a counterexample would eliminate. For a geometric or interface claim, specify the priced operation that every competing representation must perform. A fixed graph, individual term, prescribed witness or unfolded formula can supply a useful control. To extend its scope, identify and test the missing transfer. Recommend early closeout when every remaining line repeats a known implication or has lost its proposed transfer without a distinct next test.
