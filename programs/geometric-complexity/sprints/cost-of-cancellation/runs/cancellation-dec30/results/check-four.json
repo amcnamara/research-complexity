@@ -1,0 +1,40 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-four",
+  "question": "Write $D=n(n+1)/2$ and let $C_n$ be the convex hull of the vectors of $n$ binary singles and all their unordered pair products. Let $N$ count nonempty faces including the whole polytope. For $n\\ge2$ put $t=\\lfloor n/2\\rfloor$ and $m=n-t$. Assess the following claims separately.\n\n1. $N(C_n)\\ge(m!)^t$.\n2. For every nonempty real polytope $Q$ in these coordinates, every polyhedron projecting affinely onto $C_n+Q$ requires at least $t\\log_2(m!)$ inequalities, allowing free equations.\n3. Suppose a family of finite acyclic circuits of arbitrary real affine gates and binary maxima returns the scalar support of $C_n$ within a fixed finite absolute error on all real inputs. Allow biases, arbitrary depth, signed combinations, unrestricted fan-out and shared intermediate gates. If $G_n$ counts each physical binary maximum once, must $\\liminf_{n\\to\\infty}G_n/(n^2\\log_2 n)\\ge1/4$?\n4. For every integer $k\\ge1$ and nonempty polytope $P$ whose vertices are binary vectors of length $k$, is $N(P)\\le(k+2)^k$?",
+  "family": "CHECK",
+  "test": "Give separate verdicts on parts 1 through 4 within the stated scope.",
+  "verifies": "scalar-records",
+  "summary": "Confirmed all four bounds, including the $1/4$ leading lower bound for shared binary maxima with bounded error on all real inputs",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The lift bound survives arbitrary addition. The scalar bound prices one shared computation even after redesign. Lean checks recovery from tight rows on a weak cone.",
+  "prior": "Historical prefix report at fe9030ddeae05df18f959085b8d8bd16d0da82c2 only. Hertrich and Loho, arXiv 2411.03006v4, Lemma 4.4 and Theorem 4.1 give the sum face identity and a factor-four network comparison. The direct tie count preserves the constant. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-four/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-four/TiedRows.lean"
+  ],
+  "published": "2026-12-30T05:46:37Z",
+  "obligation": "signed",
+  "premises": "One fixed real summand per dimension and any affine polyhedral lift with free equations. One scalar signed affine and binary maximum DAG per length, finite absolute error on all real inputs, arbitrary sharing and biases, counting each physical maximum once. All nonempty faces including the whole hull.",
+  "gap": "The binary face ceiling limits log face counting to $O(D\\log D)$. Charging across restrictions still needs a bound on reuse. No verdict on finite boxes, later BRIDGE work or priority.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T04:54:45Z",
+      "test": "Try to distinguish independent orders on the last m bits by restricting the first t bits to singletons. Test adjacent swaps, ties of different prefix lengths, and whether a common quadratic penalty can suppress every nonsingleton selector without losing a slice. Try to merge faces by adding a segment with parallel edges, then lift through a projection with lineality and redundant inequalities. For circuits take a ray limit and attack the constant with a diamond where a shared maximum feeds both signs and ties persist. Test whether a positive weighted sum of gate outputs can force all max constraints tight in one LP, and whether one can encode the resulting faces with one bit per gate despite the two inequalities. For the upper bound, look for collisions of relative interior averages of at most k+1 binary vertices on faces of different dimensions, using repeated vertices to force a common denominator.",
+      "exposure": "No previous exposure to this assignment, parent, evidence or results. I saw the request, checkout instructions, GOAL, scoped researcher skill and workflow, and the statement through show and claim. I know general facts about exposed faces, support functions and piecewise affine maps."
+    },
+    "pin": {
+      "at": "2026-12-30T04:55:11Z",
+      "revision": "fe9030ddeae05df18f959085b8d8bd16d0da82c2",
+      "files": {
+        "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-025116-prefix-faces.md": "9344e0b5671b19b5829d49eefc7437e7cf3a5a4278488dfc94d4d7e445c59338"
+      }
+    }
+  }
+}
