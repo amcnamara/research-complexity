@@ -1,0 +1,54 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "check-modes",
+  "question": "Let $D=n(n+1)/2$, $\\ell=\\lceil\\log_2 n\\rceil$, $E=\\Theta(\\ell^3)$ and $z=\\Theta(n/\\ell^4)$ be positive integers for large $n$. Write $p=\\lfloor z/\\ell\\rfloor$, $m=2Ez$, $L=(\\ell-1)Ep^2$. For each $s=2,\\ldots,\\ell$ there are $(s-1)m$ modes $\\alpha$ in group $s$. Mode values are\n$f_\\alpha=a_\\alpha+\\sum_{e=1}^{E}\\max_{0\\le i,j\\le p}(X_{\\alpha e i}+Y_{\\alpha e j}+C_{seij})$.\nInclude two further modes each valued at its own scalar offset. Set $F=\\max_\\alpha f_\\alpha$ over all modes including those two. Entries of $X,Y$ at index zero and rows and columns of $C$ at index zero are identically zero. All other entries and all offsets are independent real inputs. Each table is shared by all modes in its group. Let $H_0$ be the largest absolute value among offsets and private entries $X,Y$, and $H=\\max(H_0,\\|C\\|_\\infty)$.\nA fixed acyclic graph uses real affine operations and binary maxima with unrestricted reuse. Charge each physical maximum once. Write each maximum with one positive part. With input $w$, the gaps and outputs of these hinges have the form $g=Uw+Nh+c$, $h_i=\\max(0,g_i)$, $N$ strictly lower triangular. The scalar output is affine in $w$ plus $o^\\top h$. At a generic input an execution has bits indicating positive gaps, with a fixed coherent choice at persistent ties. At other inputs use a single neighboring generic execution of the whole graph. At a common reference let $t$ be its bits and retain just the indices whose gap has nonzero derivative in the $L$ table coordinates on that branch. For a probe with bits $u$ define $A=o+N^\\top\\operatorname{diag}(u)A$ and $v_i=(u_i-t_i)A_i$. For any finite list of probe pairs, let $Z$ have rows the differences of their $v$ vectors restricted to the retained indices.\nFix $0<\\eta<1$. For a given $k$, use all probes with $H_0>0$ and at most $k$ mode values strictly greater than $F-\\eta H$. No other separation or uniqueness condition is imposed. Given any graph computing $F$ exactly on all inputs with $G$ maxima, in each of the following regimes does there exist a single graph computing $F$ exactly on all inputs, with the stated cost and rank bound simultaneously for every reference, including references outside the probe set, and every such list chosen after the graph? Constants may depend on the scale constants in $E,z$, uniformly in $\\eta$ and the allowed $k$.\n(i) For $k=2$, cost at most $4G+O(D\\log D)$ and $\\operatorname{rank}Z\\le 2L+O(L/p)$.\n(ii) For $1\\le k\\le\\ell$, putting $q=k(k+1)/2$, cost at most $(q+k+1)G+O(D\\log D)$ and $\\operatorname{rank}Z\\le qL+O(qL/p)$.\nAssess these statements separately for the specified independent real inputs. This is a structural review only. Record the first independent test and prior exposure before accessing any other material. Return by 19:15:02 UTC or upon decision.",
+  "family": "CHECK",
+  "test": "Statement-only review of two bounds in the given graph model. Freeze a first independent test and prior exposure before any citation. Report separate verdicts and limits of verification.",
+  "verifies": "adaptive-references",
+  "summary": "Both chart bounds hold. Four copies suffice for two close modes. For at most $k$ close modes, $q+k+1$ copies suffice with $q=k(k+1)/2$. Each graph works for every common reference.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Even with the reference chosen last, arbitrary cell ties inside a bounded number of close modes leave few switched columns after a paid redesign. A broader obstruction must address larger clusters or another cost.",
+  "prior": "Consistent-lengths (15) fixes the references first. Kolman, Koreček and Tiwary v1 Lemma 3.2 covers scalar scaled-bit selection. Neither supplies this column count. Reused reviewer with prior mixed-price exposure. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-modes/review.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-modes/evidence.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-modes/Sampled.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-modes/stress.py"
+  ],
+  "published": "2026-12-30T18:22:10Z",
+  "obligation": "signed",
+  "premises": "Independent real scores and shared tables, exact supplied signed graph with $G$ physical maxima, unrestricted affine reuse and coherent branches. Fix $0<\\eta<1$ before redesign. Probes require $H_0>0$ and at most $k$ scores above $F-\\eta H$. For $k=2$ the cost is at most $4G+O(D\\log D)$ and rank at most $2L+O(L/p)$. For $1\\le k\\le\\ell$ the cost is at most $(q+k+1)G+O(D\\log D)$ and rank at most $qL+O(qL/p)$. Exactness is global. The reference and probe pairs may be chosen after the graph.",
+  "gap": "A cluster of $k+1$ close modes can leave the final call loaded. No unrestricted rank bound, bound on $G$, projected application or optimality claim. Lean covers opposite shifts and the finite induction. Adjoint, size and rank proofs are by hand with rational checks.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T18:04:01Z",
+      "test": "Try to defeat any recovery of the winning modes by collisions of tags and by exact ties. In particular take near winners in one group with the same table, coincident scores, different private rows and conflicting maximizing cells. Vary the runner-up gap through the strict cutoff and allow arbitrarily small private scale compared with table scale. Test whether auxiliary copies of the supplied graph can leak many switched columns through selectors even when the answer on the probe neighborhood is right. Expand the backward adjoints for a generic probe and a reference on a completely different branch, including dead gates, biases, duplicated paths and persistent ties. Require all expensive-copy contributions to vanish or lie in one fixed low-dimensional span for every admissible execution, and test the global fallback outside the promise. Count every helper maximum at the extreme k values, with constants uniform as eta tends to zero. Check the sharper two-mode budget separately from the general triangular budget.",
+      "exposure": "Reused reviewer after seventeen checks in this run through check-conditional. In particular I previously reviewed check-mixed-price on related independent mode inputs and a common-reference switched matrix, saw the paired-chains summary and read the parent material relevant there. Prior program and sprint reading, supervisor reports and other checks included signed adjoints, ties, conditional probes, shared gate charges, rank and averaging arguments. Exposure to related summaries cannot be ruled out. I know max circuits, perturbation, interpolation and rank bounds. For this assignment I opened no new evidence, program state, history or search before freezing."
+    },
+    "pin": {
+      "at": "2026-12-30T18:08:30Z",
+      "revision": "0f8a285888c5de3e74e594e385eb1804f06609de",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/Adaptive.lean": "408209ce055a39a4b4787df2411dcfc1014216c59c53263a17879847d68516ff",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/Modes.lean": "b004ec7659e692bca91b4cb9b07afafd050be2bd2d44a47a7c7fbda3daabb324",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/adaptive.md": "5f041c0549591309394d818b945ccf767596b62664774716c5c3c4a6bb11fddc",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/buckets.py": "fd93af906187c0a9e5bb531871cd59657d4dee0c2287661faeedfda4bedb1af3",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/modes.md": "f2cc382ae8f700190fc17705473713619098936868fd29824a14db2d8afec6a0",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/modes.py": "782782505919036896de0a8010de01fee6219ebe209c57fe5ae6f3ff0228985c",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/reads.md": "dc3fd6ca8863081b43bf15443161f09666a00bbf54e3f69cf28a4f36bb68ccd7",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/result.md": "83f6a48cc2210dd94f0f647c92bc957af91e33926eb6594c31fce73679ffe2d2",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/rounds.md": "78d5dcd091f2be38380a1f3909bb50bbe31e8658d03cdf9a2a204531a7d3a4a9",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/rounds.py": "63bb09bac196e21d4f047bc728099c8888be76b8e6ea3e01e7c8c77a3e4133bc",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/secants.md": "bbfd9586943e78184f13567230e432c40521645e20f5517b7179f204b8a9eb97",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/adaptive-references/walls.py": "3ab1a3e4997b9956086d8bc40586d4bd6ce130ba2ad44d584003d5b0159480c2",
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/results/adaptive-references.json": "4f8ee6603b4870b3f8ab83868fcb01e7948742e049575ce7276cd56c61649c42"
+      }
+    }
+  }
+}
