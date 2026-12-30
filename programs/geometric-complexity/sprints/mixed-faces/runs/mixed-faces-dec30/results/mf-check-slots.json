@@ -1,0 +1,43 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-check-slots",
+  "question": "Let $p=m$, $d=m^2$. Take the hull $P$ of binary words $(s,X,Y)$ of lengths $p,m,m$ retaining singles, distinct selector pairs, all $s_jX_a,s_jY_a$ and all $X_aY_b$ only. For each label choose a side $B_j\\in\\{X,Y\\}$ and an $m$-bit word $q_j$. Let a fixed polytope $K\\supseteq P$ preserve the entire minimizing face of $P$ for every $(\\sum_j s_j-1)^2+\\sum_{j,a}s_j(q_{ja}+(1-2q_{ja})(B_j)_a)$ after replacing $s_j^2$ by $s_j$. Count inequalities in arbitrary real lifts of this same $K$ with free equations, affine output and possibly unbounded fibers. Fix a preimage of each atom with just selector $j$ on and banks $x,y$ before all tests. Write $F_i(j,x,y)$ for each slack. Use only slots zero at all chosen winning preimages over all labels of the current test. At a label let $U_i,V_i$ be the two projections of the nonzero support of $F_i$ there, and put $Z=\\mathrm{vec}((2x-1)(2y-1)^\\top)$ for independent uniform bank words. For every test and label allow one real function $f_i$ and one vector $v_i$ per available slot, jointly chosen per test and label, with $\\mathrm{supp}(f_i)\\subseteq U_i\\times V_i$, $\\sum_i v_i\\mathbb E[f_i Z^\\top]=I_d/4$ and $\\sum_i\\|v_i\\|_2(\\mathbb E f_i^2)^{1/2}\\le\\gamma d$. Is the minimum width over lifts and fixed preimages $\\Theta(\\mathrm{xc}(K)+pd/(\\gamma\\ln(2e\\gamma)))$ uniformly for $\\gamma\\ge1$ and sufficiently large $m$? Does the lower estimate hold on at least half the labels of a fixed positive fraction of uniform tests? Can the upper estimate use the actual preimage slacks for the functions and a single vector per slot across labels within each test?",
+  "family": "CHECK",
+  "test": "What is the minimum size of a lift of a fixed polytope with the required mixed moments on available supports?",
+  "verifies": "mf-norm",
+  "summary": "The minimum width for available mixed moments on a fixed body is $\\Theta(\\mathrm{xc}(K)+pd/(\\gamma\\ln(2e\\gamma)))$",
+  "outcome": "confirmed",
+  "links": [
+    "uses=mixed-faces-dec30/mf-check-stability"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The upper estimate holds on every test with the actual preimage slacks and one shared vector per available slot across labels. The physical output can ignore those slots.",
+  "prior": "Available slots at 906ca09701e3abdc9e94008b06079043e27dddc1, sections 1 and 2. Koltchinskii and Mendelson Theorem 2.1 and Lecué and Mendelson Lemma 2.3 cover small-ball sampling. Wang Theorem 3.1 uses Gaussian entries. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-slots/review.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-slots/Survivors.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-check-slots/erasures.py"
+  ],
+  "published": "2026-12-30T21:38:16Z",
+  "obligation": "slack",
+  "premises": "Fix the same admissible outer body $K$, $p=m$, $d=m^2$ and $\\gamma\\ge1$. Count real inequalities over all lifts with free equations and affine output. Atom preimages are fixed across tests. Only slots vanishing on all chosen winners are available. The joint recovery target is $I_d/4$ with norm sum at most $\\gamma d$. The lower bound allows half the labels on a fixed positive fraction of uniform tests.",
+  "gap": "Auxiliary nonnegative coordinates can be discarded without changing the output. The estimate does not require positive optimal multipliers or pointwise recovery and does not bound the cost for a prescribed lift. No verdict on the separate example in section 3 or subsequent author work.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-30T21:30:35Z",
+      "test": "Try to break the upper bound by lining up fixed words to erase a whole direction in a bank block. Check the worst surviving frame or inverse norm, not average rank, and whether labels sharing an actual slack ever demand incompatible vectors in one test. Stress non-power-of-two dimensions, gamma near one and arbitrarily large gamma, and count every auxiliary inequality after fixing the original K. For the lower side apply the previous fixed-feature check at zero hits, verify the fraction quantifiers and add the unavoidable xc(K) only up to a constant.",
+      "exposure": "This is the same session as mf-check-banks and mf-check-stability. I read the brief, program records, two-bank lower bound, the fixed-feature stability proof including its sign-block example, and a search excerpt on available slots. I know the idea of auxiliary variables supplying moments independently of output. During the earlier checks I also saw the paired upper candidate, the opening of the norm endpoint note, assignment descriptions and related search snippets. I have not read the pinned available-slots proof. Prior knowledge includes the lower implication and the auxiliary-variable mechanism."
+    },
+    "pin": {
+      "at": "2026-12-30T21:30:51Z",
+      "revision": "906ca09701e3abdc9e94008b06079043e27dddc1",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/reports/2026-12-30-190002-available-slots.md": "30b03826727ffe92dea816124315148b63adca62e6260da06623404a959b012f"
+      }
+    }
+  }
+}
