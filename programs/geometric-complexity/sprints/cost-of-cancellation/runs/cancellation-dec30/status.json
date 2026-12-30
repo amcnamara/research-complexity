@@ -45,8 +45,8 @@
     "review": 33280
   },
   "status": "accepting",
-  "as_of": "2026-12-30T08:53:11Z",
-  "catalog_revision": 84,
+  "as_of": "2026-12-30T08:55:52Z",
+  "catalog_revision": 85,
   "tickets": [
     {
       "id": "scalar-records",
@@ -979,12 +979,12 @@
       "family": "BRIDGE",
       "test": "Compare optimized consecutive partitions against the full interleaved order family and a minimum binary control, allowing arbitrary skips and continuation choices.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-30T08:22:41Z",
-      "expires_at": "2026-12-30T09:52:44Z",
+      "expires_at": null,
       "description": "Can consecutive groups of physical gates reduce the information required to account for cross-column cancellation?",
-      "checkpoint_at": "2026-12-30T08:52:44Z"
+      "checkpoint_at": "2026-12-30T08:55:49Z"
     },
     {
       "id": "common-certificates",
@@ -995,9 +995,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T08:29:25Z",
-      "expires_at": "2026-12-30T09:51:45Z",
+      "expires_at": "2026-12-30T09:54:48Z",
       "description": "Can one low-cost positive lift keep its best common comparison certificates insensitive to the selector choices?",
-      "checkpoint_at": "2026-12-30T08:51:45Z"
+      "checkpoint_at": "2026-12-30T08:54:48Z"
     },
     {
       "id": "exceptional-width",
@@ -1008,9 +1008,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T08:31:42Z",
-      "expires_at": "2026-12-30T09:51:35Z",
+      "expires_at": "2026-12-30T09:54:45Z",
       "description": "What nonnegative width must the asymmetric part carry when the equivariant rows use fewer than cubic resources?",
-      "checkpoint_at": "2026-12-30T08:51:35Z"
+      "checkpoint_at": "2026-12-30T08:54:45Z"
     },
     {
       "id": "check-rank",
@@ -1033,9 +1033,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T08:40:34Z",
-      "expires_at": "2026-12-30T09:51:54Z",
+      "expires_at": "2026-12-30T09:53:46Z",
       "description": "Can two unbounded directions of a common addition be removed at constant cost in positive width?",
-      "checkpoint_at": "2026-12-30T08:51:54Z"
+      "checkpoint_at": "2026-12-30T08:53:46Z"
     },
     {
       "id": "incident-pairs",
@@ -1046,9 +1046,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T08:47:09Z",
-      "expires_at": "2026-12-30T09:52:20Z",
+      "expires_at": "2026-12-30T09:55:43Z",
       "description": "Can excluding extra tied completions constrain reuse of the backward kernel on partial permutations?",
-      "checkpoint_at": "2026-12-30T08:52:20Z"
+      "checkpoint_at": "2026-12-30T08:55:43Z"
     },
     {
       "id": "matched-flips",
@@ -1059,9 +1059,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-30T08:51:54Z",
-      "expires_at": "2026-12-30T09:52:03Z",
+      "expires_at": "2026-12-30T09:55:31Z",
       "description": "Can changes of the incident continuations hide the matched bit readings at every reference?",
-      "checkpoint_at": "2026-12-30T08:52:03Z"
+      "checkpoint_at": "2026-12-30T08:55:31Z"
+    },
+    {
+      "id": "check-finite-box",
+      "question": "Let $t,p,q$ be positive integers, $n=t+p+q$, $D=n(n+1)/2$, $0\\lt\\delta\\le1/128$ and $P\\gt pq(1+\\delta)$. Let $c(y,x)$ contain the singles and unordered pair products of a binary word with $t$ selector bits $y_i$ and payload bits $x_v$ indexed by the disjoint sets $L,R$ of sizes $p,q$. For each $a\\in L,j\\in R$ take a real $X_{aj}\\in[1-\\delta,1+\\delta]$. At every $i$, split each $X_{aj}$ into two nonnegative amounts assigned to its two endpoints, independently at each selector and edge. Let $b_{iv}$ be the total assigned to $v$ at $i$. The price set $W\\subseteq\\mathbb R^D$ consists of all coefficient vectors $w$ given on these words by\n$w\\cdot c(y,x)=P(1-(\\sum_i y_i-1)^2)+\\sum_{aj}X_{aj}x_a x_j-\\sum_{iv}y_i b_{iv}x_v$.\n\nPut $M=n^{(3+\\log_2 7)/2}\\log_2^2(2n)$. Is there an absolute constant $K$ such that for every finite $F\\subseteq W$ there are a relatively open neighborhood $U$ of $F$ in $W$, a nonempty polytope $Q\\subseteq\\mathbb R^D$ which is the affine image of a real polyhedron with at most $KM$ inequalities and free equations, and nonnegative vector functions $f,g$ of common length at most $KM$, satisfying\n$f(w)\\cdot g(c(y,x)+z)=P+\\max_{u\\in Q}w\\cdot u-w\\cdot(c(y,x)+z)$\nfor every $w\\in U$, every binary word and every $z\\in Q$? Each visible sum has one vector for all the prices. All ties are included. Allow the choices to depend on the finite set and impose no bound on coefficient sizes.",
+      "family": "CHECK",
+      "test": "Assess this statement with the specified quantifiers and costs.",
+      "verifies": "dense-mixtures",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-30T08:54:59Z",
+      "expires_at": "2026-12-30T09:55:41Z",
+      "description": "Can every finite set of the stated fractional prices and a relative neighborhood share the two stated width bounds?",
+      "checkpoint_at": "2026-12-30T08:55:41Z"
     }
   ]
 }
