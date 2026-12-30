@@ -21,7 +21,7 @@ Use the better alternative. The cube dimension per destination is at least $`\ma
 
 ## Partition by basis leaves
 
-Write $`E_H`$ for the span of forward rows in $`H\subseteq J`$. Let a tree have the labels $J$ as leaves and internal degree at most three. For each edge with sides $`H,\bar H`$ take the dimension of $`E_H\cap E_{\bar H}`$ and denote the maximum by $`\tau`$. This is the usual connectivity function of a represented matroid, compare [Kapadia `4](https://arxiv.org/pdf/1503.07954v2#page=7). We use no additive one in the width of an edge. Set $`\tau=0`$ on a single leaf. For **every** tree at **every** reference,
+Write $`E_H`$ for the span of forward rows in $`H\subseteq J`$. Let a tree have the labels $J$ as leaves and internal degree at most three. For each edge with sides $`H,\bar H`$ take the dimension of $`E_H\cap E_{\bar H}`$ and denote the maximum by $`\tau`$. This is the usual connectivity function of a represented matroid, compare [Kapadia, Section 4](https://arxiv.org/pdf/1503.07954v2#page=7). We use no additive one in the width of an edge. Set $`\tau=0`$ on a single leaf. For **every** tree at **every** reference,
 
 ```math
           \boxed{\displaystyle
