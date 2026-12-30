@@ -7,7 +7,8 @@ def rank(rows):
     basis = {}
     for row in rows:
         v = list(map(Fraction, row))
-        for j, x in enumerate(v):
+        for j in range(len(v)):
+            x = v[j]
             if not x:
                 continue
             if j not in basis:
@@ -62,6 +63,13 @@ def verify():
         assert rank(rows) == p
         margins.append(min(sum(rank([*pair, r]) > rank(pair) for r in rows)
                            for pair in product(set(rows), repeat=p-1)))
+        # Independently count misses by integer determinants in 3D.
+        def det(u, v, w):
+            return sum(u[j]*(v[(j+1) % 3]*w[(j+2) % 3] -
+                             v[(j+2) % 3]*w[(j+1) % 3]) for j in range(3))
+        misses = [sum(det(u, v, w) != 0 for w in rows)
+                  for u, v in product(set(rows), repeat=2)]
+        assert margins[-1] == min(k for k in misses if k > 0)
     assert min(margins) >= len(rows)/32
     print("steps times edges", count, "ideal tests", ideals, "least misses", margins)
 
