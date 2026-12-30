@@ -1,0 +1,44 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-cancellation",
+  "run": "cancellation-dec30",
+  "id": "join-strict",
+  "question": "Use the transfer obligation and the strict minimum $S$ and physical minimum $G$ from full-reading/strict.md. For nonempty polytopes $P,B$ let $h_J(u,v,t)=\\max(h_P(u),t+h_B(v))$ on all independent real prices. Test $S(J)=S(P)+S(B)+1$ or the weaker $G(J)\\ge G(P)+S(B)+1$, and distinguish any version minimizing over common additions. Can a single graph reuse comparisons between the offset and the two modes so as to avoid both charges? The independent sum proof does not immediately apply. Compare wall-reversals/common.md at 5db491d41 and reserve.md at 47cbbc0bb for the motivating exposed faces. Do not duplicate the reversal count. Give the strongest surviving scope with its scaling, even if only an obstruction or strict-graph class. Exploratory choice of route until 07:53:27 UTC, stop earlier for a decisive answer. Structural lower bounds, reviews or counterexamples only. No cryptanalysis or solver development, including new algorithms for NP-hard or cryptographically hard problems. Constructive controls only on established tractable families such as matching. Preserve all ties and charge each physical maximum once under arbitrary redesign. Checkpoint promptly. Record the closest theorem, first gap and adverse case.",
+  "family": "QUERY",
+  "test": "Test the join of two independent products of ordinary square matching polytopes. The surplus over dimension in both blocks matters. Retain arbitrary offsets and simultaneous ties.",
+  "verifies": null,
+  "summary": "Joining products of $k$ and $\\ell$ independently priced matching squares costs exactly $5(k+\\ell)+1$ binary maxima, even after arbitrary common addition.",
+  "outcome": "candidate",
+  "links": [
+    "extends=cancellation-dec30/full-reading",
+    "uses=cancellation-dec30/wall-reversals",
+    "uses=cancellation-dec30/scalar-records"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The surplus over dimension adds across both modes of ordinary square matching even with common addition. For individually enlarged polygon supports the strict excess can grow linearly in the number of factors. The single offset can force an exponential increase in physical maxima and positive lift inequalities measured against the individual positive budgets.",
+  "prior": "Tiwary gives ordinary extension additivity for a free join. Yao and Rivest Theorem 1 counts faces by comparisons. Hertrich and Loho Theorem 4.1 converts networks to virtual lifts. Fiorini, Rothvoß and Tiwary Theorem 3 and Black et al. Theorem 1.3 supply polygon parameter precedents. Here strict comparisons are charged on a mode tie and pyramid edges retain all base coordinates in the positive term alone. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/result.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/rays.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/boundary.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/packing.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/offset.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/transfer.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/addition.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/amplify.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/lift.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/saturation.md",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/Join.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/Packing.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/Histories.lean",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/checks.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/polygons.py",
+    "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/join-strict/verify.py"
+  ],
+  "published": "2026-12-30T07:29:11Z",
+  "obligation": "transfer",
+  "premises": "One fixed signed real affine and binary maximum graph for all independent prices and an arbitrary offset, with unrestricted sharing, depth and finite uniform absolute error. Charge each physical maximum once. A single perturbation realizes strict charges together. The positive version minimizes over any one polytope added to the full target before prices. Squares allow all ordinary matchings. Numerical correlation applications assume the cited exposures and face counts.",
+  "gap": "The general ordinary join inequalities remain open when neither mode has a tight tie bound and the two directional graphs reuse many tests differently. Test whether the ordinary tie minimum $T_0$ equals $S$ above the saturation cases. The additive upper bound fails for positive minima. No uniform simulation, larger correlation order or independent review is supplied."
+}
