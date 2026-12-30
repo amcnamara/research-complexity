@@ -1,0 +1,58 @@
+# What a scalar comparison record fixes
+
+**Author replication for the signed obligation.** I obtain all four bounds in the [historical report](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-025116-prefix-faces.md) at `fe9030ddeae05df18f959085b8d8bd16d0da82c2`. This is separate from independent review. The following proof uses directional derivatives for the face and counts every compatible resolution of a comparison, including those with no open set of strict realizations.
+
+## 1. One tied face carries all the orders
+
+Let $`p(x)`$ list the binary singles and unordered pair products of a word of length $`n`$, and let $`C_n`$ be their hull in $`D=n(n+1)/2`$ coordinates. Every word is a vertex since its singles already expose it. Let $`N`$ count nonempty faces including the whole polytope. Write $`n=t+m`$ with both parts positive. For each of the $`t`$ selector bits choose a permutation of the $`m`$ payload labels with positions $`a_i(j)`$ starting at one. Write $`u`$ and $`s`$ for the respective selector and payload counts. Use the historical linear price, displayed on a word $`(y,x)`$,
+
+```math
+P-P(u-1)^2+s^2-\sum_{i,j}(2a_i(j)-1)y_i x_j,\qquad P=m^2+1.
+```
+
+The constant cancels and squares of bits equal the bits. With zero or at least two selectors the first two terms sum to at most zero and the score is at most $`m^2`$. With only selector $`i`$, the $`r`$-th smallest chosen position is at least $`r`$. Summing the odd weights gives at least $`s^2`$, with equality exactly when **every** chosen position meets that lower bound. Thus for each selector the winners are exactly the chain of prefixes, including the empty and full payloads. Reading the successive differences in that row of the vertex set recovers its whole order, so $`N(C_n)\ge(m!)^t`$. All prices give the same scalar value $`P`$. Testing only these values would miss the count.
+
+## 2. Addition and lifts
+
+Write $`F_A(w)`$ for all maximizers of $`w`$ on $`A`$. If two prices give the same face of $`A+B`$, then any sum of maximizers at the first price is optimal at the second. Each summand must be optimal there, since the two nonnegative losses sum to zero. Take any maximizing partner and interchange prices to get equality of each summand face. This proves $`N(C_n+Q)\ge N(C_n)`$ for every nonempty polytope $`Q`$ of the same ambient space.
+
+Let $`L`$ be any real polyhedron with $`b`$ weak inequalities and any number of equations mapping affinely onto $`C_n+Q`$. Pull back each price including its harmless constant. The full optimizer set in $`L`$ is nonempty by surjectivity and projects onto precisely the desired face. To distinguish these sets, choose in each one a point slack at every inequality that can be slack there, by averaging finitely many witnesses. If no such row exists take any point. Two chosen points with identical tight sets lie on a segment extendible slightly at both ends inside $`L`$. The equations hold everywhere on that line and finitely many strict inequalities stay strict. Optimality of either point for its price therefore forces optimality of the other. Furthermore every point in the first optimizer set satisfies all the rows tight at its chosen point. From that point one can step slightly away from any such point while remaining feasible. Optimality at the chosen point for the second price then extends to the whole first set. Interchange the sets. This also covers redundant or zero inequalities, a constant pulled-back objective, lineality and unbounded fibers.
+
+Consequently $`2^b\ge N(C_n+Q)`$ and $`b\ge t\log_2(m!)`$. For a concrete degeneracy take $`L=\{(s,t,z):0\le s\le1,\ t=2s,\ z\in\mathbb R\}`$ and output $`t`$. The sum of two unit segments has three faces here. The exposed sets upstairs include lines with no vertices, and the two endpoint inequalities alone distinguish all three.
+
+## 3. Signed scalar work
+
+Fix one finite acyclic graph per length on **all** real prices, with arbitrary real affine combinations and $`G`$ binary maxima. Nonuniform coefficients, constants, skip wires, fan-out, subtraction, common additions and redesign are allowed. Count physical maxima once. There is no randomness or optimizer output.
+
+**Error.** For each signal $`f`$, the pointwise limit of $`f(\lambda w)/\lambda`$ as $`\lambda`$ tends to positive infinity is the signal with biases and constants set to zero. This is induction in topological order, since division by a positive number commutes with maximum and the two-slot maximum is continuous. Any finite absolute error bound for the output at this length disappears after division. Even an error $`o(\lambda)`$ on each fixed ray suffices. The result is one exact homogeneous graph for $`h_{C_n}`$, with the same gate labels. Use its records. For instance $`\max(x+1,0)`$ has unit error for $`\max(x,0)`$ and is strictly positive on the tie ray $`x=0`$ at every scale. Its unscaled record would give the wrong derivative there. The limit argument makes no claim on a bounded box.
+
+**Entire face.** At $`w`$ record left, right or tie for each physical comparison. The one-sided directional derivative in a variable direction $`v`$ uses the same linear combinations, the strictly winning slot at a strict gate and the maximum of the two slot derivatives at a tie. Indeed a strict gap persists for sufficiently small positive steps along this direction. At equality subtract the common base value before dividing. This induction retains all skip wires, including raw inputs of late gates. In particular the derivative as a function of $`v`$ is determined by the record alone. For the target it equals $`h_{F_{C_n}(w)}(v)`$ by the same rule over the finite list of vertices. This determines the whole face, since two different faces differ on a vertex that can be exposed alone. Thus $`N(C_n)\le3^G`$.
+
+**Lower-dimensional cells.** For each of $`2^G`$ binary words substitute the chosen slots successively. Each maximum supplies one homogeneous weak inequality in the original $`D`$ variables, requiring the chosen slot to dominate. A point satisfies these rows exactly when this evaluation agrees with the gate rules including the stated weak choices. Each compatible ternary record gives its subset of tight rows. The subset equals the indices of all rows in the span of any basis of its tight rows, since these and only these vanish at the point. This remains valid with zero rows, dependent rows and cones of empty interior. There are at most $`\sum_{j=0}^{\min(G,D)}\binom Gj`$ subsets per word. This proves the proposed refinement.
+
+One can also charge the incidences more tightly. The locus of a realized record is the kernel of its tight rows cut by strict inequalities, nonempty and relatively open in that kernel. It is the same locus for **each** compatible word, by substitution in gate order. Its codimension $`j`$ therefore equals the tight rank in every such word. If the record has $`z`$ ties, it belongs to exactly $`2^z`$ words, with $`z\ge j`$. For a fixed word at most $`\binom Gj`$ compatible records have rank $`j`$. Double counting gives
+
+```math
+N(C_n)\le\#\{\text{realized records}\}
+  \le\sum_{j=0}^{\min(G,D)}2^{G-j}\binom Gj .
+```
+
+For example in [records.py](records.py) set $`a=\max(x,0)`$, $`b=\max(-x,0)`$, $`c=\max(2a,2a)`$, $`d=\max(y+c,2a)`$. The signed readout $`d-a+(x+b-a)`$ gives the square support. With all weak left choices one has $`x=0,\ y\ge0`$ and two possible records. With the first choice left and the second right, the remaining choices left, one word covers four faces. Counting only strict chambers or inferring codimension from the number of zeros would fail.
+
+**Asymptotics.** For $`t=\lfloor n/2\rfloor`$ and $`m=n-t`$, integral comparison gives $`t\log_2(m!)=(1/4+o(1))n^2\log_2 n`$. If $`G\le n^2\log_2 n`$, the log of the unweighted binomial sum is $`O(D\log\log n)`$. For $`G\lt D`$ use $`2^G`$. Otherwise expand $`(1+D/G)^G`$ and bound each factor $`(D/G)^j`$ from below by $`(D/G)^D`$ for $`j\le D`$. Hence $`\liminf G/(n^2\log_2 n)\ge1/4`$, with larger $`G`$ automatic. The same reasoning applies to any stronger face count of this scale.
+
+## 4. Binary ceiling
+
+For a nonempty hull of binary vertices in $`k\ge1`$ coordinates, choose an affine basis of vertices in every nonempty face and repeat its first member to obtain $`k+1`$ terms. A supporting equality at their average holds on each term and hence on the affine hull of the face. The smallest face containing that average is therefore the chosen face. This proves relative interior even for a singleton and when the entire hull lies in a proper affine subspace. Equal sums force equal averages and equal faces. The coordinate sums are integers from zero through $`k+1`$, giving $`N\le(k+2)^k`$.
+
+## Comparison and limits
+
+The [marked-cover closeout](../../../../../marked-covers/runs/marked-covers-dec29/reports/2026-12-29-183405-closeout.md) at `53e6597f5975bad3daa67cf1296b5623b3c50b1d` addresses a geometric realization. The [cancellation closeout](../../../../../cancellation-boundary/runs/cancellation-boundary-dec29/reports/2026-12-30-040616-closeout.md) at `7ad261c2f6aa6f219a92d2ea76943ee7faabacf8` credits the prefix argument to the supervisor. Neither a supplied summand's depth nor the finite-grid extension is used. The [sprint comparison](../../../../PRIOR-ART.md) at `d4db31edbfa303d83a1a78e3e0998a5a488641fb` gives the context.
+
+* [Castillo and Ferroni, August v1, Theorem 3.1](https://arxiv.org/pdf/2608.27247v1#page=6) use a permutation and triangular heights for a simplicial facet of a constructed binary hull. The fixed correlation family here holds many orders in a single face.
+* [Hertrich and Loho, May 2026 v4, `2, Theorem 4.1, Proposition 4.2 and Lemma 4.4](https://arxiv.org/pdf/2411.03006v4#page=7) use a bias-free rank-two maxout DAG counting the output unit. Absorb free linear gates into slots after scaling and duplicate the final linear form if needed, costing at most $`G+1`$ units. Their theorem bounds total virtual extension cost by $`4(G+1)`$. Their proof via the two monotone networks and Theorem 3.1 bounds the **positive** cost alone by $`2(G+1)`$, with a factor two loss compared to the direct leading constant. Face addition is standard infrastructure. The [journal record](https://doi.org/10.1137/25M180130X) is distinct from the text checked here.
+* [Masden, v1, Theorem 14 and Lemma 16](https://arxiv.org/pdf/2207.07696v1#page=4) uses sign data for ReLU cells with genericity and supertransversality for the dimension conclusion. Counting independent rows handles the degenerate case directly. The derivative step relates this to the coarser target faces.
+
+I searched the program and historical index for comparison records and ordered prefixes, the semantic public index for virtual extension complexity and activation sign patterns, and the academic graph for related titles and links. Its arXiv release 316 includes changes through 29 December 2026, S2AG CS is dated 10 November with citing years from 2020 and Crossref links are from July. The arXiv nodes `2411.03006` and `2207.07696` had both CS references and citations. The journal DOI for the former and `2608.27247` lacked resolved CS endpoints. Priority remains open. These are comparisons. The proofs above need no preprint premise.
+
+Run `python3 -B records.py` here. It expands the historical score for four splits, checks 50,756 evaluations, recovers 797 faces across the four tests and checks nine records with 48 incidences. These finite checks and the hand proofs supply no general formal verification. Any gain beyond $`D\log D`$ needs a charge for changing the earlier outcomes at a reused comparison, or a different invariant.
