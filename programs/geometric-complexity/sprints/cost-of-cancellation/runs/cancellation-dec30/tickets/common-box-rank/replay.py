@@ -167,9 +167,40 @@ def clipping():
     print(f"clipped tables and prices={count}")
 
 
+def path_test():
+    # Verify the one-entry estimate on a few full blocks and the scaled
+    # inequalities eliminating outside entries in the asymptotic example.
+    for h in range(2, 9):
+        p = 1 << h
+        m = 1100*p
+        model = Moments(p)
+        rows = Rows(model)
+        a = p//2 - 1
+        e, f = (a, a), (a+1, a-1)
+        values = []
+        for s in ((e,), (f,), (e, f)):
+            state = model.encode(s, p-2)
+            for i in model.external.values():
+                state[i] ^= 1
+            u = sum(len(ids)*state[i] for i, ids in rows.copy.items())
+            values.append(u)
+        first, second, pair = values
+        margin = min(m, 66*(h+1)**3)
+        assert max(first, second, abs(pair-first), abs(pair-second)) <= margin
+        assert first-second >= sum(j*(2*j-1) for j in range(1, h)) > 0
+        if h >= 7:
+            # Multiply the bounds from width.md by 2*first.
+            assert 4*(pair-first) < first
+            assert 6*first - (2*p+1)*first + 4*m < 0
+            for k in (3, p):
+                assert k*(k+1)*first - (k-2)*(2*p+1)*first + 4*m < 0
+            print(f"p={p}, two positions, tags={values}, outside bounds strict")
+
+
 if __name__ == "__main__":
     assert __debug__
     shifts()
     clipping()
     near_switch(2)
     near_switch(4)
+    path_test()
