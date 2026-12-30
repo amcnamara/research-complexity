@@ -1,0 +1,39 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "mixed-faces",
+  "run": "mixed-faces-dec30",
+  "id": "mf-joint-residual",
+  "question": "At $p=m$ in the active body $M_k$ from mf-excess with $k\\mid m$ growing, decide whether replacing part of an ordinary nonnegative factorization by the $4pm^2$ cell rows can leave residual nonnegative rank at most $\\mathrm{xc}(M_k)-4pm^2+o(pm^2)$ on all vertices and all facets. Allow full redesign. Aim for an unbounded regime of $k$ or a separation. Compare the exact two-parity criterion with actual affine payments at $\\gamma=1$ and retain their different quantifiers. Structural mathematics only. No cryptanalysis or solver development. Use only this run and published prior evidence. Protect this investigation to 00:06:51 UTC unless settled earlier by proof, decisive obstruction or exhaustion. Keep the ticket through sublemmas. Checkpoint immediately and at least every 20 minutes.",
+  "family": "PAYMENT",
+  "test": "Test both parities on a common factorization and fractional vertices. Compare with the smallest nontrivial block size and distinguish the cost of an isolated mask matrix.",
+  "verifies": null,
+  "summary": "At $k=2$ prescribing all bit cells costs at least $2pm(m-1)$ extra despite optimal payments at $\\gamma=1$. Growing blocks remain open.",
+  "outcome": "candidate",
+  "links": [
+    "extends=mixed-faces-dec30/mf-excess",
+    "uses=mixed-faces-dec30/mf-payment",
+    "uses=mixed-faces-dec30/mf-red"
+  ],
+  "subjects": [
+    "geometry",
+    "nonnegative rank"
+  ],
+  "significance": "The isolated mask rank understates the cost of prescribing cells at an ordinary minimum. Arbitrary common lists with $(4+\\epsilon)pm^2$ factors give payment overhead $O(\\sqrt{\\epsilon}pm^2+pm)$.",
+  "prior": "Fiorini et al. v2 Theorem 2.6 and Section 2.4 give ordinary slack rank and support covers. Gupte et al. v3 (8) gives the cycle inequality. The common reserved rows and payments are additional constraints. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-joint-residual/result.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-joint-residual/residual.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-joint-residual/residual.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-joint-residual/Residual.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-joint-residual/flags.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-joint-residual/flags.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-joint-residual/Flags.lean",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-joint-residual/parity.md",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-joint-residual/parity.py",
+    "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-joint-residual/Parity.lean"
+  ],
+  "published": "2026-12-30T23:03:48Z",
+  "obligation": "slack",
+  "premises": "Active $M_k$, $p=m$, $k\\mid m$, all facets and vertices, full redesign. The $4pm^2$ prescribed cells, arbitrary common lists for both parities and actual affine payments at $\\gamma=1$ have different requirements.",
+  "gap": "For growing $k$ the residual contains an ordinary slack matrix with two positions fixed per left block and three on the right. Its minimum has no sufficiently sharp comparison with $\\mathrm{xc}(M_k)$ to decide the requested additive bound."
+}
