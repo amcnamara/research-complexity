@@ -1,11 +1,13 @@
 # One table lookup per product in a block multiplication
 
-**TENSOR · author refutation of [equation (1)](../../../../SPRINT.md).** For every integer $`u\ge2`$ there is a fixed dictionary of at most $`u^3`$ real matrices for the entire grid $`\{0,\ldots,u^4-1\}^u`$. Its worst common list length satisfies, asymptotically,
+**TENSOR · parallel author refutation of [equation (1)](../../../../SPRINT.md).** For every integer $`u\ge2`$ there is a fixed dictionary of at most $`u^3`$ real matrices for the entire grid $`\{0,\ldots,u^4-1\}^u`$. Its worst common list length satisfies, asymptotically,
 
 ```math
  T(u)\ \le\ O\!\left(u^2\left(\frac{\log\log u}{\log u}\right)^{3-\log_2 7}\right)
  \ =\ o(u^2).
 ```
+
+[CONSTRUCT](https://github.com/amcnamara/research-complexity/blob/25edad1cd6c1e951330dc872b752f1312f198a32/programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-construct/construction.md) published the same rate first. This derivation was recorded independently. See [the reuse test](reuse.md) for the distinct result about **every** alternative decoding and output basis on a supplied dictionary.
 
 The idea is to give the digits of **one** query separate columns. A fast matrix product shares work between those columns and the output coordinates. Its small integer right factors are table addresses. Each matching left factor paired with an address is one fixed linear measurement. No other queries need to arrive.
 
