@@ -3,7 +3,8 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
-/- Exact cancellation for the supervisor's fixed-count restriction of the
+/- Exact cancellation for the fixed-count restriction (Lee, arXiv:2612.07975v2,
+   Lemma 5.1) used by the supervisor. The underlying identity is the
    Schönhage partial product in Coppersmith, SIAM J. Comput. 11, p. 467. -/
 namespace FixedCounts
 
@@ -84,4 +85,34 @@ theorem mass {m : ℕ} (l : Fin m → Fin 5) :
 
 #print axioms fixed
 #print axioms mass
+
+/-- The surviving-term restriction of Lee, Lemma 5.1, over the integers.
+    Local terms here run from zero through four. -/
+theorem pruned {m r : ℕ} (a : Fin m → Fin 5) (b c : Fin m → Fin 4)
+    (hj : (∑ i, mark (rowB (b i)) 1) = ∑ i, mark (colA (a i)) 1)
+    (hk : (∑ i, mark (rowC (c i)) 2) = ∑ i, mark (colB (b i)) 2)
+    (hr : (univ.filter (fun i => colA (a i) ≠ 1)).card = r) :
+    (∑ l ∈ univ.filter (fun l : Fin m → Fin 5 =>
+        r ≤ (univ.filter (fun i => l i ≠ 4)).card),
+      (∏ i, x (l i) (a i)) * (∏ i, y (l i) (b i)) * (∏ i, z (l i) (c i))) =
+    ∏ i, traceCoeff (a i) (b i) (c i) := by
+  rw [← fixed a b c hj hk]
+  apply sum_subset (filter_subset _ _)
+  intro l hl hd
+  by_cases hz : ∃ i, x (l i) (a i) = 0
+  · obtain ⟨i, hi⟩ := hz
+    rw [prod_eq_zero (mem_univ i) hi, zero_mul, zero_mul]
+  · exfalso
+    apply hd
+    refine mem_filter.mpr ⟨hl, ?_⟩
+    rw [← hr]
+    apply card_le_card
+    intro i hi
+    obtain ⟨hm, hn⟩ := mem_filter.mp hi
+    refine mem_filter.mpr ⟨hm, ?_⟩
+    intro he
+    have h : ∀ e : Fin 5, colA e ≠ 1 → x 4 e = 0 := by decide
+    exact hz ⟨i, by rw [he]; exact h _ hn⟩
+
+#print axioms pruned
 end FixedCounts

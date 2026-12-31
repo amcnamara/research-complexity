@@ -30,20 +30,20 @@ def check_surplus():
             surplus[a, b, c] = val
     assert surplus == {(12, 11, 11): 1, (13, 31, 21): -1, (22, 12, 12): -1,
                        (23, 31, 21): 1, (23, 12, 12): 1, (23, 12, 21): 1}
-    # Insert one surplus term at the true proportions M=10d. All other
+    # Insert one surplus term at the true proportions M=m+2d. All other
     # factors are matching triples, so the desired trace coefficient is zero.
-    for d in (1, 2, 9):
-        rest = [(11, 12, 21)]*d + [(11, 11, 11)]*d + [(12, 21, 11)]*(8*d-1)
+    for d, mult in product((1, 2, 9), (8, 10)):
+        rest = [(11, 12, 21)]*d + [(11, 11, 11)]*d + [(12, 21, 11)]*(mult*d-1)
         for bad in ((12, 11, 11), (13, 31, 21)):
             factors = [bad]+rest
-            assert len(factors) == 10*d
+            assert len(factors) == (mult+2)*d
             assert prod(coeff[triple] for triple in factors) == surplus[bad]
             j = sum(a % 10 == 1 for a, _, _ in factors)
             h = sum(b // 10 == 1 for _, b, _ in factors)
             k = sum(b % 10 == 2 for _, b, _ in factors)
             l = sum(c // 10 == 2 for _, _, c in factors)
             assert (j, h, k, l) == (2*d, 2*d+(bad[0] == 12), d, d+(bad[0] == 13))
-    print("80 base coefficients, six surplus terms, six one-restriction failures")
+    print("80 base coefficients, six surplus terms, twelve one-restriction failures")
 
 
 def solve(p, q, v):
@@ -59,7 +59,7 @@ def weight(lam, leg, row, col):
     return prod(TERMS[s][leg].get(10*i+j, 0) for s, i, j in zip(lam, row, col))
 
 
-def small_forms():
+def small_forms(prune):
     # Toy size M=3. One non-one symbol per column. Each column sees two
     # rows and two weight-one digit labels. Use both dimensions in full.
     binary = list(product((1, 2), repeat=3))
@@ -68,6 +68,8 @@ def small_forms():
     columns = [j for j in product((1, 2, 3), repeat=3) if j.count(1) == 2]
     assert len(columns) == 6
     for lam in product(range(5), repeat=3):
+        if prune and lam.count(4) > 2:
+            continue
         left, right, addr = {}, {}, {}
         for v, j in enumerate(columns):
             rows = [i for i in p if all(r == 1 or s != 1 for r, s in zip(i, j))]
@@ -84,9 +86,9 @@ def small_forms():
         yield left, right, addr
 
 
-def check_tiles():
-    forms = list(small_forms())
-    assert len(forms) == 125
+def check_tiles(prune):
+    forms = list(small_forms(prune))
+    assert len(forms) == 125-int(prune)
     # Each coefficient of the contraction, after both inverse maps.
     for b, h, r, v, w in product(range(2), range(2), range(2), range(6), range(6)):
         assert sum(x[r, v]*y[w]*z[b, h] for x, y, z in forms) == (
@@ -99,14 +101,14 @@ def check_tiles():
     for a in queries:
         padded = a+[0]
         slots = {}
-        for row, col, leaf in product((0, 4), (0, 6), range(125)):
+        for row, col, leaf in product((0, 4), (0, 6), range(len(forms))):
             addr = forms[leaf][2]
             y = tuple(sum(c*((padded[row+2*r+h] >> b) & 1)
                           for (b, h), c in addr.items()) for r in range(2))
             assert all(abs(v) <= 32 for v in y)
             negative |= min(y) < 0
             slots[row, col, leaf] = y
-        assert len(slots) == 500
+        assert len(slots) == 4*len(forms)
         got = Counter()
         for (row, col, leaf), y in slots.items():
             left, right, _ = forms[leaf]
@@ -120,16 +122,36 @@ def check_tiles():
         for i, j, e in product(range(u), repeat=3):
             assert got[i, j, e] == (a[i] if j == e else 0)
     assert negative and shared
-    print("288 contraction coefficients and 18 two-slice queries on every W coordinate")
+    print(len(forms), "leaves, 288 contraction coefficients and 18 queries on every W coordinate")
 
 
-def counts(u):
+def check_pruning():
+    # A non-one column index needs a term other than the last at that position.
+    for M in range(1, 7):
+        hist = Counter()
+        for lam in product(range(5), repeat=M):
+            active = sum(any(a % 10 != 1 for a in TERMS[s][0]) for s in lam)
+            hist[active] += 1
+        assert all(hist[i] == comb(M, i)*4**i for i in range(M+1))
+    for d in range(1, 101):
+        M, m = 12*d, 10*d
+        terms = [comb(M, i)*4**i for i in range(m, M+1)]
+        assert all(5*b < 4*a for a, b in zip(terms, terms[1:]))
+        assert terms[0] <= sum(terms) <= 5*terms[0]
+    print("surviving-term counts through M=6 and geometric bounds through d=100")
+
+
+def counts(u, prune):
     # Exact ceilings via bit lengths. The cap applies to the actual parameters.
     t = (u**4-1).bit_length()
     d = (2*t-1).bit_length()
-    M = 10*d
-    R = 2**(8*d-1)
-    J = comb(M, 8*d)*2**(8*d)
+    M = (12 if prune else 10)*d
+    m = M-2*d
+    R = 2**(m-1)
+    J = comb(M, m)*2**m
+    N = sum(comb(M, i)*4**i for i in range(m, M+1)) if prune else 5**M
+    if prune:
+        assert 2*R*J <= N <= 10*R*J
     H = t*R*2**M
     base = 2*H+1
     g = u.bit_length()//(base.bit_length()-1)
@@ -140,7 +162,7 @@ def counts(u):
     assert comb(2*d, d) >= 2*t
     # Sufficient for existence. This does not instantiate enormous maps.
     span = (2*J).bit_length() <= min(R, t)
-    s = ((u+g*R-1)//(g*R))*((u+J-1)//J)*5**M if g else u**2
+    s = ((u+g*R-1)//(g*R))*((u+J-1)//J)*N if g else u**2
     fast = span and g > 0 and s < u**2
     stored, used = (s*base**g, s) if fast else (u**2, u**2)
     assert stored+1 <= u**3
@@ -150,12 +172,14 @@ def counts(u):
 if __name__ == "__main__":
     assert __debug__, "enable assertions"
     check_surplus()
-    check_tiles()
-    for u in range(2, 4097):
-        counts(u)
-    for exp in (4096, 8192, 16384, 32768):
-        for step in (-1, 0, 1):
-            ans = counts(2**exp+step)
-            if exp >= 16384:
-                assert ans[3]
-            print(f"u=2^{exp}{step:+d}, (t,d,g,fast,floor(10000 reads/u²))={ans}")
+    check_pruning()
+    for prune in (False, True):
+        check_tiles(prune)
+        for u in range(2, 4097):
+            counts(u, prune)
+        for exp in (4096, 8192, 16384, 32768):
+            for step in (-1, 0, 1):
+                ans = counts(2**exp+step, prune)
+                if exp >= 16384:
+                    assert ans[3]
+                print(f"u=2^{exp}{step:+d}, (t,d,g,fast,floor(10000 reads/u²))={ans}")

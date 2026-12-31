@@ -1,11 +1,13 @@
 # Fixed counts give a nearly logarithmic saving
 
-**CONSTRUCT · author derivation and stress test.** The [supervisor's sharper construction](https://github.com/amcnamara/research-complexity/blob/6ae900fadaeeff9eb475295df56eeabbefd17285/programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/reports/2026-12-31-rectangular.md#a-sharper-bound-by-holding-two-counts-fixed) at `6ae900fadaeeff9eb475295df56eeabbefd17285` works at the stated cap. The supervisor added the second count restriction and the binary spanning maps to digit batching from [CONSTRUCT](construction.md) and [TENSOR](https://github.com/amcnamara/research-complexity/blob/e45cfb1a888ab3eb8c60c6a2328d052900ef5d57/programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-tensor/proof.md). Here is a direct proof by listing the error terms, with no interpolation or grouping. This is author evidence for [equation (1)](../../../../SPRINT.md), pending separate review.
+**CONSTRUCT · author derivation and stress test.** The [supervisor's sharper construction](https://github.com/amcnamara/research-complexity/blob/6ae900fadaeeff9eb475295df56eeabbefd17285/programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/reports/2026-12-31-rectangular.md#a-sharper-bound-by-holding-two-counts-fixed) at `6ae900fadaeeff9eb475295df56eeabbefd17285` works at the stated cap. The supervisor combined the second count restriction and binary spanning maps with digit batching from [CONSTRUCT](construction.md) and [TENSOR](https://github.com/amcnamara/research-complexity/blob/e45cfb1a888ab3eb8c60c6a2328d052900ef5d57/programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-tensor/proof.md).
+
+**Attribution and improvement.** [Keewoo Lee, arXiv:2612.07975v2, 12 December 2026, Lemmas 5.1–5.2 and Section 5.3](https://arxiv.org/pdf/2612.07975v2#page=7) already gives the two fixed counts, binary extraction and a bound on the number of surviving products. Using that count improves the supervisor's exponent on $`\log\log u`$ from $`3/2`$ to one. The argument below supplies both versions directly, with all bases, address ranges and costs for this query model. This is author evidence for [equation (1)](../../../../SPRINT.md), pending separate review.
 
 For each integer $`u\ge2`$, store at most $`u^3`$ real scalar linear measurements of an arbitrary real $`u\times u`$ matrix $W$. For every $`a\in\{0,\ldots,u^4-1\}^u`$, a single query-dependent set of readings recovers $`W^\top a`$ by real linear combinations, exactly for every $W$. The worst number of distinct readings satisfies
 
 ```math
- T(u)=O\left(\frac{u^2(\log\log u)^{3/2}}{\log u}\right)
+ T(u)=O\left(\frac{u^2\log\log u}{\log u}\right)
        =o(u^2).
 ```
 
@@ -46,11 +48,11 @@ Each trace term has zero imbalance. The six errors in the order displayed have i
 
 For $M$ copies use arrays with word indices and the allowed entry pairs in every coordinate. For each $`\lambda\in\{1,\ldots,5\}^M`$ define three linear forms $`F_\lambda,G_\lambda,H_\lambda`$. At a word entry take the product of the $M$ corresponding coefficients in the indicated local forms of $P$, assigning the minus sign of term five to the first form. The coefficient of any triple of entries in $`\sum_\lambda F_\lambda(A)G_\lambda(B)H_\lambda(C)`$ is the product of the local expanded coefficients, by distributivity. This does not require the input arrays to factor into smaller arrays.
 
-Take the parameters
+Take the following parameters, using either choice consistently. The first is the supervisor’s and the second applies Lee’s term bound.
 
 ```math
- t=\lceil4\log_2 u\rceil,\quad d=\lceil\log_2(2t)\rceil,\quad M=10d,\quad
- R=2^{8d-1},\quad J=\binom{10d}{8d}2^{8d},\quad N=5^M.
+ t=\lceil4\log_2 u\rceil,\quad d=\lceil\log_2(2t)\rceil,\quad m\in\{8d,10d\},
+ \qquad M=m+2d,\qquad R=2^{m-1},\qquad J=\binom{M}{m}2^m.
 ```
 
 Keep precisely the $J$ column words $j$ of $A$ and row words $`j'`$ of $B$ with $`2d`$ occurrences of symbol one. Keep only the column words $k$ of $B$ and row words $`k'`$ of $C$ with $d$ occurrences of symbol two. Zero all other entries. In every remaining monomial the sum of the local imbalances is zero, even for mismatched indices. A nonzero coefficient must therefore come entirely from trace terms. Conversely each matching triple has coefficient one. Consequently
@@ -63,12 +65,25 @@ Keep precisely the $J$ column words $j$ of $A$ and row words $`j'`$ of $B$ with 
 Here $i,k$ are binary words on symbols one and two. For $`I_j`$ choose $`i_\nu=1`$ where $`j_\nu=1`$ and either symbol elsewhere. For $`K_j`$ choose the $d$ twos of $k$ within those $`2d`$ coordinates where $`j_\nu=1`$. Thus
 
 ```math
- |I_j|=2^{8d}=2R,\qquad |K_j|=\binom{2d}{d}\ge2^d\ge2t .
+ |I_j|=2^{m}=2R,\qquad |K_j|=\binom{2d}{d}\ge2^d\ge2t .
 ```
 
 The binomial inequality follows by selecting one of each of $d$ disjoint pairs. The sum of absolute coefficients of every $`H_\lambda`$ is at most $`2^M`$, since each local factor has at most two unit coefficients.
 
-**Adverse test.** Dropping the restriction on $`j'`$ alone admits $bfj$ and dropping the one on $`k'`$ alone admits $`-cil`$. In each example fill the other $`10d-1`$ coordinates with $d$ copies of $agl$, $d$ copies of $afj$ and $`8d-1`$ copies of $bhj$. The other three counts hold and the raw tensor coefficient is respectively one or minus one in place of zero. This tests the tensor before any basis choice.
+**Adverse test.** Dropping the restriction on $`j'`$ alone admits $bfj$ and dropping the one on $`k'`$ alone admits $`-cil`$. In each example fill the other $`M-1`$ coordinates with $d$ copies of $agl$, $d$ copies of $afj$ and $`m-1`$ copies of $bhj$. The other three counts hold and the raw tensor coefficient is respectively one or minus one in place of zero. This tests the tensor before any basis choice.
+
+## Which products must we actually store?
+
+For $`m=8d`$ take all $`N=5^M`$ products to reproduce the supervisor’s estimate. For $`m=10d`$ keep exactly the paths $`\lambda`$ with at least $m$ coordinates among the first four terms. Indeed, the fifth term forces the column of $A$ to be one at that coordinate. A retained column has $m$ non-one symbols. If the path fails the test then $`F_\lambda`$ vanishes identically on the allowed input. Deleting it is independent of the query. This is Lee's Lemma 5.1, with the local symbols numbered from one.
+
+For the second choice, write $`W_r=\binom Mr4^r`$ for the number with exactly $r$ choices from the first four. Thus
+
+```math
+ N=\sum_{r=m}^M W_r,\qquad W_m=2RJ,\qquad
+ \frac{W_{r+1}}{W_r}=\frac{4(M-r)}{r+1}\lt\frac45\quad(m\le r\lt M).
+```
+
+The last inequality uses $`M-m=2d`$ and $`m=10d`$. Hence $`N\le5W_m=10RJ`$. In every subsequent sum and table take only the paths specified by the chosen version. Equation (5) stays exact.
 
 ## Encode one arbitrary tile
 
@@ -123,17 +138,19 @@ Even with duplicate and zero readings the list size and dictionary size are resp
 
 on the fast branch. Full density can again be imposed by a single extra common offset reading as in [the original proof](construction.md), with $`su+1\le u^3`$. The tile restriction alone bounds the number of touched columns by $J$. Substituting this allowance in the column-incidence control only forces order $`u^2/J`$ readings.
 
-To estimate the rate, $`2RJ/N`$ equals the probability of $`8d`$ successes in $M$ independent trials of probability $`4/5`$. This is a mode, since the ratio from $r$ to $`r+1`$ successes is $`4(M-r)/(r+1)`$. The mean is $`8d`$ and the variance is $`4M/25`$. At most $`4/25`$ of the mass can lie at distance greater than $`\sqrt M`$ by the second moment about the mean. The remaining interval has at most $`2\sqrt M+1`$ integers. Hence $`N/(RJ)=O(\sqrt M)`$.
+For the supervisor’s choice $`m=8d`$ only, $`2RJ/N`$ equals the probability of $`8d`$ successes in $M$ independent trials of probability $`4/5`$. This is a mode, since the ratio from $r$ to $`r+1`$ successes is $`4(M-r)/(r+1)`$. The mean is $`8d`$ and the variance is $`4M/25`$. At most $`4/25`$ of the mass can lie at distance greater than $`\sqrt M`$ by the second moment about the mean. The remaining interval has at most $`2\sqrt M+1`$ integers. Hence $`N/(RJ)=O(\sqrt M)`$.
 
-Finally $`\log(2H+1)=\Theta(M)`$, so $`g=\Theta(\log u/M)`$. Both $gR$ and $J$ are polynomially bounded in $`\log u`$, and $`M=\Theta(\log\log u)`$. Thus ceilings cost at most a constant factor eventually, and
+Finally $`\log(2H+1)=\Theta(M)`$, so $`g=\Theta(\log u/M)`$. Both $gR$ and $J$ are polynomially bounded in $`\log u`$, and $`M=\Theta(\log\log u)`$. Thus ceilings cost at most a constant factor eventually. The two reading bounds are
 
 ```math
  s=O\!\left(\frac{u^2N}{gRJ}\right)
-  =O\!\left(\frac{u^2 M^{3/2}}{\log u}\right)=o(u^2).
+  =O\!\left(\frac{u^2 M^{3/2}}{\log u}\right)\quad(m=8d),\qquad
+ s=O\!\left(\frac{u^2}{g}\right)
+  =O\!\left(\frac{u^2 M}{\log u}\right)\quad(m=10d).
 ```
 
-All fallback conditions eventually disappear. This gives no running-time guarantee. Both smaller proposed lower bounds are consistent with this construction. Under the [separate transfer](../../../../TRANSFER.md), its right side $`bT(u)`$ is at most order $`n^3(\log\log n)^{3/2}/\log^2 n`$. This limits the method and gives no upper bound on physical maxima or lift inequalities.
+Both bounds are $`o(u^2)`$, so all fallback conditions eventually disappear. This gives no running-time guarantee. Both smaller proposed lower bounds are consistent with this construction. Under the [separate transfer](../../../../TRANSFER.md), its right side $`bT(u)`$ is at most order $`n^3\log\log n/\log^2 n`$. This limits the method and gives no upper bound on physical maxima or lift inequalities.
 
 ## Verification scope
 
-[FixedCounts.lean](FixedCounts.lean) proves (5) coefficient by coefficient and the digit-form mass bound. [rectangular.py](rectangular.py) tests the errors, restriction failures, two inverse maps, exact decoding and counts. The binary span existence, general maps, schedule, all-size estimates and cap argument for this sharper version are hand proofs. [Tables.lean](Tables.lean) proves the quadratic refutation independently by the simpler square construction. No assumption about priority or an unverified multiplication exponent enters either proof.
+[FixedCounts.lean](FixedCounts.lean) proves (5) coefficient by coefficient, the vanishing of omitted products and the digit-form mass bound. [rectangular.py](rectangular.py) tests the errors, restriction failures, two inverse maps, exact decoding and counts. The binary span existence, general maps, schedule, all-size estimates and cap argument for this sharper version are hand proofs. [Tables.lean](Tables.lean) proves the quadratic refutation independently by the simpler square construction. No assumption about priority or an unverified multiplication exponent enters either proof.
