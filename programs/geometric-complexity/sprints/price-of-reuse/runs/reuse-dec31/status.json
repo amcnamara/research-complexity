@@ -16,8 +16,8 @@
   "cutoff": "2026-12-31T17:57:34Z",
   "review": "2026-12-31T18:57:34Z",
   "status": "accepting",
-  "as_of": "2026-12-31T13:35:45Z",
-  "catalog_revision": 8,
+  "as_of": "2026-12-31T13:40:06Z",
+  "catalog_revision": 9,
   "tickets": [
     {
       "id": "pr-register",
@@ -28,9 +28,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T12:58:56Z",
-      "expires_at": "2026-12-31T14:32:40Z",
+      "expires_at": "2026-12-31T14:35:49Z",
       "description": "Which switches at different stages can coexist with one choice of lifted points?",
-      "checkpoint_at": "2026-12-31T13:32:40Z"
+      "checkpoint_at": "2026-12-31T13:35:49Z"
     },
     {
       "id": "pr-check",
@@ -53,9 +53,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T12:59:27Z",
-      "expires_at": "2026-12-31T14:31:46Z",
+      "expires_at": "2026-12-31T14:37:04Z",
       "description": "Can a distribution on comparisons force more distinct inequalities than face counting?",
-      "checkpoint_at": "2026-12-31T13:31:46Z"
+      "checkpoint_at": "2026-12-31T13:37:04Z"
     },
     {
       "id": "pr-cycle",
@@ -78,9 +78,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T12:59:24Z",
-      "expires_at": "2026-12-31T14:35:45Z",
+      "expires_at": "2026-12-31T14:39:14Z",
       "description": "Can we retain many source and recipient pairs while limiting the load at each recipient?",
-      "checkpoint_at": "2026-12-31T13:35:45Z"
+      "checkpoint_at": "2026-12-31T13:39:14Z"
     },
     {
       "id": "pr-design",
@@ -91,9 +91,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T12:59:30Z",
-      "expires_at": "2026-12-31T14:29:47Z",
+      "expires_at": "2026-12-31T14:38:47Z",
       "description": "Does concentrating the payments force independent rows after arbitrary changes of basis?",
-      "checkpoint_at": "2026-12-31T13:29:47Z"
+      "checkpoint_at": "2026-12-31T13:38:47Z"
     },
     {
       "id": "pr-joint",
@@ -104,9 +104,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T12:59:31Z",
-      "expires_at": "2026-12-31T14:33:26Z",
+      "expires_at": "2026-12-31T14:38:52Z",
       "description": "If the negative terms can be shared, must the positive formulation become expensive?",
-      "checkpoint_at": "2026-12-31T13:33:26Z"
+      "checkpoint_at": "2026-12-31T13:38:52Z"
     },
     {
       "id": "pr-red",
@@ -117,9 +117,22 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T12:59:40Z",
-      "expires_at": "2026-12-31T14:34:17Z",
+      "expires_at": "2026-12-31T14:40:06Z",
       "description": "Can a cheap common addition defeat every proposed selection of witnesses?",
-      "checkpoint_at": "2026-12-31T13:34:17Z"
+      "checkpoint_at": "2026-12-31T13:40:06Z"
+    },
+    {
+      "id": "pr-check-02",
+      "question": "What diagonal scores are possible on ordinary register switches after a common addition?\n\nLet $C_n$ be the convex hull of the bits and pair products $p(x)$ of binary words. Fix any nonempty real polytope $Q$ and lifts of $Q$ and $R=Q+C_n$ with $a,b$ inequalities. Use all real prices, affine outputs, free equations, possibly unbounded fibers and arbitrary sharing. A common addition takes $Q'=Q+Z$ and $R'=R+Z$ with $Z$ a polytope. Count all physical inequalities once per lift, including any auxiliary inequalities. There is no assumption of a cheap initial pair.\n\nFor sufficiently large $n$, take $d=2\\lfloor n/6\\rfloor$, $m=\\lfloor n/3\\rfloor$, $r=\\lceil\\log_2(d+1)\\rceil$, $t=\\lfloor n/(3r)\\rfloor$. Place $d$ data bits $x$, $m$ payload bits $y$ and $t$ disjoint unsigned binary registers $u_h$ of $r$ bits in the $n$ positions without complements. At stage $h$ branch on all masks $X$ of data bits. With $z=\\sum_{i\\in X}x_i-u_h$, minimize successively the readings $z(z+1)/2-zy_j$ in payload order and then $z^2$, linearizing bit squares. Accumulate each new reading with a positive multiple of the preceding cumulative price sufficient for successive minimization on $Q',R',C_n$. Fix prices and optimal nonnegative multipliers at each node. Fix an optimizer $q$ of $Q'$ per leaf and lifted columns over $q$ and the tested translates $q+p(x,y,u)$ across prices. A payment is a multiplier times its physical slack.\n\nA disjoint probe has data support $B$ avoiding the current mask, previous registers at their corresponding data counts, current register one, later registers and spares zero and payload $e_j$. At the corresponding substep retain positive payments at least $1/(2b')$ for new positive width $b'$. At a common prefix order sibling masks retained on one positive inequality by decreasing paying multiplier with arbitrary tie breaking. A switch runs from an earlier such mask to a later one whose retained end probe hits the earlier mask exactly once. Its demand is the retained end payment, divisible among negative payments at the start price on that end optimizer. Disjoint intervals use the half-open convention in this order.\n\nFor any finite family of these switches, take the complete table $A_{ef}=w_e\\cdot q_f-\\min_{q\\in Q'}w_e\\cdot q$ for their start prices and end optimizers. Each column is fixed across all rows. Put $K_{ef}=\\min(1,A_{ef}A_{fe}/(A_{ee}A_{ff}))$ and let $P(A)$ be the maximum of $\\sum_e x_e$ over $x_e\\ge0$ with $\\sum_e x_e U_{ee}/A_{ee}\\le1$ for every entrywise $0\\le U\\le A$ of rank at most one.\n\nIs each of the following true? First, for every starting pair there exists a single common addition of total cost at most $a+b+4n(n-1)$ including the original lifts such that $P(A)\\le4n(n-1)$ for every finite family, even pooling ordinary placements, prefixes, payload orders, legal scales and leaf choices, after arbitrary replacement of the lifts on these new bodies. Second, in a separate experiment for every starting pair and every integer $3\\le k\\le\\binom{\\lfloor d/2\\rfloor}{2}$, can a common addition with total cost at most $a+b+4k+6$ give $k$ disjoint first-stage intervals on one positive inequality of a supplied lift with unit demands, every $K_{ef}=1$ and $P(A)=k/(2+(k-2)/k)$? Assess the two quantified assertions separately.",
+      "family": "CHECK",
+      "test": "Decide both statements separately with a fresh first test and prior exposure record. After the freeze use only the supplied immutable parent for the local comparison and report scope, costs, controls and precise gap.",
+      "verifies": "pr-cycle",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T13:36:39Z",
+      "expires_at": "2026-12-31T14:39:18Z",
+      "description": "What diagonal scores are possible on ordinary register switches after a common addition?",
+      "checkpoint_at": "2026-12-31T13:39:18Z"
     }
   ]
 }
