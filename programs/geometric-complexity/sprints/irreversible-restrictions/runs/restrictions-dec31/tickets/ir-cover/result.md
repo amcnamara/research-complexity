@@ -1,0 +1,27 @@
+# A suffix can share repairs across incompatible groups
+
+**SIMPLIFY · [signed](../../../../../../OBLIGATIONS.md) · Open.** For a genuine minimum cut, the exact obstruction to a maximum of old readings can be tested on one parent table. Paying for selected new readings can remove several obstructions at once. The missing step is forcing enough of these savings on one legal descendant of every large putative record. The [reviewed rate](../../../../../cost-of-cancellation/runs/cancellation-dec30/tickets/check-four/review.md) remains $`\Omega(D_n\log D_n)`$ for $G$. This gives no new bound for the unrestricted two-lift quantity $`V`$ and no class separation.
+
+## Decision on the previous test
+
+Use the last question of [ir-simplify](../ir-simplify/result.md#the-test-that-survives) at `b625ef5ca2cde3810d51a09794b83cf676cd1aaa`. In the [all-price signed model](../../../../SPRINT.md), take $`M=G(m)`$, one bit fixing and one order of the derivative after homogenization. If strict choices already save $`3M/m`$, keep that derivative. Otherwise discard its last $`b=\lceil6M/m\rceil`$ physical ties. Compress the rest to rank $r$ modulo raw readings. No charge is combined across different children.
+
+* **Exact static barrier.** Use the fewest compatible groups $`\tau`$ after allowing every retained signal. The charged cost $`r+\tau-1`$ meets the cubic test exactly when $`\tau\le M-r+1-\lceil3M/m\rceil`$. At a generic bit fixing and genuine parent prefix, keep only the parent contact requirements incident to the center while still imposing global domination. This gives **exactly** the child compatibility relation. [The proof](star.md) extends each child reading with a free penalty for violations of retained strict choices. It also covers reordered ties and arbitrary projections with the qualifications there. Splitting up one obstruction can give arbitrarily large matchings without changing the coloring.
+* **A costed alternative.** From at most $`b+1`$ initial blocks, pair as many blocks as possible twice. In each round evaluate all the obstruction witnesses against proposed pair maxima. Actually pay for a basis of columns and reread the unions using the enlarged span. If the two ranks sum to at most $`\lfloor b/4\rfloor`$, the remaining tree also costs at most $`\lfloor b/4\rfloor`$. The resulting graph saves at least $`\lceil b/2\rceil`$ gates. [The merge proof](merge.md) accounts for every extra comparison. Even a minimum on four words permits one comparison to resolve conflicts involving three distinct winners.
+* **What minima force.** A parent cover requiring $e$ extra gates over its actual suffix permits at most $e$ net free merges by the rank rule before restriction. For an exact-cost cover, every pairing begins with full response rank. On a child, both sides of the witness tests can be confined to the incident cells. [The lost rank](pressure.md#one-loss-on-one-child) then pays for additional deletions. Every failed adaptive merge yields an independent test on the new gates in any order. Charging tests to earlier gates needs stronger hypotheses such as [simultaneous exchange](merge.md#independent-witnesses-and-the-gates-they-charge).
+* **An obstruction from the target.** If the prefix misses a $d$-dimensional space of raw prices, one common translate contains $`2^{\Omega(\sqrt d)}`$ prices with pairwise disjoint winners, forcing that many incompatible types. The [exponent is sharp](directions.md) for this test. In particular at polynomial records a polynomial-size static cover must see all but $`O(\log^2 m)`$ dimensions on **every** further exposed Boolean copy. Early cuts in actual minima force exponential cliques. This does not imply a large missing space late in the same order.
+
+## Growth and next decision
+
+[The exact thresholds](pressure.md#a-two-round-test-at-the-requested-scale) use $`b=\lceil2\alpha M\rceil`$ for $`\alpha=Ak/m`$ with each fixed $`A\ge4`$ without bound, for the cubic and near-cubic fractions, and for a fixed fraction $`0\lt\alpha\lt1/3`$ at $`k=O(\log m)`$. They permit larger initial covers with their full cost. The worst unresolved case has few strict gates and dependencies, many surviving blocks and enough other witnesses to keep the ranks high even as individual tests disappear. No construction here makes this happen at every late cut of a minimum. No implication forces a favorable cut either. In particular the clique bound is a test of a proposed cover and does not rule out an unrestricted signed continuation.
+
+**Reopening test.** For a genuine prefix with a nearly exact-cost parent cover, choose the omitted labels and pairing jointly. Bound the dimension still spanned by *all* tests supported on the incident cells. Obtain a loss meeting (15) net of the excess, or prove a lower bound uniform over alternative parent coverings and orders. A count of missing representatives of one basis is insufficient.
+
+| Evidence | Published revision |
+|---|---|
+| [Extension and transport](star.md) | `0adaf46bde28831b7b97f5f114299993d736dc5e` |
+| [Translated price directions](directions.md) | `79495d4fd5efff05a97beb137bb14c3cbbf86fb4` |
+| [Cost of merging](merge.md) | `49dfc25f8e0ff7f0c9fe5ebb931552f447eaf050` |
+| [Pressure at a minimum](pressure.md) | `2f7b7a4c15b0586c46a322eac2ac59900983408c` |
+
+[Comparison and replay](comparison.md) separates the hand proofs, three Lean files, exact tests, prior stability hypotheses and limits of the search. These are author candidates.
