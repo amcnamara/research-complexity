@@ -52,7 +52,7 @@ def walsh(row):
             for h in (i, i+1)]
 
 
-def calculate(prepared, denominator, parameter):
+def calculate(prepared, denominator, parameter, pivots=None):
     # lambda = parameter / denominator. Use a common scale for all three lists.
     square = denominator**2
     common = square+1
@@ -60,13 +60,15 @@ def calculate(prepared, denominator, parameter):
     b = 2*parameter*denominator
     assert c*c+b*b == common**2
     columns, moments, patterns, residuals, projections = [], [], [], [], []
-    for col in prepared:
+    for i, col in enumerate(prepared):
+        rotate = pivots is None or i in pivots
         values = []
         for z, d, slot, old, private in col:
             start = len(values)
             for y in range(words):
                 f = common*char(y, slot)
-                strength = scale*(c*char(y, old)+(b*char(y, private) if private else 0))
+                old_term = (c if rotate else common)*char(y, old)
+                strength = scale*(old_term+(b*char(y, private) if rotate and private else 0))
                 values.append(tuple(f*v+strength*w for v, w in zip(z, d)))
             row = values[start:]
             moments.append((sum(a*b for a, b in row),) +
@@ -85,20 +87,34 @@ def calculate(prepared, denominator, parameter):
     residuals = [walsh(col) for col in residuals]
     ranks = rank(columns), rank(projections), rank(residuals)
     target = 2*(m+q)
-    assert ranks == (len(columns), target, len(columns)-(0 if parameter else target))
-    scalar = [col[h::2] for col in columns for h in range(2)]
-    rest = [col[h::2] for col in residuals for h in range(2)]
-    delta = rank(scalar)-rank(rest)
-    assert delta == (0 if parameter else m+q)
+    loss = 0 if not parameter else (target if pivots is None else len(pivots))
+    assert ranks == (len(columns), target, len(columns)-target+loss)
     mean = Fraction(sum(any(v) for f in patterns for v in f), len(signs))
-    print("step", parameter, "vector ranks", ranks, "scalar Delta", delta, "mean", mean)
-    return moments, patterns, projections
+    if pivots is None:
+        scalar = [col[h::2] for col in columns for h in range(2)]
+        rest = [col[h::2] for col in residuals for h in range(2)]
+        delta = rank(scalar)-rank(rest)
+        assert delta == (0 if parameter else m+q)
+        print("step", parameter, "vector ranks", ranks, "scalar Delta", delta, "mean", mean)
+    return (moments, patterns, projections), columns
 
 
 if __name__ == "__main__":
     data = prepare()
     n = 10**40
-    ref = calculate(data, n, 0)
+    ref, base = calculate(data, n, 0)
     for step in (-1, 1):
-        assert ref == calculate(data, n, step)
+        assert ref == calculate(data, n, step)[0]
     print("fixed pairs of conditional moment matrices", rows*len(data))
+
+    # Values of the two affine tables at the empty set and singletons
+    # (translate the second by xor 1), then both constants for every y slot.
+    pivots = [2*(rows*j+t)+h for j in range(q+1)
+              for t in ([0, 1, 2, 4] if not j else [0]) for h in range(2)]
+    assert len(pivots) == 2*(m+q)
+    for r in range(len(pivots)+1):
+        selected = set(pivots[:r])
+        other, moved = calculate(data, n, 1, selected)
+        assert other == ref
+        assert {i for i, (x, y) in enumerate(zip(base, moved)) if x != y} == selected
+    print("pivot ranks and unchanged columns checked for all losses from 0 to", len(pivots))
