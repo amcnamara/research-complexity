@@ -1,0 +1,38 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "proof-analysis-search",
+  "run": "proof-search-dec31",
+  "id": "ps-check",
+  "question": "On the family fixing each of $n$ variables by a unit clause, suppose at most $2^h$ distinct final source lists occur, each with at most $n^b$ partial assignments leaving at most $r$ variables unset. Success means a list contains a partial assignment consistent with all unit clauses for its input. Must universal success imply $h+b\\log_2 n+r\\ge n$?",
+  "family": "CHECK",
+  "test": "Independently freeze the test and exposure before any disclosure. Evaluate only this statement on the authorized pin.",
+  "verifies": "ps-transfer",
+  "summary": "Universal success on unit clauses requires $h+b\\log_2 n+r\\ge n$ when all decoded source lists are counted.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [],
+  "significance": "Variable unset positions require no extra index because the final list and entry already determine them.",
+  "prior": "Section C, lines 37–43 of programs/uniformity-logic/sprints/proof-analysis-search/TRANSFER.md at 1c425a91aa4f12e37289ac0b0c274f1499eefa34. Independent reconstruction argument and two-variable check. Priority unassessed.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-check/review.md",
+    "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-check/check.py"
+  ],
+  "published": "2026-12-31T22:09:30Z",
+  "obligation": "clock",
+  "premises": "All $2^n$ unit-clause polarity words for $n\\ge 1$. At most $2^h$ distinct final source lists after all decoding and relabeling, each with at most $n^b$ entries leaving at most $r$ bits unset. Each input has a consistent entry in its output.",
+  "gap": "Applying this count requires an upper bound on actual final lists. A shared template alone permits source-dependent decoding. Only section C was reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T22:03:49Z",
+      "test": "Try to make input-dependent list and entry selection beat the bound by varying the unset coordinates. Encode each successful sign vector by a list index, a consistent entry index and the missing bits in coordinate order. Look for collisions, especially when the same indices could name different actual assignments. Test the smallest nontrivial cube with changing unset positions and check exactly what the count of distinct final lists includes.",
+      "exposure": "Only the statement in the assignment and blind ticket, repository instructions, GOAL.md, researcher skill and harness workflow. No prior exposure to the proof, outcome or related project evidence. General familiarity with finite counting."
+    },
+    "pin": {
+      "at": "2026-12-31T22:05:43Z",
+      "revision": "1c425a91aa4f12e37289ac0b0c274f1499eefa34",
+      "files": {
+        "programs/uniformity-logic/sprints/proof-analysis-search/TRANSFER.md": "01ca46b4fad72ac8e76c82c976f7931ab776dbc16705eee5618d238ac77fdb8a"
+      }
+    }
+  }
+}
