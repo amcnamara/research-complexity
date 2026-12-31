@@ -1,0 +1,55 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "price-of-reuse",
+  "run": "reuse-dec31",
+  "id": "pr-check-02",
+  "question": "What diagonal scores are possible on ordinary register switches after a common addition?\n\nLet $C_n$ be the convex hull of the bits and pair products $p(x)$ of binary words. Fix any nonempty real polytope $Q$ and lifts of $Q$ and $R=Q+C_n$ with $a,b$ inequalities. Use all real prices, affine outputs, free equations, possibly unbounded fibers and arbitrary sharing. A common addition takes $Q'=Q+Z$ and $R'=R+Z$ with $Z$ a polytope. Count all physical inequalities once per lift, including any auxiliary inequalities. There is no assumption of a cheap initial pair.\n\nFor sufficiently large $n$, take $d=2\\lfloor n/6\\rfloor$, $m=\\lfloor n/3\\rfloor$, $r=\\lceil\\log_2(d+1)\\rceil$, $t=\\lfloor n/(3r)\\rfloor$. Place $d$ data bits $x$, $m$ payload bits $y$ and $t$ disjoint unsigned binary registers $u_h$ of $r$ bits in the $n$ positions without complements. At stage $h$ branch on all masks $X$ of data bits. With $z=\\sum_{i\\in X}x_i-u_h$, minimize successively the readings $z(z+1)/2-zy_j$ in payload order and then $z^2$, linearizing bit squares. Accumulate each new reading with a positive multiple of the preceding cumulative price sufficient for successive minimization on $Q',R',C_n$. Fix prices and optimal nonnegative multipliers at each node. Fix an optimizer $q$ of $Q'$ per leaf and lifted columns over $q$ and the tested translates $q+p(x,y,u)$ across prices. A payment is a multiplier times its physical slack.\n\nA disjoint probe has data support $B$ avoiding the current mask, previous registers at their corresponding data counts, current register one, later registers and spares zero and payload $e_j$. At the corresponding substep retain positive payments at least $1/(2b')$ for new positive width $b'$. At a common prefix order sibling masks retained on one positive inequality by decreasing paying multiplier with arbitrary tie breaking. A switch runs from an earlier such mask to a later one whose retained end probe hits the earlier mask exactly once. Its demand is the retained end payment, divisible among negative payments at the start price on that end optimizer. Disjoint intervals use the half-open convention in this order.\n\nFor any finite family of these switches, take the complete table $A_{ef}=w_e\\cdot q_f-\\min_{q\\in Q'}w_e\\cdot q$ for their start prices and end optimizers. Each column is fixed across all rows. Put $K_{ef}=\\min(1,A_{ef}A_{fe}/(A_{ee}A_{ff}))$ and let $P(A)$ be the maximum of $\\sum_e x_e$ over $x_e\\ge0$ with $\\sum_e x_e U_{ee}/A_{ee}\\le1$ for every entrywise $0\\le U\\le A$ of rank at most one.\n\nIs each of the following true? First, for every starting pair there exists a single common addition of total cost at most $a+b+4n(n-1)$ including the original lifts such that $P(A)\\le4n(n-1)$ for every finite family, even pooling ordinary placements, prefixes, payload orders, legal scales and leaf choices, after arbitrary replacement of the lifts on these new bodies. Second, in a separate experiment for every starting pair and every integer $3\\le k\\le\\binom{\\lfloor d/2\\rfloor}{2}$, can a common addition with total cost at most $a+b+4k+6$ give $k$ disjoint first-stage intervals on one positive inequality of a supplied lift with unit demands, every $K_{ef}=1$ and $P(A)=k/(2+(k-2)/k)$? Assess the two quantified assertions separately.",
+  "family": "CHECK",
+  "test": "Decide both statements separately with a fresh first test and prior exposure record. After the freeze use only the supplied immutable parent for the local comparison and report scope, costs, controls and precise gap.",
+  "verifies": "pr-cycle",
+  "summary": "One addition caps every pooled ordinary register score at $4n(n-1)$. Separately, $4k+6$ extra inequalities suffice for $K\\equiv1$ and $P(A)=k/(3-2/k)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Every pair score can equal one while the diagonal optimum grows. One common addition still caps the diagonal test for all ordinary register families.",
+  "prior": "Fawzi and Parrilo, arXiv:1404.3240v1, Theorem 1 and (4)–(7), allow unrestricted linear functionals on dominated products. Here the functional is nonnegative and diagonal. The running maximum proof and independent simplex witness check the two scoped assertions. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-check-02/review.md",
+    "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-check-02/Score.lean",
+    "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-check-02/Segments.lean",
+    "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-check-02/replay.py"
+  ],
+  "published": "2026-12-31T13:51:22Z",
+  "obligation": "slack",
+  "premises": "Any nonempty real polytope $Q$ with all-price real lifts of $Q,Q+C_n$ of sizes $a,b$, affine outputs, free equations, possibly unbounded fibers and arbitrary sharing. For large $n$ use ordinary disjoint uncomplemented placements and one fixed column per end. The first addition costs $4n(n-1)$ extra over both lifts and allows arbitrary redesign on the enlarged bodies. Separately, for $3\\le k\\le\\binom{\\lfloor d/2\\rfloor}{2}$ use the supplied lifts, chosen optima, multipliers and ties with one positive inequality paying a unit on each of $k$ disjoint intervals.",
+  "gap": "The ceiling covers only the diagonal test on these bodies. A full nonnegative factorization must account for the residual old losses. Other encodings and a change of bodies require separate arguments. Redesign need not preserve the chosen payer. No cheap starting pair follows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T13:36:54Z",
+      "test": "For the universal assertion try to make the original negative gap dominate any fixed addition by an arbitrarily scaled earlier price or extreme tied optimizers. Test a switch from a mask to a strict subset, including empty, on a different paying substep. Seek an ordered coordinate with a forced strict sign reversal independent of prefix and a common rank-one diagonal cover even when placements mix. For the exact assertion put a nonzero asymmetric original gap on the proposed table. Check whether it can be compensated exactly with the stated row budget while a single real positive row pays a unit at each disjoint interval. Independently test the score by optimizing the diagonal products along directed cycles and checking a matching lower certificate, especially k=3 and a larger even k. Pair ratios alone need not suffice.",
+      "exposure": "I reviewed the historical register experiment in pr-check, including sibling switches, fixed lifts, support coloring and a finite tied-source example. That review included the sprint brief and opening assignments, so I know the diagonal score definitions, three-cycle control and proposed common-addition tests. I saw some earlier commit titles in that work. I have not read the new proof or its verdict. No new evidence inspected before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-31T13:37:18Z",
+      "revision": "9edbcfc124ff54d96aa41042e2ee296497e82476",
+      "files": {
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/Cycles.lean": "86356bd547f679f0958e423166b336d7b1a2a5664b4258d2fec536c4f77e1491",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/Tree.lean": "cc17e3bdcffddaf746b391f6cf40ebb0be0151b59649cb24d9a86442f1e69c80",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/cycles.md": "299167410f856d8a4915fa9351418f95f5b5ff1c8e0836c0895c74513fe8f1e0",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/cycles.py": "8c37db3c413f487bf199dee7a235d4c7342c848b5f046b3482592a3a9310b1df",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/dense.md": "a9d5014d330e90b483004d313973c1b03d79cc1be648a52159e9fc23ce8ae28f",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/dense.py": "74317e6392ad96ed2dc8e03372edc3f2d1429fa01bd585c801806963a20d19d7",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/payers.md": "c3ef8d5cf43b704e8552b27879341e1bfce8c9d328950ce6dec1933419982d6f",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/payers.py": "437bb8cd1ffe47172b06869e331da8f511c92fe273d30360eb930daa33ca3531",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/result.md": "430ca6b5071fe463ad111cd080f681673ce2c625aa23a2eedef2cfd738ff2885",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/switches.md": "3b26544c509b96dac8ff4fc57cc01b00b22cdc0b587a7548bfbaa373e9a00cc0",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/switches.py": "10d9cd06c990cde02b24fddb6af361e5aece6e7083aa176a63e8bbe2d6474e17",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/tree.md": "8bb109a9d6e9ac2f2702c2ce97c772ffd04921768bf3d6c6e872036214a19941",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-cycle/tree.py": "7af1f18ccc42fa5c2a85c1a34a5cef190d50d7888a3b153832570288c12610da",
+        "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/results/pr-cycle.json": "212f377a448f137cd129ae8559afb242ba38dfd3ac81086bb8f52826ea524353"
+      }
+    }
+  }
+}
