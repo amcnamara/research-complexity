@@ -16,8 +16,8 @@
   "cutoff": "2026-12-31T22:24:19Z",
   "review": "2026-12-31T23:24:19Z",
   "status": "accepting",
-  "as_of": "2026-12-31T20:25:45Z",
-  "catalog_revision": 14,
+  "as_of": "2026-12-31T20:32:17Z",
+  "catalog_revision": 16,
   "tickets": [
     {
       "id": "po-transfer",
@@ -173,8 +173,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-31T19:21:25Z",
       "expires_at": null,
-      "description": "Must one shared graph pay superpolynomial cost to span every signed face throughout its full normal cone?",
-      "checkpoint_at": "2026-12-31T20:24:38Z"
+      "description": "Must one shared graph pay superpolynomial cost to span every signed face throughout its full normal cone?"
     },
     {
       "id": "po-glue-cuts",
@@ -187,6 +186,32 @@
       "claimed_at": "2026-12-31T19:50:48Z",
       "expires_at": null,
       "description": "How much shared work must disappear on a restriction fixing one bit of a parity contact?"
+    },
+    {
+      "id": "po-check-accuracy",
+      "question": "Let $k\\ge2$, $N=1+k+\\binom{k}{2}$, $e=(1,0,\\ldots,0)$ and $c_x=(0,(x_i)_i,(x_i x_j)_{i<j})$ for binary words $x$ of length $k$. Write $C=\\mathrm{conv}\\{c_x\\}$ and $K=\\mathrm{conv}(C\\cup\\{e\\})$. The support of a compact convex set $D$ is $h_D$, its maximizing face at $w$ is $D^w$. Use a finite acyclic graph on $N$ signed prices and zero with only binary additions and maxima, all values exact, unlimited depth, fan-out, repetitions and sharing. Every physical gate costs one. Coordinate points and zero at the inputs, Minkowski sum and convex hull of union define the wire polytopes. Let $P$ be the Minkowski sum of the polytopes of all physical maximum wires once each, including unused ones. Put $Q=P\\cap(P+C-e)$. There is no prescribed output or complexity condition on $Q$.\n\nA simple apex wall for $x$ has $w\\cdot e=w\\cdot c_x>w\\cdot c_y$ for every $y\\ne x$. A price there is generic if every exposed wire difference belongs to the real span of $e-c_x$. Is the condition that at every such generic price of every such wall at least one maximum has a nonpoint face equivalent to $P+C=Q+K$? Is it also equivalent to the existence of any nonempty compact convex $T$ with $P+C=T+K$?\n\nFor any integer $B\\ge0$ fixed before the graph let $\\epsilon=2^{-B}$, $B_1$ the unit ball in the sum norm and $f_i$ the coordinate vectors. Can a single graph with at most $O(N^2(B+1+\\log N)^2)$ physical gates, with an absolute constant, satisfy all of the following simultaneously? At every nonzero real price $w$, for every vertex $p$ of $P^w$, every $r$ with $|w_r|=\\|w\\|_\\infty$ and every $u$ with $\\|u\\|_\\infty\\le1$, require $p-\\epsilon\\,\\mathrm{sign}(w_r)f_r+u\\in P$ if $w\\cdot u\\le0$ and $p+u\\in P$ if $w\\cdot u\\le-\\epsilon\\|w\\|_\\infty$. Require $Q+K\\subseteq P+C\\subseteq Q+K+\\epsilon B_1$. At every generic simple apex wall price of every word of weight at least two require that all exposed wire faces be points.\n\nEvaluate only these structural statements, with separate verdicts on the exact equivalences and the uniform claim. No algorithm design, solver development or cryptanalysis.",
+      "family": "CHECK",
+      "test": "Freeze your independent adverse test and prior exposure on this statement before disclosure.",
+      "verifies": "po-sum-centers",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T20:27:35Z",
+      "expires_at": "2026-12-31T21:32:07Z",
+      "description": "What does exact wall coverage require of the sum of maximum-wire polytopes, and what can uniform accuracy force?",
+      "checkpoint_at": "2026-12-31T20:32:07Z"
+    },
+    {
+      "id": "po-sum-links",
+      "question": "Can the positive coefficients of a wall identity be kept consistent across adjacent chambers where a comparison stays strict? For binary words $x$ of length $n$, let $p(x)$ list singles and all distinct unordered products, $D=n(n+1)/2$, $C_n$ their hull and $h_n$ its maximum support. Target $S(n)\\ge 2^{\\Omega(n^\\delta)}$ for absolute $\\delta>0$, where $S(n)$ is the least physical gate count of one DAG per length with $F(w)\\equiv h_n(w)\\pmod 2$ for every signed $w\\in\\mathbb Z^D$, including ties. Only prices and zero, binary addition and maximum, exact intermediate values, arbitrary depth, repeats, fan-out and full redesign. Charge each physical gate once. Allow arbitrary lattice $Q$ in $C_n+2Q$ at no description cost. Decisive exclusion must beat every polynomial on arbitrarily large lengths. No fixed exponent, formula, depth or summand restriction, or adding charges at incompatible prices suffices. Distinguish a failed inference from impossibility. Report Open absent a decisive theorem. No transfer of exclusions to unrestricted real affine circuits or pairs. Structural research only. No cryptanalysis or solver development. No design, construction or search for algorithms, optimizers or decision procedures for NP-complete problems. Only lower bounds, necessary conditions, rigorous failure tests and audits of existing claims. This scope overrides broader brief or role defaults. Use only published comparison evidence. No other run contact or changes. Hour-three selection on signed. Take the exact smaller wall condition from your published po-sum-centers at 3383abdb236b32a7d2bcea2534994f72bce66141. In $N=1+k+\\binom{k}{2}$ price coordinates let $H_x=e-c_x$ be each primitive apex gap and $X=\\{w: H_x\\cdot w\\ge0\\ \\forall x\\}$. Consider a supplied graph satisfying exact coverage at every generic simple wall, with no output correctness required. Each full common normal chamber meeting the interior of $X$ is contained in $X$. Write $r_i(w)$ for the absolute difference of the two input values at physical maximum $i$. On each such closed chamber $T$, for every $x$ there exist nonnegative coefficients $\\lambda_{Tix}$ giving $H_x\\cdot w=\\sum_i\\lambda_{Tix}r_i(w)$ throughout $T$ (levels.md and moves.md). Terms at identically zero gaps may be omitted. This new test is the compatibility of these identities between chambers. For each fixed $i$ connect neighboring chambers along a shared facet where $r_i$ is positive in the relative interior. Can the sets of words with positive coefficient for $i$ be chosen unchanged along those links, or is a change forced in some genuine full-coverage example? Seek a simultaneous choice after justified polynomial redesign, or a rigorous failure of the local implication. A sharper cost test allows changes. Partition chambers separately per gate so the positive word set for that gate is constant within each part. Count only distinct sets on chambers needed to approach all subset prices $w_A$ in levels.md, allowing simultaneous choice. A bound $2^{(1+\\log_2(s+2))^a}$ per gate for a fixed $a$ after polynomial redesign would force the target by the disjointness rectangle bound. Controlling changes and counting components are separate obligations. Challenge the physical payment even when stability is possible. Distinguish an adverse control on a supplied graph, an obstruction to all assignment choices there and a result under redesign. This is a compatibility question about existing necessary identities only. No algorithm design or procedures for any decision or optimization task. Include matching and arbitrary slack. Do not repeat the exact equivalence or the prescribed-accuracy test. First decision. Take two adjacent high chambers and then a closed cycle about a multiple tie, with all exact wall directions present. Compare the feasible supports on both sides where one gap stays strictly positive. Can a different tied arm force that supplier to change even though the restricted value identities coincide? Test forced zero coefficients, overcomplete cones and shared occurrences before counting positive components. A test on isolated selected approaches alone is insufficient.",
+      "family": "SUM",
+      "test": "Take two adjacent high chambers and then a closed cycle about a multiple tie, with all exact wall directions present. Compare the feasible supports on both sides where one gap stays strictly positive. Can a different tied arm force that supplier to change even though the restricted value identities coincide? Test forced zero coefficients, overcomplete cones and shared occurrences before counting positive components. A test on isolated selected approaches alone is insufficient.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T20:29:40Z",
+      "expires_at": "2026-12-31T21:30:56Z",
+      "description": "Can the positive coefficients of a wall identity be kept consistent across adjacent chambers where a comparison stays strict?",
+      "checkpoint_at": "2026-12-31T20:30:56Z"
     }
   ]
 }
