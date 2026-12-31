@@ -21,7 +21,7 @@ The [supervisor standards](skills/supervisor/STANDARDS.md) cover protected resea
 
 The [read-only archive viewer](../research/archive.py) supports historical comparisons with the original ledger. Use `python3 -m research.archive show ID` for an old ticket. Named runs use the [run CLI](../research/__main__.py).
 
-Keep `.tasks/research/` private. It holds the original ledger and the per-run databases, rosters and recovery records under `runs/`. The tracked plans elsewhere under `.tasks/` are historical references.
+Git ignores the entire `.tasks/` directory. Keep the original ticket ledger in `.tasks/research/` and per-run databases, rosters and recovery records in `.tasks/research/runs/`. The [historical sprint records](../archive/README.md#original-program) preserve the earlier assignments.
 
 ### Following one claim
 

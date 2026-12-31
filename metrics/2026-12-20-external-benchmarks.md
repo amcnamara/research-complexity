@@ -1,6 +1,6 @@
 # External benchmarks and the continuation decision
 
-20 December 2026 · [Program](../PROGRAM.md) · [Live sprint](../.tasks/information-dec20b/README.md) · [Earlier literature notes](2026-12-20-information-literature.md)
+20 December 2026 · [Program](../PROGRAM.md) · [Live sprint](../archive/ledgers/information-dec20b.md) · [Earlier literature notes](2026-12-20-information-literature.md)
 
 **Decision today.** Finish the current window. Preserve all scoped results. Give the tensor-network question first priority in one bounded external review. The overarching theory remains a hypothesis. No automatic expansion, renewal or new clock. A proof check, an open-status search and an assessment of importance answer different questions.
 

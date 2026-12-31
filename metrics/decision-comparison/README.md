@@ -1,10 +1,10 @@
 # How much can binary decisions miss?
 
-**Exact result.** For finite sensors, $`D_3=D_4=1/6`$. Seven separately valid binary answers suffice to produce one reusable four-way report within $`1/6`$ total variation in every state. The [erasure example](#lower-bound-from-a-sensor-that-sometimes-says-nothing) attains the bound. The [sprint](../../.tasks/decision-comparison/README.md) stopped early on independent confirmation. Priority of the sharp universal bound remains open. Class obligations are unchanged.
+**Exact result.** For finite sensors, $`D_3=D_4=1/6`$. Seven separately valid binary answers suffice to produce one reusable four-way report within $`1/6`$ total variation in every state. The [erasure example](#lower-bound-from-a-sensor-that-sometimes-says-nothing) attains the bound. The [sprint](../../archive/ledgers/decision-comparison.md) stopped early on independent confirmation. Priority of the sharp universal bound remains open. Class obligations are unchanged.
 
 ## Evidence log
 
-**Final handback · 20 December 2026.** All eight [rostered owners](../../.tasks/decision-comparison/README.md#opening-work) closed their original tickets at epoch 1 by 06:21:10 UTC. The board reports `finished` with zero outstanding. The supervisor reviewed through `2bed24b7a`. No mathematical gap remains for the finite question. No further work was issued.
+**Final handback · 20 December 2026.** All eight [rostered owners](../../archive/ledgers/decision-comparison.md#opening-work) closed their original tickets at epoch 1 by 06:21:10 UTC. The board reports `finished` with zero outstanding. The supervisor reviewed through `2bed24b7a`. No mathematical gap remains for the finite question. No further work was issued.
 
 | Seat and evidence | Revision | What the evidence establishes |
 |---|---|---|
@@ -29,7 +29,7 @@ done
 
 A proposed $`1/5`$ lower bound was withdrawn. In the row for $`\{1,2,3\}`$, a uniform name from that triple is outside $`\{1,2\}`$ with probability $`1/3`$. The binary question needs $`2/3`$, so the proposed rule fails.
 
-**20 December 2026 · launch confirmed.** The board opened at 06:16:43 UTC. By 06:17:30 all eight [assigned owners](../../.tasks/decision-comparison/README.md#opening-work) had checked in at epoch 1 against `1d82b2d02`. Catalog revision 1898 had eight active claims, zero vacancies and no unclaimed tickets. The verified result preceded the 06:30 alignment and the reviews scheduled for 08:16:43, 10:16:43, 12:16:43 and 14:16:43 UTC.
+**20 December 2026 · launch confirmed.** The board opened at 06:16:43 UTC. By 06:17:30 all eight [assigned owners](../../archive/ledgers/decision-comparison.md#opening-work) had checked in at epoch 1 against `1d82b2d02`. Catalog revision 1898 had eight active claims, zero vacancies and no unclaimed tickets. The verified result preceded the 06:30 alignment and the reviews scheduled for 08:16:43, 10:16:43, 12:16:43 and 14:16:43 UTC.
 
 ## The question
 

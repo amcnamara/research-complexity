@@ -52,7 +52,7 @@ Each pair uses six edges and the final product uses $`2(d-1)`$, hence $`8d-2`$ t
 
 ## Citation and edition audit
 
-Pin all earlier repository comparisons above and the [screen ledger](../../../../../../../../.tasks/consistent-representations/screen.tsv), [24 December ledger](../../../../../../../../metrics/2026-12-24-preprint-citations.tsv) and [implementation manifest](../../../../../../../../graph/knowledge/artifacts.jsonl) at `bda3f83ca9c30216f2b64e944a9e7ac628b9d8b1`. The 26 December 04:24 UTC OpenAlex incoming lists agreed exactly within each preprint and venue pair. Counts are per seed.
+Pin all earlier repository comparisons above and the [screen ledger](../../../../literature/screen.tsv), [24 December ledger](../../../../../../../../metrics/2026-12-24-preprint-citations.tsv) and [implementation manifest](../../../../../../../../graph/knowledge/artifacts.jsonl) at `bda3f83ca9c30216f2b64e944a9e7ac628b9d8b1`. The 26 December 04:24 UTC OpenAlex incoming lists agreed exactly within each preprint and venue pair. Counts are per seed.
 
 | Seed and identifiers | 23 Dec | 26 Dec | Change |
 |---|---:|---:|---|

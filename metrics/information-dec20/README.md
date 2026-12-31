@@ -1,6 +1,6 @@
 # The computational value of information · 20 December 2026
 
-[Program](../../PROGRAM.md) · [Roster and review times](../../.tasks/information-dec20/README.md) · [Research tree](../../graph/research-tree.html)
+[Program](../../PROGRAM.md) · [Roster and review times](../../archive/ledgers/information-dec20.md) · [Research tree](../../graph/research-tree.html)
 
 ## Final review
 
@@ -210,7 +210,7 @@ Adding the reveal and target floor costs at most $`2/r`$. The total is therefore
 
 ### Ownership, reuse and verification
 
-All six investigations had separate unexpired owner checkpoints at the board check. CHECK and SYNTH were independently staffed. The current [roster](../../.tasks/information-dec20/README.md) governs assignments. During review CHECK moved from the strong converse to the rank-two example and then to the finite-mixture lower bound. SYNTH moved from receiver recovery to the exchangeable sensor test. Neither move interrupts a live proof. Continue all three outcomes through the two-hour review at 08:55:52 UTC. Admissions still end at 12:55:52 UTC. No historical class obligation changed.
+All six investigations had separate unexpired owner checkpoints at the board check. CHECK and SYNTH were independently staffed. The current [roster](../../archive/ledgers/information-dec20.md) governs assignments. During review CHECK moved from the strong converse to the rank-two example and then to the finite-mixture lower bound. SYNTH moved from receiver recovery to the exchangeable sensor test. Neither move interrupts a live proof. Continue all three outcomes through the two-hour review at 08:55:52 UTC. Admissions still end at 12:55:52 UTC. No historical class obligation changed.
 
 | Transfer | Decision and remaining test |
 |---|---|
@@ -569,7 +569,7 @@ There is **no universal fixed scalar price** for all features and varying caps. 
 
 ### Audit evidence and staffing
 
-At 12:06:53 UTC the board at revision 2147 showed a matching live lease and checkpoint for all eight [roster roles](../../.tasks/information-dec20/README.md). The snapshot embedded in the tree also shows all eight. No protected work was cut for a result in another investigation. The cutoff stays at 12:55:52 UTC and the soft target at 14:55:52 UTC.
+At 12:06:53 UTC the board at revision 2147 showed a matching live lease and checkpoint for all eight [roster roles](../../archive/ledgers/information-dec20.md). The snapshot embedded in the tree also shows all eight. No protected work was cut for a result in another investigation. The cutoff stays at 12:55:52 UTC and the soft target at 14:55:52 UTC.
 
 | Owner | Decision after the pin |
 |---|---|
@@ -728,4 +728,4 @@ The board recorded **288 closures**. Of these, 282 closed under the assigned res
 
 **Reuse and scope.** SYNTH's count restriction eliminated an attempted counterexample and DEPEND proceeded by four copies. [Zero-rate extraction](i20-synth-extendible.md) informed VALUE's common-word test. [Trimming](i20-synth-trim.md) limited RANK's analysis of growing alphabets. The anchor sampling correction was already adopted. No cross-family reassignment followed these returns. The ternary switch and the overlapping prefix transfer each count once. I spent about two minutes comparing earlier notes, the paired-suffix model and the primary conditional-query theorem at closeout. Researcher search times are incomplete. No duplicate dispatch was needed during the drain.
 
-**Checks.** I verified signatures on the 18 intervening commits and replayed the 16 changed Python programs and 16 changed Lean files at the pin, with Lean 4.19.0, trust zero and warnings as errors. The Lean checks cover selected identities and inequalities. Python controls include 4,096 chords, 600 translated transports, 4,096 adaptive traces, 18,180 request-repair bounds and 16,807 signed strings. The asymptotic proofs are handwritten. The comparison with prior work establishes no priority claim. The [historical class obligations](../../archive/ledgers/OBLIGATIONS.md) are unchanged. The [roster](../../.tasks/information-dec20/README.md) is historical. Resuming any open question requires separate authorization.
+**Checks.** I verified signatures on the 18 intervening commits and replayed the 16 changed Python programs and 16 changed Lean files at the pin, with Lean 4.19.0, trust zero and warnings as errors. The Lean checks cover selected identities and inequalities. Python controls include 4,096 chords, 600 translated transports, 4,096 adaptive traces, 18,180 request-repair bounds and 16,807 signed strings. The asymptotic proofs are handwritten. The comparison with prior work establishes no priority claim. The [historical class obligations](../../archive/ledgers/OBLIGATIONS.md) are unchanged. The [roster](../../archive/ledgers/information-dec20.md) is historical. Resuming any open question requires separate authorization.

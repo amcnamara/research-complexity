@@ -6,6 +6,8 @@ Reports are grouped by the mathematical question that drove the work. A report c
 
 The [state](ledgers/STATE.md), [strategy](ledgers/STRATEGY.md), [frontier](ledgers/FRONTIER.md) and [proof register](ledgers/OBLIGATIONS.md) preserve the earlier iterations. Use the [equation previews](../graph/math/README.md) for notes too large to render on GitHub.
 
+The December 2026 sprint records cover [decision comparison](ledgers/decision-comparison.md), [the value of information](ledgers/information-dec20.md) and [sequential decisions](ledgers/information-dec20b.md).
+
 ## Two-bit sampling
 
 - [Public address pairs and a shared integer demand](two-bit-sampling/2026-12-13-coupled-edge-colorings.md) · December 13, 2026

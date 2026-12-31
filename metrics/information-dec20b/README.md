@@ -1,6 +1,6 @@
 # The computational value of information · Second window
 
-[Program](../../PROGRAM.md) · [Assignments and clock](../../.tasks/information-dec20b/README.md) · [Previous final comparison](../information-dec20/README.md#1345-utc--final-comparison) · [Research graph](../../graph/research-tree.html)
+[Program](../../PROGRAM.md) · [Assignments and clock](../../archive/ledgers/information-dec20b.md) · [Previous final comparison](../information-dec20/README.md#1345-utc--final-comparison) · [Research graph](../../graph/research-tree.html)
 
 ## Opening comparison
 
@@ -14,7 +14,7 @@ A special case warrants additional effort only if resolving it decides a named i
 
 ## 15:35 UTC · Opening and first checkpoints
 
-The previous window closed at `eaf6e32a5`. The new [brief](../../.tasks/information-dec20b/README.md) is at `e27decdfbda3a60d375da76c2a717ed9b0822969`. The board opened at **15:35:23 UTC**, with zero outstanding. The two-hour check is 17:35:23 and the protected review is 19:35:23. Admissions stop at **21:35:23**. The soft handback target is **23:35:23**. Late returns remain eligible for verification and publication.
+The previous window closed at `eaf6e32a5`. The new [brief](../../archive/ledgers/information-dec20b.md) is at `e27decdfbda3a60d375da76c2a717ed9b0822969`. The board opened at **15:35:23 UTC**, with zero outstanding. The two-hour check is 17:35:23 and the protected review is 19:35:23. Admissions stop at **21:35:23**. The soft handback target is **23:35:23**. Late returns remain eligible for verification and publication.
 
 All eight returning sessions claimed their addressed ticket in epoch one. I matched each owner to the roster and its unexpired board checkpoint. Revision 2186 advanced to 2194. At 15:36:48 all eight were active with zero waiting, zero vacancies and no unclaimed reserve. One result changes only its own investigation.
 

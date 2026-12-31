@@ -1,6 +1,6 @@
 # The complexity of consistent representations
 
-**Opening brief and run-specific priorities.** The previous [information window](../../../../.tasks/information-dec20b/README.md) has expired. This document authorizes no execution. The [program](../../../../PROGRAM.md) governs scope and the [shared workflow](../../../../harness/README.md) governs operations.
+**Opening brief and run-specific priorities.** The previous [information window](../../../../archive/ledgers/information-dec20b.md) has expired. This document authorizes no execution. The [program](../../../../PROGRAM.md) governs scope and the [shared workflow](../../../../harness/README.md) governs operations.
 
 ## rep-dec25 priorities
 
@@ -22,7 +22,7 @@ Use the [program register](../../OBLIGATIONS.md) for every handback. Name the pr
 
 ## What the search changed
 
-Start with the [23 December comparison](../../../../metrics/2026-12-23-literature.md) and [citation ledger](../../../../.tasks/consistent-representations/screen.tsv). The [full-text additions](../../../../.tasks/consistent-representations/documents.tsv) list the 39 newly indexed documents by URL, digest and page count. The screen found no matching solution to Question 1. Confirm recent changes before relying on that assessment. Credit the fixed-tensor construction and deterministic power rules to the cited authors. Preserve the distinction between exact conversion and inference on a given model. Use the [pinned implementation examples](../../../../graph/knowledge/artifacts.jsonl) to test conventions.
+Start with the [23 December comparison](../../../../metrics/2026-12-23-literature.md) and [citation ledger](literature/screen.tsv). The [full-text additions](literature/documents.tsv) list the 39 newly indexed documents by URL, digest and page count. The screen found no matching solution to Question 1. Confirm recent changes before relying on that assessment. Credit the fixed-tensor construction and deterministic power rules to the cited authors. Preserve the distinction between exact conversion and inference on a given model. Use the [pinned implementation examples](../../../../graph/knowledge/artifacts.jsonl) to test conventions.
 
 ## Lead question
 

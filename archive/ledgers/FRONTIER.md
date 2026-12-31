@@ -98,7 +98,7 @@ The [midnight audit](../../metrics/information-dec20b/README.md#0000-utc--which-
 
 ## December 20 UTC · The computational value of information
 
-**[Reset at 17:49:40 UTC](../../.tasks/information-dec20b/README.md#board-clock-in-utc).** The [general representation theorem](../../PROGRAM.md#general-representation-theorem) now guides the third objective. Determine when sharing a component across different levels saves exponential cost. Seek a structural test for the cost of enforcing a level and identify what extra measurements reveal residual dependence. Test proposed characterizations on both the quadratic count and the matched fourth-order laws.
+**[Reset at 17:49:40 UTC](information-dec20b.md#board-clock-in-utc).** The [general representation theorem](../../PROGRAM.md#general-representation-theorem) now guides the third objective. Determine when sharing a component across different levels saves exponential cost. Seek a structural test for the cost of enforcing a level and identify what extra measurements reveal residual dependence. Test proposed characterizations on both the quadratic count and the matched fourth-order laws.
 
 The [23:00 UTC audit](../../metrics/information-dec20b/README.md#2300-utc--the-price-of-coupled-decoders) leaves three tests. Does rational description length with a fixed spectral gap match the [exact state lower bound](../../metrics/information-dec20b/j20-rank-gap-realization.md)? Do independent channels match [public folding](../../metrics/information-dec20b/j20-check-private-powers.md) on polynomially large alphabets? Does [one-letter information](../../metrics/information-dec20b/j20-depend-weighted-face.md) still price dense quadratic mixtures on four-bit even blocks? The [sensor comparison](../../metrics/information-dec20b/j20-supervisor-overlap.md) leaves the cost of one noisy draw versus reusable learning open.
 
@@ -114,7 +114,7 @@ The [18:00 UTC review](../../metrics/information-dec20b/README.md#1800-utc--repr
 
 ### Before the reset
 
-The [second sprint](../../.tasks/information-dec20b/README.md) asks whether a single repeated suffix admits efficient training, how positive error and feedback change communication requirements, and when a representation with few branches suffices. For mixtures the questions concern arbitrary supports and dependencies of general order. See [opening evidence](../../metrics/information-dec20b/README.md#opening-comparison) for the precise limits.
+The [second sprint](information-dec20b.md) asks whether a single repeated suffix admits efficient training, how positive error and feedback change communication requirements, and when a representation with few branches suffices. For mixtures the questions concern arbitrary supports and dependencies of general order. See [opening evidence](../../metrics/information-dec20b/README.md#opening-comparison) for the precise limits.
 
 The [17:00 UTC comparison](../../metrics/information-dec20b/README.md#1700-utc--three-outcomes) leaves six tests. Can paired training control growing depth? Can arbitrary joint decoders without observations compress their shared choices? Does symmetry permit feedback removal for degenerate randomized observations? Can several correlated refinements share one reverse message at the exact price? How does widening a quadratic count level change its cost? At even order does linear top coefficient energy suffice for the mixture lower bound?
 

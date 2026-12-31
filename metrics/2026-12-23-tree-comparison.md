@@ -1,6 +1,6 @@
 # Testing the fixed-width boundary on branching trees
 
-**Literature review deduction · 23 December 2026 · hand argument, pending independent review.** This comparison tests whether the previous obstruction already covers part of the [proposed sequential investigation](../.tasks/consistent-representations/README.md). It uses the existing [block proof](information-dec20b/j20-rank-born-tv.md) and [independent review](information-dec20b/j20-check-born-tv.md). It makes no priority claim. The prior checks cover the starting argument only. See the [attribution review](2026-12-23-literature.md).
+**Literature review deduction · 23 December 2026 · hand argument, pending independent review.** This comparison tests whether the previous obstruction already covers part of the [proposed sequential investigation](../programs/representation-complexity/sprints/consistent-representations/SPRINT.md). It uses the existing [block proof](information-dec20b/j20-rank-born-tv.md) and [independent review](information-dec20b/j20-check-born-tv.md). It makes no priority claim. The prior checks cover the starting argument only. See the [attribution review](2026-12-23-literature.md).
 
 ## What the comparison would give
 
