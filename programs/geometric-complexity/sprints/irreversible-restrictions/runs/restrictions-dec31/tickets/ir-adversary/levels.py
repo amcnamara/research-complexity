@@ -16,18 +16,40 @@ def products(x, edges):
     return tuple(x[i] * x[j] for i, j in edges)
 
 
+def independent_sign_columns(rows):
+    """Check the integer Gram determinant separately by Bareiss elimination."""
+    assert all(abs(x) == 1 for row in rows for x in row)
+    masks = [int("".join("1" if x > 0 else "0" for x in col), 2)
+             for col in zip(*rows)]
+    a = [[len(rows) - 2*(u ^ v).bit_count() for v in masks] for u in masks]
+    last = 1
+    for k in range(len(a)):
+        pivot = a[k][k]
+        if pivot <= 0:
+            return False
+        for i in range(k+1, len(a)):
+            for j in range(k+1, len(a)):
+                a[i][j], rem = divmod(pivot*a[i][j] - a[i][k]*a[k][j], last)
+                assert rem == 0
+        last = pivot
+    return True
+
+
 def rank_mod(rows):
     """Rank modulo 101 is a lower bound for the rank over the reals."""
     basis = {}
     for v in rows:
-        for i, x in enumerate(v):
-            if not x % 101:
+        for i in range(len(v)):
+            x = v[i] % 101
+            if not x:
                 continue
             if i not in basis:
                 inv = pow(x, -1, 101)
                 basis[i] = [(a * inv) % 101 for a in v]
                 break
             v = [(a - x*b) % 101 for a, b in zip(v, basis[i])]
+    if len(basis) == len(rows[0]) and all(abs(x) == 1 for row in rows for x in row):
+        assert independent_sign_columns(rows)
     return len(basis)
 
 
@@ -109,6 +131,7 @@ def price_check(good, bad):
 
 
 if __name__ == "__main__":
+    assert rank_mod([(1, 1, 0), (1, 0, 1), (2, 1, 1)]) == 2
     two_blocks()
     price_check(6, 1)
     price_check(12, 2)
