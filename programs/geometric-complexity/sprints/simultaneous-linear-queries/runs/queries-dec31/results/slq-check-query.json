@@ -1,0 +1,51 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-linear-queries",
+  "run": "queries-dec31",
+  "id": "slq-check-query",
+  "question": "For each integer $u\\ge2$, choose at most $u^3$ real $u\\times u$ matrices $D_i$ before any query or input. For every $a\\in\\{0,\\ldots,u^4-1\\}^u$, choose a single set $S_a$ and real vectors $v_i(a)\\in\\mathbb R^u$ so that $W^\\top a=\\sum_{i\\in S_a}v_i(a)\\langle D_i,W\\rangle$ for every real $u\\times u$ matrix $W$. The set and coefficients depend only on the dictionary and $a$. All outputs use the same set. Charge every distinct reading once, with no other access to $W$. Precision and computation are unrestricted. Let $T(u)$ be the least possible worst-case charge. Is $T(u)=O(u^2\\log\\log u/\\log u)$ for all sufficiently large integers $u$? Separately, is it true that for every $\\varepsilon>0$ and every integer $U$ there exists $u\\ge\\max(2,U)$ with $T(u)<\\varepsilon u^2$?",
+  "family": "CHECK",
+  "test": "Assess both quantified statements separately at the stated storage cost. Record prior exposure and an independent first test before opening evidence.",
+  "verifies": "slq-construct",
+  "summary": "Confirmed $T(u)=O(u^2\\log\\log u/\\log u)$ for all sufficiently large $u$ at cubic storage. A separate family gives arbitrarily small quadratic ratios.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=queries-dec31/slq-check"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The unrestricted quadratic lower bound in the sprint is false. The pinned square family alone defeats every positive constant. The sharper construction bounds the transfer quantity without giving any circuit or lift upper bound.",
+  "prior": "Lee v2, Lemmas 5.1–5.2 and section 5.3 give the fixed weights, binary extraction and surviving count. RECURSE gave the sign control. CONSTRUCT and TENSOR used Strassen on digits and the supervisor extended to two fixed counts. Query application priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-check-query/review.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-check-query/Bundle.lean",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-check-query/Costs.lean",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-check-query/adverse.py"
+  ],
+  "published": "2026-12-31T17:54:32Z",
+  "obligation": "signed",
+  "premises": "For all sufficiently large integer $u$, at most $u^3$ fixed linear real readings of arbitrary $W$ serve every $a\\in\\{0,\\ldots,u^4-1\\}^u$. A single set depending only on the query and dictionary gives every output of $W^\\top a$ exactly. Selection, computation and precision are free. Separately, every $\\varepsilon>0$ and integer threshold admit a size above the threshold with reading fraction below $\\varepsilon$.",
+  "gap": "The matching lower rate remains open. No converse to the geometric transfers or priority conclusion. Binary spanning and the derivation of the rectangular coefficient identity from the restricted tensor are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T17:28:21Z",
+      "test": "Competing explanation: the saving pays for one output or a short digit alphabet and hides the other outputs or a logarithmic expansion. First expand each proposed decoder into its coefficient matrix on the individual entries of $W$. Demand the identity block on every input row and zero leakage to all other outputs using the very same index union. Try maximal weights, alternating zero and maximum, mixed high and low digits with no repeated patterns, and one nonzero input entry crossing the last partial block. Count all stored alternatives before the query and all readings after it, including carries, padding and unmatched outputs. Check the exact cubic cap and the worst-case rate on both sides of parameter jumps and prime dimensions. Test subsequence quantifiers separately from an eventual all-length bound.",
+      "exposure": "I previously reviewed the two geometric transfers on slq-check. I saw the sprint, controls, initial assignments including the digit and output-sharing suggestion, program records, query literature and RECURSE sign-table and weighted-exposure arguments. I knew the quadratic conjecture and the sign-alphabet saving. I have not seen a proof or implementation of the two upper-bound statements now assigned."
+    },
+    "pin": {
+      "at": "2026-12-31T17:29:10Z",
+      "revision": "3c37c6027079c26f98b873eb820c34210e9ec46d",
+      "files": {
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-construct/FixedCounts.lean": "058657f8d4c86eff9d2481359e5df28525c0ac7e939e91cca3c88396cb53c446",
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-construct/Tables.lean": "fe3f1c16a9be7f4e9e8cbd7f15f103b8862ffb7b5a4c2aa4afdd5ab5556ff4d3",
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-construct/check.py": "6d167e3d8c63c7f572410665cbc9fc504b5775b832d886006c96ecd9b456e6ae",
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-construct/construction.md": "e16aaf1b2212164f6df13d0946449b08416c13d157a4b17e6fd83317bb471d4d",
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-construct/evidence.md": "4c161841bbfcb619657add34f12e28c12fae3abe0210499d2df8e5673a3d1aaa",
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-construct/rectangular.md": "5dc7404909662e1d957bb4144f1a8215a83221bb3209daa9bf13ba9f7efc3a92",
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-construct/rectangular.py": "3c898caabd84f616e73779ba22ad604406bab9bbdbd3cb81870ef0451e005e4d",
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/results/slq-construct.json": "60ff93f4b79116fe8327581d6029e6fbd0a8850ea4c48713d288ce8a5e0a73b1"
+      }
+    }
+  }
+}
