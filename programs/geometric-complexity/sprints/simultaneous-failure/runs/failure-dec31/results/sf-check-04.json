@@ -1,0 +1,46 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-failure",
+  "run": "failure-dec31",
+  "id": "sf-check-04",
+  "question": "Let $n,p,t,m$ be positive integers with $p+t+m\\le n$. Let $v(w)$ list the bits and distinct unordered pair products of $w\\in\\{0,1\\}^n$ and $C_n$ be their convex hull. Let $Q$ be any nonempty real polytope in this space. Take any real lift of $R=C_n+Q$ with $b$ inequalities, free equations, affine output and possibly unbounded fibers. For every vertex $q$ of $Q$, selector $1\\le j\\le p$, control $x\\in\\{0,1\\}^t$ and payload $y\\in\\{0,e_1,\\ldots,e_m\\}$ choose any one preimage of $q+v(e_j,x,y,0)$ with slack vector $s(q,j,x,y)$. Write $F(q)_{i,(j,x,k)}=s_i(q,j,x,e_k)-s_i(q,j,x,0)$ for $1\\le k\\le m$.\n\nFor each $i$ fix $L_i\\ge1$ real linear spaces of functions of $(j,x,k)$ of dimension at most $d_i$ each. For every $q$ let row $i$ of $G(q)$ belong to any one of those spaces, independently for each $i,q$. Require $G(q)_{i,(j,x,k)}=0$ whenever both corresponding endpoint slacks are zero. No restrictions on signs or sizes elsewhere. Suppose $\\mathrm{rank}_{\\mathbb R}(F(q)-G(q))\\le r$ for each $q$ with no common row or column space required. Must $ptm\\le pr+\\sum_{i=1}^b\\min\\{p,25d_i+12\\log_2 L_i\\}$ hold?\n\nEvidence and handback by 12:20 UTC on 31 December 2026. Hard research stop 12:30:34 UTC that day. No new work across that gate without an affirmative supervisor decision. No automatic renewal.",
+  "family": "CHECK",
+  "test": "What bound holds for the joint residual rank and the spaces of translated slack differences?",
+  "verifies": "sf-residual",
+  "summary": "Confirmed $ptm\\le pr+\\sum_i\\min\\{p,25d_i+12\\log_2 L_i\\}$ with separate residual ranks at each vertex, double endpoint zeros and fixed row lists.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "extension complexity"
+  ],
+  "significance": "One nested sequence of surviving column spaces pays all residual losses at a single vertex. The list bound permits dependence on the whole history without any joint independence of physical rows.",
+  "prior": "The selector pivots in sf-partition at d4c9a3ce8 and the prefix rank report at 39d8537d8, section 1, precede the residual charge. Hertrich and Loho v4 page 3 define the two lift costs. Kaibel and Weltge v6 Theorem 1 and Aboulker et al. v2 Observation 5 concern ordinary extensions. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-04/review.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-04/Geometry.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-04/Flag.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-04/Selection.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-04/Split.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-04/Rows.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-04/adverse.py"
+  ],
+  "published": "2026-12-31T10:39:39Z",
+  "obligation": "faces",
+  "premises": "Any real lift of $C_n+Q$ with $b$ rows and arbitrary fixed preimages. One space per entire row and vertex from a fixed list of $L_i$ spaces of dimension at most $d_i$. Require $G=0$ on doubly tight endpoints and $\\mathrm{rank}_{\\mathbb R}(F(q)-G(q))\\le r$ separately at every vertex. One terminal vertex serves all steps and selectors of a history. The proof needs no common residual span.",
+  "gap": "Only the pinned statement is confirmed. For balanced banks the proof does not guarantee $r\\le tm/2$ and $\\sum_i(d_i+\\log_2 L_i)\\le C(a+b)$ for the same data at a fixed $C>0$. The unrestricted cubic decision remains open. Geometry, conditioning and assembly include hand checks.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T10:17:54Z",
+      "test": "Try to make the selector count spurious by reusing the same control–payload directions at every selector. First test a single vertex of the summand, repeated maximizers for conflicting selector masks, and arbitrary preimages in nontrivial fibers. Try residuals aligned differently at each vertex, and signed surrogate rows with common zeros only at doubly tight endpoints. Look for a simultaneous rank test that isolates each selector while keeping all control–payload readings, and check whether the zero rule alone permits it. Stress one line supported on many selectors, dependent restrictions and arbitrary switching among the listed spaces. Recompute the expected dimension or counting charge per physical row without independence after the vertex and space choices. Check the cap, constants, base of the logarithm, zero-dimensional spaces and the cases of a single selector, control or payload.",
+      "exposure": "I completed sf-check, sf-check-02 and sf-check-03 in this run. I read the brief, program state and opening role summaries, the starting block rank and mean argument, the mixed affine section, translated slacks and Fourier test, and the two-hit subspace, list, payment and PSD estimates. I saw earlier grouped, entropy, orientation and padding arguments, prior-work leads including selector and profile tests, filenames and search snippets. I know the usual support duality and rank methods. I do not recall seeing the proof of this specific inequality with local residual ranks and the two numerical coefficients. The test starts from this statement."
+    },
+    "pin": {
+      "at": "2026-12-31T10:20:30Z",
+      "revision": "f06d6b72acf956fde53a312a6ce743da235c142e",
+      "files": {
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-residual/proof.md": "594de735cbb40ea5077e528ad757831d279a89e0c9fdcfa40c859946839b1648"
+      }
+    }
+  }
+}
