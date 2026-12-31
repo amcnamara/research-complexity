@@ -1,0 +1,58 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "irreversible-restrictions",
+  "run": "restrictions-dec31",
+  "id": "ir-check-lists",
+  "question": "How many comparisons can a fixed combination of restrictions remove after paying for corrections?\n\nLet $C_m$ be the binary singles and distinct pair products hull, with support $h_m$ on all real prices. Count each physical binary maximum once in a finite shared graph with unrestricted signed real linear maps, bypasses and depth. Write $G(m)$ for the exact minimum. Include affine graphs of uniformly bounded absolute error after homogenizing. For sufficiently large $m$ set $k=\\lceil2\\log_2(m+1)\\rceil$, $n=m-k$, $p=\\lfloor n/2\\rfloor$. Use $p$ retained bits $x$, $n-p$ other retained bits and $k$ register bits with unsigned binary value $U$. For $a\\in\\{0,\\ldots,m\\}^p$ use a generic exposing center for the face maximizing $-(a\\cdot x-U)^2$, generic relative to its normal cone. All directions are retained prices with remaining coordinates set to zero.\n\nBase the operation at zero. At any probe take each binary maximum as the winning linear slot if strict at its center and as a maximum if tied. Combine these operations gate by gate using one fixed real affine combination of the base and the probes, always on the current two inputs of that gate. Let $Q$ count physical gates where the weights of the probes strict there sum to one.\n\nAssess separately (i) whether each probe alone gives the entire exact child, and whether for any graph of size $M$ and any $p+1$ affinely spanning weights some sublist with coefficients one and compensating base coefficient gives $Q=\\Omega(m^2/\\log_2 m)$ simultaneously, (ii) the cost $M-Q+R$ with $R$ additional comparisons for all necessary corrections and the exact scalar identity and sufficient shared repair criterion claimed for this construction, (iii) whether this forces $R>Q-M(1-f(n)/f(m))=Q-o(m^2/\\log_2 m)$ on minima at strict record lows of $G(m)/f(m)$ tending to zero for $f(m)=m^3/\\log_2^2(2m)$, and what rate is established.\n\n(iv) For weights zero and all unit vectors, can an $O(m^2)$-maximum prefix in front of any supplied exact homogeneous graph leave its scalar correct everywhere yet have the following property? Choose any centers on their relative normal cones sufficiently near the specified square prices after the prefix is fixed. For every real affine combination as above, either every linearized gate is strict at a single common probe, or every input to the supplied graph in this combined computation vanishes on every child price. In the latter case any further graph reading all frozen signals and raw child inputs needs at least $G(n)-O(m^2)$ additional maxima to return the exact child. Assess the scope for internal changes and full redesign separately. Does any of this provide a bound for the separate minimum inequality cost of arbitrary real lifts of $Y$ and $C_m+Y$ over all nonempty polytopes $Y$, with free equations and unrestricted fibers?",
+  "family": "CHECK",
+  "test": "How many comparisons can a fixed combination of restrictions remove after paying for corrections?",
+  "verifies": "ir-minority",
+  "summary": "One sublist makes $\\Omega(m^2/\\log m)$ maxima linear before repairs. With a fixed prefix, downstream repair can cost nearly $G(n)$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=restrictions-dec31/ir-restrict",
+    "uses=cancellation-dec30/check-four"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The scalar residual identity prices a single corrected child. Adding $O(m^2)$ maxima can make a combination with no common strict probe require $G(n)-O(m^2)$ more for downstream correction, even with all frozen wires accessible.",
+  "prior": "Demaine et al. Section 4.1 gives dyadic unique coverage. Cervenjak et al. preprint Theorem 4.1 gives the harmonic deletion guarantee. Neither charges nonlinear repairs. Shrikumar et al. Sections 3.2 and 3.5.2 give related finite differences. Stable Boolean blocks in Golovnev et al. MFCS Theorem 5 are absent here. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check-lists/review.md",
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check-lists/Check.lean",
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check-lists/stress.py"
+  ],
+  "published": "2026-12-31T16:59:41Z",
+  "obligation": "signed",
+  "premises": "One shared homogeneous graph on all real prices, including scaling limits of uniform absolute error. Fix a spanning list of $p+1$ weighted register probes. Charge each physical maximum once, including every repair. The strict record comparison uses a minimum and $G(m)/f(m)\\to0$. The prefix test allows arbitrary affine weights on zero and unit probes in the stated relative neighborhoods.",
+  "gap": "The record argument still needs a sufficiently cheap joint internal correction at a true minimum. The erasing prefix enlarges the supplied graph and can be bypassed internally. No improved unrestricted rate for $G$ or the separate two-lift cost $V$ follows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T16:46:32Z",
+      "test": "For (i) use the span of normal subspaces on mixed pairs to test whether strict positions can be too few after triangular resolution. Try a set system with all dyadic frequencies, counting exact single hits only. For (ii) challenge interchanging affine mixing and composition with two nested maxima, opposite winners and reconverging signed consumers. Check which corrected inputs each shared signal actually sees, and debit every extra comparison. For (iii) expand the ratio at the stated variable step and test strictness and quantifiers. For (iv) try three probes of weight 1/2 with all three two-element strict sets, so every pair of sets intersects but no probe is common. Also stress cancellations with negative and unbounded coefficients, arbitrarily small center perturbations, and auxiliary frozen wires retaining nonlinear work. Distinguish postprocessing from rewiring and assess any lift transfer independently.",
+      "exposure": "Returning CHECK. I reviewed the historical bypass and ir-restrict zero pins, saw the sprint and program materials, the weighted register summary and disagreement and global identity warnings in the ir-restrict result, and prior assignments including signed pruning. I know the directional and strict record tests, the common-pair rules and the prior counting baseline. I have not seen a proof or verdict for this ticket or read any further materials before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-31T16:48:50Z",
+      "revision": "8be8fb880225435466488cd68ab1913381ec0090",
+      "files": {
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/Erase.lean": "2b44650f667761b9218cf95e3e81ecd6e773d883b73c1319b90e8f0b59d1e232",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/Guard.lean": "52736f8234b7892e853d354803acd518514b611058e32a3baac85aa233c2f048",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/Merge.lean": "0093502308868252f8c2309be5d1a06bb32daade8369059a9ac1057ad37887c7",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/Mixture.lean": "68414f8858cb9e68e8327fdcaa57142681e7d1b788ece0f12c0977252b4f24ef",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/erase.md": "9ff418e42de43c9cc6936a0b01cff02f4271b3888199ff54808b998dd5db7046",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/erase.py": "9b261563e990700260fe67b8eddf093485d9016a0fd26b4967a88592b2815bda",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/guard.md": "e6d41d2782c9e4bee60e13563b3d18398a007b8a929743c254135eee25c6a447",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/guard.py": "4674ddf0fd71bcff28eb91c7a460805ea2eda664ae8e867ddea90de6a84ea7f2",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/interaction.md": "b2d46225487888ecc5fc30345fd2da14b4382f071ede5aff305734a3f58a7e03",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/merge.md": "92294dfd74e2d17134e378e1aa51b04468e7274459f6c6baadf7dc6517ba711a",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/merge.py": "b00e8eef1e559b2fdec91ec1587efb058f1b2754116cbdffce5eb548a63b1cf3",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/mixture.md": "258c7bc628afa1cc1b2143e2f577809abcececbd88d6cf6e6c4bf70064d27ce4",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/mixture.py": "94289471443262777a93d8c61baf6cdfc6610a40711ccb78188e82fda7e66059",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-minority/result.md": "9f74c06e1d395f95b3d6f581e1d72cfb96ddf1fb94ffc40dce32854af4ff15c7",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/results/ir-minority.json": "d276e3a6d75dad52120849deb5c690b425c6e1c5211049c4936519fe114ba4b5"
+      }
+    }
+  }
+}
