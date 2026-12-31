@@ -4,26 +4,26 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-namespace PairCharge
+namespace JointCharge
 
 open Finset
 
 variable {I : Type*} [Fintype I]
 
-/-- The second inequality of (5). Pair loads are symmetric and
-vanish on the diagonal. The cover is required only off-diagonal. -/
-theorem charge (p c : I → ℝ) (joint z : I → I → ℝ) (K : ℝ)
+/-- Vary the number of orthonormal columns supported on each event.
+Here d may be an upper bound before limiting rank loss. -/
+theorem groups (p c d : I → ℝ) (joint z : I → I → ℝ) (K : ℝ)
     (pos : ∀ i, 0 ≤ c i) (nn : ∀ i l, 0 ≤ z i l)
     (diag : ∀ i, z i i = 0) (sym : ∀ i l, z i l = z l i)
-    (cap : ∀ i, ∑ l, p l * z i l ≤ K)
+    (cap : ∀ i, ∑ l, p l * z i l ≤ K * d i)
     (cover : ∀ i l, i ≠ l → joint i l ≤ c i * p l + c l * p i) :
-    ∑ i, ∑ l, joint i l * z i l ≤ 2 * K * ∑ i, c i := by
-  have left : ∑ i, ∑ l, c i * p l * z i l ≤ K * ∑ i, c i := by
-    rw [mul_comm, sum_mul]
+    ∑ i, ∑ l, joint i l * z i l ≤ 2 * K * ∑ i, d i * c i := by
+  have left : ∑ i, ∑ l, c i * p l * z i l ≤ K * ∑ i, d i * c i := by
+    rw [mul_sum]
     refine sum_le_sum fun i _ => ?_
     simp_rw [mul_assoc, ← mul_sum]
-    exact mul_le_mul_of_nonneg_left (cap i) (pos i)
-  have right : ∑ i, ∑ l, c l * p i * z i l ≤ K * ∑ i, c i := by
+    exact (mul_le_mul_of_nonneg_left (cap i) (pos i)).trans (le_of_eq (by ring))
+  have right : ∑ i, ∑ l, c l * p i * z i l ≤ K * ∑ i, d i * c i := by
     rw [sum_comm]
     conv_lhs =>
       enter [2, l, 2, i]
@@ -39,6 +39,28 @@ theorem charge (p c : I → ℝ) (joint z : I → I → ℝ) (K : ℝ)
     _ ≤ ∑ i, ∑ l, (c i * p l + c l * p i) * z i l :=
       sum_le_sum fun i _ => sum_le_sum fun l _ => bound i l
     _ ≤ _ := by simp_rw [add_mul, sum_add_distrib]; linarith
+
+#print axioms groups
+
+end JointCharge
+
+namespace PairCharge
+
+open Finset
+
+variable {I : Type*} [Fintype I]
+
+/-- The second inequality of (5). Pair loads are symmetric and
+vanish on the diagonal. The cover is required only off-diagonal. -/
+theorem charge (p c : I → ℝ) (joint z : I → I → ℝ) (K : ℝ)
+    (pos : ∀ i, 0 ≤ c i) (nn : ∀ i l, 0 ≤ z i l)
+    (diag : ∀ i, z i i = 0) (sym : ∀ i l, z i l = z l i)
+    (cap : ∀ i, ∑ l, p l * z i l ≤ K)
+    (cover : ∀ i l, i ≠ l → joint i l ≤ c i * p l + c l * p i) :
+    ∑ i, ∑ l, joint i l * z i l ≤ 2 * K * ∑ i, c i := by
+  have h := JointCharge.groups p c (fun _ => 1) joint z K pos nn diag sym
+    (fun i => by simpa only [mul_one] using cap i) cover
+  simpa only [one_mul] using h
 
 /-- Retained trace from the averaged weight identity. -/
 theorem trace_bound (K j J n w mass : ℝ)

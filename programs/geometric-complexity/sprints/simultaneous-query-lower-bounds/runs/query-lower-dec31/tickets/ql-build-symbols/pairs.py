@@ -69,5 +69,26 @@ def test(t):
     return len(z)
 
 
+def singular_control():
+    # Four outputs. One full event with columns e1, x e1, e2.
+    # The diagonal stationarity equations have a common positive weight
+    # in each output direction. Bracket the roots using exact rationals.
+    K = F(3, 2)
+    for bits in (8, 80, 800):
+        eps = F(1, 2**bits)
+        def derivative_eq(w, d):
+            return K*(1-w)*(w+eps) - d*w
+        # Each equation has exactly one positive root by the sign of
+        # the product of the roots. The first direction collapses.
+        assert derivative_eq(0, 2) > 0 > derivative_eq(3*eps, 2)
+        assert derivative_eq(F(1, 3), 1) > 0 > derivative_eq(F(1, 3) + 2*eps, 1)
+        # The uncompressed frame contribution of the disappearing columns
+        # is bounded away from zero. Keep only the second direction.
+        assert K*(1-3*eps) > 1
+        assert F(1, 3)/(F(1, 3)+eps) > 1-3*eps
+    print("rank loss from three to one, regularizers 2^-8, 2^-80, 2^-800")
+
+
 if __name__ == "__main__":
     print("ordered cell comparisons", sum(test(t) for t in (2, 17, 2**128)))
+    singular_control()
