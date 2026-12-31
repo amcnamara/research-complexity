@@ -229,6 +229,59 @@ def instability():
             tests += 1
     print("Vandermonde unmaskings and energy comparisons", tests)
 
+
+def two_copies():
+    # Three by three matrix units, two overlapping copies of the decoder.
+    # Both Cauchy arrays are concrete witnesses, not a genericity test.
+    u = 3
+    D = u**2
+    def cauchy(n):
+        return [[Q(1,1+i+j) for j in range(n)] for i in range(n)]
+    def multiply(a,b):
+        return [[sum(x*y for x,y in zip(row,col)) for col in zip(*b)] for row in a]
+    def reduce_columns(rows,n):
+        w = [list(r) for r in rows]
+        for j in range(n):
+            i = next(i for i in range(j,len(w)) if w[i][j])
+            w[i],w[j] = w[j],w[i]
+            w[j] = [x/w[j][j] for x in w[j]]
+            for i in range(len(w)):
+                if i != j and w[i][j]:
+                    w[i] = [x-w[i][j]*y for x,y in zip(w[i],w[j])]
+        assert all(w[i][j] == (i == j) for i in range(n) for j in range(n))
+        return w
+    def eye(n):
+        return [[Q(i==j) for j in range(n)] for i in range(n)]
+    R = cauchy(u)
+    aug = [x+y for x,y in zip(R,eye(u))]
+    inv = [row[u:] for row in reduce_columns(aug,u)]
+    assert multiply(inv,R) == eye(u)
+    basis = eye(D)
+    rotated = [[Q(i//u == j//u)*R[i%u][j%u] for j in range(D)] for i in range(D)]
+    A = cauchy(D)
+    rows = multiply(basis+rotated,A)
+    count = 0
+    for k in range(1,u+1):
+        for S in combinations(rows,k):
+            reduce_columns(zip(*S),k)
+            count += 1
+    assert count == 987
+    decoded = 0
+    for m in (2,17,400):
+        eps = Q(1,1<<m)
+        store = [[x+eps*y for x,y in zip(row,e)] for row,e in zip(rows,basis)] + rows[D:]
+        for a in ((0,0,0),(0,4,10),(80,19,23),(8,0,0)):
+            common = [j for j in range(2*D) if a[(j%D)//u]]
+            for z in eye(u)+[[3,-2,5]]:
+                target = [x*y for x in a for y in z]
+                rotated_test = multiply([z],inv)[0]
+                c = target+[-x*y for x in a for y in rotated_test]
+                assert all(not c[j] for j in range(2*D) if j not in common)
+                got = [sum(c[j]*store[j][i] for j in common)/eps for i in range(D)]
+                assert got == target
+                decoded += 1
+    print("two-copy transverse supports",count,"common-list identities",decoded)
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -238,3 +291,4 @@ if __name__ == "__main__":
     graph()
     ridge()
     instability()
+    two_copies()
