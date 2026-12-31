@@ -1,0 +1,64 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "universal-winner-sets",
+  "run": "winners-dec31",
+  "id": "uw-check-02",
+  "question": "For $d\\ge 2$ let $c(X)$ list the singleton and distinct unordered pair incidences of $X\\subseteq[d]$, $b_X=(1,c(X))$, $K=\\mathrm{conv}(\\{0\\}\\cup\\{b_X\\})$, $N=\\{z:z\\cdot b_X\\le0\\ \\forall X\\}$. The first coordinate is height. A vertex of a real polytope $H$ in this display is marked if it maximizes some price in $\\mathrm{int}\\,N$. Require the whole closed normal cone of every marked vertex to lie in $N$. A crossing is an edge with exactly one marked endpoint, oriented away from it. A lift has an affine output map onto its target, free equations, arbitrary real coefficients, possibly unbounded fibers and one unit of cost per physical inequality. Write $\\mathrm{xc}$ for the least such cost.\n\nFor a supplied lift of a polytope $H'$ in the same display, use one price $z_*$ with height coefficient $-1$, all singleton coefficients $-1$ and all pair coefficients $-2$. Partition the inequalities into blocks of at most $s$ rows, with one partition across the following choices. On every projected crossing of $H'$ oriented parallel to $b_\\varnothing$ with positive rise, take any one subsegment with positive height difference $\\Delta$, any two feasible preimages of its endpoints, and any optimal dual certificate at $z_*$. A certificate means nonnegative weights $\\lambda_i$ giving the exact support loss as the weighted sum of inequality slacks modulo the equations. All these choices can vary per crossing. Form the vector indexed by blocks $D$ with entry $\\sum_{i\\in D}\\lambda_i(S_i^+-S_i^-)/\\Delta$, where $S_i^\\pm$ are the slacks at the higher and lower endpoint lifts respectively. Consider separately the convex hull of these vectors and the convex hull after taking their coordinatewise positive parts.\n\nIs there an unbounded sequence of $d$ and a constant $\\gamma>0$ for which the following holds? For every $H$ as above with supplied lift of $b$ inequalities and every integer $s\\ge1$, there is a horizontal polytope $Z$ of cost $O(d^4)$ and a lift of $H'=H+Z$ costing at most $b+O(s d^4(b+d^4))$, satisfying the marked cone requirement, for which both hulls have $\\mathrm{xc}\\ge 2^{\\gamma d^2/\\log d}$ for every allowed partition and all the stated choices. The lift and $Z$ must be fixed before those choices. Horizontal means height zero.\n\nSeparately take $d=n-2\\lfloor\\log_2 n\\rfloor-1$ along such a sequence and $k=2^{\\lfloor\\log_2 n\\rfloor}$. For an $n$-bit word append to its singles and distinct pair products every residue indicator for each of the first $n^2+1$ primes, and each such indicator times each bit. Use unsigned binary value with the first bit least significant. Let $U_n$ be the hull. Can the same two conclusions for the selected hulls be realized on a projection $H'=P(R^u)$ of a positive exposed face of a genuine full sum $R=U_n+Q$ with total supplied cost at most $2^n+O(s d^4(k+d^4))$? Require $P$ linear, $P(U_n^u)=K$, $P(Q^u)=Z$, $H'=K+Z$, and $u+\\epsilon P^\\top z_*$ to have exactly $k$ winning words for sufficiently small $\\epsilon>0$. Use the supplied positive lift restricted by the first face equation, projected by $P$, for the crossing test. Does the bound also apply to the same lifted endpoint choices with multipliers for the full positive lift at this perturbed ambient price, measuring rises after projection? Here $F^u$ denotes the whole maximizing face. The claims concern these supplied lifts, with no assertion on the minimum over other presentations or on bit length.\n\nIndependently audit just the stated mathematical claims. Structural research only. No cryptanalysis, solver or algorithm development, optimization or decision methods, or constructions for solving NP-complete problems.",
+  "family": "CHECK",
+  "test": "Independently assess each stated size claim under its given quantifiers and resource model. Structural audit only. Target the verified handback before 21:54 UTC if possible, with review at 23:24 UTC.",
+  "verifies": "uw-cones-boundary",
+  "summary": "Both payment hulls in the supplied lifts cost at least $2^{\\Omega(d^2/\\log d)}$ for every fixed bounded grouping and all allowed crossing witnesses.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=winners-dec31/uw-cones"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Even a single witness per vertical crossing at one price can require superpolynomial extension size after grouping and clipping on a supplied full sum with polynomially bounded block size.",
+  "prior": "Göös, Jain and Watson, Theorem 1, supplies the independent set polytope bound. Edmonds, Theorem 1, treats generic rank. Here the slopes must work for all bounded partitions simultaneously. Angulo, Ahmed, Dey and Kaibel, Theorem 18, treats deletion of facet vertices. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-check-02/review.md",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-check-02/Grouping.lean",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-check-02/Face.lean",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-check-02/audit.py"
+  ],
+  "published": "2026-12-31T20:43:56Z",
+  "obligation": "faces",
+  "premises": "On an unbounded sequence of $d$, for every admissible nonempty $H$ with a supplied lift of $b$ inequalities and each integer $s\\ge1$, fix the addition and lift before any partition with blocks of at most $s$ rows. One partition and price across crossings, one certificate at both ends of each chosen positive rise. Real affine lifts, free equations, unbounded fibers. Costs at most $b+O(sd^4(b+d^4))$ generally and $2^n+O(sd^4(k+d^4))$ for the full tagged pair. A common sufficiently small $\\epsilon\\gt0$ also works for full positive certificates. Uses the graph family of Göös, Jain and Watson, Theorem 1.",
+  "gap": "The presentation matters. Direct product intervals erase the added differences. The argument gives no lower bound under redesign, bit guarantee or lower bound for the original winner problem. Test what remains after forgetting preimages and rows and keeping only projected directions.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T20:28:28Z",
+      "test": "Competing explanation: a huge row table may be an artifact of one section or of counting the same rows before aggregation. First try to erase it on $H=K$ by using one sparse dual, taking tiny interior subsegments and mixing equal-and-opposite contributions in size-$s$ blocks before clipping. Check whether a hard image or section survives on the entire selected hull, including extra crossings, rather than only on a subset. For general $H$, take a wall price on height zero, test whether ties or subdivision can remove the necessary vertical edges and whether all preimages are controlled even with lineality. In the full sum test exploit redundant face equations and multiplier changes off the face, check the common scaling by $\\epsilon$, the exact word count and the cost of keeping exponentially many unused rows out of the overhead. Independently audit the dimension and exponent of the hard witness.",
+      "exposure": "Same session as uw-check. I read the initial sprint brief, opening role questions, program background, historical TRANSFER.md, related literature and my own earlier review of tagged exposure, projection bounds and local support. I know general padding, mixed-price and slack warnings from that reading. I have not read a proof of this new statement or its parent work. For this assignment only the instructions, GOAL, scoped skill, independent workflow and addressed show/claim preceded this freeze."
+    },
+    "pin": {
+      "at": "2026-12-31T20:29:13Z",
+      "revision": "b452b7108f4386a5ff5a793dfddce98aacde136e",
+      "files": {
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/Blocks.lean": "8f346d510ce81b2e2d0fddb2cc83976aea30ee7e4c0119355c7d7dd20e71a59c",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/Boundary.lean": "a93996a259283e2d2dac2339d9bb4eaa783fdd08b54016a66e49ed0679399a98",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/Contacts.lean": "979015e1ff5f3e88fc9ba0e6c878711ed0d6f5946770279000871fac754e4c76",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/Endpoints.lean": "f2d68220f937089ff10e0b698ad8abefe54bed8872ae3e2d27e4900395b3a98a",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/Hidden.lean": "3336cf19de74fc23ee88ec980284f8cb450ecbaa55ba8914fb7506aea3fd74e7",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/Payments.lean": "f16e7cc20f909bed00e8c79ca17bc45e3d94c268852f164e5600043e957d94ec",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/blocks.md": "8d9c20a97a3cc764f2f7774e57dc8507fa276894837b9af454189a989b5abab2",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/blocks.py": "48da4e726cbb3f065af6c23a58a591298ebb3d4ad3b4f1b901fb56f3a584848f",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/boundary.md": "9138a74c34b1a31852c440212a71af36c59f7db88b4d7565a882f6fc5f1be9f4",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/boundary.py": "5eeebfcb6442e1b0b9d9175fab210e77dad7a03a470bc0557076bb7a1feb575d",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/contacts.md": "8ffee37d9694b4c2d334d9899ede612362201ad8fce71bdeedcb41f79c9eaa13",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/contacts.py": "b322d92da39f3dc5c64fed2c1e407896787236f545cd8acb3d2a50f6e82f1363",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/endpoints.md": "50fadf3b17204cbbe1c70e759718bb486872c46c26efa917c37d1b0e2ad4fbad",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/endpoints.py": "5a9a8a0ee557aceade7174816ce33fb23c3c371308e1e2785062e4a5257ac693",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/hidden.md": "88335454d7e42c5418160af5790340e3306627844c30f814888809c6ca2ac8f5",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/hidden.py": "234bbd47c477f831fdf6daa8a4c05fc5c09a8bde3c05a868cfbdd55d047c1326",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/payments.md": "5391346828eebfc6515f0d220f406783a8d338b65f0a662eadab14b4d8e55526",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/payments.py": "4e5fd0c95bc42bd7f090286f127d8cbe57967210e3e6b02f0ecd18c6e6833d8e",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/result.md": "f5273b834938fcd429aedb6d53cc4e9e24794edd432855d14ccbc5d4c7377278",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-cones-boundary/split.md": "484c5631dcb3cea3393ae0784fb57ae920f6e6b3b990aadadd0824e4f8a8222f",
+        "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/results/uw-cones-boundary.json": "5674c7999d73b3795fc689cc82feb7226b1758b8dc21b6643196f1f7acaa7c12"
+      }
+    }
+  }
+}
