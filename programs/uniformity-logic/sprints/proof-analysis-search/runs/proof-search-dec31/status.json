@@ -1,0 +1,99 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "proof-analysis-search",
+  "run": "proof-search-dec31",
+  "roles": [
+    "PRINT",
+    "EXTRACT",
+    "ATTACK",
+    "SCOUT",
+    "TRANSFER",
+    "CHECK"
+  ],
+  "start": "2026-12-31T22:02:34Z",
+  "cutoff": "2027-01-01T01:02:34Z",
+  "review": "2027-01-01T02:02:34Z",
+  "status": "accepting",
+  "as_of": "2026-12-31T22:06:49Z",
+  "catalog_revision": 6,
+  "tickets": [
+    {
+      "id": "ps-transfer",
+      "question": "Audit only the finite information obstruction in the unit-clause control. For each fixed integer $n\\ge 1$ allow all sign choices fixing the $n$ named variables by unit clauses, at most $2^h$ distinct final source lists globally, at most $n^b$ partial assignments per list, each leaving at most $r$ variables unset. Success for every input means some element of its list is consistent with all its clauses. Which quantifiers support $h+b\\log_2 n+r\\ge n$, and what is its precise scope? Treat all counts as upper bounds, $h,b\\ge0$ and integer $0\\le r\\le n$. First test. Challenge the global range premise against per-input counts, then check extremal unset counts, overlaps and multiplicities. Separate the finite lemma from any application. Prefer exact checks and Lean on that lemma. Specific obstruction only. Restrict work to nonalgorithmic proof-system limitations, negative controls, source-scope audits and information lower bounds. No cryptanalysis, solver or algorithm development, recursive analysis, extraction, witness recovery, decoding, reduction reconstruction, design advice, searches for ingredients or alternate algorithms, or class conclusions. Use published theorem statements only for literature comparisons. Keep all other routes closed.",
+      "family": "TRANSFER",
+      "test": "Challenge the global range premise against per-input counts, then check extremal unset counts, overlaps and multiplicities. Separate the finite lemma from any application. Prefer exact checks and Lean on that lemma.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T22:04:05Z",
+      "expires_at": "2026-12-31T23:05:42Z",
+      "description": "What does a bound on distinct final lists imply for the unit-clause family?",
+      "checkpoint_at": "2026-12-31T22:05:42Z"
+    },
+    {
+      "id": "ps-check",
+      "question": "On the family fixing each of $n$ variables by a unit clause, suppose at most $2^h$ distinct final source lists occur, each with at most $n^b$ partial assignments leaving at most $r$ variables unset. Success means a list contains a partial assignment consistent with all unit clauses for its input. Must universal success imply $h+b\\log_2 n+r\\ge n$?",
+      "family": "CHECK",
+      "test": "Independently freeze the test and exposure before any disclosure. Evaluate only this statement on the authorized pin.",
+      "verifies": "ps-transfer",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T22:03:44Z",
+      "expires_at": "2026-12-31T23:06:04Z",
+      "description": "Does the information bound hold on the unit-clause family?",
+      "checkpoint_at": "2026-12-31T22:06:04Z"
+    },
+    {
+      "id": "ps-print",
+      "question": "Audit only the statements in the three opening papers identified by the brief. Compare the claimed size and uniformity regimes for Resolution, Extended Frege, ordinary constant-depth and threshold Frege. At each primary theorem and version, identify the input proof syntax, measured length and parameter, fixed depth, proof-size versus uniform production claim, polynomial versus quasipolynomial cost and any conditional premise. Does any proposed identification of these guarantees change a stated hypothesis? First test. Hold the size parameter fixed across the quoted statements. Test whether the quasipolynomial upper bound in Theorem 8.5 and the polynomial claims of Corollaries 6.8 and 6.9 concern the same system, depth, cost and assumptions. Mark absent statements unverified. Specific obstruction only. Restrict work to nonalgorithmic proof-system limitations, negative controls, source-scope audits and information lower bounds. No cryptanalysis, solver or algorithm development, recursive analysis, extraction, witness recovery, decoding, reduction reconstruction, design advice, searches for ingredients or alternate algorithms, or class conclusions. Use published theorem statements only for literature comparisons. Keep all other routes closed.",
+      "family": "PRINT",
+      "test": "Hold the size parameter fixed across the quoted statements. Test whether the quasipolynomial upper bound in Theorem 8.5 and the polynomial claims of Corollaries 6.8 and 6.9 concern the same system, depth, cost and assumptions. Mark absent statements unverified.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T22:04:23Z",
+      "expires_at": "2026-12-31T23:05:57Z",
+      "description": "Which printed size and uniformity guarantees differ across the cited proof systems?",
+      "checkpoint_at": "2026-12-31T22:05:57Z"
+    },
+    {
+      "id": "ps-extract",
+      "question": "Test only the first inference from a theorem whose specified input is a Resolution derivation to the same assertion on threshold-Frege proofs because its implementation uses threshold circuits. Treat the theorem as opaque on its stated domain. Distinguish the language of proofs, the format of lines and admissible rules from the circuit class. At statement level, does the premise actually cover the other syntax? First test. Check the input quantifier in the printed theorem, then test an abstract typed domain containing a nonclausal line outside the Resolution grammar. Stop at the first scope mismatch or abstract syntactic counterexample. No transformations or analysis of how the theorem is implemented. Specific obstruction only. Restrict work to nonalgorithmic proof-system limitations, negative controls, source-scope audits and information lower bounds. No cryptanalysis, solver or algorithm development, recursive analysis, extraction, witness recovery, decoding, reduction reconstruction, design advice, searches for ingredients or alternate algorithms, or class conclusions. Use published theorem statements only for literature comparisons. Keep all other routes closed.",
+      "family": "EXTRACT",
+      "test": "Check the input quantifier in the printed theorem, then test an abstract typed domain containing a nonclausal line outside the Resolution grammar. Stop at the first scope mismatch or abstract syntactic counterexample. No transformations or analysis of how the theorem is implemented.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T22:04:26Z",
+      "expires_at": "2026-12-31T23:05:31Z",
+      "description": "Does a threshold-circuit implementation change the proof syntax admitted by the stated theorem?",
+      "checkpoint_at": "2026-12-31T22:05:31Z"
+    },
+    {
+      "id": "ps-attack",
+      "question": "Audit only a proposed indistinguishability implication on finite labelled sources. Compare equality of an auxiliary observation $a$ alone with equality of the full visible pair $(s,a)$ for source $s$, under arbitrary deterministic observations of that pair with zero error. Specify which observation restrictions a collision actually addresses. Do not analyze outputs or infer a computational limitation. First test. Use two distinct visible labels with equal auxiliary view, compare equality of the pair itself and contrast with the control that hides the labels. Check how an explicitly required renaming invariance changes the premise. No decoding. Specific obstruction only. Restrict work to nonalgorithmic proof-system limitations, negative controls, source-scope audits and information lower bounds. No cryptanalysis, solver or algorithm development, recursive analysis, extraction, witness recovery, decoding, reduction reconstruction, design advice, searches for ingredients or alternate algorithms, or class conclusions. Use published theorem statements only for literature comparisons. Keep all other routes closed.",
+      "family": "ATTACK",
+      "test": "Use two distinct visible labels with equal auxiliary view, compare equality of the pair itself and contrast with the control that hides the labels. Check how an explicitly required renaming invariance changes the premise. No decoding.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T22:04:33Z",
+      "expires_at": "2026-12-31T23:06:38Z",
+      "description": "Can identical auxiliary observations imply indistinguishability when the labelled source is visible?",
+      "checkpoint_at": "2026-12-31T22:06:38Z"
+    },
+    {
+      "id": "ps-scout",
+      "question": "Independently audit recent primary proof-complexity statements outside the three opening papers and geometry, solely for negative results, errata or scope conflicts about restricted proof systems. Does a documented limitation cover the same proof syntax, depth, size measure and uniformity quantifiers as a claim under comparison? Identify a primary version, date, theorem, evidence status and closest limitation, or document a negative search and coverage gaps. First test. For the closest independent negative statement compare the proof alphabet and resource bound first. Reject a mismatch at its first changed hypothesis. Check versions and corrections. No searches for algorithms or alternative routes. Specific obstruction only. Restrict work to nonalgorithmic proof-system limitations, negative controls, source-scope audits and information lower bounds. No cryptanalysis, solver or algorithm development, recursive analysis, extraction, witness recovery, decoding, reduction reconstruction, design advice, searches for ingredients or alternate algorithms, or class conclusions. Use published theorem statements only for literature comparisons. Keep all other routes closed.",
+      "family": "SCOUT",
+      "test": "For the closest independent negative statement compare the proof alphabet and resource bound first. Reject a mismatch at its first changed hypothesis. Check versions and corrections. No searches for algorithms or alternative routes.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T22:04:33Z",
+      "expires_at": "2026-12-31T23:04:42Z",
+      "description": "Does recent independent proof-complexity literature identify a negative result, erratum or scope conflict?",
+      "checkpoint_at": "2026-12-31T22:04:42Z"
+    }
+  ]
+}
