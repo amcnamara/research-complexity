@@ -1,0 +1,48 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "parity-of-optimization",
+  "run": "parity-dec31",
+  "id": "po-check-wall",
+  "question": "For $n\\ge 2$ set $D=n(n+1)/2$. Let $C_n$ be the convex hull of $p(x)$ listing all singles and distinct unordered pair products of binary words of length $n$, and $h_n$ its maximum support. A valid finite acyclic graph has inputs the price coordinates and zero, only binary addition and binary maximum, exact integer evaluation with output congruent to $h_n$ modulo two for every signed integer price, including ties. Count every physical gate once, allowing arbitrary depth, fan-out, sharing, repeated inputs and complete redesign. Assign coordinate points and the origin at the leaves, Minkowski sums at additions and convex hulls of unions at maxima. Allow any lattice $Q$ in an output $C_n+2Q$ at no separate cost.\n\nFor $x\\ne y$ consider the relative interior of the normal cone exposing exactly their segment in $C_n$. A price there is generic for a graph when every equality of distinct vertices of any one wire polytope at this price holds throughout that cone. Measure exposed lengths in primitive units of $p(y)-p(x)$, with points of length zero.\n\nGiven any supplied valid graph of size $s$, does there exist a single valid graph of size $O((s+D+1)^6)$ with an absolute implicit constant, whose output gate is a maximum and which satisfies all of the following simultaneously for every pair and every such price generic for the resulting graph? All earlier physical gates have even exposed length, including those outside the reached computation. The two inputs to the last maximum expose translates of one another of equal even length. This maximum switches strictly between them across the wall and has odd exposed length. Does this give $S(n)\\le T(n)\\le C(S(n)+D+1)^6$ for an absolute constant $C$, with $S$ the unrestricted minimum and $T$ the minimum with this terminal property?",
+  "family": "CHECK",
+  "test": "Freeze your independent adverse test and prior exposure on this statement before disclosure.",
+  "verifies": "po-edge",
+  "summary": "Confirmed one final maximum switches strictly on all generic pair walls, all earlier gates have even length and $S(n)\\le T(n)\\le C(S(n)+D+1)^6$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The unique odd gate can be the same physical maximum on every generic pair wall. The argument gives a relative upper bound and leaves minimum-size structure open.",
+  "prior": "Published WALL already supplies signed extrapolation, rank probes and positional separation. The opening note supplies pair conversion. The pinned argument checks early doubling, consecutive dilations and physical parity. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-wall/review.md",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-wall/triangle.py",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-wall/WallAudit.lean"
+  ],
+  "published": "2026-12-31T18:12:25Z",
+  "obligation": "signed",
+  "premises": "For $n\\ge2$ and $D=n(n+1)/2$, a supplied valid $s$-gate binary maximum and addition graph on signed prices and zero. Exact evaluation including ties, free fan-out, repeats, physical gates counted once and unrestricted lattice slack. One replacement works at every pair price generic for that replacement. All predecessors have even length and the two final slots are equal-length translates.",
+  "gap": "The replacement may cost more. Neither the cost of simultaneously supplying the two slots nor the number of walls per gate in a size minimizer follows from the terminal property.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T17:58:41Z",
+      "test": "Try to force an inconsistent final branch choice around an exposed triangle for $n=2$. On a transverse slice track the two last inputs on both sides of each ray, allowing extra switches inside a word cone. Check whether restoring consistency leaves an odd earlier wire, including an inactive one, unequal even lengths, or a tangency instead of a strict switch. Test a supplied graph with repeated inputs and extra even bends, distinguish genericity for the resulting graph from genericity for the supplied graph, and check exact tie parity separately. Audit a single simultaneous graph and the sixth-power physical gate count for hidden copying, dependence on coordinate magnitude, pair enumeration or a price-dependent choice.",
+      "exposure": "Same reviewer as po-check. I previously read the opening sprint and program materials, the historical TRANSFER.md, comparison literature and my review, Lean and replay. I know the lattice characterization, earliest reached odd tie and pair separation, and the warning that one gate can change faces with price. I have not reviewed the proof or result of this terminal assertion. This assignment began with the scoped instructions and the blinded statement only."
+    },
+    "pin": {
+      "at": "2026-12-31T17:59:14Z",
+      "revision": "36f62235494ea83b670c2282df818456ce933f81",
+      "files": {
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-edge/OddWall.lean": "d03f50f3e34375e196c48a514208da7d52b91fc9a84592ce5c1236213ec00f4b",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-edge/checks.md": "db6095d7908e021c4f3e97d4c1c199ef4f4a0134f00f4212cda5f05a4b5ac68a",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-edge/controls.md": "551de98bc51af6e902a8e9118852057e525650d0de83071b64109996b6a7ad6a",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-edge/controls.py": "d3c0b1f5d14501ac7ffadfab3ac62955d93685f7dc4910a541081332bcd35578",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-edge/radius.md": "fd7573ecc4959681a1daaa65e0215e3207f9597b05dcd3c57fc3ca66c6608262",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-edge/replay.py": "52a58c2c455067feda54b8ecc1017d807afdab5dd04b126ace1f4f005a1d33b1",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-edge/result.md": "bc6cd9e104f4fea24c6d1f11045bc44fd3a80599c2fd7049b4371b7112f716d6",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/results/po-edge.json": "2c75509407b5dfc102841a5c7148d9496aa7c9905c8c638dda5a0551d7191b83"
+      }
+    }
+  }
+}
