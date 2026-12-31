@@ -108,7 +108,7 @@ Increase $M$ further if necessary for the first bound. Sum over scalar component
 
 ## Consequences and exact loss
 
-If there were an unbounded sequence with $`s_0=o(F(n))`$, then $`u=\Theta(n)`$ and (15) would give $`s=o(F(u))`$ on an unbounded sequence satisfying both restrictions, since $`n\log n=o(F(n))`$. The opposite implication is immediate by inclusion. The base construction applies equally to the sign blocks and to the sign list from the checked grid, preserving their $`O(n^2/\log n)`$ rate. For an actual grid lower bound only the implication from sign lower bounds is used, by [complementary subtraction](../../../../TRANSFER.md#b-the-direct-implication-for-the-original-grid). No converse grid construction is needed here.
+If there were an unbounded sequence with $`s_0=o(F(n))`$, then $`u=\Theta(n)`$ and (15) would give $`s=o(F(u))`$ on an unbounded sequence satisfying both restrictions, since $`n\log n=o(F(n))`$. The opposite implication is immediate by inclusion. The base construction applies equally to the sign blocks and to the sign list from the checked grid, preserving their $`O(n^2/\log n)`$ rate. For an actual grid lower bound only the implication from sign lower bounds is used, by [complementary subtraction](../../../../TRANSFER.md). No converse grid construction is needed here.
 
 Equivalently fix $`0\lt\alpha\le1`$. For each full list consider the infimum of $`\sum_f p_f\|f\|^2`$ over finite families of the allowed translated combinations having lower frame bound one on some subspace of dimension at least $`\alpha u^2`$ in the singleton space. Then
 
