@@ -1,0 +1,75 @@
+{
+  "title": "Proof Analysis Search",
+  "admission_hours": 3,
+  "review_hours": 4,
+  "roles": [
+    "PRINT",
+    "EXTRACT",
+    "ATTACK",
+    "SCOUT",
+    "TRANSFER",
+    "CHECK"
+  ],
+  "obligations": {
+    "PRINT": "proof",
+    "EXTRACT": "proof",
+    "ATTACK": "symmetry",
+    "SCOUT": "endpoint",
+    "TRANSFER": "clock",
+    "CHECK": "clock"
+  },
+  "review_sources": {
+    "TRANSFER": [
+      "programs/uniformity-logic/sprints/proof-analysis-search/TRANSFER.md"
+    ]
+  },
+  "starting_points": {
+    "PRINT": {
+      "Uniformity obligations": "programs/uniformity-logic/OBLIGATIONS.md",
+      "Literature and theorem comparison": "programs/uniformity-logic/sprints/proof-analysis-search/SPRINT.md"
+    },
+    "EXTRACT": {
+      "Exact budget": "programs/uniformity-logic/sprints/proof-analysis-search/TRANSFER.md",
+      "Translation issues": "programs/uniformity-logic/STRATEGY.md"
+    },
+    "ATTACK": {
+      "List bound": "programs/uniformity-logic/sprints/proof-analysis-search/TRANSFER.md",
+      "Scope of invariance": "programs/uniformity-logic/LITERATURE.md"
+    },
+    "SCOUT": {
+      "Existing search boundaries": "programs/uniformity-logic/LITERATURE.md",
+      "Program questions": "programs/uniformity-logic/FRONTIER.md"
+    },
+    "TRANSFER": {
+      "Proposed transfer": "programs/uniformity-logic/sprints/proof-analysis-search/TRANSFER.md",
+      "Uniform clocks": "programs/uniformity-logic/OBLIGATIONS.md"
+    },
+    "CHECK": {
+      "Independent review protocol": "harness/README.md"
+    }
+  },
+  "groups": {
+    "Uniform generation and extraction": [
+      "PRINT",
+      "EXTRACT"
+    ],
+    "Adverse tests and independent literature": [
+      "ATTACK",
+      "SCOUT"
+    ],
+    "Decision transfer": [
+      "TRANSFER"
+    ],
+    "Independent review": [
+      "CHECK"
+    ]
+  },
+  "directions": {
+    "PRINT": "Audit the printed reduction",
+    "EXTRACT": "Extract a useful list from printed proofs",
+    "ATTACK": "Test the extractor on indistinguishable source families",
+    "SCOUT": "Qualify one independent route from new literature",
+    "TRANSFER": "Bound the cost of the full recursion",
+    "CHECK": "Independent verification"
+  }
+}
