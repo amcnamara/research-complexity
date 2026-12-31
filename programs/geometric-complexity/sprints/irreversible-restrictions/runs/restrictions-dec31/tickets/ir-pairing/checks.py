@@ -171,7 +171,32 @@ def hidden():
     print("unmarked extension and negative width detected")
 
 
+def marked_ranks():
+    # Rows of A^T. Include opposite paths which can cancel.
+    chain = [[0, 0, 0, 0], [1, 0, 0, 0], [-1, 1, 0, 0], [2, -1, 1, 0]]
+    eye = [[int(i == j) for j in range(4)] for i in range(4)]
+    cases = 0
+    # 0 neither, 1 lower only, 2 upper only, 3 both.
+    for mask in product(range(4), repeat=4):
+        rows = []
+        # Recursive substitution for (I-D A^T)^-1 and J.
+        basis, gap = [], []
+        for i, state in enumerate(mask):
+            if state & 1:
+                rows.append([a-b for a, b in zip(eye[i], chain[i])])
+            if state & 2:
+                rows.append(eye[i])
+            gap.append([sum(chain[i][k]*basis[k][j] for k in range(i)) for j in range(4)])
+            basis.append([a+(state == 1)*b for a, b in zip(eye[i], gap[i])])
+        extra = [[x for x, s in zip(row, mask) if not s]
+                 for row, state in zip(gap, mask) if state == 3]
+        assert rank(rows) == 4 - mask.count(0) + rank(extra)
+        cases += 1
+    print("endpoint rank patterns", cases)
+
+
 if __name__ == "__main__":
     segment()
     simplex()
     hidden()
+    marked_ranks()
