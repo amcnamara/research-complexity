@@ -1,0 +1,91 @@
+{
+  "title": "Can a short restriction destroy a fixed fraction of a signed circuit?",
+  "admission_hours": 5,
+  "review_hours": 6,
+  "roles": [
+    "ELIMINATE",
+    "RESTRICT",
+    "SIMPLIFY",
+    "RECURSE",
+    "LIFT",
+    "ADVERSARY",
+    "REDESIGN",
+    "CHECK"
+  ],
+  "obligations": {
+    "ELIMINATE": "signed",
+    "RESTRICT": "signed",
+    "SIMPLIFY": "signed",
+    "RECURSE": "signed",
+    "LIFT": "faces",
+    "ADVERSARY": "signed",
+    "REDESIGN": "signed",
+    "CHECK": "signed"
+  },
+  "review_sources": {
+    "REDESIGN": [
+      "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/shared-sources/bypass.md"
+    ]
+  },
+  "starting_points": {
+    "ELIMINATE": {
+      "All-order cut ranks": "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-cut-sum/review.md",
+      "Strict source counts": "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/shared-sources/statement.md"
+    },
+    "RESTRICT": {
+      "Correlation model": "programs/geometric-complexity/CONTROL.md",
+      "Full mixed faces": "programs/geometric-complexity/sprints/mixed-faces/runs/mixed-faces-dec30/tickets/mf-bridge/proof.md"
+    },
+    "SIMPLIFY": {
+      "Pruning ties": "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/shared-sources/pruned.md",
+      "Winner and tie counts": "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-winner-count/review.md"
+    },
+    "RECURSE": {
+      "Counting baseline": "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-four/review.md",
+      "Conditional losses": "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/gradient-fibers/result.md"
+    },
+    "LIFT": {
+      "Triangular representation": "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/check-triangular/review.md",
+      "Two-lift objective": "programs/geometric-complexity/CONTROL.md"
+    },
+    "ADVERSARY": {
+      "Suppliers shared across orders": "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/shared-sources/result.md",
+      "Outer controls": "programs/geometric-complexity/sprints/cancellation-boundary/runs/cancellation-boundary-dec29/tickets/negative-faces/controls.md"
+    },
+    "REDESIGN": {
+      "Strict paths": "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/shared-sources/bypass.md",
+      "Simultaneous pruning": "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/shared-sources/pruned.md"
+    },
+    "CHECK": {
+      "Independent review workflow": "harness/README.md"
+    }
+  },
+  "groups": {
+    "Exact smaller circuits": [
+      "ELIMINATE",
+      "RESTRICT",
+      "SIMPLIFY"
+    ],
+    "Growth and transfer": [
+      "RECURSE",
+      "LIFT"
+    ],
+    "Adversarial constructions": [
+      "ADVERSARY",
+      "REDESIGN"
+    ],
+    "Independent review": [
+      "CHECK"
+    ]
+  },
+  "directions": {
+    "ELIMINATE": "Strict gates on one exposed face",
+    "RESTRICT": "Complete copies under short restrictions",
+    "SIMPLIFY": "Simultaneous simplification of tied gates",
+    "RECURSE": "Net loss along one descending sequence",
+    "LIFT": "Common faces of two arbitrary lifts",
+    "ADVERSARY": "Resistance to elimination",
+    "REDESIGN": "Cost after changing the circuit",
+    "CHECK": "Independent verification"
+  }
+}
