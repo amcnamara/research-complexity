@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-failure",
+  "run": "failure-dec31",
+  "id": "sf-check",
+  "question": "Let $C_n$ be the convex hull of the singles and distinct unordered pair products $p(x)$ of $n$ binary bits. Write $D=n(n+1)/2$, $h_X$ for support, $Q$ for the hull of a nonempty finite list $q_j$, and $R=C_n+Q$. Count inequalities in real lifts with free equations, affine outputs and arbitrary fibers. For finite $W$ containing outward normals of every relative facet of all three bodies, set $S_j(w)=h_Q(w)-w\\cdot q_j$, $H(y)(w)=h_{C_n}(w)-w\\cdot y$, and $T_{xj}=S_j+H(p(x))$ for all words and indices. Is the sum of the two minimum lift costs of $Q,R$ between the nonnegative rank of $[S\\mid T]$ and twice that rank?\n\nIndependently consider sufficiently large $n$, $k=\\lceil24\\log_2 D\\rceil$, $m=4k$, any $m$ data labels and a separate selector $z$. Include in $W$ every linearized price $w_A$ with binary score $-(z-\\sum_{i\\in A}x_i)^2$ for nonempty data subsets $A$. Let $\\pi$ be uniform there and zero elsewhere. Let $c_B$ consist of each word image with selector one, data support of size at most $k$ and other bits zero, and separately the origin. For any nonnegative factorization of $[S\\mid T]$ of width $r$ with left factor $U$, minimize $\\pi^\\top Ud$ over real $d$ and $z_B\\ge0$ with $U(z_B-d)=H(c_B)$ for every column. Call the minimum $E$. Does $E\\le1-1/D$ imply $r+1\\ge D^{3/2}$?\n\nIs $E$ the maximum of $-\\sum_B f_B^\\top H(c_B)$ over signed $f_B$ with $U^\\top f_B\\ge0$ and $\\sum_B f_B=\\pi$? At each maximizing tuple, with $p_B=\\sum_w f_B(w)w$, are both inequalities $\\sum_w\\pi(w)h_Q(w)-\\sum_B h_Q(p_B)\\ge\\sum_B h_{C_n}(p_B)\\ge E$ valid?",
+  "family": "CHECK",
+  "test": "What can the two slack blocks and their common offset certify for arbitrary real lifts?",
+  "verifies": "sf-matrix",
+  "summary": "Confirmed the two-block cost comparison, exact signed dual and both support bounds. One panel with $E\\le1-1/D$ forces $r+1\\ge D^{3/2}$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The four starting claims are valid for the pinned proof. Lean checks the row selection and both support comparisons under the stated inputs. No unrestricted cubic lower bound follows.",
+  "prior": "Yannakakis factorization, the shattering lemma and Braun and Pokutta, ECCC TR13-056 revision 5, Theorem 4.4. The earlier grouped review assumes common columns. This check obtains the needed traces from a shared mean bound. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check/review.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check/Trace.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check/Support.lean"
+  ],
+  "published": "2026-12-31T06:48:14Z",
+  "obligation": "slack",
+  "premises": "Fixed real lifts of $Q$ and $C_n+Q$ with free equations, affine outputs and arbitrary fibers. Include relative facets and every translated column. For sufficiently large $n$, each panel has $4k$ data bits, $k=\\lceil24\\log_2 D\\rceil$, a distinct selector, uniform nonempty subset prices and one shared shift for all sparse columns and the origin. The threshold uses Braun and Pokutta, Theorem 4.4 at $\\rho=2$.",
+  "gap": "For $r+1\\lt D^{3/2}$ each included panel must have $E\\gt1-1/D$. Different panels may reuse factors and choose different signed multipliers. The cost of simultaneous failure for arbitrary pairs remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T06:32:23Z",
+      "test": "A free shift could hide the advantage on rare rows or the signed dual could be valid only modulo the kernel. First restrict to selector rows and compare disjoint and one-hit entries on fixed cardinality layers, checking that row marginals really control the average shift. Stress concentrated shifts, the origin versus the empty support, and the numerical exponent at the stated logarithmic size. Independently eliminate the free variable, try kernel perturbations and test the support bounds against all word-index pairs. Check the lift sandwich on a point and on a proper affine hull with redundant columns and unbounded fibers.",
+      "exposure": "No prior exposure to this ticket, its parent, evidence or run history. I read the request, checkout instructions, GOAL, scoped skill and workflow, and the statement from show and claim. General familiarity with slack factorizations, LP duality and disjointness bounds."
+    },
+    "pin": {
+      "at": "2026-12-31T06:39:03Z",
+      "revision": "2e0e3bb79a2d9d2a30f2587aa1bfab475074c40a",
+      "files": {
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-matrix/proof.md": "391dd6812c18348a7f387ecd0d5391cf2258fb7c675e9db69e125b3d93f15576"
+      }
+    }
+  }
+}
