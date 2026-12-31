@@ -1,16 +1,18 @@
 # Verification and scale tests
 
-[Transfer](transfer.md) · [Selection](selection.md) · [Existence](existence.md) · [Edge extension](edges.md)
+[Transfer](transfer.md) · [Selection](selection.md) · [Existence](existence.md) · [Edge extension](edges.md) · [Selector](selector.md) · [Mixtures](mixtures.md) · [Selector obstruction](limits.md)
 
 ## Formal coverage
 
-Lean 4.19.0 with mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, trust zero and warnings as errors. The nine printed declarations across the three files report only `propext`, `Classical.choice` and `Quot.sound`.
+Lean 4.19.0 with mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, trust zero and warnings as errors. The thirteen printed declarations across the four files report only `propext`, `Classical.choice` and `Quot.sound`.
 
 * [Grouped.lean](Grouped.lean) checks the entire padding and indexing step given the factorizations for the groups.
 * [Moments.lean](Moments.lean) checks the square moment with centered orthogonal features, used for the unordered sign products. It checks clipping given ordered eigenvalue comparison, selection of the sign word given the moment bounds, and selection of the joint event given the three sampling estimates.
 * [Recovery.lean](Recovery.lean) checks the lower Gram bound from its diagonal and off-diagonal estimates, the incident and nonincident split of the pair errors, and a second proof of the final price bound. In the notation of the selection proof take $`y=Vd/\sqrt s`$, $`u=Cf`$ and the formal error $`e=(-2Vd+4Uf)/\sqrt s`$. Taking inner products with $y$ gives the premise $`2\|y\|^2=4d^\top u-y^\top e`$. The Gram estimate yields $`\|d\|^2\le2\|y\|^2`$. Twice the normal equation and the squares of $`d-4u`$ and $`y+e`$ give $`\|d\|^2\le32\|u\|^2+2\|e\|^2`$. With $`256m\|u\|^2\le1`$ and $`16m\|e\|^2\le1`$ this gives $`4m\|d\|^2\le1`$. Cauchy–Schwarz gives the unit bound.
 
-The input signs' cancellation, matrix identities, spectral estimates, band and sampling probabilities, geometric construction, LP statements, rank theorem, determinant, avoidance and asymptotic arguments rely on hand proofs or the named external theorem. The checks do not constitute an independent review.
+* [Centered.lean](Centered.lean) checks recentring the tightened linear inequalities by a common positive scale, summing them for copies whose total scale is unchanged, the scalar balance step in (16) and the XOR product identity.
+
+The input signs' cancellation, matrix identities, spectral estimates, band and sampling probabilities, geometric construction, LP statements, rank theorem, determinant, avoidance and asymptotic arguments rely on hand proofs or the named external theorem. The complete equivalence in the selector test, the padding operation, the mixture constructions and the adverse family with random subsets are also hand arguments. The checks do not constitute an independent review.
 
 ## A direction invisible to the measurements
 
@@ -45,15 +47,27 @@ This is a small test of the local estimates with $`s=3/4`$ and $K$ the identity.
 | Determinant | 21,106 of 32,768 uniform signed assignments keep a two-column minor. On the conditional fair-bit cubes the minimum is 8 out of 32, above the guaranteed 2. The uniform count does not model the biased block law |
 | Frustum | All 510 binary edge directions in dimensions two through nine |
 
+[stress.py](stress.py) checks the later arguments with rational arithmetic. All of the following passed.
+
+| Check | Scope |
+|---|---|
+| [Complement mixtures](mixtures.md) | All 126 logical columns across two through seven physical bits, with the singles and all XOR products |
+| Outside compensation | Four logical columns on six physical bits, with one scale proportional to the sum of all 15 pair coordinates. Keep that sum fixed at once using the last pair, then check the conditional section and all 12 scores at $`\epsilon=1/32`$ |
+| [Recentring](selector.md) and [padding](padding.md) | 486 scalar tests with affine offsets, including constant and negative rows |
+| [Selector obstruction](limits.md) | 1,024 signed evaluations of the contrast on a measured four-cycle, and opposite slopes on the two diagonals. This small example has a dependence directly. It does not meet the sufficient large-label condition |
+| Coupled intervals | 486 tests at individual retained columns for three scales down to $`1/137`$, checking the resulting support gains at both ends |
+| Random subsets | The finite union estimate in Section 3 of the obstruction is below $`2^{-100}`$ for $`n=512,k=409`$, checked just for this value of $k$ |
+
 From the repository root, with the pinned local toolchain and mathlib build available, run
 
 ```sh
 d=programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract
 python3 -B "$d/checks.py"
+python3 -B "$d/stress.py"
 (
   cd lean
   export LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)"
-  for f in Grouped Moments Recovery; do
+  for f in Grouped Moments Recovery Centered; do
     "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/$f.lean" || exit 1
   done
 )
