@@ -1,0 +1,35 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "recovering-unique-disjointness",
+  "run": "udisj-dec31",
+  "id": "ud-dual",
+  "question": "Does reoptimizing after simultaneous tightening control every row loss? Optimize the common preimages and compare fresh dual solutions with subtracting coordinatewise minima from old slacks. Test coupled and product lifts of the same projected sum. Bound the minimized worst normalized residual or give a robust obstruction.",
+  "family": "DUAL",
+  "test": "Compare coupled and product lifts with fresh support duals after tightening.",
+  "verifies": null,
+  "summary": "Fresh duals can improve subtraction, yet one coupled lift forces arbitrarily large loss on every ordinary coordinate copy. An equal-cost product lift removes the added loss.",
+  "outcome": "candidate",
+  "links": [
+    "extends=cancellation-dec30/common-remainder",
+    "uses=cancellation-dec30/check-triangular"
+  ],
+  "subjects": [
+    "geometry",
+    "extension complexity"
+  ],
+  "significance": "At scale $M>2(\\rho-1)$ a coupled lift needs at least $\\binom{k}{\\lfloor k/2\\rfloor+1}$ coordinate groups to keep residuals at most $\\rho-1$. This constrains supplied-lift extraction only. The unrestricted benchmark is unchanged.",
+  "prior": "Common remainder (19) uses split masses against old optimal rows. The triangular review supplies interval elimination. AKS and Goemans give the sorting comparison. Here reverse padding retains a prescribed summand through each selected column after both bounds tighten, controlling fresh supports. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-dual/result.md",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-dual/dual.md",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-dual/survival.md",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-dual/Reserve.lean",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-dual/comparisons.py",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-dual/intervals.py",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-dual/evidence.md"
+  ],
+  "published": "2026-12-31T00:29:35Z",
+  "obligation": "slack",
+  "premises": "Exact real lifts of $R_0=C_n+Q_0$ with free equations and arbitrary base fibers. Add the same scaled body to both at $2G$ negative and $4G$ positive inequalities, $G=O(D\\log D)$. Each group may pick a fresh coordinate subcube with $k\\ge3$, outside fixing, complements, common face retaining the words, projection preserving the free singles, and valid normalized prices. One translation and one feasible preimage per point shared across rows, with all columns retained. All duals may change after simultaneous tightening.",
+  "gap": "The supplied coupled presentation forces the loss. The product replacement at equal cost and a repeated-bit exposure remove the added motion. General embeddings, projections hiding the singles and unrestricted redesign remain open. A cheap starting pair with the needed budget margin is unknown."
+}
