@@ -132,7 +132,7 @@ Formula (8) proves the stated tests. For the interaction extension let the relev
 
 ## Why a high-rank collection of endpoints is insufficient
 
-Fix the strict penalty one and zero output. Fix one spare bit $b$. For each binary input $x$ take the word with these inputs, $b=1$ and all remaining bits zero. Use just singleton prices $s_x$ with signs exposing that word in the cube. For each Boolean query $a$ look inside the primary optimizer face, then inside the $s_x$ face. Let $`R^+_{a,x},Q^+_{a,x}`$ be the largest values of the displayed coordinate $`U_0 b`$ there. This definition permits entirely different negative optimizers for every entry. In any pair passing the singleton tests, the one-sided derivative at $t=0$ gives
+Fix the strict penalty one and zero output. Fix one spare bit $b$. For each binary input $x$ take the word with these inputs, $b=1$ and all remaining bits zero. Use just singleton prices $`s_x`$ with signs exposing that word in the cube. For each Boolean query $a$ look inside the primary optimizer face, then inside the $`s_x`$ face. Let $`R^+_{a,x},Q^+_{a,x}`$ be the largest values of the displayed coordinate $`U_0 b`$ there. This definition permits entirely different negative optimizers for every entry. In any pair passing the singleton tests, the one-sided derivative at $t=0$ gives
 
 ```math
  R^+_{a,x}-Q^+_{a,x}=a^\top x\bmod 2,\qquad
