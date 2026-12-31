@@ -1,0 +1,43 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-query-lower-bounds",
+  "run": "query-lower-dec31",
+  "id": "ql-code",
+  "question": "Do the relations among overlapping request sets force a large common list? In one real linear code for the measurements, each request has an exact recovery set common to all outputs. Test a quantitative constraint from many simultaneous linear dependencies between overlapping sets. Compare with partial capture at $5u$ labels in the published sampling control and distinguish savings on the fixed policy from other redecodings. Isolate the extra joint constraint needed if the test reduces to sampling. Only real linear dimension and dependence are in scope.\n\nStructural real linear measurements only. No cryptanalysis, solver development, geometry solver, NP-complete solving algorithms, intermediate steps toward them or delegation. Apply this scope also to sources and follow-ups. Geometry is separate and lower-bound only. For each integer $u\\ge2$ fix one dictionary of $L\\le u^3$ arbitrary real $u\\times u$ matrices $D_i$. Store $\\langle D_i,W\\rangle$ for every real $W$ of this shape. For each $a\\in\\{0,\\ldots,u^4-1\\}^u$ one common set of distinct indices must linearly recover all of $W^\\top a$ exactly for every $W$. Set and coefficients depend on request and design alone. Addressing is free, with no other data access. Allow arbitrary dense basis changes, real constants, reuse and cancellation. $T(u)$ minimizes worst common set size. Seek $\\Omega(u^2/\\log u)$ or at least $\\Omega(u^{3/2})$ for all sufficiently large sizes, or $o(u^2/\\log u)$ on unbounded sizes serving the entire grid. No credit for coefficient gains, local restrictions or average success. For uniform signs $x\\in\\{-1,1\\}^m$, flatten $L$ arbitrary functions $v_i(x)\\in\\mathbb R^j$ into columns of $A$, and remove just singleton Fourier components for $R$. Put $\\Delta=\\mathrm{rank}(A)-\\mathrm{rank}(R)$ and $s=\\sum_i\\Pr[v_i(x)\\ne0]$, charging a whole vector once. Test $\\Delta=O(s\\log_2(2L))$ or the milestone cost first at $m=j=u$, $\\Delta=u^2$, $L\\le u^3$ where applicable. Keep outputs together. Stress every inequality on the explicit sign blocks, checked full-grid design and arbitrary basis changes on the measurement space.\n\nRegister context slack. Only the stated measurement decision is assigned. Checkpoint the precise starting claim, first adverse test, revision, exposure, epoch and budget immediately. By 2026-12-31 23:02:37 UTC state a quantitative inequality or growing design. Retire defeated tests by 2027-01-01 00:02:37 UTC. Protect the same substantive proof through selection at 01:02:37 UTC unless decided or blocked. Aim for immutable evidence by 02:32:37 UTC. Stop new work at 03:02:37 UTC, preserve active handback by 04:02:37 UTC. Keep exact tests, Lean coverage, assumptions and attribution distinct.",
+  "family": "CODE",
+  "test": "In one real linear code for the measurements, each request has an exact recovery set common to all outputs. Test a quantitative constraint from many simultaneous linear dependencies between overlapping sets. Compare with partial capture at $5u$ labels in the published sampling control and distinguish savings on the fixed policy from other redecodings. Isolate the extra joint constraint needed if the test reduces to sampling. Only real linear dimension and dependence are in scope.",
+  "verifies": null,
+  "summary": "At $5u$ labels, fixed decoders can pass every batch of up to $\\lfloor u/2\\rfloor$ requests with a separate shared dictionary per batch, yet no dictionary works globally on those lists even after redecoding.",
+  "outcome": "candidate",
+  "links": [
+    "extends=queries-dec31/slq-information",
+    "uses=queries-dec31/slq-check-address"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The least cap for independent rescalings on every batch of size at most $h$ is $u+(1+o(1))4u\\ln u/\\ln(u^2/h)$ throughout $u\\le h\\le (1-\\ln^2(u)/\\sqrt u)u^2$. Small-batch agreement can persist below the milestone cost.",
+  "prior": "The published sampling control tests partial hits. INFORMATION gives local agreement on label regions. Zhang, Yaakobi and Silberstein, Theorem 6 gives the multiset Hall comparison. Here the threshold concerns whole request batches with shared numerical coefficients. Erasure comparisons and priority remain partial.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/result.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/joint.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/Joint.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/check_joint.py",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/path.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/Propagation.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/check_path.py",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/sharing.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/Sharing.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/check_sharing.py",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/batches.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/Batches.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/check_batches.py",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/recoding.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/Rectangle.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-code/check_recoding.py"
+  ],
+  "published": "2026-12-31T22:52:07Z",
+  "obligation": "slack",
+  "premises": "Each nonzero grid request has one prescribed list for all outputs. The numerical decoder on each list stays fixed across batch tests. A single real dictionary may vary between batches and scalar assignments. Global incompatibility holds even after arbitrary linear redecoding on the prescribed lists.",
+  "gap": "The sprint allows the lists to change. A lower bound must exclude $B(\\ker C)=0$ for every low-cost policy. The conditional estimate needs many compatible rescalings on some affordable redesign. Keeping the same readings and changing coefficients can force only constant rescalings."
+}
