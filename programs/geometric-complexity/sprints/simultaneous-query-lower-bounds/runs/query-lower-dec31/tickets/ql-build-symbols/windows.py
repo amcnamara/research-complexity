@@ -50,7 +50,21 @@ def permutations():
     print("fiber invariance counts", count)
 
 
+def four_dimensions():
+    # Every subset of a four-dimensional binary box. The projections
+    # here are along axes, independently of the boundary convention.
+    points = tuple(product(range(2), repeat=4))
+    total = 0
+    for mask in range(1, 1 << len(points)):
+        sites = [x for i, x in enumerate(points) if (mask >> i) & 1]
+        counts = [len({x[:i]+x[i+1:] for x in sites}) for i in range(4)]
+        assert max(counts)**4 >= len(sites)**3
+        total += 1
+    print("four-dimensional projection tests", total)
+
+
 if __name__ == "__main__":
     boundary()
     overlap()
     permutations()
+    four_dimensions()
