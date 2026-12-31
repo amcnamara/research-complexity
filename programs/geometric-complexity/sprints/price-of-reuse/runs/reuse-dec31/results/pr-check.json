@@ -1,0 +1,42 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "price-of-reuse",
+  "run": "reuse-dec31",
+  "id": "pr-check",
+  "question": "Which distinct inequalities and payment amounts are forced in the stated register experiment?\n\n> Let $`C_n`$ be the hull of the bits and pair products of binary words. Fix a nonempty real polytope $Q$ and real lifts of $Q$ and $`Q+C_n`$ with $a,b$ inequalities, $`a+b\\le n^c`$ for a fixed $c$. Allow free equations, affine outputs and unbounded fibers. Set $`d=2\\lfloor n/6\\rfloor`$, $`m=\\lfloor n/3\\rfloor`$, $`r=\\lceil\\log_2(d+1)\\rceil`$, $`t=\\lfloor n/(3r)\\rfloor`$. Use $d$ data bits $x$, $m$ payload bits $y$, and $t$ unsigned registers of $r$ bits with values $`u_h`$. Set spare bits to zero on probes.\n\n> At stage $h$ branch over all subsets $A$ of the data indices. Put $`S=1+\\sum_{i\\in A}x_i-u_h`$. Minimize successively $`S(S-1)/2+(1-S)y_j`$ for $`j=1,\\ldots,m`$, then $`(S-1)^2`$, linearizing bit squares. Add a sufficiently large positive multiple of the previous price at each step to implement the successive minima on all three bodies. Use one price per node, arbitrary optimal nonnegative multipliers on both lifts and a terminal optimizer $q$ on $Q$ per leaf. Fix lifted points above $q$ and the tested sums $`q+p(x,y,u)`$ across prices. A payment is one multiplier times the corresponding slack.\n\n> Probe a branch $A$ with a disjoint data subset $B$, earlier registers equal to the previous subset counts, current register one, later registers zero and payload $`e_j`$. Retain positive-side payments of at least $`1/(2b)`$. At a prefix and for a fixed paying row, order masks with retained occurrences by decreasing multiplier at the paying substep. A switch goes from an earlier mask to a later one whose retained end probe has $B$ meeting the earlier mask in exactly one data index. Its demand equals the retained end payment. Split that demand nonnegatively among negative rows, each share bounded by that row's payment at the starting price on the end optimizer. Disjointness means disjoint half-open intervals in the given row's order.\n\n> With masks drawn independently using probability $`1/3`$ per index, do paths of probability $`1-2^{-\\Omega(n)}`$ admit $tm$ distinct positive rows, one retained at each payload step on that path? For those same rows, can one choose a disjoint interval family per row on its prefix's siblings before splitting, so every subsequent split assigns total at least $`2^{\\Omega(n)}`$ to each of $`\\Omega(n/\\log n)`$ distinct negative rows per source? Sibling comparisons may have different end leaves. Recipients may recur across sources. Assess the claims for arbitrary fixed choices as above.",
+  "family": "CHECK",
+  "test": "Which distinct inequalities and payment amounts are forced in the stated register experiment?",
+  "verifies": "pr-register",
+  "summary": "With polynomial lift size, every path has $tm$ distinct sources. With probability $1-2^{-\\Omega(n)}$ fixed switches force every split to pay more than $2^{d/32}$ to each of $\\Omega(n/\\log n)$ recipients per source.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Confirms simultaneous amounts on $\\Omega(n^3/\\log^2 n)$ ordered pairs. Converting them to a stronger physical bound requires controlling sharing.",
+  "prior": "The register report at b250a9b9da4b1ef6af5550e4ae1d74be4728f8e6 uses the earlier ordered estimate and interval accounting. Kaibel and Weltge, arXiv:1307.3543v6, proof of Theorem 1, give the symmetric count. Independent dyadic reduction and unweighted block proof here. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-check/review.md",
+    "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-check/Ordered.lean",
+    "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-check/Payments.lean",
+    "programs/geometric-complexity/sprints/price-of-reuse/runs/reuse-dec31/tickets/pr-check/controls.py"
+  ],
+  "published": "2026-12-31T13:12:59Z",
+  "obligation": "faces",
+  "premises": "For all large $n$ and fixed $c$, take any nonempty polytope $Q$ and real lifts of $Q$ and $Q+C_n$ with $a+b\\le n^c$, affine projections, free equations and possibly unbounded fibers. Fix cumulative node prices with unit newest coefficient, optimal multipliers, terminal optimizers and lifted columns across prices. With independent mask bits of probability $1/3$, success probability is at least $1-tb\\,2^{-d/64}$. Use those same physical sources, fixing sibling intervals before all splits. End leaves may differ.",
+  "gap": "The heavy recipients may vary with the split and recur across sources. No upper bound on reuse of a negative inequality, stronger unrestricted rate, rank conclusion or verdict on later work by pr-register follows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T12:59:07Z",
+      "test": "Try to concentrate all but negligible demand on a small fixed subset K of negative rows, allowing ties and different end leaves. Color each mask by which K multipliers are positive at its paying price. A same-color switch should exclude all K by complementary slackness. Test whether an adversary can still concentrate after a single interval family has been fixed, by interleaving the colors or packing the switches for different K incompatibly. Seek many disjoint ordered blocks with a within-color one-intersection witness for each K, checking the loss for enumerating K, the mask measure and the payment threshold. Independently try to reuse a retained positive row later on a path by varying lifts or optimizers, checking exact earlier zeros on the later probe.",
+      "exposure": "No prior exposure to the claim, parent evidence, sprint documents or verdict. I have read the task instructions, GOAL, the scoped researcher skill and workflow and the masked assignment. General background in LP duality and unique disjointness."
+    },
+    "pin": {
+      "at": "2026-12-31T12:59:30Z",
+      "revision": "b250a9b9da4b1ef6af5550e4ae1d74be4728f8e6",
+      "files": {
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/reports/2026-12-31-120034-registers.md": "cc8ae8a9136b0c40d5b14f212af7faac86c8140cea388b86f8879a1ba616e27b"
+      }
+    }
+  }
+}
