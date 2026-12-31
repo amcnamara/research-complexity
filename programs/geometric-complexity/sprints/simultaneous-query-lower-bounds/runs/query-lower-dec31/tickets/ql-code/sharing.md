@@ -65,7 +65,7 @@ The $d$ coordinate polynomials of $P$ are linearly independent. Their evaluation
 
 Use a monomial order and an echelon basis with $d$ different leading monomials, each of the form $`y_i m(x)`$. Every $`y_i`$ occurs because $`b(x)y_i`$ itself is among the coordinate polynomials, and any nonzero member of the span has one of the pivot leading monomials. Distinct monomials among the products with $`x_j`$ give independent products by their leading terms.
 
-For a group of $a$ leading monomials with the same $`y_i`$, ignore that factor. By **Macaulay's theorem** at least the number of different products obtained by the first $a$ monomials in descending lexicographic order occurs. The exact input is [Mermin and Peeva, author text, Theorem 2.18(1), p. 8](https://pi.math.cornell.edu/`mermin/papers/Hilbert_functions_and_lex_ideals.pdf#page=8) for ordinary polynomial rings, an established result. See also the [2007 journal article](https://doi.org/10.1016/j.jalgebra.2007.03.036). This use concerns the dimension of a single multiplication by the variables.
+For a group of $a$ leading monomials with the same $`y_i`$, ignore that factor. By **Macaulay's theorem** at least the number of different products obtained by the first $a$ monomials in descending lexicographic order occurs. The exact input is [Mermin and Peeva, author text, Theorem 2.18(1), p. 8](https://pi.math.cornell.edu/~mermin/papers/Hilbert_functions_and_lex_ideals.pdf#page=8) for ordinary polynomial rings, an established result. See also the [2007 journal article](https://doi.org/10.1016/j.jalgebra.2007.03.036). This use concerns the dimension of a single multiplication by the variables.
 
 For $`1\le a\le 2u-1`$ the minimum is
 
