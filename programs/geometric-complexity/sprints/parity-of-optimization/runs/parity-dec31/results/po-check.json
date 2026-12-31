@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "parity-of-optimization",
+  "run": "parity-dec31",
+  "id": "po-check",
+  "question": "For $`n\\ge1`$ let $`C_n`$ be the hull of all single bits and unordered distinct pair products $`p(x)`$ of binary words of length $n$, in dimension $`D=n(n+1)/2`$. Let $`h_n`$ be its maximum support. Use a finite acyclic graph on the $D$ inputs and zero with free fan-out and only binary maximum and addition. Charge each gate once. Call the graph valid when the output equals $`h_n`$ modulo two for all signed integer inputs.\n\nAssuming polynomial-time integer objective evaluation for such integral families implies polynomial-time constructible binary maximum, addition and subtraction circuits for exact support, does P = NP imply a polynomial-time generator of polynomial-size valid graphs? Does the converse hold without that assumption? Use unary length and binary data.\n\nAssign a polytope to every wire by taking coordinate points and zero at leaves, Minkowski sums at additions and convex hulls of unions at maxima. Is validity equivalent to the output polytope having the form $`C_n+2Q`$ for some lattice polytope $Q$ of arbitrary complexity?\n\nFor each distinct pair $x,y$, consider a generic relative interior price exposing exactly their segment in $`C_n`$. Follow all maximizing inputs and both inputs at sums from the output. In a valid graph must some reached tied maximum have an odd-length exposed segment parallel to $`p(y)-p(x)`$ and two exposed inputs of even length, allowing points of length zero? Measure lengths in primitive lattice units. Do the differences modulo two of the endpoints distinguish the unordered pairs?",
+  "family": "CHECK",
+  "test": "Record independent first test and prior exposure before disclosure.",
+  "verifies": "po-transfer",
+  "summary": "Confirmed both uniform implications, using V3 only forward, as well as $P=C_n+2Q$ iff valid, the first reached odd tie and distinct unordered pair signatures.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The five statements hold as scoped. The only external compiler premise enters the forward implication. The argument gives no size separation.",
+  "prior": "Kolman, Koreček and Tiwary v1, Corollary 1.5 and Proposition 6.4 for compilation and signed differences. Karp for CLIQUE. Shephard's summand criterion for the edge comparison. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check/review.md",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check/replay.py",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check/Audit.lean"
+  ],
+  "published": "2026-12-31T17:55:54Z",
+  "obligation": "compile",
+  "premises": "One acyclic graph of binary maxima and additions on the price inputs and zero per $n\\ge 1$, every signed integer price, full precision until readout and physical gates counted once. Uniform generation on $1^n$ with binary data. Only the forward implication assumes V3 v1 Corollary 1.5, item 1 to item 4. Unrestricted lattice $Q$ and generic relative interior edge prices.",
+  "gap": "Distinct endpoint residues identify word pairs. A shared maximum may expose different child faces at different prices, so there is no bound here on requests per gate. Nonuniform size alone gives no uniform conclusion. Only the pinned historical note was reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T17:26:06Z",
+      "test": "A parity match of support values might force integral half-differences of slopes while leaving a nonconvex half-difference of supports. Test first on a common fan wall by translating integer probes within both chambers, then try to undershoot a target bend, comparing a longer odd lattice edge with a unit bit edge. At a generic tie try hiding the odd length in a shared sum, a nested exposed interval or a point, including $n=1$. Check collisions of pair signatures by fixing one changed bit and testing what the pair products recover. Audit the two logical directions separately for signed inputs, uniformity, bit growth under reuse and loss of information in passing to parity.",
+      "exposure": "First exposure to this claim in the addressed statement. I read the supplied instructions, GOAL.md, the scoped researcher skill and workflow, and the blinded show and claim. No prior parent, program, sprint, internal search or literature exposure for this review. General background in convexity, Boolean complexity and circuit models."
+    },
+    "pin": {
+      "at": "2026-12-31T17:29:10Z",
+      "revision": "235c0a28b5758bd3e0cb4f40f2bb7885599692ee",
+      "files": {
+        "programs/geometric-complexity/sprints/parity-of-optimization/TRANSFER.md": "6a2155137005c94f6ad7012e19a14547a82abc04849eb1d78ff369c3b9007c1c"
+      }
+    }
+  }
+}
