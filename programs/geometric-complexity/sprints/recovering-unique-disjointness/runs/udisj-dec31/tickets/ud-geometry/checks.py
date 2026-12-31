@@ -179,8 +179,58 @@ def simple_controls(k):
             assert dot(prices, point(x)) == j*x[k]-j*(j-1)
 
 
+def storage():
+    # Four primary bits, followed by two digits z and three digits y.
+    # The first reading uses z's low bit. Primary blocks {0,1}, {2,3}.
+    # The third space adds the reading of x_0 on y's low bit.
+    n = 9
+    e = [tuple(int(i == j) for i in range(n)) for j in range(n)]
+    spaces = [(e[0], e[1]), (e[2], e[3]),
+              (tuple(x + y for x, y in zip(e[0], e[6], strict=True)), e[1])]
+    second = (0, 1, 0, 1, -1, -2, 0, 0, 0)
+    for alpha in range(3):
+        first = (alpha, 0, 1, 0, 1, 0, -1, -2, -4)
+        dimensions = []
+        for a, b in spaces:
+            # Columns of the matrix basis are aa', ab'+ba', bb'.
+            def xyz(i, j):
+                return a[i]*a[j], a[i]*b[j] + b[i]*a[j], b[i]*b[j]
+
+            def equations(row, size):
+                return [[dot(row, [xyz(i, j)[l] for j in range(n)])
+                         for l in range(3)] for i in range(size)]
+
+            constraints = equations(first, n)
+            remaining = [xyz(i, j) for i in range(6) for j in range(i+1)]
+            initial = rank(constraints + remaining) - rank(constraints)
+            constraints += equations(second, 6)
+            primary = [xyz(i, j) for i in range(4) for j in range(i+1)]
+            final = rank(constraints + primary) - rank(constraints)
+            dimensions.append((initial, final))
+        miss = (3, 1)
+        hit = (1, 0)
+        assert dimensions == [[miss, hit, hit], [hit, hit, miss], [hit]*3][alpha]
+
+        words = [(x, -dot(first, x)**2-dot(second, x)**2) for x in bits(n)]
+        winners = [x for x, score in words if score == 0]
+        assert sorted(x[:4] for x in winners) == list(bits(4))
+        for a0 in bits(4):
+            if not any(a0):
+                continue
+            w = row(a0, n)
+            assert max(score + dot(w, point(x)) for x, score in words) == 1
+            for x in winners:
+                assert 1-dot(w, point(x)) == (1-dot(a0, x[:4]))**2
+
+    # Three disjoint blocks with the same two standard basis columns
+    # attain the subset-sum lower bound (M + 1)^s = 16.
+    assert len({(sum(x[::2]), sum(x[1::2])) for x in bits(6)}) == 16
+    return 3 * 15 * 2**n
+
+
 if __name__ == "__main__":
     simple_controls(5)
+    print("sequential storage row/word checks", storage())
     print("fiber winners", fiber())
     print("grid arrays succeeding simultaneously out of 729", grid())
     print("whole-body row/word checks", sum(count_prices(k) for k in range(2, 8)))
