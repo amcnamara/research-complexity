@@ -40,8 +40,8 @@
   "cutoff": "2026-12-31T19:30:34Z",
   "review": "2026-12-31T22:30:34Z",
   "status": "accepting",
-  "as_of": "2026-12-31T07:31:54Z",
-  "catalog_revision": 33,
+  "as_of": "2026-12-31T07:33:35Z",
+  "catalog_revision": 34,
   "tickets": [
     {
       "id": "sf-matrix",
@@ -277,12 +277,12 @@
       "family": "TRANSFER",
       "test": "Work with the actual preimages across selectors. Force enough independent slack losses on both banks at once to exclude every subcubic lift. Allow large fibers and optimizer changes on the same columns. A fixed radius or the old near-cubic result alone falls short.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-31T06:32:24Z",
-      "expires_at": "2026-12-31T08:31:50Z",
+      "expires_at": null,
       "description": "Can the complete mixed winning faces force cubic cost on an arbitrary sum?",
-      "checkpoint_at": "2026-12-31T07:31:50Z"
+      "checkpoint_at": "2026-12-31T07:33:33Z"
     },
     {
       "id": "sf-amplify",
@@ -439,6 +439,19 @@
       "claimed_at": "2026-12-31T07:13:09Z",
       "expires_at": null,
       "description": "What restrictions on translated slacks follow from affine sections of the correlation polytope?"
+    },
+    {
+      "id": "sf-check-03",
+      "question": "Let $m\\ge1$ be an integer. For each subset $B$ of $[2m]$ give a subspace $Y_B$ of a common real vector space of dimension $d$. For each subset $A$ let $S_A=\\sum_{B':|A\\cap B'|\\in\\{1,2\\}}Y_{B'}$. Let $p$ be the fraction of all $3^{2m}$ ordered disjoint pairs $(A,B)$ with $Y_B\\not\\subseteq S_A$. Does $p>0$ imply $m^2/288\\le d+5m\\log_2(1/p)$? In particular can at most $2^{m/5760}$ linear spaces of real functions on the subsets, each of dimension at most $m^2/576$, cover at most a $2^{-m/5760}$ fraction of the disjoint pairs, where coverage allows a separate choice of space and function for each cell, zero on all columns meeting its row in one or two labels and nonzero on the cell?\n\nFor $n\\ge2$ put $m=\\lfloor n/2\\rfloor$, $D=n(n+1)/2$. Let $C_n$ be the convex hull of the singles and distinct unordered pair products $v(x)$ of $x\\in\\{0,1\\}^n$. Let $Q$ be any nonempty real polytope in $\\mathbb R^D$ and $R=C_n+Q$. Allow any real lift of $R$ with $b$ physical inequalities, affine output, free equations and unbounded fibers. For every nonempty $A\\subseteq[2m]$ take the price with score $2t-2\\binom{t}{2}$ on words with $t$ ones in $A$, and choose any maximizer $q_{g(A)}$ on $Q$. For every such group $g$ and word $B\\subseteq[2m]$ choose any common preimage of $v(1_B)+q_g$, remaining bits zero. Write $Y_{\\ell,gB}$ for its slack at physical inequality $\\ell$, either raw or after subtracting that inequality's minimum over these words at the same group. Let $U_{A\\ell}$ be any optimal nonnegative support multipliers on the positive lift. Form $P_\\ell(A,B)=U_{A\\ell}Y_{\\ell,g(A)B}$ and set the empty row to zero. If $b$ is polynomial in $n$, outside a fraction at most $2^{-m/5760}+(2/3)^{2m}$ of all disjoint pairs for all sufficiently large $n$, must every positive contribution come from a matrix $P_\\ell$ of ordinary rank greater than $m^2/576$, for all such choices?\n\nFor all sufficiently large $m$, must representing the table $(|A\\cap B|-1)(|A\\cap B|-2)$ on $|A|\\ge2$, $B\\subseteq[2m]$, as a sum of terms $\\mathrm{tr}(X_{i,A}Z_{i,B})$ with real positive semidefinite matrices of size at most $m^2/576$ per term require more than $2^{m/5760}$ terms?",
+      "family": "CHECK",
+      "test": "How much rank do two forbidden intersection sizes force across translations?",
+      "verifies": "sf-replace",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T07:33:25Z",
+      "expires_at": "2026-12-31T08:33:25Z",
+      "description": "How much rank do two forbidden intersection sizes force across translations?",
+      "checkpoint_at": null
     }
   ]
 }
