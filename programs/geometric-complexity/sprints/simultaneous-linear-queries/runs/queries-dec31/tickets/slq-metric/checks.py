@@ -176,6 +176,59 @@ def ridge():
     print("active ridge moments", num, "mixed term signs", sorted(signs))
 
 
+
+def instability():
+    # h=8, k=2. Independent masks and signals on disjoint coordinate axes.
+    # This tests the singular perturbation and overlapping reassembly,
+    # not the genericity or grid-size conditions of the full argument.
+    h = 8
+    nodes = list(range(1, 2*h+1))
+    aux = nodes[h:]
+    def dot(a,b):
+        return sum(x*y for x,y in zip(a,b))
+    def column(t,eps):
+        return [Q(t**j) for j in range(h)] + [eps*int(t==i) for i in nodes[:h]]
+    def coeffs(t,eps):
+        # Interpolation on the auxiliary nodes.
+        answer = [Q(int(t==i))/eps for i in nodes[:h]]
+        for i in aux:
+            f = Q(-1)/eps
+            for j in aux:
+                if i!=j:
+                    f *= Q(t-j,i-j)
+            answer.append(f)
+        return answer
+    tests = 0
+    for t in nodes[:h]:
+        prev = None
+        target = [0]*h + [int(t==i) for i in nodes[:h]]
+        for m in (4,8,16,40):
+            eps = Q(1,1<<m)
+            store = [column(i,eps) for i in nodes]
+            c = coeffs(t,eps)
+            assert sum(bool(x) for x in c) == h+1
+            assert [dot(row,c) for row in zip(*store)] == target
+            # Cauchy-Schwarz against the unit target bounds *all*
+            # one-term-per-singleton-or-pair decompositions from below.
+            # The inverse of the two-column Gram matrix is used explicitly.
+            a = store[t-1]
+            g = dot(a,a)
+            mass = eps**2/g
+            for j,b in enumerate(store):
+                if j==t-1:
+                    continue
+                det = g*dot(b,b)-dot(a,b)**2
+                assert det>0
+                mass += eps**2*dot(b,b)/det
+            lower = 1/mass
+            upper = sum(z*z*dot(v,v) for z,v in zip(c,store))
+            assert 1 < lower <= upper
+            if prev is not None:
+                assert lower > prev*100
+            prev = lower
+            tests += 1
+    print("Vandermonde unmaskings and energy comparisons", tests)
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -184,3 +237,4 @@ if __name__ == "__main__":
     bins()
     graph()
     ridge()
+    instability()
