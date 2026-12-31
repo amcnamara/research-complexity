@@ -1,0 +1,38 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "universal-winner-sets",
+  "run": "winners-dec31",
+  "id": "uw-silent",
+  "question": "Can cheap lifts support every choice of free coordinates at once? Vary the choice of $r$ silent labels on the same pair after both lifts are fixed. Retain complete completion faces, including tags and products. Test whether incompatible projections force a bound on shared row use strong enough to exceed every polynomial. For $n\\ge2$, use the published tagged hull $U_n$, $r=\\lfloor\\log_2 n\\rfloor$, $k=2^r$. In (1) one fixed nonempty polytope pair per length must have $R^w=U_n^w+Q^w$ for every real price with exactly $k$ winning words. Require both inclusions on entire faces, including ties. Allow arbitrary redesign, real coefficients, affine projections, free equations, unbounded fibers, changing optimizers, hidden ties and fresh preimages. No obligation at ineligible limits. Minimize $W(n)=\\mathrm{xc}(R)+\\mathrm{xc}(Q)$ counting physical inequalities once. Aim for $W(n)\\ge 2^{\\Omega(n^\\delta)}$ for an absolute $\\delta\\gt0$. Decisive lower evidence must beat each polynomial at arbitrarily large lengths. Separate the full sum $R=U_n+Q$, word length $n$, coordinate count $D_n$, input bits and uniformity. Fixed powers, list counts or single faces do not decide the target. Separate failed tests from impossibility. No class conclusion from restricted or conditional evidence. Structural research only. No cryptanalysis, solver or algorithm development, efficient optimizers, decision procedures or constructions for NP-complete problems. Only structural lower bounds, necessary conditions, rigorous adverse tests and verification of published claims within that scope. This restriction overrides broader directions in the brief. Compare prior residue group testing and Boolean neighborliness at these costs, with attribution. Use exact replays and Lean on decisive steps. Record verification, external premises, priority and first missing implication separately.",
+  "family": "SILENT",
+  "test": "Compare overlapping silent sets under fresh projected optimizers. Try to reuse the same rows across all projections, including after padding. Price all substitutions and isolate the missing bound on overlap.",
+  "verifies": null,
+  "summary": "At additive polynomial cost, the same $k$ rows can be forced to carry all directional losses within every signed singleton completion face across all silent sets.",
+  "outcome": "candidate",
+  "links": [
+    "uses=udisj-dec31/ud-extract",
+    "extends=failure-dec31/sf-red",
+    "uses=cancellation-dec30/hamming-width",
+    "uses=failure-dec31/sf-matrix"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Separates possible reuse across genuinely different projections from a numerical rank lower bound. Deleting neighborhoods of all signed singleton centers costs at most an additive polynomial, even with all completion faces retained upon restoration.",
+  "prior": "Eppstein, Goodrich and Hirschberg on residues and Maksimenko on Boolean neighborliness motivate the face test. Color coding, Balas hulls, LP strict complementarity, Braun et al. on factorizations and prior selector localization supply ingredients. Here the same physical positions are compulsory inside every center face and a paid change controls both directions of cross comparison. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-silent/cross.md",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-silent/universal.md",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-silent/overlap.md",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-silent/Cross.lean",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-silent/Universal.lean",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-silent/Overlap.lean",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-silent/cross.py",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-silent/universal.py",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-silent/replay.py"
+  ],
+  "published": "2026-12-31T18:09:21Z",
+  "obligation": "faces",
+  "premises": "For large $n$, $r=\\lfloor\\log_2 n\\rfloor$, $k=2^r$, take one pair of real lifts of costs $b,a_0$ with free equations, affine outputs and possibly unbounded fibers. Require both face inclusions for exactly $k$ winners, with no condition at ineligible limits. The same $k$ positive rows suffice for every split and preimage within all signed singleton faces including tags and products. Cross comparisons in both directions admit a common polynomial width on entries touching these neighborhoods, exact for simultaneous preimages and with arbitrarily small relative residual for fresh choices. Redesign costs $b+a_0+O(HknD+n+D)$ with $H=O(e^r r\\log n)$, and positive padding adds at most one copy of the positive lift. The full sum is preserved separately if supplied.",
+  "gap": "Equation (16) leaves the cost away from the center neighborhoods. A lower proof needs superpolynomial joint width over every pair there, including comparisons of tilted prices with shared columns exposed away from the centers, or another transfer. The overlap tests give neither a polynomial bound on $W(n)$ nor the requested superpolynomial lower bound. The full sum and class questions remain open."
+}
