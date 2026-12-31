@@ -13,6 +13,12 @@ def fixtures(n):
         for group in combinations(words, k + 1):
             pool = set(group)
             yield pool, [pool - {x} for x in group]
+    elif n <= 7:
+        # Both ends of one fixed exchange, with an accepted outsider at both.
+        for x in words:
+            if x & (1 | 8 | 16) == 0:
+                context = {3, 5, x}
+                yield context | {8, 16}, [context | {8}, context | {16}]
     else:
         assert n == 9
         # The low six bits give 15 pairs. Five odd pairs are common to all lists.
@@ -23,7 +29,7 @@ def fixtures(n):
 
 
 def check(n):
-    assert n in (2, 3, 4, 9)
+    assert n in (2, 3, 4, 5, 6, 7, 9)
     words = range(1 << n)
     L = n*n + 1
     primes = [p for p in range(2, 500)
@@ -56,6 +62,8 @@ def check(n):
             reports[key] = mask
         candidates = set(reports.values()) | {0}
         assert pool <= candidates
+        if 5 <= n <= 7:
+            assert reports[2, 1] == 7 and 7 in candidates - pool
         if n == 9:
             assert reports[2, 1] == 63 and 63 in candidates - pool
 
@@ -77,6 +85,9 @@ def check(n):
             if n <= 4:
                 p, a = private[next(iter(pool - winners))]
                 scores = [center[x] - step * (x % p == a) for x in words]
+            elif n <= 7:
+                dock = 16 if 8 in winners else 8
+                scores = [center[x] - step * bool(x & dock) for x in words]
             else:
                 scores = [center[x] + step * sum((x & y) == y for y in winners)
                           for x in words]
@@ -114,5 +125,5 @@ def check(n):
 
 
 if __name__ == '__main__':
-    for length in (2, 3, 4, 9):
+    for length in (2, 3, 4, 5, 6, 7, 9):
         check(length)
