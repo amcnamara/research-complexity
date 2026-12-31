@@ -1,0 +1,32 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-failure",
+  "run": "failure-dec31",
+  "id": "sf-minima",
+  "question": "Can the minimum across all binary words be removed at subcubic cost?\n\nUse the coordinatewise identity $S_j=\\min_x T_{xj}$ to find a cheap common offset for a large family of columns. First let different words attain the minimum on different rows. Taking minima before multiplying by $U$ can lose equality.\n\nFor $x\\in\\{0,1\\}^n$, let $p(x)$ list singles and distinct unordered pair products, $C_n=\\mathrm{conv}\\{p(x)\\}$, $D=n(n+1)/2$ and $h_X$ denote support. For any nonempty real polytope $Q\\subset\\mathbb R^D$ let $R=C_n+Q$, $a=\\mathrm{xc}(Q)$ and $b=\\mathrm{xc}(R)$. Count physical inequalities once in each entire real lift. Equations are free. Allow affine outputs, arbitrary coefficients, unbounded fibers, sharing and full redesign. Fix both formulations before any price, with $h_R(w)-h_Q(w)=h_{C_n}(w)$ for every real $w$. Is $\\liminf_{n\\to\\infty}V(n)/D^{3/2}>0$ for $V(n)=\\min_Q(a+b)$? For Yes prove $a+b\\ge cD^{3/2}$ for an absolute $c>0$, every sufficiently large $n$ and every pair. Attack a hypothetical subcubic sequence. For No give exact pairs of total cost $a+b=o(D^{3/2})$ on one unbounded sequence, including both lifts and all conversions. State uniformity separately. Otherwise leave Open.\n\nFor $Q=\\mathrm{conv}\\{q_j\\}$, finite $W$ includes all relative facet normals of the three bodies and all challenged prices. Enforce affine hulls. Write $S_j=h_Q-w\\cdot q_j$, $H(y)=h_{C_n}-w\\cdot y$, $T_{xj}=S_j+H(p(x))$ on $W$. Factor the full $[S\\mid T]=U[s_j\\mid t_{xj}]$ nonnegatively with width $r$. A panel uses $m=4k$ labels with $k=\\lceil24\\log_2D\\rceil$, a separate selector $z$, prices $-(z-\\sum_{i\\in A}x_i)^2$ for all nonempty data subsets and uniform law $\\pi$ there. Take $c_B$ at selector one, data support $B$ of size at most $k$, remaining bits zero, plus the origin. The proposed test minimizes $\\pi^\\top Ud$ for one signed $d$ with $U(z_B-d)=H(c_B)$ and $z_B\\ge0$ simultaneously. See the brief for (1)–(4).\n\nBREAKTHROUGH ONLY. Pursue the unrestricted decision aggressively. At the first checkpoint identify exactly where the subcubic budget enters or is produced, your likeliest counterexample and the path to a proof with numerical total cost after composition. Attack the obstruction directly or pivot fundamentally within your question. A rigorous counterexample eliminating a major route across its allowed choices counts. Separate genuine weaker unrestricted breakthroughs. No retreat to easier theorems, renamed tests, filler or counting repeated incidences. No work on constants, logs, restricted parameters, local designs or existing constructions without first naming the threshold crossed, live unrestricted proof unlocked, receiving owner and full composed cost. Structural mathematics only. No cryptanalysis or solver development. Test lower steps against padding $(Q+R,2R)$, arbitrary replacements and separate factors. Test upper steps on off-design real prices, including ties. Report consequential steps and adversaries promptly only to the supervisor. Protect this question through 09:30:34 UTC unless proved, refuted or genuinely blocked. Renew with meaningful checkpoints within 20 minutes. Follow the sprint's later decision gates.",
+  "family": "MINIMA",
+  "test": "Use the coordinatewise identity $S_j=\\min_x T_{xj}$ to find a cheap common offset for a large family of columns. First let different words attain the minimum on different rows. Taking minima before multiplying by $U$ can lose equality.",
+  "verifies": null,
+  "summary": "After splitting row minima, forward incidence allows $\\mathrm{xc}(Q)+O(D\\log D)$ abstract slots across all restrictions. Adding reverse incidence to the positive support test gives exactly the rectangle covering number of $C_n+Q$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=cancellation-dec30/full-reading",
+    "extends=cancellation-dec30/joint-feature",
+    "extends=failure-dec31/sf-dual"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Counting the supports used to remove row minima cannot force cubic cost from forward incidence, even at every restriction. The converse condition identifies the precise rectangle obstruction and leaves numerical positive readings as a separate requirement.",
+  "prior": "Fiorini, Kaibel, Pashkovich and Theis, Theorem 2.12, and Gouveia, Parrilo and Thomas, Theorem 4.11, identify the Boolean embedding criterion. The paired functions overlap with DUAL. The simultaneous supports, ambient image ranks and criterion with fixed negative readings are the additional claims. The record inequality is shared. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-minima/intervals.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-minima/Intervals.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-minima/supports.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-minima/Minimum.lean"
+  ],
+  "published": "2026-12-31T07:22:58Z",
+  "obligation": "slack",
+  "premises": "For $R=C_n+Q$ fix both real lifts before all prices. Split each row at a maximizing word and translation, which may vary by row. Count incomparable supports on one pattern of tight slots across every common exposure and image. Use ambient ranks and antichain inequalities. The forward obstruction retains exact negative readings. The reverse criterion tests the original facet supports for fixed negative columns. With free negative columns its cost lies between $\\max\\{\\mathrm{xc}(Q),\\mathrm{rc}(R)\\}$ and their sum, where $\\mathrm{rc}$ counts rectangles. Record estimates use the separate physical minimum only.",
+  "gap": "No numerical positive columns realizing these abstract supports are supplied. Exact subtraction on rays need not put the target on the original coordinates. The actual union rank, compatibility of positive readings and a uniform cubic lower bound on $\\mathrm{xc}(Q)+\\mathrm{rc}(C_n+Q)$ remain unproved. The unrestricted decision is open. Lean covers selected steps. No independent review."
+}
