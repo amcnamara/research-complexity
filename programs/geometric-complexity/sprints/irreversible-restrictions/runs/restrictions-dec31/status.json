@@ -16,8 +16,8 @@
   "cutoff": "2026-12-31T20:12:30Z",
   "review": "2026-12-31T21:12:30Z",
   "status": "accepting",
-  "as_of": "2026-12-31T16:06:46Z",
-  "catalog_revision": 14,
+  "as_of": "2026-12-31T16:09:37Z",
+  "catalog_revision": 16,
   "tickets": [
     {
       "id": "ir-redesign",
@@ -65,8 +65,7 @@
       "epoch": 1,
       "claimed_at": "2026-12-31T15:13:52Z",
       "expires_at": null,
-      "description": "Which short encodings expose the full smaller hull while forcing many comparisons to become strict?",
-      "checkpoint_at": "2026-12-31T16:06:45Z"
+      "description": "Which short encodings expose the full smaller hull while forcing many comparisons to become strict?"
     },
     {
       "id": "ir-simplify",
@@ -125,9 +124,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T15:48:32Z",
-      "expires_at": "2026-12-31T17:06:04Z",
+      "expires_at": "2026-12-31T17:09:21Z",
       "description": "Can ignoring changes invisible to the final scalar release enough shared gates in a minimum circuit?",
-      "checkpoint_at": "2026-12-31T16:06:04Z"
+      "checkpoint_at": "2026-12-31T16:09:21Z"
     },
     {
       "id": "ir-opposite",
@@ -138,9 +137,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T15:48:36Z",
-      "expires_at": "2026-12-31T17:05:52Z",
+      "expires_at": "2026-12-31T17:08:38Z",
       "description": "Can opposite label fixings share almost all gates when the two sets of single prices vary independently?",
-      "checkpoint_at": "2026-12-31T16:05:52Z"
+      "checkpoint_at": "2026-12-31T16:08:38Z"
     },
     {
       "id": "ir-cover",
@@ -151,9 +150,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T15:52:03Z",
-      "expires_at": "2026-12-31T17:06:17Z",
+      "expires_at": "2026-12-31T17:09:18Z",
       "description": "Can a short suffix be replaced by few common readings on some derivative of a minimum circuit?",
-      "checkpoint_at": "2026-12-31T16:06:17Z"
+      "checkpoint_at": "2026-12-31T16:09:18Z"
     },
     {
       "id": "ir-contraction",
@@ -164,9 +163,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T15:51:58Z",
-      "expires_at": "2026-12-31T17:05:32Z",
+      "expires_at": "2026-12-31T17:09:00Z",
       "description": "Can changing the two projected bodies together remove the inequalities that protect a shared summand?",
-      "checkpoint_at": "2026-12-31T16:05:32Z"
+      "checkpoint_at": "2026-12-31T16:09:00Z"
     },
     {
       "id": "ir-transition",
@@ -177,9 +176,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T16:01:46Z",
-      "expires_at": "2026-12-31T17:05:36Z",
+      "expires_at": "2026-12-31T17:09:03Z",
       "description": "Can the change between adjacent derivative graphs be localized cheaply enough to combine their savings?",
-      "checkpoint_at": "2026-12-31T16:05:36Z"
+      "checkpoint_at": "2026-12-31T16:09:03Z"
     },
     {
       "id": "ir-feasible",
@@ -187,11 +186,38 @@
       "family": "RECURSE",
       "test": "Test the realization of the adverse list by one fixed graph, including every raw bypass. Check actual prices and strict orientations, charge changes of presentation, then try the least favorable legal reset at the next size.",
       "verifies": null,
-      "state": "open",
-      "epoch": 0,
-      "claimed_at": null,
-      "expires_at": null,
-      "description": "Do the strict signs of an actual descendant prevent the cancellations allowed by a matrix span alone?"
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T16:06:50Z",
+      "expires_at": "2026-12-31T17:07:02Z",
+      "description": "Do the strict signs of an actual descendant prevent the cancellations allowed by a matrix span alone?",
+      "checkpoint_at": "2026-12-31T16:07:02Z"
+    },
+    {
+      "id": "ir-check-pins",
+      "question": "What savings are guaranteed by fixing a designated set of labels at one price?\n\nLet $C_m$ be the hull of all binary words displayed by their single coordinates and every distinct unordered pair product, $D_m=m(m+1)/2$, and $h_m$ its support at every real price. Let $1\\le k\\le m/2$ and $H$ the face fixing any designated $k$ bits to zero. All logarithms are binary. Consider every exact homogeneous scalar circuit with arbitrary signed real linear maps, bypasses, depth, sharing and $M$ physical binary maxima, counting each once. Real affine circuits of bounded uniform absolute error on all prices are included after homogenization.\n\nAssess separately whether (i) one such price exposing exactly $H$ gives one legal child on all retained singles and pairs simultaneously for every price, (ii) the number $s$ of comparisons strict at that single price can always be at least $\\Omega(mk\\min(k,\\log m))$ uniformly, with child cost at most $M-s$ after all repairs, and (iii) iteration at $k=\\lceil 2\\log m\\rceil$ gives $\\Omega(D_m\\log D_m)$ for minimum cost.\n\n(iv) For any nonempty polytope $Q$, let $R=C_m+Q$. Allow arbitrary real polyhedral lifts of both bodies, free equations, unbounded fibers, and count inequalities. Let $L$ count faces of $C_m$ containing $H$ including $H$ itself. On the relative interior of the normal cone of $H$ consider prices with locally constant maximizing face of $Q$ relative to the cone's span. Let $J$ count distinct such faces of $Q$ and $T$ be the largest count of rows tight throughout the positive lift's whole maximizing preimage there. Does $T\\ge\\log L-\\log J$ hold with one common child of total cost at most the original count minus $T$ and full support difference $h_{m-k}$? State the scope of any rate separately.",
+      "family": "CHECK",
+      "test": "What savings are guaranteed by fixing a designated set of labels at one price?",
+      "verifies": "ir-restrict",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T16:08:00Z",
+      "expires_at": "2026-12-31T17:09:12Z",
+      "description": "What savings are guaranteed by fixing a designated set of labels at one price?",
+      "checkpoint_at": "2026-12-31T16:09:12Z"
+    },
+    {
+      "id": "ir-minority",
+      "question": "Can strict minority signs force a cheaper child when their effects remain dense after cancellation? Take the disagreement conclusion of ir-restrict at 3016b1d64cdf9fea2d0de844fb994892b43bacc4 as the adverse case. Try to convert independent dense minority effects into a paid simplification on the actual derivative, or force enough new strict gates on a single choice after using local identities in place of global identities. Compare with a minimum at the same length and account for the cost of every exception to the reference resolution. Can the test scale to arbitrarily high fixed degrees? This decision concerns the combinatorial signs and actual signed path sums relative to reference resolutions. Keep separate from the spectral and decoder test on successive descendants, and from crossing adjacent cells within one cone. No more rank or order counting refinements. Link the opening decision at handback. Preserve its published evidence unchanged. Use the sprint's exact unrestricted model. Compute $h_m$ on singles and all pair products for all real prices with arbitrary signed real affine maps, depth, fan-out, shared wires, raw bypasses and complete redesign. Count each physical binary maximum once. Homogenize as in the brief. Compare one legal descendant reaching the full smaller problem simultaneously for all prices against (2), net of every repair. Never sum incomparable losses. Keep $G$ and the unrestricted two-lift $V$ separate. Attack every fixed $A\\ge4$ without bound and fixed fractional deletion with $k=O(\\log m)$. Aim for $\\Omega(n^3/\\log_2^2(2n))$ or cubic. Apply the brief's strict success and refutation rules. Open without a qualifying change beyond $\\Omega(D_n\\log D_n)$. Identify the inequality, worst legal failure, growth mechanism and prior stability hypotheses. Structural lower bounds and proof barriers only. No cryptanalysis, solver development or other live run inputs. Protect until 17:12:30 UTC unless complete, refuted or blocked. Then require a deletion rule or costed child beyond counting for challenge by 18:12:30. Checkpoint immediately and at least every 20 minutes. Report decisive evidence and handbacks only to supervisor.",
+      "family": "RESTRICT",
+      "test": "Allow all dense effects to be carried by the same few paid comparisons after cancellation and to disappear outside the probe family. Test the entire smaller scalar with true sharing, not the cost of a fixed linear decoder.",
+      "verifies": null,
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T16:08:44Z",
+      "expires_at": "2026-12-31T17:09:37Z",
+      "description": "Can strict minority signs force a cheaper child when their effects remain dense after cancellation?",
+      "checkpoint_at": "2026-12-31T16:09:37Z"
     }
   ]
 }
