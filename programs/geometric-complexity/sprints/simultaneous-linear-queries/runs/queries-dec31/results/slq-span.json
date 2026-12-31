@@ -1,0 +1,45 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-linear-queries",
+  "run": "queries-dec31",
+  "id": "slq-span",
+  "question": "Can one collection of matrices contain every required query space in a small selected span?\n\nFor many queries, compare the span of their shared indices with the spaces lost on removing those indices. Seek a bound on simultaneous coverage that beats Test 2 even when the chosen matrices are dependent.\n\nKeep simultaneous loss under deletion distinct from counting query sets. Test dependent spans, overlapping supports and cheap precomputed answers.\n\nUse the full model of (1). For integers $u\\ge2$ store at most $u^3$ fixed arbitrary real $u\\times u$ matrices $D_i$ as scalar measurements $\\langle D_i,W\\rangle$. For every $a\\in\\{0,\\ldots,u^4-1\\}^u$ recover all of $W^\\top a$ exactly for every real $W$. Charge the distinct indices in one common set for all outputs. Selection and real linear coefficients depend only on the dictionary and query, with arbitrary cancellation, reuse and precision. No free entries. Aim at $T(u)=\\Omega(u^2)$ for all sufficiently large sizes, pursue $\\Omega(u^2/\\log u)$ and require $\\Omega(u^{3/2})$ for the minimum planned positive milestone. Refutation requires a full $o(u^2)$ scheme even on an explicit unbounded sequence at this same cap, with dictionary, selection, decoding and worst-case proof. Mark (1) Open otherwise. Isolate lesser unrestricted bounds and their actual consequences. No credit for constants, finite or restricted results. No converse for $G,V$ and no class claim.\n\nRun all three controls in SPRINT.md. A single output can cost $u$ and up to $u^2$ queries can be tabulated. Independent counting per list already fails at $3u$. The $\\Omega(u^2/q)$ bound for at most $q$ nonzero columns per matrix permits $q=u$. Test dense cancellation on one common list at cubic storage. By 18:59:17 UTC record the proposed exponent, missing forcing step and strongest legal counterexample, or a concrete path below quadratic for construction. Protect this decision until then unless proved, refuted or blocked. Give a route to remove any extra assumptions. Hour three narrows to at most two live routes. Aim to publish complete evidence by 21:29:17 UTC. Admissions end 21:59:17 UTC, hand back by 22:59:17 UTC.\n\nCheckpoint immediately and within 20 minutes throughout. Test the closest prior theorem at the level of hypotheses and costs. Credit historical authors at published revisions, including RECURSE where used. Use the brief’s historical inputs read-only at 2bd7508b0fec6dd454d9c441a1be88bca1313bd2. Keep scoped proofs, exact adverse examples, useful Lean checks, limits and priority caveats distinct. Structural work only, no cryptanalysis or solver development. Work only in this ticket, independently of other runs, with the locked publication helper. No other team contact or external correspondence. Handoffs only to the assigned supervisor, using the local Codex thread queue if needed. Keep private data out of publications.",
+  "family": "SPAN",
+  "test": "Keep simultaneous loss under deletion distinct from counting query sets. Test dependent spans, overlapping supports and cheap precomputed answers.",
+  "verifies": null,
+  "summary": "With mean cost $o(u^{3/2})$, pairs selected together above product frequency must contain independent readings spanning $(1-o(1))u^2$ dimensions.",
+  "outcome": "candidate",
+  "links": [
+    "extends=restrictions-dec31/ir-recurse",
+    "uses=queries-dec31/slq-construct",
+    "uses=queries-dec31/slq-tensor",
+    "extends=queries-dec31/slq-rigidity",
+    "uses=queries-dec31/slq-check-query"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Tests the geometry of actual shared readings and decoder directions after deletions. A small fixed exceptional space cannot account for all necessary pair correlations.",
+  "prior": "CONSTRUCT and TENSOR supplied the digit scheme. CHECK confirmed the sharper rate. RECURSE supplied the sign, grouping and orbit tests. RIGIDITY shares the bounded-frequency corollary. Dvir and Hu use admissible indicators, and Clifford, Grønlund and Larsen charge finite-bit cells. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/result.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/loss.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/Loss.lean",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/tiles.py",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/overlap.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/Overlap.lean",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/forced.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/graph.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/Mask.lean",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/mask.py",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/relative.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/partial.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/Partial.lean",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/packing.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-span/Packing.lean"
+  ],
+  "published": "2026-12-31T18:07:35Z",
+  "obligation": "signed",
+  "premises": "At most $u^3$ fixed real linear readings, one query-dependent common list and exact simultaneous decoding for every real matrix. On the uniform full grid, mean $s=o(u^{3/2})$ forces almost full independent endpoint rank among pairs with joint frequency above product. For $s=o(u^2/\\log u)$ almost every list forces linearly many angular pairs with independent reading and decoder directions under the balancing conditions of (21). The adverse construction at $u=8v$ concerns individual containment and a fixed small relative excess over mean shortest cost in the supplied dictionary.",
+  "gap": "Both unrestricted lower thresholds remain open. Need positive mean output rank as a fraction of $u$ on surviving sublists with small weighted overlap, possibly after redesign and a fixed quotient of dimension $o(u^2)$. Summing local losses fails on the reviewed subquadratic scheme. No converse for $G,V$ or class conclusion."
+}
