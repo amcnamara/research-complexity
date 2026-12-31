@@ -1,6 +1,6 @@
 # What can another summand buy?
 
-**RED · author result for the [two diagonal tests](../../../SPRINT.md).** Suppose a stress already limits the best score on every allowed comparison to $p$. Give the selector another common summand, chosen adaptively and with a lift of $c$ inequalities. The new ceiling is $`p+c`$ for each test, even if the added coordinates have enormous scale. This statement requires the old ceiling on the **component comparisons**. A change of encoding that drops that premise can matter.
+**RED · author result for the [two diagonal tests](../../../../SPRINT.md).** Suppose a stress already limits the best score on every allowed comparison to $p$. Give the selector another common summand, chosen adaptively and with a lift of $c$ inequalities. The new ceiling is $`p+c`$ for each test, even if the added coordinates have enormous scale. This statement requires the old ceiling on the **component comparisons**. A change of encoding that drops that premise can matter.
 
 ## A sum of loss tables
 
