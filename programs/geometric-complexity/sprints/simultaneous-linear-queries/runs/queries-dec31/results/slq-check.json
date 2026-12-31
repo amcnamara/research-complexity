@@ -1,0 +1,43 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-linear-queries",
+  "run": "queries-dec31",
+  "id": "slq-check",
+  "question": "Do the two stated inequalities hold for every sufficiently large length under the full models?\n\nFor integer $`u\\ge 128`$, choose $`u^3`$ real $`u\\times u`$ matrices once. For each $`a\\in\\{0,\\ldots,u^4-1\\}^u`$ take the fewest of those matrices whose real span contains $`az^\\top`$ for every $`z\\in\\mathbb R^u`$. A failed query costs infinity. Let $`T(u)`$ be the minimum, over dictionaries, of the largest such cost.\n\nLet $`C_n`$ be the convex hull of the single bits and distinct unordered pair products of all binary words on $n$ labels. Let $`G(n)`$ be the minimum number of physical binary maxima in a finite acyclic graph with arbitrary signed real affine maps, skips and sharing computing its scalar support on every real price. Also test bounded absolute error uniform over that entire space.\n\nLet $`V(n)`$ be the minimum total number of inequalities in two real polyhedral lifts of $Q$ and $`C_n+Q`$, over all nonempty polytopes $Q$ in the same space. Allow arbitrary affine projections, free equations and unbounded fibers. The pair is fixed for all prices.\n\nWith $`u=\\lfloor n/5\\rfloor`$, $`r=\\lceil5\\log_2 u\\rceil`$ and $`b=\\lfloor n/(2r)\\rfloor`$, do $`G(n)\\ge bT(u)`$ and $`V(n)\\ge bT(u)`$ each hold for every $n$ with $`u\\ge128`$? Assess each separately.",
+  "family": "CHECK",
+  "test": "Assess the two inequalities separately, including the stated error model, under the stated quantifiers.",
+  "verifies": "slq-transfer",
+  "summary": "For $u\\ge128$, both $G(n)\\ge bT(u)$ and $V(n)\\ge bT(u)$ hold separately. The graph bound includes uniform bounded absolute error on all real prices.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=restrictions-dec31/ir-recurse"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The independent finite union argument forces one simultaneous list from pointwise deletions. Lean checks that step and iteration given the hand-proved geometric premises.",
+  "prior": "RECURSE at be8ae202d2767d403717fbb980b57bfb49e5ab01 gives the columns, weighted prices and sign iteration. Hertrich and Loho v4 Theorem 4.1 gives a factor-four comparison. Here each model pays directly at the fixed cubic cap. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-check/review.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-check/Selection.lean",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-check/stress.py"
+  ],
+  "published": "2026-12-31T17:14:56Z",
+  "obligation": "faces",
+  "premises": "For $u=\\lfloor n/5\\rfloor\\ge128$, $r=\\lceil5\\log_2 u\\rceil$, $b=\\lfloor n/(2r)\\rfloor$, count physical binary maxima in a signed shared affine graph on all real prices, or inequalities in fixed real lifts of $Q$ and $C_n+Q$ with free equations, affine projections and unbounded fibers. Below the storage threshold each stage fixes at most $u^3$ matrices before the query. One realized list spans all $az^\\top$ and the child saves its cost.",
+  "gap": "Only the pinned transfers are confirmed. A stronger rate still needs a joint lower bound for $T(u)$ with dense, unrestricted real measurements. No converse, later parent result or priority verdict.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T17:01:05Z",
+      "test": "Competing explanation: a construction gets one support per output direction or reuses the same paid resource in many blocks. First try a two-block mixed dictionary with diagonal and anti-diagonal atoms, projecting to either block and comparing joint versus summed costs. Check for one fixed dictionary of at most $u^3$ atoms and a common subset for all $z$ per query, and justify the factor $b$ without counting projections as disjoint. For $G$ test signed shared subgraphs with ties and a cancelling affine skip, including recession under bounded error. For $V$ add free lineality to both lifts and a common nonsmooth summand, and challenge any argument requiring a unique lift or separate differentiability at a tie. Check label and rounding budgets at $u=128$ and adjacent ceiling jumps.",
+      "exposure": "No prior exposure to the tickets, evidence, program state or proofs. I have read the assignment, project instructions, GOAL, scoped skill and workflow. General background in linear algebra, piecewise affine circuits and polyhedra."
+    },
+    "pin": {
+      "at": "2026-12-31T17:01:45Z",
+      "revision": "2bd7508b0fec6dd454d9c441a1be88bca1313bd2",
+      "files": {
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/TRANSFER.md": "5b74c6eddabec2dfd6502d5b280f76ba58f495c3d7ab1c07fac2fd58dfc5dcd8"
+      }
+    }
+  }
+}

@@ -94,8 +94,9 @@ def check(values, mixed, child, dm):
     assert decoded == mixed and len(tight) == 224
     ends = list(product(range(2), repeat=2))
     opts = [(s, t) for s, t in ends if t*mixed[0] == h]
-    q = max(7 + s*child[4] + t*dm for s, t in opts)
-    r = max(7 + s*child[4] + t*dm + child[w % 32]
+    offset = child[8]  # fixed translation by the second y basis vector
+    q = max(offset + s*child[4] + t*dm for s, t in opts)
+    r = max(offset + s*child[4] + t*dm + child[w % 32]
             for s, t in opts for w in WORDS if values[w] == 0)
     assert r - q == max(child)
     return len(opts)
