@@ -36,6 +36,8 @@ Indeed rearrange (2), using $`\mathbb E[{\bf1}_L H]\le1/4`$, and take the limits
 
 ## 2. Why small biased rectangles have a summable bound
 
+**Prior bound.** [Mixed-faces RED, §2](../../../../../mixed-faces/runs/mixed-faces-dec30/tickets/mf-red/masks.md#2-a-rank-one-inequality-for-the-half-unit-threshold) at `7a727ed4a36aaa6705ef7c572cacb35fd9669ea1` already proves the signed product estimate underlying (4) and the fixed-row half-unit test in §4, with a stronger weighted version. I located it through [MINIMA, §2](../sf-branching/persistence.md#2-charge-on-an-arbitrary-trace) at `49f00ab2410ec4ae835df61cadaee682dc661c1f` after the first checkpoint of this note. The additional steps here are the summable small-mass refinement, clipping products with no height bound and the application to arbitrary signed columns that can change with the word.
+
 For the proof give each row mass $`2^{-p}`$ and each column mass $`2^{-t-m}`$. The total product mass is $N$. A rectangle has row and column masses $A,B$. Allow fractions of atoms in both factors. At pair $e$ let the selected row density within the mask cube be $`a_e`$, and at label $j$ let the selected column density be $`b_j`$. Thus $`A=\sum_e a_e`$ and $`B=\sum_j b_j`$. Let $`f_e,g_j`$ denote the selection weights in $[0,1]$. Write $`S_j=(-1)^{\sigma_j}`$, $`X_h=(-1)^{x_h}`$, $`Y_k=(-1)^{y_k}`$ and take uniform cube expectations
 
 ```math
