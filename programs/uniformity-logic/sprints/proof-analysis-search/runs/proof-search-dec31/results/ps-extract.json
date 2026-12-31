@@ -1,0 +1,25 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "proof-analysis-search",
+  "run": "proof-search-dec31",
+  "id": "ps-extract",
+  "question": "Test only the first inference from a theorem whose specified input is a Resolution derivation to the same assertion on threshold-Frege proofs because its implementation uses threshold circuits. Treat the theorem as opaque on its stated domain. Distinguish the language of proofs, the format of lines and admissible rules from the circuit class. At statement level, does the premise actually cover the other syntax? First test. Check the input quantifier in the printed theorem, then test an abstract typed domain containing a nonclausal line outside the Resolution grammar. Stop at the first scope mismatch or abstract syntactic counterexample. No transformations or analysis of how the theorem is implemented. Specific obstruction only. Restrict work to nonalgorithmic proof-system limitations, negative controls, source-scope audits and information lower bounds. No cryptanalysis, solver or algorithm development, recursive analysis, extraction, witness recovery, decoding, reduction reconstruction, design advice, searches for ingredients or alternate algorithms, or class conclusions. Use published theorem statements only for literature comparisons. Keep all other routes closed.",
+  "family": "EXTRACT",
+  "test": "Check the input quantifier in the printed theorem, then test an abstract typed domain containing a nonclausal line outside the Resolution grammar. Stop at the first scope mismatch or abstract syntactic counterexample. No transformations or analysis of how the theorem is implemented.",
+  "verifies": null,
+  "summary": "Threshold gates do not extend the Resolution input guarantee to threshold-Frege proofs",
+  "outcome": "mismatch",
+  "links": [],
+  "subjects": [
+    "proof-complexity"
+  ],
+  "significance": "The inference stops at the proof input. The truth of an analogous statement for threshold Frege remains unaddressed.",
+  "prior": "Arteche, de Rezende, Khaniki and Risse, arXiv:2611.08305v1 (5 November 2026), Theorems 1.1 (informal), 3.7 and 3.8. The brief already flags this scope restriction. No novelty claim.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-extract/scope.md"
+  ],
+  "published": "2026-12-31T22:16:06Z",
+  "obligation": "proof",
+  "premises": "For satisfiable $\\varphi$ on $n\\ge n_0$ variables and $s\\ge n^2$, Theorem 3.7 quantifies over Resolution refutations of $\\mathrm{Ref}_s(\\varphi)$. Theorem 3.8 specifies P-uniform polynomial-size constant-depth multi-output threshold circuits for the Resolution problem.",
+  "gap": "Validity in threshold Frege alone does not imply that the same proof has clause lines and permitted Resolution justifications. A majority formula already fails the line format. No particular printed proof was tested."
+}
