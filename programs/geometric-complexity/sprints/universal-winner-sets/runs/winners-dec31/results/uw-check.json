@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "universal-winner-sets",
+  "run": "winners-dec31",
+  "id": "uw-check",
+  "question": "For $`n\\ge2`$ write $`j(x)=\\sum_{i=1}^n2^{i-1}x_i`$ for a binary word. Let $c(x)$ be its singles and distinct unordered pair products. For every one of the first $`n^2+1`$ primes $p$ and every residue $a$, append the block $`(b,bx_1,\\ldots,bx_n)`$ where $`b=[j(x)\\equiv a\\pmod p]`$. Call the full vector $f(x)$, its length $D_n$ and the hull $U_n$. The original hull on $d$ bits is $C_d$. Denote the support and maximizing face of $K$ by $h_K$ and $K^w$ respectively.\n\nFor each list $S$ of one to $n$ distinct words let $w_S$ be zero on the original coordinates and all appended coordinates used by any member, and $-1$ elsewhere. Does this expose exactly the simplex on $S$ with all outsiders losing by at least one? Is $`D_n=O(n^5\\log(n+1))`$?\n\nLet $`r=\\lfloor\\log_2 n\\rfloor`$, $`k=2^r`$. Let $W(n)$ be the least sum of real extension complexities of two fixed nonempty polytopes $R,Q$ satisfying $`R^w=U_n^w+Q^w`$ for every real price with exactly $k$ winning words. Require nothing elsewhere. Count inequalities with free equations, arbitrary affine projections and possibly unbounded fibers. With $`V(K)=\\min_A(\\mathrm{xc}(A)+\\mathrm{xc}(K+A))`$ over nonempty polytopes, is $`V(C_{n-r})\\le W(n)\\le V(U_n)\\le V(C_{m(n)})`$ for some polynomially bounded $m(n)$?\n\nSeparately, do there exist polynomial-time constructible rational lifts for a single pair per length, of polynomial total bit length, with $`h_R-h_Q=h_{U_n}`$ on every closed max-norm ball of radius $`1/(8D_n)`$ around all $w_S$ and with full face equality throughout all the closed balls of half that radius? No conditions outside those tests.",
+  "family": "CHECK",
+  "test": "Separate exposure and dimension, each size inequality and the simultaneous control at both closed radii including all ties. Independently test each assertion on its stated scope only. No new algorithm design or cryptanalysis.",
+  "verifies": "uw-transfer",
+  "summary": "All three real size inequalities hold. One polynomial-bit rational pair per length matches support on all closed canonical balls and full faces at half radius.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A common pair can pass all canonical tests, while requiring all eligible prices already forces a full projected identity.",
+  "prior": "Eppstein–Goodrich–Hirschberg Lemma 1 supplies the disjunct residue tests. Cheraghchi–Ribeiro v3 Lemmas 20–21 give bit-mask candidates and removal. Compare Maksimenko on Boolean neighborliness and Hertrich–Loho v4 Proposition 4.2 on signed decomposition. Priority of the combination remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-check/review.md",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-check/Ray.lean",
+    "programs/geometric-complexity/sprints/universal-winner-sets/runs/winners-dec31/tickets/uw-check/replay.py"
+  ],
+  "published": "2026-12-31T17:50:37Z",
+  "obligation": "faces",
+  "premises": "For $n\\ge2$, lists of $1$ to $n$ distinct words expose simplices with gap at least one, with $D_n=O(n^5\\log(n+1))$ coordinates. For $r=\\lfloor\\log_2 n\\rfloor$, one pair on every price with exactly $2^r$ winning words, free equations, affine images and unbounded fibers give $V(C_{n-r})\\le W(n)\\le V(U_n)\\le V(C_{m(n)})$ for polynomially bounded $m$. A separate uniform rational pair works at radii $1/(8D_n)$ for support and $1/(16D_n)$ for faces, including ties.",
+  "gap": "The canonical balls leave other eligible prices untested. No bound separating $W(n)$ from polynomial size or uniform construction for every eligible price follows. $D_n$ counts ambient coordinates. The review covers only the pinned pre-launch statement.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T17:26:06Z",
+      "test": "Competing explanation: the exactly-$k$ tests may live in too few directions to control a projection, or local winner recovery may require different lifts for incompatible lists. First restrict prices to the $n-r$ prefix singles and pairs, including a generic prefix tie approached from either side and $n=2$. Test whether exactly $2^r$ completions force one continuous support identity on the entire prefix space. For the upper transfer test a same-price face of both summands through a Boolean gate encoding, including unbounded extensions. For the balls challenge recovery with colliding residue buckets whose union mimics a false word, missing or duplicate candidates, and opposite boundary perturbations. Try to reconstruct each isolated word from a bucket, validate every candidate against all buckets, and check whether a single polynomial max/linear computation can handle ties without changing coefficients between lists. Test isolation and affine independence separately by counting prime divisors and bounding dimension.",
+      "exposure": "Fresh statement-only review. Before freeze I saw the assignment, general checkout instructions, GOAL, scoped skill, independent review workflow and addressed show/claim only. No prior exposure to this proof or its proposed route. Familiar with standard polytope and circuit techniques."
+    },
+    "pin": {
+      "at": "2026-12-31T17:28:56Z",
+      "revision": "ef29954dbaffc8a15e5f32c394872f33c1d9a726",
+      "files": {
+        "programs/geometric-complexity/sprints/universal-winner-sets/TRANSFER.md": "46a30e417c58835c9825f147cf332a9714935ef460f0d8d7ca7e0efc685d0cbe"
+      }
+    }
+  }
+}
