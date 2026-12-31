@@ -1,0 +1,43 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-failure",
+  "run": "failure-dec31",
+  "id": "sf-normalize",
+  "question": "Can removing common additions expose a hard copy without making the remaining lift too expensive?\n\nMinimize over equivalent pairs before testing geometry. Try to remove a common summand or rescale the positive body while keeping the necessary inequalities. Test the result after repeated padding by the current positive body. Charge every required replacement.\n\nFor $x\\in\\{0,1\\}^n$, let $p(x)$ list singles and distinct unordered pair products, $C_n=\\mathrm{conv}\\{p(x)\\}$, $D=n(n+1)/2$ and $h_X$ denote support. For any nonempty real polytope $Q\\subset\\mathbb R^D$ let $R=C_n+Q$, $a=\\mathrm{xc}(Q)$ and $b=\\mathrm{xc}(R)$. Count physical inequalities once in each entire real lift. Equations are free. Allow affine outputs, arbitrary coefficients, unbounded fibers, sharing and full redesign. Fix both formulations before any price, with $h_R(w)-h_Q(w)=h_{C_n}(w)$ for every real $w$. Is $\\liminf_{n\\to\\infty}V(n)/D^{3/2}>0$ for $V(n)=\\min_Q(a+b)$? For Yes prove $a+b\\ge cD^{3/2}$ for an absolute $c>0$, every sufficiently large $n$ and every pair. Attack a hypothetical subcubic sequence. For No give exact pairs of total cost $a+b=o(D^{3/2})$ on one unbounded sequence, including both lifts and all conversions. State uniformity separately. Otherwise leave Open.\n\nFor $Q=\\mathrm{conv}\\{q_j\\}$, finite $W$ includes all relative facet normals of the three bodies and all challenged prices. Enforce affine hulls. Write $S_j=h_Q-w\\cdot q_j$, $H(y)=h_{C_n}-w\\cdot y$, $T_{xj}=S_j+H(p(x))$ on $W$. Factor the full $[S\\mid T]=U[s_j\\mid t_{xj}]$ nonnegatively with width $r$. A panel uses $m=4k$ labels with $k=\\lceil24\\log_2D\\rceil$, a separate selector $z$, prices $-(z-\\sum_{i\\in A}x_i)^2$ for all nonempty data subsets and uniform law $\\pi$ there. Take $c_B$ at selector one, data support $B$ of size at most $k$, remaining bits zero, plus the origin. The proposed test minimizes $\\pi^\\top Ud$ for one signed $d$ with $U(z_B-d)=H(c_B)$ and $z_B\\ge0$ simultaneously. See the brief for (1)–(4).\n\nBREAKTHROUGH ONLY. Pursue the unrestricted decision aggressively. At the first checkpoint identify exactly where the subcubic budget enters or is produced, your likeliest counterexample and the path to a proof with numerical total cost after composition. Attack the obstruction directly or pivot fundamentally within your question. A rigorous counterexample eliminating a major route across its allowed choices counts. Separate genuine weaker unrestricted breakthroughs. No retreat to easier theorems, renamed tests, filler or counting repeated incidences. No work on constants, logs, restricted parameters, local designs or existing constructions without first naming the threshold crossed, live unrestricted proof unlocked, receiving owner and full composed cost. Structural mathematics only. No cryptanalysis or solver development. Test lower steps against padding $(Q+R,2R)$, arbitrary replacements and separate factors. Test upper steps on off-design real prices, including ties. Report consequential steps and adversaries promptly only to the supervisor. Protect this question through 09:30:34 UTC unless proved, refuted or genuinely blocked. Renew with meaningful checkpoints within 20 minutes. Follow the sprint's later decision gates.",
+  "family": "NORMALIZE",
+  "test": "Minimize over equivalent pairs before testing geometry. Try to remove a common summand or rescale the positive body while keeping the necessary inequalities. Test the result after repeated padding by the current positive body. Charge every required replacement.",
+  "verifies": null,
+  "summary": "At a minimum of support gaps under the least separate cost, shrinking the padded negative body by any positive fraction forces the positive lift above its old allowance.",
+  "outcome": "candidate",
+  "links": [
+    "uses=failure-dec31/sf-check",
+    "extends=udisj-dec31/ud-extract",
+    "extends=failure-dec31/sf-balance",
+    "uses=failure-dec31/sf-synth"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "At a joint minimum even matching the full signed total by prescribed prices can miss the required negative payment by $1/800$. A separate bound applies to approximate recovery by arbitrarily many positive summands at bounded individual cost.",
+  "prior": "Uses the reviewed opening matrix test, the earlier positive padding, the supervisor joint record argument, BALANCE and SYNTH. Brandenburg, Grillo and Hertrich, Corollaries 5.2–5.5, concern fixed fans. Braun et al., Theorems 1 and 6, concern nested pairs. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/result.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/normalization.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/Balance.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/padding.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/Removal.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/valuation.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/Valuation.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/overlap.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/Overlap.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/orbit.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/Orbit.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/switches.py",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/payment.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-normalize/Payment.lean"
+  ],
+  "published": "2026-12-31T07:28:02Z",
+  "obligation": "pin",
+  "premises": "Real lifts fixed for all prices, free equations, arbitrary fibers and redesign. Under failure of the cubic bound take a separate total minimum $s=V(n)$ for removal. Separately use joint records $s=j(n)=o(D^{3/2})$, physical total at most $2s$, for one common factor and the signed comparison. The price results use BALANCE (7), and the payment margin also uses SYNTH (24). Both are author inputs.",
+  "gap": "Open. Strict cost increase at the old allowance leaves larger subcubic replacements possible. No proof forces small residual variation or forces the required signed contacts onto one retained face with a saving of order $dn^2$. An unrestricted list can pay the loss in (28). No independent check of this handback."
+}
