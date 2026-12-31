@@ -1,0 +1,50 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-failure",
+  "run": "failure-dec31",
+  "id": "sf-check-02",
+  "question": "For integers $n,k\\ge1$, put $N=n+1$, $D=\\binom N2$, and let $C_n\\subset\\mathbb R^D$ be the convex hull of $p(x)$ listing all singles and unordered distinct pair products of $x\\in\\{0,1\\}^n$. Count all inequalities of each real lift, allowing free equations, arbitrary affine outputs and unbounded fibers. Is the following statement valid with one absolute constant $C>0$?\n\nFor every linear subspace $V$ of dimension at least $CN(k+1)^7$, there exist $c_\\star,c_B\\in C_n$ with $c_B-c_\\star\\in V$ for every $B\\subseteq[k]$, one $\\lambda>0$ and affine scores $w_A$ for nonempty $A\\subseteq[k]$ with common maximum zero attained simultaneously on $C_n$. Write $\\delta_A=(1+|A|)/(2(k+1)^2)$. The claimed values are $-w_A(c_\\star)=\\lambda\\delta_A$ and $-w_A(c_B)=\\lambda((1-|A\\cap B|)^2+\\delta_A)$. The section $C_n\\cap(c_\\star+V)$ has extension complexity at least $2^{k/16}-1$.\n\nFor any nonempty polytope $Q=\\mathrm{conv}\\{q_j\\}$ and any lift of $R=C_n+Q$ with $b$ inequalities fixed for all prices, choose a preimage of each $c_B+q_j$ arbitrarily, fixed across prices. For every decomposition of its slacks $s_i(B,j)=m_i(B)+e_i(j)+G_{(i,j),B}$ into nonnegative terms the same points must give $b+\\mathrm{rank}_+(G)+1\\ge2^{k/16}$.\n\nFor the same class of lifts choose instead arbitrary preimages of all $p(x)+q_j$, with slack table $S_{(i,j),x}$. Subtract any $0\\le E\\le S$ of nonnegative rank at most $T$ on these indices and write $u=S-E$. Fix any $j_0$ and let $f_{ij}(x)=u_{(i,j),x}-u_{(i,j_0),x}$. Regard these as functions of independent uniform signs $\\sigma_0,\\ldots,\\sigma_n$ via $x_l=(1-\\sigma_0\\sigma_l)/2$. Write $\\widehat f_{ij}(e)$ for the coefficient of $\\prod_{l\\in e}\\sigma_l$ in the multilinear expansion. Let $h$ be the dimension of the span of the parts of these functions of degree greater than two. For a uniform $t$-subset $I$ of the $N$ labels, form $B_I$ with rows $(i,j)$ and columns the two-element subsets $e$ of $I$, with entries $\\widehat f_{ij}(e)$. For $4\\le t\\le\\sqrt N/4$ and $b+T+1<2^{k/16}$, is $\\Pr[\\dim\\ker B_I\\ge Ct(k+1)^7]\\le64 t^6\\sqrt h/N^2$ valid?",
+  "family": "CHECK",
+  "test": "What restrictions on translated slacks follow from affine sections of the correlation polytope?",
+  "verifies": "sf-mix",
+  "summary": "Confirmed the section cost, translated slack bound and large-kernel probability for every fixed split under the stated budget. The cubic decision remains open.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The witnesses survive arbitrary fixed preimages. The sampling bound controls their joint translation differences after a paid subtraction, with a separate count for translation-indexed factors.",
+  "prior": "Braun and Pokutta, Theorem 4.4, ECCC revision 5, gives the full shifted disjointness rank bound. Kaibel and Weltge, Theorem 1, and Aboulker et al., Observation 5, address the full hull and graph minors. The checked section allows an arbitrary prescribed direction space. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-02/review.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-02/section.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-02/Probability.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-02/Matching.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-02/stress.py"
+  ],
+  "published": "2026-12-31T07:31:37Z",
+  "obligation": "recourse",
+  "premises": "For $n,k\\ge1$ use $N=n+1$, $C=2^{29}$. Every $V$ with $\\dim V\\ge CN(k+1)^7$ admits one section with the common scale and shifts, costing at least $2^{k/16}-1$. For any nonempty polytope $Q$ and one real lift of $C_n+Q$ with $b$ inequalities, equations free, arbitrary affine output and arbitrary fixed preimages, every nonnegative split satisfies $b+\\mathrm{rank}_+(G)+1\\ge2^{k/16}$ on rows $(i,j)$. For word slacks fix $0\\le E\\le S$ with $\\mathrm{rank}_+(E)\\le T$ and any base index before sampling. For $4\\le t\\le\\sqrt N/4$ and $b+T+1\\lt2^{k/16}$, $\\Pr[\\dim\\ker B_I\\ge Ct(k+1)^7]\\le64t^6\\sqrt h/N^2$ with joint high-degree dimension $h$. Uses separation, LP duality and Braun–Pokutta Theorem 4.4 at $\\rho=2$.",
+  "gap": "The translation index can multiply rows per physical inequality. The proof leaves open whether a putative subcubic pair admits an affordable split with both a positive fraction of large kernels and joint $h=o(N^{29/8})$ at $t=\\lfloor N^{1/16}\\rfloor$, $k=\\lceil24\\log_2\\binom N2\\rceil$. The unrestricted decision remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T07:13:24Z",
+      "test": "First test an edge space supported across a bipartition and a generic tilt with no vertex differences. Demand simultaneous feasible moment laws, exact common scale and shifts, and distinguish a common global zero from a zero on the section. Try to force a second constant slot by changing the maximizing translation with each row, including nonminimal fiber choices. For the last claim test zero high modes, a single quartic supported entirely on a sampled set and a dense rescaled quartic. Small restricted coefficients need not be zero. Check whether a uniform subspace bound can force exact cancellation with nonnegative measures without changing any quadratic kernel differences. Recompute the exponent and probability constants including the smallest subset size and subsets containing label zero.",
+      "exposure": "I completed sf-check in this run and saw the sprint brief, opening role summaries and shared program state then. I reviewed the starting block rank and mean test, and read the earlier grouped review (including its account of subspace selection, moments, orientation and padding), entropy argument and shifted disjointness sources. I have seen some ticket path names in shared Git status. No prior reading of a proof of this assignment or of its numerical Fourier claim. This review starts from the new statement."
+    },
+    "pin": {
+      "at": "2026-12-31T07:13:57Z",
+      "revision": "32031b539b642659cafae8f62733140832c07f40",
+      "files": {
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-mix/Envelope.lean": "3338746f7456d9fc4a950b240a2408290fba3a085b238121463ff0b3084c18e0",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-mix/Mixed.lean": "968ab3e17697f302d2258a73fcf18fed43c6c64716694169a414418e371adece",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-mix/checks.md": "27927c8263fd0de4cff68959e734025e1f3c4aff3d9c422d5af9430c7e33a609",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-mix/envelope.py": "f93de1d022be9d3d67df73ca353828291c329df6d7b8ef50f5e92ed20920dc60",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-mix/moments.py": "d8b7f2280b3db91b98ae80852a08f3e130cd6c54c48ee47a187f73f426d7a808",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-mix/nonlinear.md": "919bf353347a947d7ae35af555b97249db137130593383494e01a182fdfdb770",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-mix/recourse.md": "2644926e8395f14e8b874a3bcfbb6196ddb7ce93d0b87d694c77ed9d24ec84b0",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-mix/sections.md": "aaa7aa1d1dd8d56d6fc840a106206b8895aaa32cb7c3c16c80c08510950d0111"
+      }
+    }
+  }
+}
