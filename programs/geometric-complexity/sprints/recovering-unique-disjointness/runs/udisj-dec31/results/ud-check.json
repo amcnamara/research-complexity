@@ -1,0 +1,66 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "recovering-unique-disjointness",
+  "run": "udisj-dec31",
+  "id": "ud-check",
+  "question": "Let $C_n$ be the convex hull of all binary singles and pair products, $D=n(n+1)/2$, and $R=C_n+Q$ for an arbitrary nonempty polytope $Q$, with real lifts of sizes $b$ for $R$ and $a$ for $Q$. Count inequalities only. For each of $L$ groups partitioning the nonempty subsets $A$ of $[k]$, suppose a polytope with a lift of size at most $b$ has one point per subset $B$ of $[k]$, common across the group. For each row its support slack on those points divided by a positive row scale equals $`(1-|A\\cap B|)^2+\\delta_A`$ whenever $`|A\\cap B|\\le1`$, with $0\\le\\delta_A\\le\\rho-1$ and $\\rho\\ge1$. Is $Lb+1\\ge2^{k/(8\\rho)}$ necessary? Separately assess the claim that every such pair $C_n+Q=R$ has $a+b+1\\ge D^{3/2}$ for all sufficiently large $n$, without assuming the existence of the grouped representation.",
+  "family": "CHECK",
+  "test": "Freeze independent adverse test and prior exposure before disclosure.",
+  "verifies": "ud-extract",
+  "summary": "Grouped slacks force $Lb+1\\ge 2^{k/(8\\rho)}$. The unrestricted $a+b+1\\ge D^{3/2}$ remains open.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=cancellation-dec30/check-four",
+    "uses=cancellation-dec30/check-triangular"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "An independent Lean proof gives $\\ln(Lb+1)\\ge k/(8\\rho)$ from shared feasible columns and attained normalized objectives. The unrestricted counting baseline $b=\\Omega(D\\log D)$ is unchanged.",
+  "prior": "Braun and Pokutta, ECCC TR13-056 revision 5, Theorem 4.4 gives the uniform shifted rank bound. The sprint proposed the grouped transfer. Earlier small-defect and varying-loss tests already use related row and information arguments. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-check/review.md",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-check/entropy.md",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-check/Entropy.lean",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-check/Support.lean",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-check/control.md",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-check/Segments.lean"
+  ],
+  "published": "2026-12-31T01:16:37Z",
+  "obligation": "slack",
+  "premises": "Confirmation covers the grouped implication at the full pinned revision. Each of $L$ groups has a real lift with at most $b$ inequalities, free equations, one shared feasible point for each $B$, and attained support slacks at zero and one hit with positive row scales and $0\\le\\delta_A\\le\\rho-1$. Choose each lifted column once within its group. The empty row and all shifts cost one extra factor in total.",
+  "gap": "Unresolved whether every $C_n+Q=R$ has $a+b+1\\ge D^{3/2}$ for all large $n$. Neither sufficient codimension nor a common witness at the required cost follows here from the two budgets. The supplied-lift obstruction allows redesign and gives no cheap pair.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T00:10:22Z",
+      "test": "A varying row offset or missing empty row could cost an extra factor, and a separate exposing point per row could invalidate a common factorization. Derive the factor count with tight support duals, combine groups on the same column labels, and try to force a second extra factor when completing both shifts and empty row. Check the exact finite shifted bound, scaling and small or large parameter regimes. Independently test the unrestricted implication on sums where exposing faces of Q for two rows are disjoint, and on arbitrary lifts of Q and R. Seek either a shared inexpensive witness, a different direct lower bound, or an explicit small pair. Distinguish failure of a witness from refutation of the universal assertion.",
+      "exposure": "I have seen only the assignment, repository instructions, goal, review workflow, skill and masked statement for this review. I know general slack factorization, correlation polytopes and shifted unique disjointness lower bounds from background, without having checked the exact constant here. No prior exposure to the parent argument or results."
+    },
+    "pin": {
+      "at": "2026-12-31T01:12:12Z",
+      "revision": "86e6345adaa72ef9607c703d3154ba84b74c1f48",
+      "files": {
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/Centered.lean": "3771c88c6b6ee0d9cccf0722e478cb129cd2a977e27759215596d460799b6a5e",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/Grouped.lean": "80621fc61382daf81053736b43f700f6577678ad788a06b14695bb9918f6a5d1",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/Moments.lean": "3fb35e8275de039b081120d8e81bb754e95855d2809536521f7172a9f219ab15",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/Orientation.lean": "f92b162e852dab144d9fdef4b79ded06199f5a305a27d0e286f108503a76d690",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/Recovery.lean": "5788fc5a2f6f3e07dccb81c32214f694df6214736d73745124e20253f2f721c2",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/checks.md": "0cdc639dee9fbd7c930f775ecab8d2ba16fb5d867416c624cad8ba05eadb4e2f",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/checks.py": "ed74682e2e3ab1c6bb0cbabf08b4983de6eed00fe0365e9d654bea2cc0010107",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/edges.md": "40dd562951528e14ed95b88ba245d221122b6ed3f8f80d201d1525306145d148",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/existence.md": "c0cc7431d055d7a560950f9d46154bcb679407ec15d845dfd0d548339ba2389d",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/joint.md": "3d49aa9b6e83f7c54834a0a8f176e917b40f8accf6fada6a59b865edb92727a1",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/limits.md": "3193034656a4463067cb03695030ad4b9bf53062b450e138f9f8ea6c5a1f8a57",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/mixtures.md": "10fc4e883605111a6b0de9d5f1dab30dfac14bdabe714c4284a62b7d7c409868",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/orientation.md": "2b8e7d9403f022b40871c9cf0ecc48026eb53a3483b52dff2802a6c66e96f6bd",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/padding.md": "50d4319c1897a3b5075fa034de7954d156c317b8e2b9abd557314e607bc405fe",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/result.md": "cbd412ca08646a49353d41b81cec7d963d502e861f52094ac2366b6d0c2678b2",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/selection.md": "27e38fc041c638c029d5afab3a4a5c9055c10672597c02192b26dca363e35cbd",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/selector.md": "885b0af80a92690099e3ad0f22889ef6c0f07a5d7a93b9ab48e101423136dc49",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/stress.py": "1ca067f491dc7e3ed23ef1d3bdce304cf01c72fe9efc4d95a2c4625103361699",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/transfer.md": "cdc11ecdba0b26fb56dbfa7470b7a676d7b2456e875838fcb0a697afd6524adb",
+        "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/results/ud-extract.json": "ad7e4e8d29056a084cb422b2512c59fdddbf04b6cdd11119434ca84f9084ade9"
+      }
+    }
+  }
+}
