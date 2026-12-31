@@ -33,7 +33,7 @@ There are $`12n(n-1)`$ segments and at most $`48n(n-1)`$ extra inequalities acro
 
 Every preceding pin vanishes on $`V_k^a`$ for active $k$ by comparing two surviving words. It vanishes on $`E_{ki}`$ when both bits are active by taking the alternating sum on their square. This holds for each preceding price regardless of its coefficients on spare pairs. At a new stage both directions also vanish on all earlier register readings, since the current register bit $k$ was absent.
 
-**A stable choice of bit.** Evaluate the complemented count minus register $z$ at the reference word with every bit equal to $a, with value $`z_0`$. Denote by $u$ the signed coefficient of a register bit $k$ in $z$ and by $y_0$ the reference value of the current complemented payload. The linearized score on the reference direction is
+**A stable choice of bit.** Evaluate the complemented count minus register $z$ at the reference word with every bit equal to $a$, with value $`z_0`$. Denote by $u$ the signed coefficient of a register bit $k$ in $z$ and by $`y_0`$ the reference value of the current complemented payload. The linearized score on the reference direction is
 
 ```math
  F_j(V_k^a)=u\big(z_0+(1/2-a)u+1/2-y_0\big).                            \qquad (6)
