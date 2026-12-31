@@ -1,0 +1,40 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "proof-analysis-search",
+  "run": "proof-search-dec31",
+  "id": "ps-check-2",
+  "question": "Let $X\\subseteq S\\times A$ be a finite set of labelled pairs with $p(s,a)=a$. Let a group $G$ act on $X$ with $p(gx)=p(x)$ for every $g\\in G$ and $x\\in X$. Allow all deterministic observations $q:X\\to T$ for arbitrary target sets $T$ satisfying $q(gx)=q(x)$ for every $g,x$, with pointwise equality and zero error. Is agreement $q(x)=q(y)$ for every allowed observation and every $x,y\\in X$ with $p(x)=p(y)$ equivalent to transitivity of $G$ on each nonempty fiber of $p$?",
+  "family": "CHECK",
+  "test": "Independently freeze prior exposure and a new adverse test. Review only the stated equivalence on the complete immutable pin.",
+  "verifies": "ps-attack",
+  "summary": "All invariant observations agree on equal auxiliary values exactly when the action is transitive on each nonempty fiber of the preserved projection.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [],
+  "significance": "One binary invariant distinguishes any two distinct orbits within a fiber, even when the same group element moves several orbits simultaneously.",
+  "prior": "Only ps-attack/scope.md lines 19–21 at 13e197dc83f9adba0cbe6d1293b86bfaf1db521c and its pinned formal coverage. Independent binary separation proof and simultaneous swaps test. Priority unassessed.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-check-2/review.md",
+    "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-check-2/check.py"
+  ],
+  "published": "2026-12-31T22:39:56Z",
+  "obligation": "symmetry",
+  "premises": "Finite labelled pairs $X$ with auxiliary projection $p$. A group acts on $X$ preserving $p$ pointwise. All deterministic $G$-invariant maps to arbitrary target sets are allowed. Agreement is exact on every pair with the same projection.",
+  "gap": "The necessity argument uses binary orbit indicators. A restricted observation family would require its own separation hypothesis. No computational conclusion or other observation model is reviewed.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T22:35:24Z",
+      "test": "Try to force agreement between two indistinguishable-looking equal-size orbits by coupling the action across fibers. Use one involution swapping two disjoint pairs in one fiber and one pair in another. Enumerate all binary colorings invariant under that simultaneous swap, checking for both a split inside the transitive fiber and forced agreement across the two pairs. Then test whether the separation or obstruction extends to arbitrary actions and target sets.",
+      "exposure": "Earlier in this run I reviewed the unit-clause list bound in ps-check, saw TRANSFER.md, the sprint brief and program context including the general symmetry and invariance questions. I know elementary group actions and orbit partitions. I have not seen a proof or verdict for this new assignment. Before this freeze I used only the displayed statement, blind instructions and addressed show and claim."
+    },
+    "pin": {
+      "at": "2026-12-31T22:35:44Z",
+      "revision": "13e197dc83f9adba0cbe6d1293b86bfaf1db521c",
+      "files": {
+        "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-attack/VisibleLabels.lean": "cd13e7161b89ceeafa810be0461e6d996bec6dbe1b71be84a719f38727df4b1f",
+        "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-attack/scope.md": "baffed415b77da4c197bc3465f407e74638b3f1cc69808a9f51e174c43941ec6",
+        "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/results/ps-attack.json": "4e204397d511aeaff36971484e771cb0f94202063403bccf0382c990b2b96cf6"
+      }
+    }
+  }
+}
