@@ -1,0 +1,38 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-query-lower-bounds",
+  "run": "query-lower-dec31",
+  "id": "ql-vector",
+  "question": "Can a single sparse vector column supply independent savings across many outputs? Test induction on output quotients chosen after seeing the list. Quantify whether independent surviving directions in the discarded part can be charged to a drop in common activity. First test one active column projecting nontrivially into every quotient in the proposed induction, even after dense output mixing. Prove a joint amortization or give an obstruction to the adaptive step, specifying its limits.\n\nStructural real linear measurements only. No cryptanalysis, solver development, geometry solver, NP-complete solving algorithms, intermediate steps toward them or delegation. Apply this scope also to sources and follow-ups. Geometry is separate and lower-bound only. For each integer $u\\ge2$ fix one dictionary of $L\\le u^3$ arbitrary real $u\\times u$ matrices $D_i$. Store $\\langle D_i,W\\rangle$ for every real $W$ of this shape. For each $a\\in\\{0,\\ldots,u^4-1\\}^u$ one common set of distinct indices must linearly recover all of $W^\\top a$ exactly for every $W$. Set and coefficients depend on request and design alone. Addressing is free, with no other data access. Allow arbitrary dense basis changes, real constants, reuse and cancellation. $T(u)$ minimizes worst common set size. Seek $\\Omega(u^2/\\log u)$ or at least $\\Omega(u^{3/2})$ for all sufficiently large sizes, or $o(u^2/\\log u)$ on unbounded sizes serving the entire grid. No credit for coefficient gains, local restrictions or average success. For uniform signs $x\\in\\{-1,1\\}^m$, flatten $L$ arbitrary functions $v_i(x)\\in\\mathbb R^j$ into columns of $A$, and remove just singleton Fourier components for $R$. Put $\\Delta=\\mathrm{rank}(A)-\\mathrm{rank}(R)$ and $s=\\sum_i\\Pr[v_i(x)\\ne0]$, charging a whole vector once. Test $\\Delta=O(s\\log_2(2L))$ or the milestone cost first at $m=j=u$, $\\Delta=u^2$, $L\\le u^3$ where applicable. Keep outputs together. Stress every inequality on the explicit sign blocks, checked full-grid design and arbitrary basis changes on the measurement space.\n\nRegister context slack. Only the stated measurement decision is assigned. Checkpoint the precise starting claim, first adverse test, revision, exposure, epoch and budget immediately. By 2026-12-31 23:02:37 UTC state a quantitative inequality or growing design. Retire defeated tests by 2027-01-01 00:02:37 UTC. Protect the same substantive proof through selection at 01:02:37 UTC unless decided or blocked. Aim for immutable evidence by 02:32:37 UTC. Stop new work at 03:02:37 UTC, preserve active handback by 04:02:37 UTC. Keep exact tests, Lean coverage, assumptions and attribution distinct.",
+  "family": "VECTOR",
+  "test": "Test induction on output quotients chosen after seeing the list. Quantify whether independent surviving directions in the discarded part can be charged to a drop in common activity. First test one active column projecting nontrivially into every quotient in the proposed induction, even after dense output mixing. Prove a joint amortization or give an obstruction to the adaptive step, specifying its limits.",
+  "verifies": null,
+  "summary": "On one full-grid dictionary, every proper $k$-dimensional output kernel saves only $o(k\\sqrt u)$ optimal readings per request, even after redecoding.",
+  "outcome": "candidate",
+  "links": [
+    "uses=queries-dec31/slq-check-address",
+    "extends=queries-dec31/slq-transfer",
+    "extends=queries-dec31/slq-tensor"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The loss of output dimensions need not pay for a single step of induction even with optimal redecoding. A joint charge can work after discarding unnecessary function directions. A distinct next test asks for weighted deletion on dependent families in one span.",
+  "prior": "Extends the finite avoidance of slq-transfer (2) and compares with slq-tensor reuse, using the slq-check-address upper bound. Vandermonde independence, polynomial graph intersections and the grid support bound are standard. The additive optimal cost comparison, sign rigidity and layer tests are author deductions. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector/grid.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector/signs.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector/layers.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector/Savings.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector/Mass.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector/Coupling.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector/Layers.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector/tiles.py",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector/signs.py",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector/layers.py"
+  ],
+  "published": "2026-12-31T22:41:09Z",
+  "obligation": "slack",
+  "premises": "Exact real linear measurements of arbitrary $W$, one list of distinct indices for all outputs, arbitrary coefficients and cancellation, query-only selection and $L\\le u^3$. For all sufficiently large $u$ one tiled full-grid store of worst cost $O(u^2/\\log u)$ has the stated pointwise bound simultaneously for every proper kernel of dimension $k$. For unbounded balanced sign sizes an odd block span attains $\\Delta=u^2$ and loses $uk$ singleton dimensions with at most $(1+o(1))k$ decrease in minimum mean generating cost. With $d$ common affine layers any sign list satisfies $\\Delta\\le(d+1)s$.",
+  "gap": "Changing both measurements and decoder span after quotient can restore large savings. No layer bound or common low-cost retraction is proved for arbitrary spans. Both unrestricted lower targets for $T(u)$ remain open. The new claims have partial Lean coverage and author tests only."
+}
