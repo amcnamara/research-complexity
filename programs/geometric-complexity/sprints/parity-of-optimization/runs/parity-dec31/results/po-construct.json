@@ -1,0 +1,35 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "parity-of-optimization",
+  "run": "parity-dec31",
+  "id": "po-construct",
+  "question": "What prevents a shared two-bank comparison from satisfying every mixed-product parity condition? Test for an obstruction on the actual cones with arbitrary even contributions. Identify a necessary constraint or a precise failure of the proposed lower-bound step. Do not build or search for an evaluation algorithm. For binary words $x$ of length $n$, let $p(x)$ list singles and all distinct unordered products, $D=n(n+1)/2$, $C_n$ their hull and $h_n$ its maximum support. Target $S(n)\\ge 2^{\\Omega(n^\\delta)}$ for absolute $\\delta>0$, where $S(n)$ is the least physical gate count of one DAG per length with $F(w)\\equiv h_n(w)\\pmod 2$ for every signed $w\\in\\mathbb Z^D$, including ties. Only prices and zero, binary addition and maximum, exact intermediate values, arbitrary depth, repeats, fan-out and full redesign. Charge each physical gate once. Allow arbitrary lattice $Q$ in $C_n+2Q$ at no description cost. Decisive exclusion must beat every polynomial on arbitrarily large lengths. No fixed exponent, formula, depth or summand restriction, or adding charges at incompatible prices suffices. Distinguish a failed inference from impossibility. Report Open absent a decisive theorem. No transfer of exclusions to unrestricted real affine circuits or pairs. Structural research only. No cryptanalysis or solver development. No design, construction or search for algorithms, optimizers or decision procedures for NP-complete problems. Only lower bounds, necessary conditions, rigorous failure tests and audits of existing claims. This scope overrides broader brief or role defaults. Use only published comparison evidence. No other run contact or changes. First decision. What prevents a shared two-bank comparison from satisfying every mixed-product parity condition? Test on the actual cones with arbitrary even contributions. Try to falsify the necessary constraint by allowing representatives to vary inside each cone. Identify a necessary constraint or the precise failure of the proposed lower-bound step. Do not build or search for an evaluation algorithm.",
+  "family": "CONSTRUCT",
+  "test": "What prevents a shared two-bank comparison from satisfying every mixed-product parity condition? Test on the actual cones with arbitrary even contributions. Try to falsify the necessary constraint by allowing representatives to vary inside each cone. Identify a necessary constraint or the precise failure of the proposed lower-bound step. Do not build or search for an evaluation algorithm.",
+  "verifies": null,
+  "summary": "A polynomial-size valid graph would need $2^{m-O(\\sqrt m)}$ distinct child responses per own word on average at one comparison near a common price. One good patch per anchored wall is insufficient.",
+  "outcome": "candidate",
+  "links": [
+    "uses=cancellation-boundary-dec29/grid-faces"
+  ],
+  "subjects": [
+    "geometry",
+    "combinatorics"
+  ],
+  "significance": "Forces opposite-bank dependence despite moving representatives. The finite response bound is Lean-verified. The common-face application is a hand proof with checked local lemmas. No unrestricted size or class separation.",
+  "prior": "Sprint control 2 and TRANSFER sections 2 and 3 supply the comparison and wall argument. Dinitz, Kortsarz and Raz, Lemma 3.2, use representative lists. Bavarian and Shor, Fact 1.4, study field products. Here independent paths bound binary outer-product agreement with split vertices and a residual subspace. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-construct/lists.md",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-construct/Paths.lean",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-construct/Center.lean",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-construct/paths.py",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-construct/walls.md",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-construct/Patches.lean",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-construct/walls.py",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-construct/evidence.md"
+  ],
+  "published": "2026-12-31T18:06:44Z",
+  "obligation": "signed",
+  "premises": "One fixed max/add DAG, signed integer prices including ties, physical gates counted once, arbitrary lattice $2Q$. Balanced $m$-bit banks and singleton anchor at $n=2m+1$. At each genuine anchored wall near one fixed price choose any eligible reached odd comparison. Count distinct child residues with own word fixed, even after cellwise exchanges and quotient by one fixed binary space per gate.",
+  "gap": "Open for physical size. For some assignment modulo at most $m^2/4$ dimensions per gate, a bound on the logarithm of mean list length by a polynomial in $\\log(s+2)$ would suffice. One correct open patch per anchored pair alone fails this test, even with exact child changes."
+}
