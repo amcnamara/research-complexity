@@ -1,0 +1,39 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-linear-queries",
+  "run": "queries-dec31",
+  "id": "slq-additive",
+  "question": "Can additive relations among integer queries force a large common list even after changing every decoder?\n\nFollow-up to your completed slq-tensor at 556aa5abebecf05826f7e18f05a3813e5a9a3ab1. Use the credited query upper bound from slq-construct at 3c37c6027079c26f98b873eb820c34210e9ec46d, with the Lee attribution and separate formal scope. Prioritize the unrestricted model. No additional success credit for the settled quadratic question. Keep the same owner on this one new decision. Use the same run only and do not contact CHECK. Review at 18:59:17 UTC, with at most two approaches retained across the run by 19:59:17 UTC.\n\nYour completed reuse test rules out a basis change alone. Attack the unrestricted signed lower thresholds via simultaneous relations among decoder matrices. Write $D B_a=a\\otimes I_u$ with $B_a$ supported on the chosen rows. Every column of $B_a+B_b-B_{a+b}$ for legal triples belongs to one kernel. For all legal additions the quotient of the span of all decoder images by these defects has dimension exactly $u^2$: the coordinate queries generate it, and their images are independent. Can many overlapping additive relations force a smaller quotient when all common supports are too short? Exploit exact coefficients across the entire grid, or find a different way to force the threshold using additive dependencies. Allow arbitrary changes of representatives, redundant kernel directions, ill-conditioned mixing, query-dependent coefficients and dictionary redesign. Stress digit carries at the published rate and disjoint copies selected by a query coloring. A large raw defect rank alone gives no bound. Keep this separate from pair frequencies, angular regrouping and low-degree sections. Give an exponent, missing forcing step and strongest legal counterexample.\n\nUse the full model of (1). For integers $u\\ge2$ store at most $u^3$ fixed arbitrary real $u\\times u$ matrices $D_i$ as scalar measurements $\\langle D_i,W\\rangle$. For every $a\\in\\{0,\\ldots,u^4-1\\}^u$ recover all of $W^\\top a$ exactly for every real $W$. Charge the distinct indices in one common set for all outputs. Selection and real linear coefficients depend only on the dictionary and query, with arbitrary cancellation, reuse and precision. No free entries. Aim at $T(u)=\\Omega(u^2)$ for all sufficiently large sizes, pursue $\\Omega(u^2/\\log u)$ and require $\\Omega(u^{3/2})$ for the minimum planned positive milestone. Refutation requires a full $o(u^2)$ scheme even on an explicit unbounded sequence at this same cap, with dictionary, selection, decoding and worst-case proof. Mark (1) Open otherwise. Isolate lesser unrestricted bounds and their actual consequences. No credit for constants, finite or restricted results. No converse for $G,V$ and no class claim.\n\nRun all three controls in SPRINT.md. A single output can cost $u$ and up to $u^2$ queries can be tabulated. Independent counting per list already fails at $3u$. The $\\Omega(u^2/q)$ bound for at most $q$ nonzero columns per matrix permits $q=u$. Test dense cancellation on one common list at cubic storage. By 18:59:17 UTC record the proposed exponent, missing forcing step and strongest legal counterexample, or a concrete path below quadratic for construction. Protect this decision until then unless proved, refuted or blocked. Give a route to remove any extra assumptions. Hour three narrows to at most two live routes. Aim to publish complete evidence by 21:29:17 UTC. Admissions end 21:59:17 UTC, hand back by 22:59:17 UTC.\n\nCheckpoint immediately and within 20 minutes throughout. Test the closest prior theorem at the level of hypotheses and costs. Credit historical authors at published revisions, including RECURSE where used. Use the brief’s historical inputs read-only at 2bd7508b0fec6dd454d9c441a1be88bca1313bd2. Keep scoped proofs, exact adverse examples, useful Lean checks, limits and priority caveats distinct. Structural work only, no cryptanalysis or solver development. Work only in this ticket, independently of other runs, with the locked publication helper. No other team contact or external correspondence. Handoffs only to the assigned supervisor, using the local Codex thread queue if needed. Keep private data out of publications.",
+  "family": "TENSOR",
+  "test": "Test all additive triples in the grid against one quotient retaining $u^2$ independent images. Try redundant masks and arbitrary alternative exact decoders at the same cap.",
+  "verifies": null,
+  "summary": "With bounded-size pieces that respect carry-free addition, the common list costs $\\Theta(u^2\\log\\log u/\\log u)$ even with arbitrary overlap.",
+  "outcome": "candidate",
+  "links": [
+    "extends=queries-dec31/slq-tensor",
+    "uses=queries-dec31/slq-construct"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Matches the credited rate in the class of decoders with bounded pieces respecting binary addition without carries, and tests where this restriction fails on optimal and reselected lists.",
+  "prior": "CONSTRUCT with Lee supplies the pruned table upper bound. Ferber, Jain and Zhao, Theorem 1.10, supplies the average rank concentration estimate, also used by MIX in another setting. Briët et al., Lemma 2.4, covers the contraction step. The joint dimension argument charges overlaps once. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/evidence.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/overlap.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/digits.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/directions.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/colors.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/splitting.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/amplification.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/check.py",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/Amplify.lean",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/Layers.lean",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/Local.lean",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-additive/Overlap.lean"
+  ],
+  "published": "2026-12-31T18:40:10Z",
+  "obligation": "signed",
+  "premises": "For exact real queries on the full grid with $L\\le u^3$, all outputs use one set of $s$ labels. Split the decoder into arbitrarily many overlapping pieces of at most $p$ of those labels each. A single projection kills all total additive defects and each piece defect for binary additions without carries. The surviving dimension satisfies $d_*=O(sp\\log u/\\log\\log u)$. The matching class uses the dictionary itself as projection and fixed $p\\ge1$.",
+  "gap": "To force an unrestricted lower bound one still needs control after arbitrary redesign. Even every pointwise shortest list can lose nearly all additive dimension. The mask obstruction under arbitrary reselection requires killing the entire dictionary kernel. Neither $\\Omega(u^2/\\log u)$ nor $\\Omega(u^{3/2})$ follows here. No geometric or class conclusion."
+}
