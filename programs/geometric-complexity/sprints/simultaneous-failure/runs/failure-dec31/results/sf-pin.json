@@ -1,0 +1,34 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-failure",
+  "run": "failure-dec31",
+  "id": "sf-pin",
+  "question": "Can an embedding chosen after both lifts expose compatible prices even when the addition moves in every direction?\n\nEncode auxiliary values on one common exposed face, exploiting equalities whose coefficients can change without changing the winners. Directly handle full-dimensional additions containing the target as a summand. A collapse-to-a-point premise fails the opening test.\n\nFor $x\\in\\{0,1\\}^n$, let $p(x)$ list singles and distinct unordered pair products, $C_n=\\mathrm{conv}\\{p(x)\\}$, $D=n(n+1)/2$ and $h_X$ denote support. For any nonempty real polytope $Q\\subset\\mathbb R^D$ let $R=C_n+Q$, $a=\\mathrm{xc}(Q)$ and $b=\\mathrm{xc}(R)$. Count physical inequalities once in each entire real lift. Equations are free. Allow affine outputs, arbitrary coefficients, unbounded fibers, sharing and full redesign. Fix both formulations before any price, with $h_R(w)-h_Q(w)=h_{C_n}(w)$ for every real $w$. Is $\\liminf_{n\\to\\infty}V(n)/D^{3/2}>0$ for $V(n)=\\min_Q(a+b)$? For Yes prove $a+b\\ge cD^{3/2}$ for an absolute $c>0$, every sufficiently large $n$ and every pair. Attack a hypothetical subcubic sequence. For No give exact pairs of total cost $a+b=o(D^{3/2})$ on one unbounded sequence, including both lifts and all conversions. State uniformity separately. Otherwise leave Open.\n\nFor $Q=\\mathrm{conv}\\{q_j\\}$, finite $W$ includes all relative facet normals of the three bodies and all challenged prices. Enforce affine hulls. Write $S_j=h_Q-w\\cdot q_j$, $H(y)=h_{C_n}-w\\cdot y$, $T_{xj}=S_j+H(p(x))$ on $W$. Factor the full $[S\\mid T]=U[s_j\\mid t_{xj}]$ nonnegatively with width $r$. A panel uses $m=4k$ labels with $k=\\lceil24\\log_2D\\rceil$, a separate selector $z$, prices $-(z-\\sum_{i\\in A}x_i)^2$ for all nonempty data subsets and uniform law $\\pi$ there. Take $c_B$ at selector one, data support $B$ of size at most $k$, remaining bits zero, plus the origin. The proposed test minimizes $\\pi^\\top Ud$ for one signed $d$ with $U(z_B-d)=H(c_B)$ and $z_B\\ge0$ simultaneously. See the brief for (1)–(4).\n\nBREAKTHROUGH ONLY. Pursue the unrestricted decision aggressively. At the first checkpoint identify exactly where the subcubic budget enters or is produced, your likeliest counterexample and the path to a proof with numerical total cost after composition. Attack the obstruction directly or pivot fundamentally within your question. A rigorous counterexample eliminating a major route across its allowed choices counts. Separate genuine weaker unrestricted breakthroughs. No retreat to easier theorems, renamed tests, filler or counting repeated incidences. No work on constants, logs, restricted parameters, local designs or existing constructions without first naming the threshold crossed, live unrestricted proof unlocked, receiving owner and full composed cost. Structural mathematics only. No cryptanalysis or solver development. Test lower steps against padding $(Q+R,2R)$, arbitrary replacements and separate factors. Test upper steps on off-design real prices, including ties. Report consequential steps and adversaries promptly only to the supervisor. Protect this question through 09:30:34 UTC unless proved, refuted or genuinely blocked. Renew with meaningful checkpoints within 20 minutes. Follow the sprint's later decision gates.",
+  "family": "PIN",
+  "test": "Encode auxiliary values on one common exposed face, exploiting equalities whose coefficients can change without changing the winners. Directly handle full-dimensional additions containing the target as a summand. A collapse-to-a-point premise fails the opening test.",
+  "verifies": null,
+  "summary": "After padding at cost at most $a+2b$, bounded hit losses force exact incidences and $Lb+1\\ge(3/2)^k$ for $L$ groups covering the required panel fraction.",
+  "outcome": "candidate",
+  "links": [
+    "extends=udisj-dec31/ud-extract",
+    "extends=cancellation-dec30/large-loss-width",
+    "uses=cancellation-dec30/full-reading"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A universal common-face argument based on the original supports fails even for adaptive auxiliary values and separate column translations. Ordinary padding reduces that test to exact face incidence on the old pair without losing subcubic order.",
+  "prior": "The earlier padding and grouped review distinguish raw losses from tightened supports. Kaibel and Weltge v6, proof of Theorem 1, bounds each valid set. Goemans Theorem 3 supplies the sorting cost for the separate chain argument. The new step is uniform simultaneous rounding of negative hit losses at a scale fixed before every encoding. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-pin/incidence.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-pin/Loss.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-pin/incidence.py",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-pin/faces.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-pin/Orders.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-pin/check.py"
+  ],
+  "published": "2026-12-31T07:11:00Z",
+  "obligation": "pin",
+  "premises": "For every full-dimensional target $C$ and $R=C+Q$ with arbitrary real lifts of costs $a,b$ for $Q,R$, first fix a finite hit loss cap $W$. One sufficiently large scale $M$ in $(Q+MR,(1+M)R)$ works simultaneously for every finite common exposure and projection. Allow arbitrary prices and a separate fixed translation per column in each group. Target losses vanish at single hits and are at least one on disjoint pairs. Only single hits need bounded negative loss at actual supports. For $C_n$ the bound holds on any shattered $k$ labels, hence on the required fraction of the sparse panel. A separate $O(a+b\\log(2b))$ obstruction forces every group to be a chain.",
+  "gap": "Open. The incidence bound is a necessary failure on any hypothetical subcubic sequence at the padded representatives. It neither exhibits such a sequence nor proves that cheap pairs must supply enough compatible incidences. The stronger two-row obstruction can exceed the subcubic budget. Signed offsets and supports reoptimized after tightening remain outside the claim. Nine local Lean lemmas and two exact checks passed. The global proofs await independent review."
+}
