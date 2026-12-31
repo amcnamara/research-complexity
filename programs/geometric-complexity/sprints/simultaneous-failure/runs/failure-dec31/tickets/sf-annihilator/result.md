@@ -1,0 +1,47 @@
+# What fails when the payload is fixed first
+
+**Handback for [faces](../../../../../../OBLIGATIONS.md).** The [ordered calculation](closed.md) and [scalar checks](Boundary.lean) are pinned at `1b131cb3af034328fae1ab671f927cacddbc981d`. Every signed comparison on every translation, joint branching and both closed one-step margin identities on the tested parents can coexist with $`o(ptm)`$ numerical positions. The annihilator argument therefore fails at the inference from these data to a cost for fresh positions. The tilt in Section 2 of that calculation forces $`2ptm`$ **negative** inequalities on the same columns with their indicated minima. Here is a further check of the exact boundary of the counterexample. The [unrestricted decision](../../../../SPRINT.md) remains open.
+
+## One simultaneous reverse test
+
+Use the one-selector root and prices of [Sections 1–2](closed.md). Let $`g=t+k`$ be one payload index and take a single sign mask $`\alpha`$. Consider the root price
+
+```math
+                      W=\sum_{h=1}^t B_{hg,\alpha}^{+}.
+```
+
+On a target word of label $j$, the loss is zero exactly when $`z_g=\alpha_j`$ or all controls equal $`\alpha_j`$. In particular, at fixed $j$ one may impose $`z_g=\alpha_j`$ and leave **all** controls free. Every constituent in the sum already has both marginal identities in the ordered test. On its negative columns the minima even add. Equality requires $`\beta_{lh}=\alpha_l`$ for every label and control. Consequently all the control singles and all control pair readings are constant on this negative winning list.
+
+Suppose this constancy held on the **whole** negative minimizing face for $W$ in a genuine pair. Restrict both lifts by the root and the $W$ exposure, then fix the target selector and the indicated payload value by further simultaneous exposures. At every step the positive face is the sum of the target and negative faces. Project to just the controls and their pairs. The negative projection is a point and the target projection is $`C_t`$. Thus the original positive lift, using only additional equations, projects on this face to a translate of $`C_t`$. In particular
+
+```math
+                          b+1\ge 2^{t/16}.
+```
+
+For the last step use [the reviewed rank input](../sf-check/review.md) at `b1bf8cbb3f80c021e0587c32aba64319b0f11f85`. At a nonempty subset of controls score $`2u-u^2`$ where $u$ is its intersection count with a binary column. The attainable maximum is one. The slack $`(1-u)^2`$ has a nonnegative decomposition with at most $b$ products from any such lift. Append the empty row as zero, then add one product equal to one on the old rows and two on the new row. The disjoint and one-intersection levels are now two and one. Apply [Braun and Pokutta, revision 5, Theorem 4.4](https://eccc.weizmann.ac.il/report/2013/056/revision/5/download/#page=14) at $`\rho=2`$. This is the ordinary single-body input.
+
+In fact the [common projection argument, Section 1](../../reports/2026-12-31-083034-mask-faces.md) at `c926c8e234f3e85a22f31efb1a9298b22f01dcf1` applies directly after this reversal. In its notation put $`k_*=\lfloor16\log_2(b+1)\rfloor+1`$ and $`d_*=k_*(k_*+1)/2`$. Whenever $`t\ge d_*`$ the negative $W$ face must have at least $`p(t-d_*+1)`$ independent directions on the coordinates $`(s_l x_h)_{l,h}`$. To see this, refine for each label separately to that selector and fix all payloads compatibly, using a generic price exposing precisely these target words within the $W$ face. Negative differences on the refined face are in the target direction space by avoiding the finite improper tie hyperplanes. The active selector block now gives the control singles and all other selector blocks are zero on differences. If the singles lost at least $`d_*`$ dimensions, the pivot argument of the cited proof would give a projection to a translate of $`C_{k_*}`$, contradicting the rank input. The $p$ subspaces have disjoint selector supports and all lie in the same negative parent direction space. This is a dimension check on that face, with no summation across prices.
+
+Thus a cheap genuine pair cannot preserve the indicated negative winners as an exhaustive list. This rules out using the ordered records to dismiss the physical question across incompatible choices. It also explains the different roles of the tests. The tilted mask count in [Section 2](closed.md) needs only the stated submatrix and correct minima. Extra winners cannot remove that count. The reversal above uses the entire winning face. Ordinary padding can restore directions by adding the positive face to the negative face. The tilted count still tests the inherited padded data with one fixed label as proved there. For a new pair both arguments require checking their premises afresh.
+
+## Decision and scope of verification
+
+The attempted cost rule was $`ptm\le C(a+b)`$ directly or $`ptm\le C(a+2b)`$ after ordinary padding. The first failure is the freedom to use different representatives modulo the common linear relations of the parent slacks. This failure survives the whole prescribed continuation tree. The starting single-translation obstruction appears in [the prefix report, Section 4](../../reports/2026-12-31-100034-prefix-rank.md) at `39d8537d8d6a9158e7d3f7506e22ab493a554678`. The numerical counterexample has fixed representatives on every translation. No analogous assertion is established across all orders for actual lifts. A displacement of many slacks at a change of winner can use the same positions again. Neither the tilt nor the reversal forces a disjoint budget on arbitrary negative faces.
+
+The [hour-four report](../../reports/2026-12-31-103034-hour-04.md) at `5711ac2fc3e7fee6403c263d55c64d3ab7084135` explains how [the digit selection lemma](../../../../../recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-geometry/digits.md) at `0c5da0c71362eec19e213e61e3cb8b878e68005f` retains full binary continuations after projection while excluding specified joint changes. [WALL, Section 4](../sf-alternative/corners.md) at `7aaae282c2e478c20d998702d4d56379bcb2670d` bounds single near contacts for independent orientations on full binary words. [SHARE, Section 2](../sf-load/selection.md) at `4af13978dd7c5cc9b649a908d6d3cabbdbcc7805` tests complementary masks with dependent draws. The original history repeats one mask across payloads, and the ordered negative winners for complementary masks are disjoint. None of those conclusions forces many independently charged physical rows here. No additional near-contact claim is used.
+
+[Exact replay](check.py) takes two labels, two controls and two payloads. It checks 327,680 positive loss decompositions including 245,760 off-winner cases, 5,120 tilted negative entries and 16 reversed commitments. All 65,535 nonempty price subsets in the small negative rectangle test give maximum area eight against 128 positives. The small integer scales test the split before (8). They do not test the asymptotic scale choice or grid. [RED's checks](../sf-mask-test/result.md) at `d1e7afc240221eb9d6e9792a8fb56ca1344c7cc1` concern the inherited digit cancellation and local prices. The eight Lean checks in the pinned calculation concern scalar statements only. The simultaneous indexed argument, geometric implications and asymptotic count remain hand proofs without independent review.
+
+```sh
+T=programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-annihilator
+python3 -B "$T/check.py"
+(cd lean && LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$T/Boundary.lean")
+node graph/github_math.cjs "$T/closed.md" "$T/result.md"
+node --test graph/test_markdown_math.cjs
+```
+
+## Provenance
+
+[PAYMENT, Section 2](../../../../../mixed-faces/runs/mixed-faces-dec30/tickets/mf-payment/cells.md) at `daeb33e9c9659cc222ef1cebf4632d3bac7391f1` supplies the fixed parity count. For its general principle see [Fiorini, Kaibel, Pashkovich and Theis, v2, equation (3)](https://arxiv.org/pdf/1111.0444v2#page=10). Here the tested submatrix uses a reweighted negative price with a separate selector word varied in each column. The proof of [the comparison test](closed.md) credits [RED, Sections 3–4](../sf-mask-test/tree.md) at `0aa5075280812efd4fd3b15cb97a4f675c9c885f` for simultaneous cancellation. RED's handback traces the earlier digit shifts in array codes. The endpoint split, tilt and scope checks here concern the cost of the same physical inequalities over incompatible prices.
+
+I compared shared program records and semantic search on mask comparisons, mixed differences and translated columns. The cumulative local collection reported staleness. The external graph included S2AG CS v2 of 10 November 2026, arXiv snapshot 316 through 29 December 2026 and July 2026 Crossref links. I searched for rectangle covering, nonnegative rank, Minkowski sums and extension complexity. I checked references and citing matches for arXiv `1111.0444` and [its journal DOI](https://doi.org/10.1016/j.disc.2012.09.015), and for the [Braun–Pokutta journal record](https://doi.org/10.1007/s00453-016-0132-0). The [conference identifier](https://doi.org/10.1109/FOCS.2013.79) did not resolve in the local graph. Citation windows are partial and older reference lists incomplete. I used the primary revisions linked above for the stated bounds, without reconciling all editions. Priority stays open.
