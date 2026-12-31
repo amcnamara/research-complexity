@@ -1,0 +1,57 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-query-lower-bounds",
+  "run": "query-lower-dec31",
+  "id": "ql-check-build",
+  "question": "Can one cubic real measurement bank answer every grid request in $O(u^2(\\log\\log u/\\log u)^2)$ common readings? For every sufficiently large integer $u$, is there one fixed dictionary of $L\\le u^3$ arbitrary real $u\\times u$ matrices $D_i$, storing only the scalar products $\\langle D_i,W\\rangle$ on arbitrary real $u\\times u$ data $W$, with the following guarantee? Every $a\\in\\{0,\\ldots,u^4-1\\}^u$ deterministically selects a single common set of distinct labels and a linear decoder recovering every coordinate of $W^\\top a$ exactly for every $W$. Selection and coefficients depend on the request and design alone. No other data access is allowed. Address computation is free, with arbitrary real precision, dense basis changes, cancellation and reuse allowed. The maximum set size over all requests is at most $C u^2(\\log_2\\log_2 u/\\log_2 u)^2$ for an absolute constant $C$, hence $o(u^2/\\log u)$.",
+  "family": "CHECK",
+  "test": "Decide the stated worst-case bound under the full quantifiers. State exact verification coverage and remaining premises.",
+  "verifies": "ql-build",
+  "summary": "Confirmed a single cubic bank with $O(u^2(\\log_2\\log_2 u/\\log_2 u)^2)=o(u^2/\\log u)$ worst common readings for exact recovery on every grid request at every sufficiently large size.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "Simultaneous linear queries"
+  ],
+  "significance": "One sign bank per path serves all outputs. The accumulated path factor stays bounded, and all signed digit calls fit the stated worst cost over the entire grid.",
+  "prior": "Sole parent ql-build at 2ad94bc4d09a8f32109e64b5075b42851581e685. Its evidence.md credits earlier tagged parity and signed addresses, Schönhage and Lee, and records related interpolation work. No external rate assumed. No priority determination.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-build/review.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-build/SharedGrid.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-build/TraceCheck.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-build/stress.py",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-build/replay.py"
+  ],
+  "published": "2026-12-31T22:58:37Z",
+  "obligation": "construct",
+  "premises": "Every sufficiently large integer $u$, one bank of at most $u^3$ real scalar products for every real $u\\times u$ matrix $W$. Every $a\\in\\{0,\\ldots,u^4-1\\}^u$ determines one common set and a linear decoder for all of $W^\\top a$. Worst distinct-label count, unrestricted precision, free addressing and no other access.",
+  "gap": "No missing premise for the assigned bound. Binary basis extraction, the construction and size estimates of the outer stages and the asymptotics are hand proofs. No efficiency guarantee for preprocessing, address computation or numerical stability. Priority open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T22:40:47Z",
+      "test": "First test the possibility that savings come from separate output lists or request-dependent stored forms. Fix one bank before taking a mixed request containing zero, maximal digits and neighboring values across carry boundaries. For its claimed common set compare the simultaneous span of all target matrices $a e_b^\\top$ with the selected forms by checking every matrix unit, looking for a data perturbation invisible to that set. Independently count distinct stored labels across all requests and the worst union across all outputs and stages, including any correction or exceptional requests. Test sizes just past rounding thresholds and short final blocks. Track every logarithmic loss and constants to check the cubic cap, uniform all-sizes bound and little-o conclusion.",
+      "exposure": "Same reviewer as ql-check in this run. I read the program context, original sprint brief and opening assignments including the general BUILD question, and independently checked historical TRANSFER.md A–C (sign representations, grid-to-sign implication and sign blocks). I knew the stated prior grid scale and the goal of improving it. I have not seen the proof, evidence, verdict or source revision for this assignment. Only the new neutral statement and scoped instructions were used for this freeze."
+    },
+    "pin": {
+      "at": "2026-12-31T22:41:13Z",
+      "revision": "2ad94bc4d09a8f32109e64b5075b42851581e685",
+      "files": {
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/AllSigns.lean": "ec73a18d8c2091f4ba89efe2ba2cfd28c284c3f4bdac7cd3da015cc84237db09",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/Characters.lean": "186b6ed4e22641a78be97405351731598dcf411fe1c0770467a7b4c6a1b27a66",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/Density.lean": "2cd66f50974e87bef47203b400ede8cd55f115b0b80dd67c9ea26cd1edd931a0",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/Dictionary.lean": "c1b1e3bb750118cfa1da060cb279e8756d2b200369018f06dc53ad0afb071ab9",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/Layers.lean": "a179d7e1fd2f6604e9c3712e98ce72680a8a1bcc30beaff4c235184621a06cb4",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/Minor.lean": "0814d9d8a6435f9f0f0715aadbd01ee2c3a0a54b2e488977f1d75d50e6a9e09c",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/Recovery.lean": "545b0d5dffd933f5c06f10e72ad4ad2d56213a251bb6dc9a25a6876f5c25cce1",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/Tags.lean": "32a39871a0608c68eadaca9b33d104a9f63fe2a3c8658289fcfd1c08422b2d4e",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/check.sh": "723820269c13bf8aef11a8ff65c2eb584d4c277ce12f112ac37a12e494a79bda",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/evidence.md": "c6be4f5a0600cd44357142ce45c3c2e6e521b67017ab42e0a82ae2f8a0208ad2",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/grid.md": "ebc25974a4e4546d70ed5904549f3ae03fc58583671f7e2934d36c26c208661a",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/signs.md": "d4a1975cbc2becb824411613ae10860cd9c52990c9c7d99a8eded373e46fa540",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/test_grid.py": "ddc5d171e18727ab78cb23bf39585f51db59cacc57db6a9de4da7c37408e6283",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/test_signs.py": "3071d6673490be9a316f41d7b788da1964ad8866d0052640b780d211af41896e",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/results/ql-build.json": "38b7736161188b46c16829aa7fcbdd8872bdf1aeba9c5aa7a3ca104dcec4c814"
+      }
+    }
+  }
+}
