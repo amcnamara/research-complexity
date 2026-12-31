@@ -162,8 +162,85 @@ def check_isolated_roots():
     return count
 
 
+def walsh(i, j):
+    return (-1)**((i & j).bit_count())
+
+
+def check_endpoints():
+    """Direct losses with distinct numerical offsets, and the exact Gram tests."""
+    dense = sparse = entries = 0
+    for p, k in product((1, 2, 4), repeat=2):
+        cells = list(product(range(p), range(k)))
+        for per_position in (False, True):
+            def sign(h, l, j):
+                return walsh(h, j) * (walsh(l % p, j) if per_position else 1)
+
+            def contrast(h, l, j, b, y):
+                # The offsets represent independent additive losses only.
+                # No assertion of realization as a lift is used in this check.
+                x = (h+j+b) % 2
+                a = (1-sign(h, l, j)) // 2
+                readings = []
+                for s in (a, 1-a):
+                    d = (1 + h + 3*l + 5*s + j)**2
+                    e = (2 + b + 7*h + s + l)**2
+                    positive = ((x-s)*(y-s)+d) - ((x-s)*(1-y-s)+e)
+                    readings.append(positive-(d-e))
+                return readings[0]-readings[1]
+
+            for mode in ("dense", "sparse"):
+                rows = []
+                for h, l in cells:
+                    row = []
+                    for j, b in cells:
+                        if mode == "dense":
+                            actual = contrast(h, l, j, b, (1+walsh(l, b))//2)
+                            assert actual == sign(h, l, j)*walsh(l, b)
+                            dense += 1
+                        else:
+                            actual = (contrast(h, l, j, b, int(l == b))
+                                      - contrast(h, l, j, b, 0))
+                            assert actual == 2*sign(h, l, j)*int(l == b)
+                            sparse += 1
+                        row.append(actual)
+                    rows.append(row)
+                factor = p*k if mode == "dense" else 4*p
+                for i, row in enumerate(rows):
+                    for j, other in enumerate(rows):
+                        assert sum(a*b for a, b in zip(row, other)) == factor*int(i == j)
+                        entries += 1
+    return dense, sparse, entries
+
+
+def check_masks():
+    """Count low-rank mask differences and check the dimension of stacked readings."""
+    count = stacks = 0
+    from math import comb
+    for n in (1, 2, 3):
+        masks = [tuple(a[i:i+n] for i in range(0, n*n, n))
+                 for a in product(range(2), repeat=n*n)]
+        for tau in (masks if n < 3 else masks[::29]):
+            ranks = []
+            for sigma in masks:
+                delta = [[u-v for u, v in zip(a, b)] for a, b in zip(sigma, tau)]
+                ranks.append(integer_rank(delta))
+                count += 1
+            for s in range(n+1):
+                assert sum(d <= s for d in ranks) <= comb(n, s)*2**(n*s+s*(n-s))
+        if n == 2:
+            for t, u in product(masks, repeat=2):
+                rows = [[int(h == i) for i in range(n)] + [-v for v in z[h]]
+                        for z in (t, u) for h in range(n)]
+                diff = [[v-w for v, w in zip(a, b)] for a, b in zip(t, u)]
+                assert integer_rank(rows) == n+integer_rank(diff)
+                stacks += 1
+    return count, stacks
+
+
 if __name__ == "__main__":
     print("permutation/center/coefficients, crossings, collisions", check_swaps())
     print("two-bank encodings, signed prefix checks", check_prefixes())
     print("derivative checks, singular cases", check_derivatives())
     print("divided-difference entries", check_isolated_roots())
+    print("dense, sparse, Gram entries", check_endpoints())
+    print("mask differences, stacked dimensions", check_masks())
