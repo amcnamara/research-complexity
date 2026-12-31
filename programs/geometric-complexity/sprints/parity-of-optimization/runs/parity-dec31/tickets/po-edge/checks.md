@@ -1,0 +1,38 @@
+# Scope, replay and attribution
+
+**Status.** [The proof](result.md) refutes a lower-bound inference about the number of distinct gates assigned to generic walls in arbitrary supplied graphs. It allows a polynomial increase in the total number of physical gates. The true price of their shared predecessors, the behavior of size minimizers and the unrestricted size conjecture remain open. The [radius proof](radius.md) and the application to all prescribed walls are hand arguments. There is no independent verification or assertion of priority here.
+
+## Exact checks
+
+From the repository root, with the pinned Lean 4.19.0 installation,
+
+```sh
+d=programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-edge
+python3 -B "$d/controls.py"
+python3 -B "$d/replay.py"
+(cd lean && "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/OddWall.lean")
+node graph/github_math.cjs "$d"/*.md
+```
+
+[Controls](controls.py) checks the fixed sign and matching witnesses described in [the first tests](controls.md). [Replay](replay.py) checks the midpoint and consecutive-dilation forms on three fixed two-dimensional examples. Write $`X=\max(0,a)`$ and $`Y=\max(0,b)`$. The examples are $`X+Y`$, $`3X+2Y`$, and $`\max(X,Y)`$. The first is the support on two independent alternating squares in bipartite matching after subtracting the base score and using the two score differences as coordinates. The third is a triangle. The shared readings include two copies of the first hinge, their identical comparison and a further tie on a half-plane. The first two outputs also see a redundant separate triangle reading in the guard.
+
+Each run uses both coordinate directions at 25 signed integer centers, including zero. A triple records value and left and right derivatives in one fixed orientation. At a tie the left derivative is the smaller slope and the right derivative the larger. The checks propagate both physical components of signed readings, compare the rank test with direct minors, and test the identities as triples, including at the higher tie where the positive-radius assertion is unnecessary. Constant multiples are evaluated exactly as one operation in the replay. The [accounting](radius.md#accounting) charges binary expansion and shows why its interior additions preserve the parity check.
+
+Per form the replay checked 150 output identities, 20 odd and four even transverse crossings away from the origin, 136 passing rank trials and 48 rank-two rejections. It examined 39,550 guard maximum occurrences across the grid. At the wall tests it checked 288 shifted sample maximum occurrences, including 88 ties with identical triples. All 24 crossings had a nonzero even jump in the common correction. These numbers count repeated test occurrences. An adverse test retains an earlier odd hinge when doubling is delayed until after the hinge.
+
+[OddWall.lean](OddWall.lean) verifies eleven statements. `guard_even` permits arbitrary changes of slot in the doubled guard, `earlier_even` proves the parity induction on allowed local operations, and `open_tie` checks the cross sums. `continuation` and `consecutive` check the two cancellations. `envelope` uses the two subadditive inequalities and one equality on integer data. `physical_value`, `close_first` and `parity` check the two placements and the low bit. `sole_odd` and `root` give the jump and residue conclusions in a transverse integer coordinate given the preceding local classification, the continuation equations and the oriented switch. Setting the odd multiplier to one gives the consecutive version. The axiom reports use only `propext` and `Quot.sound`, with `Classical.choice` also used by `guard_even`, `earlier_even`, `sole_odd` and `root`. Lean does not establish that every wire fits the classification, the all-real geometry, the rank probes, the global size estimate or the existential graph statement.
+
+## Closest comparisons
+
+Internal comparisons below use the published tree at `c691460ccd4b460f8770211cf61912e67aab2ca0`.
+
+* [WALL, concentration](../../../../../cost-of-cancellation/runs/cancellation-dec30/tickets/surviving-jumps/concentration.md) already moves all generic signed scalar contributions of a supplied convex graph to one final comparison. It supplies the affine-half argument, the gap and rank tests, the three probes and the digit separation. Its guarantee of zero collected sensitivity inside the radius does not per se force even physical jumps there. The [sprint note](../../../../TRANSFER.md) supplies the pair conversion, lattice observation and distinct requests. The deduction here combines them with the doubled homogeneous test, an integral accounting of all additions, the stable-slot parity argument and the consecutive-dilation identity. No general compiler theorem is used.
+* [OFFSET](../../../../../irreversible-restrictions/runs/restrictions-dec31/tickets/ir-offset/switch.md) treats the first switch between opposite winners in its signed parent, with additional conditions on two restrictions. [TRANSITION](../../../../../irreversible-restrictions/runs/restrictions-dec31/tickets/ir-transition/crossing.md) charges simultaneous derivative readings across one wall. Our test concerns just the physical source of each odd jump in a single scalar. It preserves neither minimum size nor prescribed auxiliary readings.
+* [Zhang, Naitzat and Lim, ICML 2018, Proposition 5.1 and Theorem 5.2](https://proceedings.mlr.press/v80/zhang18i/zhang18i.pdf#page=6) give the tropical rational layer description for integral matrices. It motivates keeping both parts of a difference. The local parity of both parts at each earlier switch requires a separate check. [Masden, v1, Theorem 14 and Lemma 16](https://arxiv.org/pdf/2207.07696v1#page=4) distinguishes sign coding from a codimension count requiring genericity and supertransversality. Repetitions are allowed here even on an open set.
+* The [inside-set and matching comparisons](controls.md) use the published [Jukna supplement](https://web.vu.lt/mif/s.jukna/tropical/sidon-inside.html), [Kolman, Koreček and Tiwary v1](https://arxiv.org/pdf/2612.21167v1#page=4) and the Birkhoff theorem. [Hertrich and Stargalla v2, Theorem 1.1](https://arxiv.org/pdf/2607.11540v2#page=3) retains the exact positive bound from v1. Their [version history](https://arxiv.org/abs/2607.11540) gives 13 July and 19 October 2026 for the uploads, with PDF dates one day later. Only the external matching comparison would need V3. The finite matching witnesses and structural argument are independent of both preprints.
+
+## Search boundary
+
+On 31 December 2026 I searched the published programs and cumulative history, the academic graph and semantic paper index, and checked public primary texts. Search terms included physical maximum, parallel jumps, affine extrapolation, odd changes, tropical circuit complexity, activation hyperplanes and gradient jumps. The local legacy shard warned of staleness. The scholarly snapshots reported arXiv 316 with updates through 29 December, the CS subset of S2AG through 10 November and Crossref to arXiv links through July 2026, plus selected updates.
+
+Reference and citation lookups included `1805.07091`, `2207.07696` and its journal DOI `10.1137/24M1646996`, `2607.11540`, `2612.21167` and their arXiv DOIs, and Jukna's `10.1137/16M1064738`. Coverage was partial. The Masden journal and V3 lookups had incoming OpenAlex data but no resolved outgoing CS lists. The Jukna and Zhang records also had no outgoing CS matches. I used the PMLR paper, Masden preprint and Jukna's own supplementary statement for the cited comparisons. I did not reconcile all later editions or review every citing article. **Priority remains open.**
