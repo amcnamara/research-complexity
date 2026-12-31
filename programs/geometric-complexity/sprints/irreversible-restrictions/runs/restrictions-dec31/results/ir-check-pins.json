@@ -1,0 +1,60 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "irreversible-restrictions",
+  "run": "restrictions-dec31",
+  "id": "ir-check-pins",
+  "question": "What savings are guaranteed by fixing a designated set of labels at one price?\n\nLet $C_m$ be the hull of all binary words displayed by their single coordinates and every distinct unordered pair product, $D_m=m(m+1)/2$, and $h_m$ its support at every real price. Let $1\\le k\\le m/2$ and $H$ the face fixing any designated $k$ bits to zero. All logarithms are binary. Consider every exact homogeneous scalar circuit with arbitrary signed real linear maps, bypasses, depth, sharing and $M$ physical binary maxima, counting each once. Real affine circuits of bounded uniform absolute error on all prices are included after homogenization.\n\nAssess separately whether (i) one such price exposing exactly $H$ gives one legal child on all retained singles and pairs simultaneously for every price, (ii) the number $s$ of comparisons strict at that single price can always be at least $\\Omega(mk\\min(k,\\log m))$ uniformly, with child cost at most $M-s$ after all repairs, and (iii) iteration at $k=\\lceil 2\\log m\\rceil$ gives $\\Omega(D_m\\log D_m)$ for minimum cost.\n\n(iv) For any nonempty polytope $Q$, let $R=C_m+Q$. Allow arbitrary real polyhedral lifts of both bodies, free equations, unbounded fibers, and count inequalities. Let $L$ count faces of $C_m$ containing $H$ including $H$ itself. On the relative interior of the normal cone of $H$ consider prices with locally constant maximizing face of $Q$ relative to the cone's span. Let $J$ count distinct such faces of $Q$ and $T$ be the largest count of rows tight throughout the positive lift's whole maximizing preimage there. Does $T\\ge\\log L-\\log J$ hold with one common child of total cost at most the original count minus $T$ and full support difference $h_{m-k}$? State the scope of any rate separately.",
+  "family": "CHECK",
+  "test": "What savings are guaranteed by fixing a designated set of labels at one price?",
+  "verifies": "ir-restrict",
+  "summary": "For any $1\\le k\\le m/2$ designated bits, one price fixing them to zero saves $\\Omega(mk\\min(k,\\log m))$ maxima with no repairs. The lift bound loses $\\log J$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=cancellation-dec30/check-four",
+    "reproduces=restrictions-dec31/ir-lift"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A prescribed pinned face forces simultaneous strict gates even though the strict positions can change across the cone. The lift count pays for switching maximizers.",
+  "prior": "The previous counting review supplies the baseline. Castillo and Ferroni v1 Theorem 3.1 gives a related triangular construction for a different hull. Boundary packing counts a pyramid tie surface. The supplied-pair perturbation also appears in ir-lift. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check-pins/review.md",
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check-pins/Compression.lean",
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check-pins/Threshold.lean",
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check-pins/stress.py"
+  ],
+  "published": "2026-12-31T16:20:56Z",
+  "obligation": "signed",
+  "premises": "Fix any $1\\le k\\le m/2$ designated bits to zero. Exact all-price support on singles and all pair products. Homogenize bounded uniform absolute error first. Signed linear reuse, every physical maximum counted once. One price per graph, all retained prices with no repairs. Separately, common exposure of arbitrary real lifts with free equations, rows tight throughout whole preimages and $J$ locally constant faces of the added polytope.",
+  "gap": "The iteration recovers $\\Omega(D_m\\log D_m)$. No stronger unrestricted rate or fixed fraction follows. For lifts $T\\ge\\log L-\\log J$ may only yield a small saving when $J$ is large. The supplied simple pair reaches just codimension. No verdict on weighted tests, general projecting faces or the other parent claims.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T16:08:13Z",
+      "test": "Try to separate many boundary faces using different sparse sets of strict gates in the interior. Restrict the circuit to the span of the cone, prune decisions forced to tie on open subsets and count both resulting cells and their boundary faces against the maximum strict depth, allowing signed reconvergence. Independently seek many superfaces by encoding distinct continuations on disjoint subsets of pinned labels and check the small k and logarithmic regimes. Verify the all-price derivative graph, summation with variable step and costs. For lifts test Q whose optimizer switches on the cone and lifts with nonunique unbounded fibers. Check whether every boundary face extends some interior optimizer, whether the full tight-row sets distinguish them, and whether the chosen child pays any extra inequalities.",
+      "exposure": "Returning reviewer. During ir-check I saw the sprint brief and opening assignments (strict substitutions, record test, common lift faces and the union-over-prices objection), program ledgers including the counting baseline, and the historical shared-sources bypass argument. I reviewed that historical control and searched related program and literature terms. I have not read a proof of this new assignment or a parent verdict. No further materials opened for this test beyond the instructions and statement."
+    },
+    "pin": {
+      "at": "2026-12-31T16:15:12Z",
+      "revision": "3016b1d64cdf9fea2d0de844fb994892b43bacc4",
+      "files": {
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/Control.lean": "bc28612e3a9fc9bf1d18100b05c9a26ef8f048f8a2cc2b75d03df76963610f72",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/Disagreement.lean": "56d53a1d8391b2f34b5e22b1c689b190ea7f348f2424c1ef19b2a137a8c6577f",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/Orders.lean": "025f376d6b28ef2f47591f938daae84fde0db55c4b1534ab351715950ed00fc0",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/Star.lean": "712ef226122a0861add71222d19bec04e09d34821320bf28c71806baccabdd39",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/Thin.lean": "892129a98e5fcf1a4912f055a812fbf274b963c0ee81f8557b21aff8957e8411",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/checks.py": "26383d5d37a6041611ee08e21c7b770a1d8b2ea928252c3f858c5db131a871ea",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/control.md": "8865c262fb78dbdab2bfd7d6965dd1d1bc06b1643dfb2ec8def5cc123c7811a9",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/control.py": "7522d8f407e864d6fd480c4a47b49e3b02f214f130905ef54dec382d1cb37c55",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/disagreement.md": "4109b0130721d370459faee3fe4d3427c8be6a1be252fc4c8bfb9d138cca3cda",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/orders.md": "3995e9ce4d7ba8d45901653782cb3c4982da41a351dfa34e32d2926a74213408",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/orders.py": "fd96f455ceb4c8f6c187c55a832872c9a492ccfd5e79bc9a047b29d1fa799c31",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/pinning.md": "4ed9354d651dc4baf5c9727d1645056220dd8c20e508ea01fccf448179e8372a",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/result.md": "7dbcc556a0c496d6dd6b19e520dad536c1e33b6e45b3fbde9123f105c6a73d23",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/weighted.md": "c9776b0b960503f0f21c3470fea3f778f33caef6581af8af94bb1d0e10fff134",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-restrict/weighted.py": "34e5c53788a79cf98e472cd28aee89fc6df9f1e2e908f3c1e980a49c7d3247dd",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/results/ir-restrict.json": "56766f58890bfe7c08327987fb9419d6ce331be16f33743c30aff1dcef83fb1d"
+      }
+    }
+  }
+}
