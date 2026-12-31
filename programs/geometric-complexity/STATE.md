@@ -1,6 +1,14 @@
-# Geometry and Topology of Computation · 30 December 2026
+# Geometry and Topology of Computation · 31 December 2026
 
 [Overview](README.md) · [Control](CONTROL.md) · [Questions](FRONTIER.md) · [Prior art](LITERATURE.md) · [Proof register](OBLIGATIONS.md)
+
+## Recovering unique disjointness at closeout
+
+The [closeout](sprints/recovering-unique-disjointness/runs/udisj-dec31/reports/2026-12-31-020913-closeout.md) leaves the unrestricted bound at $`b=\Omega(D\log D)`$ for any real lifts of $Q$ and $`R=C_n+Q`$ with $a,b$ inequalities and $`D=n(n+1)/2`$. Whether $`a+b+1\ge D^{3/2}`$ holds for all sufficiently large $n$ remains open.
+
+**Confirmed transfer.** [Independent review](sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-check/review.md) confirms $`Lb+1\ge 2^{k/(8\rho)}`$ under the grouped hypotheses. Partition the nonempty rows on $k$ labels into $L$ groups. In each group one lift of size at most $b$ must supply a common point for every column label across all rows. After positive row scaling, the attained support slacks on disjoint and single-hit pairs must be $`1+\delta_A,\delta_A`$ with $`0\le\delta_A\le\rho-1`$. The independent Lean proof starts from the parametrized inequalities and these common columns. The [earlier motion results](#mixed-faces-at-closeout) keep their original scope.
+
+**Missing witness.** [Adding the positive body](sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/padding.md) gives $`Q'=Q+R,\ R'=2R`$ at cost at most $`a+2b`$. This can exceed a finite cap. Every old tightened witness survives. On every subsequent common face and projection that leaves a positive-dimensional correlation target, the added body has full dimension. [Changing the lift](sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/result.md) can also erase a supplied obstruction at the same budget. These geometric and redesign arguments remain author candidates. The open step is to obtain a large common table with bounded shifts after affordable redesign or charge the two lifts for avoiding every such witness. Further improvements to the conditional rank estimate alone leave this step open.
 
 ## Mixed faces at closeout
 
