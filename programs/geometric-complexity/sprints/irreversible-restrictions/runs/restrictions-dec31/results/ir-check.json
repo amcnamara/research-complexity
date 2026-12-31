@@ -1,0 +1,43 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "irreversible-restrictions",
+  "run": "restrictions-dec31",
+  "id": "ir-check",
+  "question": "Which of the two stated properties can hold simultaneously in a single equivalent circuit?\n\nLet $`n\\ge1`$. A finite acyclic graph on real prices indexed by $n$ singles and all unordered pairs has arbitrary homogeneous linear operations, shared wires, $G$ physical binary maxima and one scalar output. A center has at least one single coordinate zero. A single slot fix replaces one maximum by one specified input at all consumers. Fix any finite collection of finite lists of centers.\n\nDoes each such graph admit one globally equivalent homogeneous graph with at most $`5G+2n-1`$ binary maxima and a distinct designated counterpart for each old maximum, satisfying both properties below? Corresponding slots are ordered. The graph may depend on the finite collection.\n\n(i) At every center, on every incident full-dimensional open cell with fixed comparison signs, tracing the new output backwards along chosen maximum slots and nonzero linear inputs reaches no maximum strict at the center. This is required for every consistent choice at persistent ties on the cell.\n\n(ii) For every listed set of centers and every individual old slot fix that prevents agreement with the original scalar on any open neighborhood of that set, the same slot fix at the designated counterpart also prevents such neighborhood agreement. Test the two properties and the simultaneous quantifiers separately.",
+  "family": "CHECK",
+  "test": "Which of the two stated properties can hold simultaneously in a single equivalent circuit?",
+  "verifies": "ir-redesign",
+  "summary": "One graph with at most $5G+2n-1$ maxima avoids strict gates on every incident open cell and preserves each listed individual slot-fix failure.",
+  "outcome": "confirmed",
+  "links": [
+    "reproduces=cancellation-dec30/shared-sources"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Absence from every selected path near a center can coexist with failure of an individual slot substitution. Path tracing alone cannot certify that pruning step.",
+  "prior": "Historical shared-sources (25)–(26) at a0d3f5667e1b1a1412a0c2d9ce2bded343afdce0. Net2Net section 2.4 supplies identity insertion. Golovnev et al., TR16-119 Theorem 2 assumes stable Boolean blocks. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check/review.md",
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check/Rays.lean",
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check/check.py"
+  ],
+  "published": "2026-12-31T15:21:12Z",
+  "obligation": "signed",
+  "premises": "One finite homogeneous real DAG with signed linear operations, sharing and $G$ physical binary maxima. Centers have a zero single. All ambient incident open cells and persistent tie choices. A common positive scale for finitely many lists and individual ordered fixes, each applied at every consumer. No bound on coefficient precision.",
+  "gap": "Historical bypass.md only. The representation can be stripped back to the original. A net saving after redesign on a minimum graph, joint deletion, and transfer to arbitrary lifts remain open. No verdict on new parent findings.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T15:13:49Z",
+      "test": "Try the one-gate maximum of two singles at centers (0,1) and (0,-1), fixing opposite losing slots. A strict comparison might be hidden under a tied ancestor whose other input is never chosen nearby, but a change behind this ancestor might then be masked. Test incident open cells including persistent ties and intersections of zero hyperplanes. For (ii) follow both signs of the output error through any masking or cancellation with fan-out, including errors zero at the center but nonzero in an incident cone. Check that a single graph with distinct ordered counterparts handles all lists and fixes within the physical gate budget, with no center-wise choice or implicit duplication.",
+      "exposure": "No previous exposure to this ticket, its parent, proof, program materials or results. I have read the assignment, repository instructions, GOAL.md and the scoped workflow and skill. General familiarity with piecewise linear circuits."
+    },
+    "pin": {
+      "at": "2026-12-31T15:14:07Z",
+      "revision": "a0d3f5667e1b1a1412a0c2d9ce2bded343afdce0",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-cancellation/runs/cancellation-dec30/tickets/shared-sources/bypass.md": "c90378a431e21acbe19a54d109e096d9c1e00d462d964a255cd02498a9727e1e"
+      }
+    }
+  }
+}
