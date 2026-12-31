@@ -11,10 +11,12 @@ def sign(x):
     return int(x > 0) - int(x < 0)
 
 
-def test(a, b, j, s, share=0):
+def test(a, b, j, s, share=0, *, gaps=None):
     signs = []
 
     def pos(x):
+        if gaps is not None:
+            gaps.append(x)
         signs.append(sign(x))
         return max(x, 0)
 
