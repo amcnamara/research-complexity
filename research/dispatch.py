@@ -10,6 +10,14 @@ from .board import tickets
 
 STEP = board.SLOT_SECONDS
 LEASE = 20 * 60
+COORDINATOR_POLICY = (
+    "Only relay particularly unexpected or novel findings or important progress "
+    "toward the primary goal. If none qualify, stay silent. Explain what changed "
+    "from the previous understanding and why it matters for the goal. Include scope, "
+    "verification and a short evidence reference. Keep routine handbacks, staffing, "
+    "audits, cutoff and closeout in the run. This replaces older blanket reporting "
+    "instructions."
+)
 
 
 def due(db, config, now):
@@ -147,10 +155,10 @@ def dispatch(root, run, send=queue, now=None):
             settings = board.settings(root, c["program"], c["sprint"])
             title = board.read(settings.parents[1] / "program.json")["title"]
             prompt += (
-                f" Send only supervisor events to the initiating thread {c['notify']} "
-                f"via send_message_to_thread, prefix [{title}]. Report staffing, significant "
-                "results, blockers, hourly reviews, cutoff and closeout. Keep researcher "
-                "traffic in your thread and private IDs out of publications."
+                f" For the initiating thread {c['notify']} follow the coordinator "
+                f"notification rule in harness/README.md. {COORDINATOR_POLICY} "
+                f"For qualifying results use send_message_to_thread, prefix [{title}], "
+                f"and name run {run}. Keep private IDs out of publications."
             )
     try:
         reply = send(root, c["roster"]["supervisor"], prompt)
@@ -181,11 +189,15 @@ def acknowledge(root, run, owner, token, summary=None, now=None):
             db.execute(
                 "UPDATE slots SET state='running', at=? WHERE token=?", (now, token)
             )
-            return {
+            accepted = {
                 "kind": current[1],
                 "role_sessions": c["roster"],
                 "board": board.snapshot(db, c, now),
             }
+            # A long-running host may have queued an older reporting instruction.
+            if c.get("notify"):
+                accepted["coordinator_notifications"] = COORDINATOR_POLICY
+            return accepted
         if not row or row["state"] != "running":
             raise ValueError("no matching active slot")
         db.execute(

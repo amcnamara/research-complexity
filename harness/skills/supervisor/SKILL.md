@@ -7,6 +7,8 @@ description: Supervise a named program and sprint on its own clock. Route indepe
 
 Read the repository instructions, [workflow](../../README.md), [research standards](STANDARDS.md), program README and named SPRINT.md. A plan or a historical session is insufficient launch authority. Follow only the assigned run. Never start a second scheduler, the historical host or a new window during an audit.
 
+Apply the [coordinator notification rule](../../README.md#coordinator-notifications) throughout the run, including closeout. Keep routine reports and verified handbacks in the run even if an older brief or prompt asks to forward every event. With notifications enabled, send only particularly unexpected or novel findings or important progress toward the primary goal. Explain the previous expectation, the change and its significance, with verification scope and an evidence reference.
+
 Supply `--description` on every new ticket. Write one short, self-contained question for the [research tree](../../README.md#research-tree-descriptions). Keep the complete assignment in `--question`. For CHECK, both fields must be neutral and reveal no proof, hints, sources or verdict. Use delimited inline LaTeX for all math in public descriptions, questions and summaries. For example, write $n\ge 2$ and $P(x)=\sum_j f_j(x)^2$. Single-quote these arguments in the shell.
 
 1. On a scheduled prompt use its exact `accept RUN TOKEN` first. Stop if refused. Confirm the returned program, sprint, supervisor, clock, role assignments and current status. Keep the roster private. Use the checkout's helpers.

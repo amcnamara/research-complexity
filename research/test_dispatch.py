@@ -151,6 +151,8 @@ class Scheduling(Fixture):
             )
             self.assertIn(board.tickets.utc(cutoff), prompt)
             self.assertNotIn("withheld tactic", prompt)
+            self.assertIn("Send handoffs only to supervisor thread onelead", prompt)
+            self.assertNotIn("initiator", prompt)
         self.assertEqual(self.op("one", "onecheck", "show", "keep")["state"], "open")
         claimed = self.op("one", "onecheck", "claim", "keep", offset=120)
         self.assertNotIn("verifies", claimed)

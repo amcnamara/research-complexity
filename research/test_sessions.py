@@ -102,16 +102,37 @@ class DispatchSettings(Fixture):
             notify="channel",
         )
         self.assertNotIn("channel", str(status))
-        messages = []
-        dispatch.dispatch(
-            self.root,
-            "third",
-            lambda _, to, prompt: messages.append((to, prompt)),
-            self.start,
+        for offset in (0, 900, 1800, 3600, 7200):
+            now = self.start + offset
+            delivery = dispatch.dispatch(
+                self.root, "third", lambda _, to, prompt: (to, prompt), now
+            )
+            to, prompt = delivery["delivery"]
+            self.assertEqual(to, "lead")
+            self.assertIn("prefix [one]", prompt)
+            self.assertIn("initiating thread channel", prompt)
+            self.assertNotIn("Report staffing", prompt)
+            token = prompt.split("accept third ")[1].split(".")[0]
+            accepted = dispatch.acknowledge(self.root, "third", "lead", token, now=now)
+            rule = accepted["coordinator_notifications"]
+            self.assertIn(rule, prompt)
+            self.assertIn("unexpected or novel", rule)
+            self.assertIn("important progress toward the primary goal", rule)
+            self.assertIn("why it matters", rule)
+            self.assertIn("stay silent", rule)
+            self.assertNotIn("channel", str(accepted))
+            dispatch.acknowledge(self.root, "third", "lead", token, "done", now)
+
+    def test_no_coordinator_route_without_notify(self):
+        prompt = dispatch.dispatch(
+            self.root, "one", lambda _, to, prompt: prompt, self.start
+        )["delivery"]
+        self.assertNotIn("initiating thread", prompt)
+        token = prompt.split("accept one ")[1].split(".")[0]
+        accepted = dispatch.acknowledge(
+            self.root, "one", "onelead", token, now=self.start
         )
-        self.assertEqual(messages[0][0], "lead")
-        self.assertIn("prefix [one]", messages[0][1])
-        self.assertIn("initiating thread channel", messages[0][1])
+        self.assertNotIn("coordinator_notifications", accepted)
 
     def test_failed_verification_leaves_no_clock(self):
         self.verify_sessions.side_effect = OSError("unverified")

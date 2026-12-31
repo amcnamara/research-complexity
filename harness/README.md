@@ -140,6 +140,18 @@ python3 -m research serve
 
 Launch fixes start, cutoff and review in UTC. The host uses elapsed quarter hours, with staffing, alignment and hourly review. The cutoff prompts handback only. There is one closeout slot, no recurring work after review and a 15-minute delivery grace for that slot. It skips missed slots. Restarting the host preserves the clock. Duplicate deliveries have one usable token. Check `slots RUN` for missed receipts. A silent queue gets a replacement token after five minutes. A running slot holds ordinary dispatch for up to 20 minutes. Closeout and cutoff take precedence. Resolve failed deliveries by verifying session state. Use `stop RUN REASON` as supervisor on an explicit stop. Stop disables dispatch and admissions immediately. Owners may preserve existing work.
 
+Launch verifies the full roster before starting the clock. The host and supervisors recheck recipients before each `codex queue` delivery. Idle threads with drifted settings are corrected. Launch or delivery fails if the settings cannot be verified. Inspect the reported problem before retrying.
+
+### Coordinator notifications
+
+When launching runs from a coordinating Codex conversation, use `--notify` for each run by default unless the user asks for silence. This lets each supervisor send noteworthy results to that conversation. Supervisors filter before sending. Coordinators apply the same judgment to incoming notices and silently skip routine or duplicate messages, including across concurrent runs and resumed sessions.
+
+**Relay a result only if it is particularly unexpected, particularly novel, or makes important progress toward the primary goal.** A counterexample that overturns the central premise of a promising approach can qualify. A ticket closing or a scheduled review passing does not by itself warrant a message. If nothing qualifies, stay silent.
+
+For each relay, name the program and run. Explain in plain language what was expected or previously known, what the result changes and why that matters for the goal. State the scope, the strength of verification and the main remaining limitation. Give a short evidence reference. Distinguish a candidate from an independently checked result and avoid claiming priority without evidence. Combine related findings and follow up only when the conclusion or confidence changes materially.
+
+Researchers still send handoffs to their supervisor. Keep every required handback, staffing check, audit, cutoff and closeout in the run's sessions and records. This rule replaces earlier instructions to forward each event to the coordinator, including in older briefs and scheduler prompts. Answer explicit user requests for status or details directly.
+
 ### Pausing one run
 
 On the user's request, the supervisor or the initiating session registered with `--notify` can pause an accepting run now or at a specified time before the cutoff. Use whole seconds with a UTC offset. The run board applies the deadline even if the host is asleep.
@@ -162,8 +174,6 @@ python3 -m research wind-down RUN --cutoff TIME --review TIME [--keep-review ID 
 ```
 
 Give both times as ISO 8601 timestamps with a UTC offset on quarter-hour slots measured from launch. The cutoff must be in the future and no later than the original cutoff. Closeout must follow the cutoff and precede the original review. The board immediately rejects new tickets. Repeat `--keep-review ID` for each open linked CHECK that may still start before the revised cutoff. All other open tickets are parked. Active owners keep their claims, checkpoints and review pins for handback. Check the effective deadlines and retained reviews with `status RUN`. The host picks up the new schedule without a restart.
-
-Launch verifies the full roster before starting the clock. The host and supervisors recheck recipients before each `codex queue` delivery. Idle threads with drifted settings are corrected. Launch or delivery fails if the settings cannot be verified. Inspect the reported problem before retrying. Use `--notify` in a Codex conversation to request program-prefixed supervisor events there. Omit it when no updates are requested. Researchers send handoffs only to their supervisor.
 
 ## Issue, claim and recover
 

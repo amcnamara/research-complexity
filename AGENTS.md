@@ -8,6 +8,8 @@ For harness, documentation or repository maintenance, start with the [workflow](
 
 Only an explicitly authorized window starts researchers. Use the named program, sprint and run ID. Never infer a run from recency, a dashboard entry or a previous assignment. Never revive historical automation.
 
+When coordinating one or more runs, apply the [coordinator notification rule](harness/README.md#coordinator-notifications) at launch and on receipt. Relay only particularly unexpected or novel findings or important progress toward the primary goal. Explain what changed, why it matters and how well it has been checked. Leave routine handbacks and status notices in the run without echoing or acknowledging them here. Answer direct user questions as usual.
+
 **Independent review comes first.** An addressed CHECK starts with GOAL.md, the [researcher skill](harness/skills/researcher/SKILL.md), the [independent review workflow](harness/README.md#independent-review) and the statement-only assignment. Freeze the first test and prior exposure before opening the other documents, proof, history or internal search. Then complete the deferred reading.
 
 1. Read GOAL.md, the [workflow](harness/README.md) and the checkout’s [supervisor](harness/skills/supervisor/SKILL.md) or [researcher](harness/skills/researcher/SKILL.md) instructions. These govern runs over any installed single-window defaults.

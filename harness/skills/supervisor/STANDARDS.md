@@ -20,7 +20,7 @@ Keep the 20-minute recovery notes and renewable 60-minute leases. A recovery not
 
 At block end decide whether to continue, change the attack or park it. Require a new reason to renew and preserve the strongest failed case. Apply the retirement test before the first follow-up and again at handback. Do not count substeps or audit slots as investigations. Respect shorter funded windows. With too little time for a block, issue a bounded probe, review or resumable part of the same argument. Plan a verified handback before closeout, with unfinished mathematics explicitly open for the next authorized window. No new tickets after cutoff.
 
-Relay consequential findings to the affected owner and any designated coordinator with the weakest premise and a proof or experiment reference. Account separately for research performed by the supervisor or coordinator.
+Relay consequential findings to the affected owner with the weakest premise and a proof or experiment reference. Apply the [coordinator notification rule](../../README.md#coordinator-notifications) separately before forwarding anything to the initiating conversation. Account separately for research performed by the supervisor or coordinator.
 
 ## Choosing the next viability test
 

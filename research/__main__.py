@@ -42,7 +42,7 @@ def main():
     launch.add_argument(
         "--notify",
         action="store_true",
-        help="request program-prefixed supervisor updates here",
+        help="request only noteworthy research results and their significance here",
     )
     commands.add_parser("status").add_argument("run")
     pause = commands.add_parser("pause", help="hold admissions and dispatch until resume-run")
