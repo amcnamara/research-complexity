@@ -114,7 +114,25 @@ The reverse inequality takes $`\beta=0`$ in (14). The bodies and the scale are f
 
 **Boundary of the result.** Equation (16) uses the **sum of separate costs** as the width allowance in a joint test. It does not cover a smaller prescribed joint width, different multipliers on separate classes of factors, or laws lacking a common retained positive column. The unconditioned result (14) needs no common column. Padding does not preserve an exact minimizer in (11). The unresolved implication is to force large tangent tests or other numerical charges at the actual records, or exclude the obstructing geometries there. This is independent of the [cheap restricted price table](../../../../../recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-entropy/translations.md) at `4508d253cdbcad025c179c64da823afbc0fe6a4b`. No bound on off-target entries and no conversion from a small certificate value to a small lift has been used.
 
-## 5. Evidence and comparison
+## 5. The same obstruction for certifying rank savings
+
+The [joint record argument](../../reports/2026-12-31-070739-joint.md) at `d00efc6852e8091bbf832cc349ca9b4cc3a0a8e6` gives (11) and a stronger comparison with the rank of **every subset of the right coefficients**. The record step is shared. Here is the consequence for additive tests, including the freedom to choose preimages in that argument.
+
+Allow any sequence of common face restrictions and linear images preserving a translated $`C_{n-d}`$. For each $f$ choose original preimages for the final generating points on both sides. Let $`B_f`$ be the nonnegative column map giving these preimages by mixtures of the original columns. The blocks are kept separate. Write $`J_f`$ for the union of the supports of the columns of $`B_f`$. Then $`XB_f=0`$ exactly when $`X_{*,J_f}=0`$. For any list of dominated products $`X_k=u_kv_k^\top`$ indexed by a finite set $K$, let $`Z_f`$ have rows $`v_k^\top B_f`$. Consider
+
+```math
+ \sum_{k\in K} L(X_k)
+ \le \beta |K|+\mathbb E_\mu\big[|K|-\mathrm{rank}_+(Z_f)\big].
+ \qquad (17)
+```
+
+**Equivalence.** Requiring (17) on all subcollections, including every dominated singleton, gives exactly (9) on these $`J_f`$. For a nonzero singleton the right row vanishes just when the product disappears, and otherwise has nonnegative rank one. The zero product scores zero. Conversely summing (9) over the nonzero products suffices since each disappearing nonzero product gives a zero row of $`Z_f`$, and its rank is at most the number of nonzero rows. This works also if the lists must extend to decompositions of $M$, with no width restriction on the completion. Each single challenge can be so extended since the nonnegative remainder is a sum of its individual rows. A restriction to subcollections actually available at minimum width changes the hypothesis.
+
+The face identity (12) and the bounds (13) apply directly to these column sets. If $R$ is simple, $`I_f`$ is a subset of the incident facets at some one vertex, since every row in $`I_f`$ vanishes on all selected positive points. The diagonal argument therefore gives $`P_\mu=\mathbb E_\mu|I_f|`$. The affine dimension of these points is at least $`(n-d)(n-d+1)/2`$ by their image. Thus the same $`n\,\mathbb E_\mu d`$ ceiling holds even with arbitrary choices of original preimages. Equation (15) continues to apply with a common retained column, in particular to any one restriction. The same numerical ceiling for a simple $R$ holds if a test merely charges disappearance on the positive list, even though that event alone need not save a joint coordinate.
+
+This does not bound the actual saving when several surviving rows of $`Z_f`$ must interact. Reoptimizing the final **left** coefficients also changes the test. A singleton can vanish there without its right row vanishing. [The two-map argument](survival.md) handles that change under explicit coverage and width inequalities.
+
+## 6. Evidence and comparison
 
 [WALL](../sf-wall/flags.md) at `956855956ba62438e8c567841a136bcb8dd5faf2` controls flag counts and charges using order ideals. [The earlier forced-face argument](../../../../../cost-of-cancellation/runs/cancellation-dec30/tickets/integral-pieces/faces.md) at `0f24894bc42dc60b84a6eeb52d0bb60db3f849b1` counts maximal faces forcing a physical row tight throughout a lift. The present test uses numerical products on the whole slack matrix and detects vanishing on selected columns. It makes no identification of that event with tightness throughout arbitrary preimages. [Fawzi and Parrilo, v1, Definition 2](https://arxiv.org/pdf/1404.3240v1#page=6) and the [weighted bound in Extended formulations, the core](https://lemmata.iol.berlin/extended-formulations-core) give the self-scaled and positive support comparisons. I found no prior exact statement of (12)–(16) in the checked material. This supplements the [previous coverage notes](contacts.md) with local searches on tight rows, retained columns and exposed faces and a web search on weighted slack bounds. The local index warned of staleness. Priority and independent verification remain open.
 
