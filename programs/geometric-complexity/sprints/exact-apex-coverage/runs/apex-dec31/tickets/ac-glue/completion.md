@@ -179,10 +179,10 @@ ticket=programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31
 node graph/github_math.cjs "$ticket/completion.md"
 (
   cd lean
-  export LEAN_PATH="$`(printf '%s:' "`$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)"
+  export LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)"
   for f in Separation Closure
   do
-    "$`HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../`$ticket/$f.lean" || exit 1
+    "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$ticket/$f.lean" || exit 1
   done
 )
 ```
