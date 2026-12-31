@@ -148,6 +148,12 @@ def batch():
 
 if __name__ == "__main__":
     table = {V: solve_rows(V) for V in masks}
+    # At fixed selectors every response has zero mixed difference
+    # in the two free endpoint bits. Include positions active at V.
+    for t in bits(f):
+        for slot in slots:
+            rows = [table[v+t].get(slot, [0]*(d*m+1)) for v in bits(f)]
+            assert all(a-b-c+e == 0 for a, b, c, e in list(zip(*rows))[:-1])
     print(len(table), "inactive bases and strict reserves,",
           len(table)*len(prices)*d*m, "mixed entries,",
           sum(test_list(A, table) for A in masks), "list entries")
