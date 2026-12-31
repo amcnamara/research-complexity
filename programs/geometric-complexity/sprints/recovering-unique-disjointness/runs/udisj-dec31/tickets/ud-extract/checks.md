@@ -1,16 +1,16 @@
 # Verification and scale tests
 
-[Transfer](transfer.md) · [Selection](selection.md) · [Existence](existence.md) · [Edge extension](edges.md) · [Selector](selector.md) · [Mixtures](mixtures.md) · [Selector obstruction](limits.md)
+[Sharper dimension estimate](orientation.md) · [Transfer](transfer.md) · [Selection](selection.md) · [Existence](existence.md) · [Edge extension](edges.md) · [Selector](selector.md) · [Mixtures](mixtures.md) · [Selector obstruction](limits.md)
 
 ## Formal coverage
 
-Lean 4.19.0 with mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, trust zero and warnings as errors. The thirteen printed declarations across the four files report only `propext`, `Classical.choice` and `Quot.sound`.
+Lean 4.19.0 with mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`, trust zero and warnings as errors. The seventeen printed declarations across the five files report only `propext`, `Classical.choice` and `Quot.sound`.
 
 * [Grouped.lean](Grouped.lean) checks the entire padding and indexing step given the factorizations for the groups.
 * [Moments.lean](Moments.lean) checks the square moment with centered orthogonal features, used for the unordered sign products. It checks clipping given ordered eigenvalue comparison, selection of the sign word given the moment bounds, and selection of the joint event given the three sampling estimates.
 * [Recovery.lean](Recovery.lean) checks the lower Gram bound from its diagonal and off-diagonal estimates, the incident and nonincident split of the pair errors, and a second proof of the final price bound. In the notation of the selection proof take $`y=Vd/\sqrt s`$, $`u=Cf`$ and the formal error $`e=(-2Vd+4Uf)/\sqrt s`$. Taking inner products with $y$ gives the premise $`2\|y\|^2=4d^\top u-y^\top e`$. The Gram estimate yields $`\|d\|^2\le2\|y\|^2`$. Twice the normal equation and the squares of $`d-4u`$ and $`y+e`$ give $`\|d\|^2\le32\|u\|^2+2\|e\|^2`$. With $`256m\|u\|^2\le1`$ and $`16m\|e\|^2\le1`$ this gives $`4m\|d\|^2\le1`$. Cauchy–Schwarz gives the unit bound.
-
 * [Centered.lean](Centered.lean) checks recentring the tightened linear inequalities by a common positive scale, summing them for copies whose total scale is unchanged, the scalar balance step in (16) and the XOR product identity.
+* [Orientation.lean](Orientation.lean) checks the selection of one column from the three trace estimates, the scalar barrier update given the Schur complement and trace formulas, selection of a common orientation with (26) given the summed moment bound, and both residual bounds from (27). The matrix and sign-moment premises in these steps are proved by hand in [the sharper estimate](orientation.md).
 
 The input signs' cancellation, matrix identities, spectral estimates, band and sampling probabilities, geometric construction, LP statements, rank theorem, determinant, avoidance and asymptotic arguments rely on hand proofs or the named external theorem. The complete equivalence in the selector test, the padding operation, the mixture constructions and the adverse family with random subsets are also hand arguments. The checks do not constitute an independent review.
 
@@ -58,6 +58,12 @@ This is a small test of the local estimates with $`s=3/4`$ and $K$ the identity.
 | Coupled intervals | 486 tests at individual retained columns for three scales down to $`1/137`$, checking the resulting support gains at both ends |
 | Random subsets | The finite union estimate in Section 3 of the obstruction is below $`2^{-100}`$ for $`n=512,k=409`$, checked just for this value of $k$ |
 
+## Checking the change of orientation
+
+The last test in [stress.py](stress.py) uses the same six stored positions as the invisible-direction example above. Replace the reading on the first anchor edge by $`a y_{0,1}+b\sum_{i\lt j} y_{ij}`$ over all 15 internal pairs, with $`t=2^{22}`$, $`a=(t^2-15)/(t^2+15)`$, $`b=2t/(t^2+15)`$. The other five readings stay fixed. Thus $`a^2+15b^2=1`$. Each row of $C$ in (25) is constant across the pairs. Factoring out this row weight, the squared peak over the eight words falls from 225 for the all-positive orientation to 9 for the best orientation.
+
+Across all 64 orientations the test checks the signed edge changes for a direction moving the triple moment by one and the first bit by the unique amount hiding that change from the tilted measurement. It checks (26) up to the entire measured range and bounds the induced first-bit change by $`1/8`$. If the measured combination of internal changes vanishes the bit does not move. These are 512 word evaluations and local checks of the measurement estimates. The example uses the required Gram and pair estimates directly, far below the sufficient dimension of (22).
+
 From the repository root, with the pinned local toolchain and mathlib build available, run
 
 ```sh
@@ -67,7 +73,7 @@ python3 -B "$d/stress.py"
 (
   cd lean
   export LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)"
-  for f in Grouped Moments Recovery Centered; do
+  for f in Grouped Moments Recovery Centered Orientation; do
     "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/$f.lean" || exit 1
   done
 )

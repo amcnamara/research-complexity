@@ -161,6 +161,59 @@ def masks():
     print(f"mask union bound: n={n}, k={k}, below 2^(-100) for this k")
 
 
+def oriented():
+    # Tilt one anchor reading equally toward all fifteen internal edges.
+    t = 2**22
+    a, b = F(t * t - 15, t * t + 15), F(2 * t, t * t + 15)
+    assert a * a + 15 * b * b == 1
+    k, m, s = 3, 6, F(3, 4)
+    masks = (1, 2, 4, 3, 5, 6)
+    edges = pairs(m)
+    # v_i=(a if i==0 else 1)*e_i + 5*b*e_0, and u_jl=b*e_0.
+    first = [a + 5 * b] + [5 * b] * (m - 1)
+    for i, x in enumerate(first):
+        diagonal = (x * x + int(i != 0)) / s
+        assert 1 < diagonal <= 2
+        assert diagonal - sum(
+            abs(x * y / s) for j, y in enumerate(first) if i != j
+        ) > F(1, 4)
+    weights = [x * b / s for x in first]  # Every column of C is equal here.
+    b1, b2 = (count * sum(x * x for x in weights) for count in (5, 10))
+    assert k * m * b1 <= F(1, 2**24) and k * k * m * b2 <= F(1, 2**24)
+    costs = []
+    for theta in product((1, -1), repeat=m):
+        table = []
+        for word in range(8):
+            signs = [
+                theta[i] * (1 - 2 * int(word & mask == mask))
+                for i, mask in enumerate(masks)
+            ]
+            table.append(sum(signs[i] * signs[j] for i, j in edges))
+        costs.append(max(map(abs, table)) ** 2)
+        mass = costs[-1] * sum(w * w for w in weights)
+        assert mass <= 8 * k * b1 + 64 * k * k * b2
+        # Signed direction changes a triple moment by 1 and the first bit by d.
+        triple = sum(theta[i] * theta[j] for i, j in edges if masks[i] | masks[j] == 7)
+        d = 2 * b * triple / (theta[0] * (a + b * sum(theta[1:])))
+        f = [
+            theta[i]
+            * theta[j]
+            * (-2 * d * (i == 0) + 4 * int(masks[i] | masks[j] == 7))
+            for i, j in edges
+        ]
+        assert -2 * a * theta[0] * d + b * sum(f) == 0
+        # Verify (26) for both signs of motion up to the entire measured range.
+        if sum(f):
+            step = F(max(table) - min(table)) / abs(sum(f))
+            assert 4096 * m * sum((w * step * sum(f)) ** 2 for w in weights) <= 1
+            assert abs(step * d) <= F(1, 8)
+        else:
+            assert d == 0
+    print(
+        f"oriented pairs: {len(costs)} orientations, 512 words, squared peak {costs[0]} to {min(costs)}"
+    )
+
+
 if __name__ == "__main__":
     complement()
     compensation()
@@ -168,3 +221,4 @@ if __name__ == "__main__":
     contrast()
     widths()
     masks()
+    oriented()
