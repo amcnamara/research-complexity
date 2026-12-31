@@ -1,0 +1,53 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-failure",
+  "run": "failure-dec31",
+  "id": "sf-check-03",
+  "question": "Let $m\\ge1$ be an integer. For each subset $B$ of $[2m]$ give a subspace $Y_B$ of a common real vector space of dimension $d$. For each subset $A$ let $S_A=\\sum_{B':|A\\cap B'|\\in\\{1,2\\}}Y_{B'}$. Let $p$ be the fraction of all $3^{2m}$ ordered disjoint pairs $(A,B)$ with $Y_B\\not\\subseteq S_A$. Does $p>0$ imply $m^2/288\\le d+5m\\log_2(1/p)$? In particular can at most $2^{m/5760}$ linear spaces of real functions on the subsets, each of dimension at most $m^2/576$, cover at most a $2^{-m/5760}$ fraction of the disjoint pairs, where coverage allows a separate choice of space and function for each cell, zero on all columns meeting its row in one or two labels and nonzero on the cell?\n\nFor $n\\ge2$ put $m=\\lfloor n/2\\rfloor$, $D=n(n+1)/2$. Let $C_n$ be the convex hull of the singles and distinct unordered pair products $v(x)$ of $x\\in\\{0,1\\}^n$. Let $Q$ be any nonempty real polytope in $\\mathbb R^D$ and $R=C_n+Q$. Allow any real lift of $R$ with $b$ physical inequalities, affine output, free equations and unbounded fibers. For every nonempty $A\\subseteq[2m]$ take the price with score $2t-2\\binom{t}{2}$ on words with $t$ ones in $A$, and choose any maximizer $q_{g(A)}$ on $Q$. For every such group $g$ and word $B\\subseteq[2m]$ choose any common preimage of $v(1_B)+q_g$, remaining bits zero. Write $Y_{\\ell,gB}$ for its slack at physical inequality $\\ell$, either raw or after subtracting that inequality's minimum over these words at the same group. Let $U_{A\\ell}$ be any optimal nonnegative support multipliers on the positive lift. Form $P_\\ell(A,B)=U_{A\\ell}Y_{\\ell,g(A)B}$ and set the empty row to zero. If $b$ is polynomial in $n$, outside a fraction at most $2^{-m/5760}+(2/3)^{2m}$ of all disjoint pairs for all sufficiently large $n$, must every positive contribution come from a matrix $P_\\ell$ of ordinary rank greater than $m^2/576$, for all such choices?\n\nFor all sufficiently large $m$, must representing the table $(|A\\cap B|-1)(|A\\cap B|-2)$ on $|A|\\ge2$, $B\\subseteq[2m]$, as a sum of terms $\\mathrm{tr}(X_{i,A}Z_{i,B})$ with real positive semidefinite matrices of size at most $m^2/576$ per term require more than $2^{m/5760}$ terms?",
+  "family": "CHECK",
+  "test": "How much rank do two forbidden intersection sizes force across translations?",
+  "verifies": "sf-replace",
+  "summary": "Confirmed the two-hit subspace and list bounds, the quadratic payment rank threshold for every fixed polynomial-width replacement, and the PSD block count.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "extension complexity"
+  ],
+  "significance": "Every polynomial-width replacement must carry high ordinary rank across translates on almost all tested disjoint cells. The same subspace estimate limits coverage by positive semidefinite blocks with growing orders.",
+  "prior": "Fawzi and Parrilo, Theorem 1 and Section 2.5, treat fixed PSD block size via one forbidden level. The earlier triple argument required bounds on higher entries. Two exact zero levels suffice here for a quadratic dimension threshold. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-03/review.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-03/density.md",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-03/Residual.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-03/Moments.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-03/Blocks.lean",
+    "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-check-03/adverse.py"
+  ],
+  "published": "2026-12-31T07:46:39Z",
+  "obligation": "recourse",
+  "premises": "On all $3^{2m}$ ordered disjoint cells, forbidding hits of sizes one and two gives $m^2/288\\le d+5m\\log_2(1/p)$ for $p\\gt0$. Each fixed list of at most $2^{m/5760}$ spaces of dimension at most $m^2/576$ covers fraction at most $2^{-m/5760}$ with cellwise witnesses. For $m=\\lfloor n/2\\rfloor$, any nonempty polytope $Q$ and real lift of $C_n+Q$ of polynomial width, fix any maximizers, common group preimages and optimal dual multipliers. Eventually all positive payments have rank $\\gt m^2/576$ outside fraction $2^{-m/5760}+(2/3)^{2m}$, raw or with group minima removed. For $m\\ge16$ the stated table on $|A|\\ge2$ needs more than $2^{m/5760}$ real PSD blocks of order at most $m^2/576$.",
+  "gap": "Exceptional cells may depend on the fixed choices. One physical inequality can carry high ordinary rank across translations. The proof gives no multiplicity bound on its reuse, and varying translations need not supply fixed PSD column factors. The unrestricted cubic decision remains open.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T07:33:39Z",
+      "test": "Try to concentrate many covered cells on low-dimensional column directions with high multiplicity, including empty rows, singleton rows, fixed-coordinate subcubes and collisions between different witnesses in the same row. Count under the ternary disjoint distribution, checking any passage to a product on two halves, especially if conditioning on success destroys independence. Test whether one can force quadratically many independent directions by a triangular restriction, track the logarithm and small parameters, then union over spaces allowing a different witness at each cell. For lifts test group collisions, row-dependent dual choices, a supporting tie and subtraction of a positive minimum, retaining the empty row exception. For PSD terms test singular and noncommuting factors, zero trace propagation to whole ranges, and the mass lost on rows of size below two.",
+      "exposure": "I completed sf-check and sf-check-02 in this run. I saw the sprint brief, opening summaries, shared program state and earlier grouped, entropy, padding, orientation and shifted disjointness arguments. I reviewed the starting block calculation and the mixed section, translated slack and Fourier bounds. I have seen ticket filenames and search snippets in that work. I know standard rank, disjointness and PSD factor arguments. I do not recall reading a proof of this specific subspace density estimate or its constants. This test begins from the new statement."
+    },
+    "pin": {
+      "at": "2026-12-31T07:34:13Z",
+      "revision": "ba1f3c98beb0491b36d004ae501880be24c03624",
+      "files": {
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-replace/Pairs.lean": "9e9c75fc4125bd8b9742d9becf9b93d2a8e3896a94b5553645731fbb6c5cca80",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-replace/Support.lean": "79964721a5a88db5bebf7479ac25cafb403153cc057bf5526bdd4604ac8c23d0",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-replace/check.py": "22664b4c8267a7bcf6e6b7cb3976773487693c752ce1d8ff8af56d1a87484dee",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-replace/check_pairs.py": "dd684753c74a80be2ae3c4aea3a64d857e26ee2b1820099029ff799b6cff226f",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-replace/pairs.md": "8bb4c4bfaf02add0474468d5dd55e38e745e45ec3f8eecbae719b941b3fcbf44",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-replace/result.md": "702983cf9e7c4adb1d7c1ce249e47395b6fdab7053f5e97627d8b57be288cf20",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-replace/support.md": "73249e389283a8b382f42c76c862cbaf8e715da42286200214252c8ec62524bf",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/tickets/sf-replace/verification.md": "e44a6ebef3a7844e64337a7e2d501e11f063a1d9c251e12e02b3d810df020256",
+        "programs/geometric-complexity/sprints/simultaneous-failure/runs/failure-dec31/results/sf-replace.json": "edaa2e6347990eddbf800b16b0104fa9001faa716a417af6de55d9432da708e2"
+      }
+    }
+  }
+}
