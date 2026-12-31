@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-query-lower-bounds",
+  "run": "query-lower-dec31",
+  "id": "ql-check",
+  "question": "Are the two representations, grid implication and scale example correct?\n\nTake $`L\\ge1`$ arbitrary vector functions from uniform signs in $m$ variables to $`\\mathbb R^j`$. Flatten them into the columns of $A$. Form $R$ by deleting the singleton Fourier component from each function and keeping all others. Let $`\\Delta=\\mathrm{rank}(A)-\\mathrm{rank}(R)`$ and $s$ be the expected number of nonzero vectors at a sign word.\n\nIs $`\\Delta`$ exactly the dimension of the linear functions $`x\\mapsto W^\\top x`$ in the span? Does this yield $L$ fixed scalar linear measurements on a matrix space of dimension $`\\Delta`$, exactly recovering all outputs at every sign request at mean common list cost at most $s$? Does every such scheme on a space of dimension $d$ and mean cost $t$ yield functions with $`\\Delta\\ge d`$ and $`s\\le t`$? Lists and linear decoders may depend only on the request and scheme.\n\nOn all real square matrices of order $`u\\ge2`$, let $`T(u)`$ be optimum worst common list cost with at most $`u^3`$ measurements and requests in $`\\{0,\\ldots,u^4-1\\}^u`$. Do there exist functions at $`m=j=u`$ and $`L\\le u^3`$ with $`\\Delta=u^2`$ and $`s\\le2T(u)`$? Separately, do such dimensions admit exactly $`u\\lceil u/\\lfloor\\log_2 u\\rfloor\\rceil`$ nonzero vectors at every sign request?",
+  "family": "CHECK",
+  "test": "Return separate verdicts for the two representations, the grid implication and the scale example, limited to the assigned statement.",
+  "verifies": "ql-transfer",
+  "summary": "The rank drop equals the linear intersection dimension. Both representations hold, the grid gives $\\Delta=u^2$ with $s\\le2T(u)$, and sign blocks attain exactly $u\\lceil u/\\lfloor\\log_2 u\\rfloor\\rceil$ active labels per word.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The grid implication preserves the measurement bank and charges a union of two request sets. The sign construction gives an exact count for comparison.",
+  "prior": "Sole source TRANSFER.md lines 7–28 at 08fb2772a08f448efcea1af6ab6fe8ecd769cd3e. Elementary real linear algebra and sign averaging suffice. No external research premise. Priority unassessed.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check/review.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check/SignReadings.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check/check.py"
+  ],
+  "published": "2026-12-31T22:29:19Z",
+  "obligation": "faces",
+  "premises": "Real matrix subspaces, one fixed bank of $L$ scalar linear measurements and one data-independent set and linear decoder per request. Exact on every matrix and request. Uniform signs charge mean distinct labels. The full square grid uses $L\\le u^3$ and worst cost $T(u)$.",
+  "gap": "The reduction supplies no lower bound on required mean activity. The exact block count is for signs only. No verdict on amplification, geometric consequences or later parent work.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T22:04:13Z",
+      "test": "First try dependent columns on two signs with a shared constant and mixed term. Compare the rank drop with the intersection computed in value coordinates by adjoining the linear basis. Singleton projections could count inaccessible outputs. Test whether coefficient choices can be made linear once for all requests and whether merging repeated probes or cancellations gives one common support, even on a proper subspace. For the grid, test opposite signs with disjoint or overlapping lists for reuse of a single bank and charge the union pointwise. For the scale example count active vectors, storage and span independently at $u=2$, a power of two and a ragged last block, where padding or rounding could break the exact count.",
+      "exposure": "None beyond the neutral question and its three paragraphs, the assignment instructions, GOAL.md and the scoped skill and workflow. No prior exposure to the parent, proof, program records or search results."
+    },
+    "pin": {
+      "at": "2026-12-31T22:05:39Z",
+      "revision": "08fb2772a08f448efcea1af6ab6fe8ecd769cd3e",
+      "files": {
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/TRANSFER.md": "82d78fb637439311da45df72725a423ad13f09d1ddd477d33b18039f178a2b9f"
+      }
+    }
+  }
+}
