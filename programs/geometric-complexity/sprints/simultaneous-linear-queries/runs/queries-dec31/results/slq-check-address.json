@@ -1,0 +1,45 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-linear-queries",
+  "run": "queries-dec31",
+  "id": "slq-check-address",
+  "question": "For each integer $u\\ge2$, choose at most $u^3$ real $u\\times u$ matrices $D_i$ before any query or input. For every $a\\in\\{0,\\ldots,u^4-1\\}^u$, choose a single set $S_a$ and real vectors $v_i(a)\\in\\mathbb R^u$ so that $W^\\top a=\\sum_{i\\in S_a}v_i(a)\\langle D_i,W\\rangle$ for every real $u\\times u$ matrix $W$. The set and coefficients depend only on the dictionary and $a$. All outputs use the same set. Charge every distinct reading once, with no other access to $W$. Precision and computation are unrestricted. Let $T(u)$ be the least possible worst-case charge. Is $T(u)=O(u^2/\\log u)$ for all sufficiently large integers $u$?",
+  "family": "CHECK",
+  "test": "Assess the quantified statement. Freeze a fresh independent first test and disclose prior exposure before any evidence.",
+  "verifies": "slq-address",
+  "summary": "Every sufficiently large $u$ admits exact simultaneous recovery in $O(u^2/\\log u)$ common readings at cubic storage.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "This removes the $\\log\\log u$ factor from the previous upper bound. The transfer quantity $bT(u)$ is at most $O(n^3/\\log^2 n)$. The corresponding query lower bound remains open.",
+  "prior": "Lee, arXiv:2612.07975v2, Lemmas 5.1 and 5.2 and (7), gives the fixed weights, pruning and binary extraction. CONSTRUCT iterates signed digit addresses with summable loss after the earlier CONSTRUCT, TENSOR, supervisor and RECURSE contributions. Priority of the query bound is open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-check-address/review.md",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-check-address/Budget.lean",
+    "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-check-address/stress.py"
+  ],
+  "published": "2026-12-31T18:24:49Z",
+  "obligation": "signed",
+  "premises": "For each sufficiently large integer $u$, a fixed dictionary of at most $u^3$ real linear measurements serves every $a\\in\\{0,\\ldots,u^4-1\\}^u$ and real $W$. One query-only list decodes all of $W^\\top a$ exactly, with unlimited computation and precision. The composed path count is at most $2R_*J_*$ and every final slot has at most $u$ labels.",
+  "gap": "Lean verifies the cost induction under the stage counts and rounding hypotheses. The parent verifies composition and decoding given stages. Stage existence and assembly remain hand proofs. The reviewer saw the earlier transfers and one-stage bound. A matching lower bound would have to survive sharing and omission of paths. No upper bound for circuits or lifts follows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T18:13:17Z",
+      "test": "Audit the storage versus probe balance first. For any bundled lookup, fix its slot and vary digits on disjoint input blocks, counting jointly reachable exact labels after any allowed scalar normalization. Test whether high rank, large coefficients or carries force a growing number of bits per component or extra reads that restore a log-log loss. Recompute both budgets for the worst queries and sizes just before each parameter jump with padding and tails. On matrix units require one common simultaneous support independent of W, including zero and extremal digits.",
+      "exposure": "Same reviewer previously checked the two geometry transfers and the earlier simultaneous upper bound in this sprint. I have seen the sprint and program context, earlier tensor and rectangular arguments, related searches including Lee, the bounded integer address trick, the all-size log-log loss, and filenames suggesting address work. I have not read the new proof or its evidence. This is an independent test with substantial prior exposure to the model and techniques, not a fresh blind replication."
+    },
+    "pin": {
+      "at": "2026-12-31T18:13:37Z",
+      "revision": "52d3832efddadcbab801a26b948cb0cea38712a3",
+      "files": {
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-address/Address.lean": "b1eb06b27154c3d53dc6bb0c8adc9c9046a283b0c368fc4eb47d099f33599008",
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-address/evidence.md": "1a19e006a1397567c57ac1c6f2e27b25f111f3172a31ddc45d21c6f3269ca8cf",
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-address/proof.md": "218c6a86f908584aac43ad984a285aa4857ea8d78375e2f4e3048922bda50749",
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-address/test_address.py": "61078f396f1da6d0eec0fa19a50b7005aca340c21a53d13f4a0dea18e10ab9ad",
+        "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/results/slq-address.json": "04c818e6386d3612ddc11fbd620ce8b005c7560c0dd6f55c30b35dde16f9418a"
+      }
+    }
+  }
+}
