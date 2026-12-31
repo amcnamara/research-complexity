@@ -1,6 +1,6 @@
 # Counting final lists on the unit-clause family
 
-**Decision.** The bound holds at each fixed size with a global limit on distinct final lists. A separate limit for each input fails already on one variable. Even a common list is excluded only when its allowed entries cannot cover the family.
+**Decision.** The bound holds at each fixed size with a global limit on distinct final lists. A separate limit for each input fails already on one variable. The inequality is necessary for universal success and does not guarantee it.
 
 ## Where the quantifier goes
 
@@ -37,13 +37,29 @@ Dividing the integer bound by $`2^r`$ gives the first test below. Taking base-tw
 2^{n-r}\le \lfloor 2^h\rfloor\lfloor n^b\rfloor,\qquad n\le h+b\log_2 n+r .
 ```
 
-No cap has to be attained. **If success holds at equality in the logarithmic bound**, every comparison above must be tight. Both real caps must be integers, the range and every list must be full, every entry must have exactly $r$ stars, and the agreement sets of all occurrences must be pairwise disjoint. A repeated entry anywhere wastes a position since its agreement set is nonempty.
+The proof uses only upper bounds. **If success holds at equality in the logarithmic bound**, every comparison above must be tight. Both real caps must be integers, the range and every list must be full, every entry must have exactly $r$ stars, and the agreement sets of all occurrences must be pairwise disjoint. A repeated entry anywhere wastes a position since its agreement set is nonempty.
 
 ## Boundary checks
 
 * At $`r=0`$, each distinct entry accounts for one word. At $`r=n`$, a single all-star entry agrees with every word. At $`n=1`$, the length cap is one for every $b$. An empty list cannot succeed on its row.
 * Take $`n=2`$, $`r=1`$, $`h=0`$ and $`b=1`$. The common list $`[0*,1*]`$ covers four words. The list $`[0*,*0]`$ covers three because the two sets share $00$. The list $`[0*,0*]`$ covers two. Identical numerical caps allow all three outcomes.
 * At $`n=2`$, $`r=1`$ and $`h=b=1/2`$, the logarithmic inequality is tight, yet both real caps are $`\sqrt{2}`$. Their floors give $`AB=1\lt 2^{n-r}=2`$. Even the largest permitted union has size at most two.
+
+## Verification
+
+[UnitClauseCount.lean](UnitClauseCount.lean) represents the named positions by `Fin n` and uses `none` for an unset position. It proves the face size, the implication from assigned success to a common cover, the weighted count, the integer bound and the real logarithmic bound. The real exponents need no sign restriction in the formal proof since the two bases are positive. The stated nonnegative regime follows directly.
+
+`local_range_only`, `endpoints`, `overlap_counts` and `rounding` check the finite controls exactly. The equality conditions and the swapped rows are hand deductions. This is an author verification of the count. Independent review is separate.
+
+Replay from the repository root with the pinned Lean 4.19.0 and a prebuilt mathlib v4.19.0 (commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`). The command assumes a sibling mathlib workspace named `math`.
+
+```sh
+cd lean
+export LEAN_PATH="$(printf '%s:' ../../math/.lake/packages/*/.lake/build/lib/lean)"
+lean -DwarningAsError=true ../programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-transfer/UnitClauseCount.lean
+```
+
+All nine `#print axioms` reports list only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Scope and attribution
 

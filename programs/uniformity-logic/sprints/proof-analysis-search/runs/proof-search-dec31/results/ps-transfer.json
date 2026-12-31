@@ -1,0 +1,26 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "proof-analysis-search",
+  "run": "proof-search-dec31",
+  "id": "ps-transfer",
+  "question": "Audit only the finite information obstruction in the unit-clause control. For each fixed integer $n\\ge 1$ allow all sign choices fixing the $n$ named variables by unit clauses, at most $2^h$ distinct final source lists globally, at most $n^b$ partial assignments per list, each leaving at most $r$ variables unset. Success for every input means some element of its list is consistent with all its clauses. Which quantifiers support $h+b\\log_2 n+r\\ge n$, and what is its precise scope? Treat all counts as upper bounds, $h,b\\ge0$ and integer $0\\le r\\le n$. First test. Challenge the global range premise against per-input counts, then check extremal unset counts, overlaps and multiplicities. Separate the finite lemma from any application. Prefer exact checks and Lean on that lemma. Specific obstruction only. Restrict work to nonalgorithmic proof-system limitations, negative controls, source-scope audits and information lower bounds. No cryptanalysis, solver or algorithm development, recursive analysis, extraction, witness recovery, decoding, reduction reconstruction, design advice, searches for ingredients or alternate algorithms, or class conclusions. Use published theorem statements only for literature comparisons. Keep all other routes closed.",
+  "family": "TRANSFER",
+  "test": "Challenge the global range premise against per-input counts, then check extremal unset counts, overlaps and multiplicities. Separate the finite lemma from any application. Prefer exact checks and Lean on that lemma.",
+  "verifies": null,
+  "summary": "Universal success on the unit-clause family requires $\\lfloor 2^h\\rfloor\\lfloor n^b\\rfloor\\ge 2^{n-r}$ under a global bound on distinct final lists.",
+  "outcome": "candidate",
+  "links": [],
+  "subjects": [
+    "combinatorics"
+  ],
+  "significance": "Lean verifies the integer and real bounds, including the one-variable failure of per-input counting. At $n=2$, $r=1$ and $h=b=1/2$, the logarithmic test allows equality while the integer caps exclude success.",
+  "prior": "The sprint note TRANSFER.md section C at bc3db9a5c0f9aa62d2ab3abf79a95e6ad1a51699 states the logarithmic bound. The integer refinement and controls follow by direct finite counting. Literature priority is unassessed.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-transfer/proof.md",
+    "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-transfer/UnitClauseCount.lean"
+  ],
+  "published": "2026-12-31T22:21:55Z",
+  "obligation": "clock",
+  "premises": "Fix $n\\ge 1$ named variables, real $h,b\\ge 0$ and integer $0\\le r\\le n$. Across all $2^n$ sign choices the final lists have one global range of size at most $2^h$. Each list has length at most $n^b$, counting repetitions. Each entry leaves at most $r$ variables unset. Every row has an agreeing entry in its own list.",
+  "gap": "A per-input cap or a common template alone gives no global bound on distinct final lists. The integer count excludes success only with a justified range cap and $\\lfloor 2^h\\rfloor\\lfloor n^b\\rfloor\\lt 2^{n-r}$. No such application is established. The clock obligation stays open."
+}
