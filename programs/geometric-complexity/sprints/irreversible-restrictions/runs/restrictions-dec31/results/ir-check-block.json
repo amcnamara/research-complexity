@@ -1,0 +1,55 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "irreversible-restrictions",
+  "run": "restrictions-dec31",
+  "id": "ir-check-block",
+  "question": "How many individually recoverable comparisons can be recovered together at a fixed budget?\n\nLet $C_m$ be the hull of binary words in singles and distinct pair products, $h_m$ its support at all real prices, $M=G(m)$ its minimum count of physical binary maxima. Allow arbitrary signed real affine maps, bypasses, depth, sharing and complete redesign. Count each maximum once. Homogenize bounded uniform absolute error on the whole space. For all sufficiently large $m$ set $k=\\lceil2\\log_2(m+1)\\rceil$, $n=m-k$. Fix an integer budget $C=\\Theta(M)$ with $C\\le M$.\n\nA weighted probe exposes the face maximizing $-(U-a\\cdot x)^2$ with $U$ the unsigned register on the last $k$ bits, $x$ the first $\\lfloor n/2\\rfloor$ retained bits and entries of $a$ integers from zero to $m$. Take generic centers within these normal cones. Use one sublist from an affinely spanning list of weights. Take the directional circuits there with unit coefficients and the all-tied base with the compensating coefficient giving sum one. Use one common child input. Each execution must give $h_n$ on every real child price. Write $H(v)=\\max(0,v)$ and each comparison as its second slot plus $H$ of its gap. A surviving position is one strict at a number of selected probes different from one. An unshifted proposal at it is $H$ of the weighted sum of its actual execution gaps. Positions may be omitted. A shifted proposal allows any function added to this input, with every implementation and correction charged.\n\nLet $L$ span raw child prices and common preprocessing signals of cost $b_0$. Let $W$ span $L$, selected proposals and $h_n$. Set $T=\\dim(W/L)$. A generated $S$ starts at $L$ and adjoins positive parts of available linear combinations in any order. Write $i=\\dim((S\\cap W)/L)$ and $e=\\dim((S+W)/W)$. For $B>0$ call $S$ admissible when $Te\\le Bi$. Largest means of maximum dimension among these spaces.\n\nAssess these assertions separately. (i) Starting with any minimum, either applying it to a legal common child input costing at most one comparison and removing linear dependencies already gives an exact child within $C$, or an equivalent parent with $O(m^2)$ extra maxima admits two selected probes, $b_0=1$, unshifted proposals and a generated prefix $U_0\\subset W$ with $\\dim(U_0/L)=u$, $T=u+r$, $r=\\Theta(m^2)$, $B=\\lfloor r/2\\rfloor$, $1+T+B=C$. At every largest admissible $S$, at least $\\Omega(m^2)$ missing proposals, including the first missing one, can each separately be supplied by at most two new comparisons with one new outside dimension. Yet every generated enlargement of $S$ satisfies $\\Delta e\\ge\\Delta i$, even with arbitrary changes on nonpositive regions. Every exact child of cost at most $C$ has a signal span including raw inputs whose intersection with $U_0$ has codimension at least $r-B$ in $U_0$.\n\n(ii) For $f(m)=m^3/\\log_2^2(2m)$ at sufficiently large strict record lows of $G(m)/f(m)$ tending to zero, put $C=\\lfloor Mf(n)/f(m)\\rfloor$. Do the simultaneous and discard assertions hold with no extra parent maxima for a choice of shifted proposals, common paid child preparation of cost $b_0=O(m^2)$, $B=\\Theta(m^2/\\log m)$ equal to the number of positions strict exactly once, $T=u+r$ and $b_0+T+B=C$?\n\n(iii) Assess separately legality, simultaneous net savings after all charges on one child, consequences for the unrestricted growth rate of $G$, and any application to the minimum total inequalities in arbitrary real lifts of $Y$ and $C_m+Y$ over nonempty polytopes $Y$ with free equations and possibly unbounded fibers.",
+  "family": "CHECK",
+  "test": "How many individually recoverable comparisons can be recovered together at a fixed budget?",
+  "verifies": "ir-block",
+  "summary": "From any largest admissible space in the construction, recovering $q$ missing bottom proposals costs exactly $2q$ new comparisons.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=restrictions-dec31/ir-internal",
+    "uses=restrictions-dec31/ir-check-lists",
+    "uses=cancellation-dec30/check-four"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A family of individually repairable comparisons can still require an independent helper for each, regardless of changes on inactive regions. The result quantifies how much of a specified prefix a full redesign would have to discard.",
+  "prior": "The earlier internal test gives the admissible ratio. Grigsby, Lindsey and Rolnick, Figures 3 and 4, discuss effects hidden by inactivity. Golovnev et al., MFCS Theorem 5, use disjoint stable Boolean blocks. Neither prices joint recovery on these real inputs. Hertrich and Loho, preprint Theorem 4.1, give the network to lift direction. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check-block/review.md",
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check-block/Review.lean",
+    "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-check-block/stress.py"
+  ],
+  "published": "2026-12-31T18:15:33Z",
+  "obligation": "signed",
+  "premises": "One fixed sublist, an exact scalar for all child prices and a common paid input. Charge each shared maximum once. If the direct child exceeds $C$, the unshifted construction adds $O(m^2)$ parent gates and uses two probes. Its paid change follows the retractions. An independent external-input variant uses three more parent maxima. At strict records tending to zero, the unchanged minimum permits adverse shifted proposals with paid preprocessing.",
+  "gap": "This tests the supplied prefix and proposal space. A child within $C$ would have to discard at least $r-B$ prefix dimensions. At the records $G(n)>C$ already, so this discard implication there is vacuous. A favorable unshifted choice or redesign at actual minima remains open. No new unrestricted rate for $G$ or the two-lift cost $V$ follows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T17:55:54Z",
+      "test": "Try to break the claimed direct sum by one new outside hinge serving several proposed hinges, by making the inputs different off their positive sets, and by letting the largest admissible space keep outside-only directions or omit prefix directions. Test with local directional differences on slices where the prefix is linear, including a degeneracy where the target already lies in that prefix. Compare global e versus i minus u with the exact integer optimum under Te <= Bi and test extensions from every maximizer. Join an independently generated exact child to the prefix, counting missing preprocessing and raw input dimensions separately, to check the discard conclusion. For the unshifted construction track actual gaps through both probes and the compensating base on a single all-price input, including generic perturbations. For the shifted case test the exact count of singleton hits, capacity to nominate surviving slots, strict record rounding and any hidden costs of realizing the shifts. Keep the separate lift and unrestricted redesign questions distinct.",
+      "exposure": "Returning CHECK. I previously reviewed the strict bypass, zero pins, and the signed probe sublist, scalar residual and frozen prefix claims, including earlier program and sprint materials, record tests and the weighted coverage argument. I am aware of other ticket names and related earlier pruning work. I have not seen the proof or verdict of this assignment. No additional evidence was opened before this freeze."
+    },
+    "pin": {
+      "at": "2026-12-31T18:00:54Z",
+      "revision": "3187fd946dcdeea8b30e05a2f79b70f0cba5e9b8",
+      "files": {
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-block/Glue.lean": "a9a3637d1c762a443ea25c0c94eee440760edf8147431a5c85415a96b7085c0d",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-block/Maximum.lean": "98da435f03ba943cc529365417bd810aac7bc2bffc5b00cc3812738aeae69501",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-block/Patch.lean": "f8f0a052a3871e5f2049cc16e7e16c0cbdfe7d690b49f78b3ed533e6930ef8b9",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-block/glue.md": "91e76fd23a815f76c42575b3ad92cd5eeffc310293f18b410ee1d54dce3698a4",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-block/glue_check.py": "f30ab219e9c2d8a902b1c7132e8cc5500d546b0a6071c0a43a01371c13c914e2",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-block/maximum.md": "042dd4fb3eb2233497e624f62c46e95e8e5e0a37250b4ab7375d0b85053fd327",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-block/maximum_check.py": "800acc675740c2dce7bb209f7d2764f26b3bdcba6f30866a863037c609031c22",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-block/patch.md": "2369a8d2c33797489bbdaf262df782c7f871ed07e8af5e5818966602b330d908",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-block/patch_check.py": "3fe3e894a4abeb08362f59a0e75a04c62f60d7ebda3fba978692b157d68c938e",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/tickets/ir-block/result.md": "674ec8e46bde5609db87e6f84986e2037594c2d0946e9a21808ae9e77809e65f",
+        "programs/geometric-complexity/sprints/irreversible-restrictions/runs/restrictions-dec31/results/ir-block.json": "5d1f2923fb834bf545859e6eeedeece983e98bead753f0d04960d3a847376881"
+      }
+    }
+  }
+}
