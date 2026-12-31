@@ -1,0 +1,36 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "exact-apex-coverage",
+  "run": "apex-dec31",
+  "id": "ac-build",
+  "question": "Which open patches remain uncovered by the candidate wall graph? Limit this to the exact-coverage gap of the published approximation control in po-sum-centers/precision.md. Return a geometric failure witness or structural proof of exact coverage without output. For $k\\ge2$ let $p(x)$ list singles and unordered distinct pair products for $x\\in\\{0,1\\}^k$, $d=k(k+1)/2$, $e=(1,0)$, $c_x=(0,p(x))$, $C=\\mathrm{conv}\\{c_x\\}$ and $K=\\mathrm{conv}(C\\cup\\{e\\})$. One fixed acyclic graph per size has only real price coordinates $(a,y)\\in\\mathbb R^{1+d}$ and zero as inputs. Count binary additions and maxima once per physical gate at any depth with unlimited reuse, repeated inputs and discarded wires. Slope polytopes start at coordinate and zero points, using Minkowski sum and convex hull of union respectively. At every price $a=p(x)^\\top y>p(z)^\\top y$ for all $z\\ne x$ where every tied vertex difference within any one wire is parallel to $e-c_x$, some physical maximum must expose a nonpoint maximizing face. Identical slopes do not count. All wires count, no output. Write $L(k)$ for minimum cost. First test. For the one graph at fixed prescribed precision, exhibit a relatively open patch avoiding all actual wire ties on a wall of weight at least two. Test vanishing positive normalized margins and exact comparisons, including an attempted geometric repair if relevant. Distinguish missed patches from a lower bound for other graphs. Structural geometry only. Target exclusion of every polynomial bound for $L(k)$, ideally $2^{\\Omega(k^\\delta)}$ for fixed $\\delta>0$. Keep the exact subtraction and approximation control including arbitrarily small margins, the last maximum with shared suppliers and multiple witnesses, and exponentially many irrelevant breaks. No cryptanalysis, solver development or steps toward algorithms for NP-complete problems. No winner search, decoding, optimum computation, witness extraction, constructive class direction or class conclusion from controls. This limit supersedes broader options in earlier documents.",
+  "family": "BUILD",
+  "test": "For the one graph at fixed prescribed precision, exhibit a relatively open patch avoiding all actual wire ties on a wall of weight at least two. Test vanishing positive normalized margins and exact comparisons, including an attempted geometric repair if relevant. Distinguish missed patches from a lower bound for other graphs.",
+  "verifies": null,
+  "summary": "The prescribed graph misses open walls with worst normalized defect $\\Theta(2^{-B})$. Fixed repair stages with $o(k^2)$ dimensions per comparison need $2^{\\Omega(k/\\log^2 k)}$ maxima",
+  "outcome": "candidate",
+  "links": [
+    "extends=parity-dec31/po-sum-centers",
+    "uses=parity-dec31/po-check-accuracy",
+    "uses=parity-dec31/po-check-wall"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "One common region contains exponentially many missed walls, with the full order of the prescribed tolerance even at vanishing base margins for $k\\ge3$. For $k=2$ the defect can equal the vanishing margin. Fixed stages with small direction spaces need $2^{\\Omega(k/\\log^2 k)}$ added maxima.",
+  "prior": "The published precision graph and its review already show generic failure and the upper defect. Compare the earlier trace estimate, Telgarsky Cor. 3.9, Kaibel and Weltge Lemma 1, and Cooper, Frieze and Pegden on fixed column weight. The matching scale and simultaneous restrictions are author deductions. Priority and independent review remain open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-build/patches.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-build/Pair.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-build/strict.py",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-build/thin.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-build/Margin.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-build/repairs.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-build/levels.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-build/Restriction.lean"
+  ],
+  "published": "2026-12-31T22:38:41Z",
+  "obligation": "construct",
+  "premises": "One fixed precision graph per $k,B$, all physical maxima counted once. Real signed prices, zero, binary sums and maxima, repeated inputs, arbitrary sharing, no output. The defect uses $Q=P\\cap(P+C-e)$. For the repair bound allow arbitrary two-coordinate subgraphs, then a fixed number of stages. Within each stage each maximum has possible child slope differences spanning $o(k^2)$ dimensions after previous choices are frozen.",
+  "gap": "The comparison spaces can be large and the stage count unrestricted. No bound forces a cheap graph or a redesign to admit the decomposition needed in (3) of repairs.md. The defect lower estimate is for the prescribed graph only. Unrestricted $L(k)$ remains open."
+}
