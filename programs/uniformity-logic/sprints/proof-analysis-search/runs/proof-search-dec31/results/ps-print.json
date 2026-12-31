@@ -1,0 +1,26 @@
+{
+  "program": "uniformity-logic",
+  "sprint": "proof-analysis-search",
+  "run": "proof-search-dec31",
+  "id": "ps-print",
+  "question": "Audit only the statements in the three opening papers identified by the brief. Compare the claimed size and uniformity regimes for Resolution, Extended Frege, ordinary constant-depth and threshold Frege. At each primary theorem and version, identify the input proof syntax, measured length and parameter, fixed depth, proof-size versus uniform production claim, polynomial versus quasipolynomial cost and any conditional premise. Does any proposed identification of these guarantees change a stated hypothesis? First test. Hold the size parameter fixed across the quoted statements. Test whether the quasipolynomial upper bound in Theorem 8.5 and the polynomial claims of Corollaries 6.8 and 6.9 concern the same system, depth, cost and assumptions. Mark absent statements unverified. Specific obstruction only. Restrict work to nonalgorithmic proof-system limitations, negative controls, source-scope audits and information lower bounds. No cryptanalysis, solver or algorithm development, recursive analysis, extraction, witness recovery, decoding, reduction reconstruction, design advice, searches for ingredients or alternate algorithms, or class conclusions. Use published theorem statements only for literature comparisons. Keep all other routes closed.",
+  "family": "PRINT",
+  "test": "Hold the size parameter fixed across the quoted statements. Test whether the quasipolynomial upper bound in Theorem 8.5 and the polynomial claims of Corollaries 6.8 and 6.9 concern the same system, depth, cost and assumptions. Mark absent statements unverified.",
+  "verifies": null,
+  "summary": "Theorem 8.5 gives quasipolynomial reduction time. Corollary 6.9 gives polynomial reduction time for threshold Frege at one fixed depth.",
+  "outcome": "mismatch",
+  "links": [],
+  "subjects": [
+    "proof complexity"
+  ],
+  "significance": "A proof-size bound, uniform production for one family and an input-dependent reduction have different quantifiers. This rules out identifying the printed guarantees by matching the size parameter alone.",
+  "prior": "Arteche, Atserias, de Rezende and Khaniki, author PDF, Theorems 4.6–4.7 and 5.5. Arteche, de Rezende, Khaniki and Risse, 2611.08305v1, Theorems 3.8–3.9 and 8.4–8.5. Arteche, 2612.22676v1, Theorems 6.6–6.7 and Corollaries 6.8–6.9. Priority unassessed.",
+  "evidence": [
+    "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-print/audit.md",
+    "programs/uniformity-logic/sprints/proof-analysis-search/runs/proof-search-dec31/tickets/ps-print/controls.md"
+  ],
+  "published": "2026-12-31T22:29:44Z",
+  "obligation": "proof",
+  "premises": "Three specified editions only. Both v1 PAP statements use a supplied $Q$ proof and unary $s\\ge n^c$. Compare the same positive integer $c$ and source length. Theorem 8.5 assumes $Q$ p-simulates $\\mathrm{PK}_2$. Corollary 6.9 fixes a threshold-Frege depth before $c$.",
+  "gap": "Corollary 6.8 gives P-uniform refutations for two families. Polynomially many variables in index $r$ need not meet the limit of $r$ variables in Theorem 8.4. Polynomial reduction time for ordinary depth-two Frege remains unverified here. No time lower bound follows."
+}
