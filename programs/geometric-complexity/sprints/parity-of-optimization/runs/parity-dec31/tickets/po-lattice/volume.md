@@ -61,70 +61,7 @@ Indeed the response of each selected simplex is precisely the list of maximal mi
  \qquad (a\lt b).
 ```
 
-This hyperplane is exactly the span of that basis with single axis $i$ missing. Across all $i$ the resulting wedge basis elements are exactly those omitting at least one single axis. Counting gives the formula. Equivalently, every alternating form vanishing on the actual rows vanishes on all tuples of basis vectors missing such an axis, by expansion in that facet's rays. A repeated ray contributes zero. For # One maximum gives full coordinate rank on actual correlation faces
-
-**Failure of a proposed size charge.** In the [parity model](../../../../SPRINT.md) put $`D=n(n+1)/2`$. Take a price as a row, a set of $k$ of the original $D$ coordinates as a column, and normalized volume modulo two of the projected winning face as the entry. For every $`k=2^j\lt n`$ a single physical maximum in a graph of size $`O(n^3)`$ introduces a matrix of rank $`\binom Dk`$ over $`\mathbb F_2`$. On these rows the entire faces, hence all projections including the zeros, are exactly right. Even at **one** common price a different split of the probes gives an exponential identity matrix. The graph misses heavier words. The unrestricted lower bound is **open**.
-
-## What survives the even summand
-
-A test fixes a direction $u$ and an integral linear map $`L:\mathbb R^D\to\mathbb R^k`$ before reading the face. Write $`F_u(X)`$ for all maximizers, including ties. Use volume $`V_k=k!\,\mathrm{vol}_k`$ in the fixed output lattice, zero in dimension below $k$. No re-normalization in the affine lattice of the image. The price can be real. Every nonempty face of a lattice polytope has an integral exposing price, and a common refinement of finitely many such fans has the same property.
-
-Take as premise the [lattice form](../../../../TRANSFER.md#2-what-equality-modulo-two-means-geometrically) $`P=C_n+2Q`$ for arbitrary nonempty lattice $Q$, with no charge or complexity hypothesis on $Q$. Put $`A=L F_u(C_n)`$, $`B=L F_u(Q)`$. Maximization distributes over Minkowski sums, so the actual projected face is $`A+2B`$. In *every* positive dimension,
-
-```math
- V_k(A+2B)=\sum_{t=0}^k \binom kt 2^t
-   M_k(A[k-t],B[t])\equiv V_k(A)\pmod 2 .
-```
-
-Here $`M_k`$ is the symmetric mixed volume normalized to $`V_k`$ on the diagonal. Brackets denote repetition. Integrality holds for all lattice arguments, including points and lower-dimensional images. Thus all terms with $`t\ge1`$ vanish modulo two. In particular rank loss in $A$ gives an even result even if the sum recovers all $k$ dimensions. For complementary standard simplices of dimensions $p$ and $`q=k-p\gt0`$ the product has volume $`\binom kp 2^q`$. It can be positive when the two pure terms both vanish.
-
-For $`k=2^j`$, $`(1+z)^k=1+z^k`$ in characteristic two. The intermediate binomial coefficients are even, so on each fixed probe an ordinary sum gate takes the XOR of the child bits. At a strict maximum the winner passes through. At a tie the face is the hull of the two exposed faces. Its projected volume can be odd when both inputs have zero volume. The graph uses integer values throughout. These bit identities concern observations only.
-
-**Prior input.** [Averkov, Hojny and Merkert, ICLR 2025, Theorem 5 and (1), pp. 4–5](https://proceedings.iclr.cc/paper_files/paper/2025/file/a961dea42c23c3c0d01b79918701fb6e-Paper-Conference.pdf#page=5) state the normalized mixed-volume facts. Their [Proposition 11](https://proceedings.iclr.cc/paper_files/paper/2025/file/a961dea42c23c3c0d01b79918701fb6e-Paper-Conference.pdf#page=7) already gives additivity modulo a prime in prime-power dimension. The displayed expansion applies that background directly.
-
-## Which faces force the responses?
-
-Let $`n\ge4`$. Use one facet for each label $i$. For a binary word $x$ at Hamming distance $d$ from the singleton word $`\{i\}`$, give it score
-
-```math
- -\frac{(d-1)(d-2)}2
- =-x_i+\sum_{a\ne i} x_i x_a
-     -\sum_{a\lt b,\ a,b\ne i} x_a x_b .
-```
-
-The facet $`H_i`$ consists of the hull of zero and the following $`D-1`$ nonzero correlation vertices, written by their support sets.
-
-* $`\{a\}`$ for $`a\ne i`$.
-* $`\{i,a\}`$ for $`a\ne i`$.
-* $`\{i,a,b\}`$ for distinct $a,b$ different from $i$.
-
-Deleting single coordinate $i$ makes the matrix of these columns unit triangular in the order above, using the nonincident pair $`ab`$ for the last pivot. This proves the facet and simplex assertions and saturation in its lattice. For any $`1\le k\le D-1`$ select zero and any $k$ of the nonzero vertices. They form an exposed $k$-simplex. Indeed assign zero to the chosen vertices and $-1$ to the other nonzero facet vertices by integral interpolation in that triangular matrix. Add a sufficiently large positive integer multiple of the displayed score to exclude all outsiders. Use **all** prices exposing precisely these selections, over all $i$.
-
-## Cost and location in the graph
-
-The test object is the subpolytope $`B_3`$ on words of weight at most three. It uses at most six coordinates per nonzero vertex. With $`m=\sum_{t=1}^3\binom nt`$ such vertices, a hull description by the allowed gates costs at most $`5m`$ additions and $m$ binary maxima. Reserve its last maximum for the origin versus the hull of all nonzero vertices. This is one fixed graph across every price and projection. Whenever the target face lies in $`B_3`$ it agrees exactly, by containment in $`C_n`$. This includes the whole relative interior of each specified cone and all small perturbations leaving outsiders strictly below the winners.
-
-On every selected row the last maximum ties. The nonzero side exposes only $k$ points, so its dimension is $`k-1`$. Any reached subgate of its hull tree sees a subset of those winners. The sums building individual atoms have point faces. Thus **all earlier reached gates have zero response in dimension $k$**, for every projection. The last maximum alone accounts for the row. At the price one on just four singleton coordinates and zero elsewhere the true value is $4$ and the test object gives $3$.
-
-## Exact rank
-
-Write $`R_{n,k}`$ for the matrix on these selected rows and the $`\binom Dk`$ coordinate projections, ignoring duplicate rows. Then
-
-```math
- \mathrm{rank}_{\mathbb F_2} R_{n,k}
- = \binom Dk-\binom{D-n}{k-n},
-```
-
-where a negative lower index gives zero. This identity for the test object and $`C_n`$ holds even without the power-of-two condition.
-
-Indeed the response of each selected simplex is precisely the list of maximal minors of its nonzero columns modulo two. Absolute values do not affect parity. They are the coordinates of the exterior product of those $k$ vectors. For fixed $i$ they span the $k$th exterior power of the hyperplane with equation $`z_i+\sum_{a\lt b}z_{ab}=0`$, since the columns are a basis there even modulo two. Use **one common basis** consisting of the $n$ single axes and
-
-```math
- b_{ab}=e_{ab}+\sum_{\ell=1}^n e_\ell
- \qquad (a\lt b).
-```
-
-This hyperplane is exactly the span of that basis with single axis $i$ missing. Across all $i$ the resulting wedge basis elements are exactly those omitting at least one single axis. Counting gives the formula. Equivalently, every alternating form vanishing on the actual rows vanishes on all tuples of basis vectors missing such an axis, by expansion in that facet's rays. A repeated ray contributes zero. k\lt n`$ this forces the form to vanish identically.
+This hyperplane is exactly the span of that basis with single axis $i$ missing. Across all $i$ the resulting wedge basis elements are exactly those omitting at least one single axis. Counting gives the formula. Equivalently, every alternating form vanishing on the actual rows vanishes on all tuples of basis vectors missing such an axis, by expansion in that facet's rays. A repeated ray contributes zero. For $`k\lt n`$ this forces the form to vanish identically.
 
 Taking the largest power of two strictly below $n$ gives at least $`(D/k)^k=2^{\Omega(n\log n)}`$ independent rows. At powers of two between $`D/4`$ and $`D/2`$, the missing fraction is at most $`(k/D)^n\le2^{-n}`$, by sampling $n$ distinct axes without replacement. Thus for these larger $k$ the rank is $`2^{\Omega(D)}`$.
 
