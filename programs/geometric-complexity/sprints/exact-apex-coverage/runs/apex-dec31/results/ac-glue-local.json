@@ -1,0 +1,35 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "exact-apex-coverage",
+  "run": "apex-dec31",
+  "id": "ac-glue-local",
+  "question": "For $k\\ge2$ let $p(x)$ list singleton bits and unordered distinct pair products of $x\\in\\{0,1\\}^k$, $d=k(k+1)/2$, $e=(1,0)$, $c_x=(0,p(x))$, $C=\\mathrm{conv}\\{c_x\\}$ and $K=\\mathrm{conv}(C\\cup\\{e\\})$. One fixed acyclic graph per size takes all real price coordinates $(a,y)\\in\\mathbb R^{1+d}$ and zero as inputs. Binary additions and maxima count once per physical gate at arbitrary depth, with unlimited reuse, repeated inputs and discarded wires. Slope polytopes start at coordinate and zero points, using Minkowski sums and convex hulls of unions respectively. At every price $a=p(x)^\\top y>p(z)^\\top y$ for every $z\\ne x$ where all tied vertex differences within any one wire are parallel to $e-c_x$, some physical maximum must have a nonpoint maximizing face. Identical slopes do not count. All wires count, no designated output. Write $L(k)$ for minimum exact coverage cost. Test a geometric local-to-global implication for exact covers. Let $s$ be total cost, $g$ the number of physical maxima and $b$ treewidth of the undirected wiring on internal gates including additions after deleting raw inputs and zero. Write $X=\\{w:(e-c_x)\\cdot w\\ge0\\ \\forall x\\}$. A full choice of one input per physical maximum is high if its weak cone after substitution is full dimensional and contained in $X$. For every prescription on at most $q$ maxima assign a mass and a single vector of price and wire first moments. Require mass nonnegative, zero vector at zero mass, zero mass unless extendible to a high full choice, and total mass one at the empty prescription. Each vector with its mass must equal the sum of the two extensions on any one further maximum within budget. In each vector enforce all input and addition identities, every maximum at least both inputs and equality at its prescribed input whenever specified. The question is whether every feasible empty-prescription price must lie in $X$ once $q=\\min(g,\\lceil C(b+1)\\log^c(2+s)\\rceil)$ for some absolute positive constants $C,c$. Test also the specific separating price of reports/local-choices.md at 0bc42c03e2ea1365e3260790fdeeb1fd3ab6b591 if the full implication fails. Sublinear powers of $k$ for this exclusion on a fixed positive fraction of its balanced columns would force a stretched exponential physical cost, subject to that note's hypotheses. Compare the different scalar model in cost-of-cancellation/runs/cancellation-dec30/tickets/check-cut-sum/review.md. This tests geometry only, no algorithms, no conversion to price evaluation or extraction. First discriminating test. First test a single shared internal wire separating two pieces, then a forest of maxima with unrestricted common raw prices. Determine whether the same first moments on overlapping choices can hide two incompatible high exposures. Seek a quantitative implication or an actual family violating the proposed width bound. Separate a partial-wall control from failure for a full cover and identify the extra hypothesis needed to pass from narrow to unrestricted sharing. Structural geometry only. The target is to exclude every polynomial bound for $L(k)$, ideally $2^{\\Omega(k^\\delta)}$ for fixed $\\delta>0$. Preserve exact subtraction versus approximation, arbitrarily small positive margins, one last maximum with shared suppliers and several witnesses, and exponentially many irrelevant breaks. No cryptanalysis or solver development, including theoretical algorithms for NP-complete problems or steps toward them. No winner search, decoding, computing optima, witness extraction, constructive class direction or class conclusions from controls. These limits supersede broader options in earlier texts.",
+  "family": "GLUE",
+  "test": "First test a single shared internal wire separating two pieces, then a forest of maxima with unrestricted common raw prices. Determine whether the same first moments on overlapping choices can hide two incompatible high exposures. Seek a quantitative implication or an actual family violating the proposed width bound. Separate a partial-wall control from failure for a full cover and identify the extra hypothesis needed to pass from narrow to unrestricted sharing.",
+  "verifies": null,
+  "summary": "An exact comparison forest with $m$ flags admits every specified balanced separator through level $m-1$ and forces the high cone at level $m$.",
+  "outcome": "refuted",
+  "links": [
+    "uses=apex-dec31/ac-subtract",
+    "uses=parity-dec31/po-check-accuracy"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Consistent choice probabilities can coexist with incompatible continuous price moments. The weaker single-slot condition is invariant under this redesign and costs at most $2h+1$ choices after the specified masking.",
+  "prior": "Wainwright and Jordan, TR 671 Theorem 1(a), use the Boolean constraint hypergraph. The scalar cut bound requires one output. Here the raw prices are continuous and absent from the width graph. The paired row estimate uses Braun et al. v3 Lemma 4 and SUBTRACT layers, section 1. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-glue-local/forest.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-glue-local/Cells.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-glue-local/Polygon.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-glue-local/threshold.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-glue-local/Threshold.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-glue-local/replay.py",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-glue-local/groups.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-glue-local/Groups.lean"
+  ],
+  "published": "2026-12-31T23:45:17Z",
+  "obligation": "signed",
+  "premises": "One exact graph, all physical maxima and sums, shared prices and wires per prescription, both slot inequalities, high extensions and additive splitting. For $m\\ge4$ the redesign keeps internal width at most $\\max(1,b)$ and costs $O((s+1)mN(N(s+2)+\\log(m+1)))$ for $N=1+k(k+1)/2$. Uniform masses on full high records suffice. The separate row estimate uses the published two-layer map and rectangle bound.",
+  "gap": "The proposed polylogarithmic level fails already at width one for all marked columns. The redesigned graph need not be minimum. To exclude every polynomial bound by the weaker test one still needs $h_G(B,X)=o(k/\\log k)$ on a fixed positive fraction of separated pairs at $t=1$ in a minimum cover. No such bound is known here. Author proof with partial Lean verification, independent review open."
+}
