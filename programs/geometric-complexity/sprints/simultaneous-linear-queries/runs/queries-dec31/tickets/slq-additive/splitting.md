@@ -86,7 +86,7 @@ real numbers. Algebraic independence requires at least $`bu^2`$. The argument al
 
 **Only Boolean tests.** If the added relations are restricted to the Boolean cube, use $`k=\lceil\log_2(b+1)\rceil`$ center rows. Choose $b$ distinct nonzero Boolean vectors $`v_h`$ supported on the centers and plant bases for these directions, all outside coordinate directions, and $`e_i+v_h`$ for each outside row $i$. The storage count is still $`u^3/2+o(u^3)`$ including the offset scheme. Mod out the images of all center rows. The same proof gives $`d_*\le ku+(u-k)(p+u/b)`$ from purely Boolean relations.
 
-**How the example can be bypassed.** Ignore the dedicated labels and use the base scheme at all queries. Put each selected shifted reading and its offset correction in one piece, with the same offset label shared across pieces. This costs at most $`s_0+1`$ readings with $`p=2`$ and full surviving dimension. Thus even allowing all shortest solutions misses a possible redesign at comparable worst cost. The remaining question for this test is whether one could discard exceptional queries.
+**How the example can be bypassed.** Ignore the dedicated labels and use the base scheme at all queries. Put each selected shifted reading and its offset correction in one piece, with the same offset label shared across pieces. This costs at most $`s_0+1`$ readings with $`p=2`$ and full surviving dimension. Thus even allowing all shortest solutions misses a possible redesign at comparable worst cost. [The color test](colors.md) treats deletions and arbitrary reselection separately.
 
 ## Formal scope
 
