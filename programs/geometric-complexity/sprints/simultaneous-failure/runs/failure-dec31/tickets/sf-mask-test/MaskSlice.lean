@@ -86,6 +86,34 @@ theorem area (n : ℕ) : 2 * n ≤ 2 ^ n := by
     | zero => decide
     | succ k => omega
 
+/-- Two payments on old ones cannot cross an old zero if leakage is small.
+The opposite orientation follows by interchanging the cross entries. -/
+theorem thresholdCross (a b c d u δ : ℝ)
+    (ha : u ≤ a) (hb : u ≤ b) (hu : 0 ≤ u) (hd : 0 ≤ d)
+    (hupper : d ≤ 1 + δ) (hδ : 0 ≤ δ)
+    (hrank : a * b = c * d) (gap : δ * (1 + δ) < u * u) :
+    δ < c := by
+  by_contra! h
+  have lower := mul_le_mul ha hb hu (hu.trans ha)
+  have upper := mul_le_mul h hupper hd hδ
+  exact (not_le_of_gt gap) (lower.trans (hrank.le.trans upper))
+
+theorem scaleGap (s δ u : ℝ) (hs : 1 ≤ s)
+    (hδ : 0 ≤ δ) (he : 16 * s * s * δ = 1)
+    (hu : 2 * s * u = 1) : δ * (1 + δ) < u * u := by
+  have hh : 1 ≤ s * s := by nlinarith
+  have hδ₁ : δ ≤ 1 := by nlinarith [mul_le_mul_of_nonneg_right hh hδ]
+  have h1 : 16 * s * s * (δ * (1 + δ)) ≤ 2 := by
+    rw [← mul_assoc, he, one_mul]
+    linarith
+  have h2 : 16 * s * s * (u * u) = 4 := by
+    calc
+      _ = 4 * (2 * s * u) ^ 2 := by ring
+      _ = 4 := by rw [hu]; norm_num
+  by_contra! h
+  have hp : 0 ≤ 16 * s * s := by nlinarith
+  linarith [mul_le_mul_of_nonneg_left h hp]
+
 #print axioms stays
 #print axioms cover
 #print axioms slice
@@ -95,4 +123,6 @@ theorem area (n : ℕ) : 2 * n ≤ 2 ^ n := by
 #print axioms paddedMarginal
 #print axioms commonBoundary
 #print axioms area
+#print axioms thresholdCross
+#print axioms scaleGap
 end MaskSlice

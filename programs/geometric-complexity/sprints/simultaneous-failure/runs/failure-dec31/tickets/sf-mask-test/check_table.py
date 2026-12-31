@@ -190,9 +190,22 @@ def boundary(w, h, k, mask):
 def test_boundary():
     common = tuple((j, (0, 0), (1, 1)) for j in LABELS)*2
     rows = []
+    s = len(LABELS)**3
+    strict_checks = 0
     for h,k,mask in product(LABELS, LABELS, BITS):
         assert not any(boundary(w, h, k, mask) for w in common)
         rows.append(sum(boundary(w, h, k, mask) << c for c,w in enumerate(WORDS)))
+        for q in (common, common + common + (common[0],)):
+            # Strict prices measured in units of epsilon. Check both multiplicities.
+            scale = 16 * (len(q) + 1) * s**2
+            cap = len(q) + 1
+            assert cap * (scale + cap) * (2*s)**2 < scale**2
+            for w in WORDS:
+                old = boundary(w, h, k, mask)
+                entry = scale * old + sum(x[h] != mask[j] for j,x,_ in q + (w,))
+                assert 0 <= entry - scale*old <= cap
+                assert (entry >= scale) == bool(old)
+                strict_checks += 1
     assert all(r.bit_count() == len(WORDS)//4 for r in rows)
     areas = []
     intersections = [(1 << len(WORDS))-1]
@@ -203,9 +216,9 @@ def test_boundary():
         areas.append(mask.bit_count() * cols.bit_count())
     assert max(areas)*8 == 2**DIM
     assert sum(r.bit_count() for r in rows) == 16*max(areas)
-    return len(areas), max(areas)
+    return len(areas), max(areas), strict_checks
 
 
 if __name__ == "__main__":
     print("Events, columns, perturbations", dict(test_records()))
-    print("Boundary row sets and maximum rectangle area", test_boundary())
+    print("Boundary row sets, maximum area, strict entries", test_boundary())
