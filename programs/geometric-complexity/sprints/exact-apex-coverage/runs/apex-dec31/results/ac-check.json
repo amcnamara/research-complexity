@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "exact-apex-coverage",
+  "run": "apex-dec31",
+  "id": "ac-check",
+  "question": "Do the coverage comparison and the coordinate bound on breaks hold? For $k\\ge2$ let $p(x)$ list singles and unordered distinct products of binary words, $e=(1,0)$, $c_x=(0,p(x))$. A graph takes real coordinates $(a,y)$ and zero, with binary addition and maximum, unrestricted sharing and each physical gate paid once. Wire polytopes start at coordinate or zero points, adding by Minkowski sum and maximizing by convex hull of the union. Coverage requires some physical maximum with a nonpoint maximizing face whenever $a=p(x)^\\top y\\gt p(z)^\\top y$ for all $z\\ne x$ and every difference between equally priced vertices at any one wire is parallel to $e-c_x$. All wires count, with no output requirement. Write $L(k)$ for minimum size. Let $S(n)$ be the minimum size in the same gate model on the prices of $p(x)$ with output equal to the optimum modulo two on every signed integer input. Assume each valid output polytope is the correlation hull plus twice a lattice polytope. Must $L(k)\\le S(k+1)$? A rational $y$ is regular if all word scores are distinct and, for each $x$, every within-wire vertex difference orthogonal to $(p(x)^\\top y,y)$ is parallel to $e-c_x$. Does bounding the first coordinate of every wire vertex by a polynomial suffice for polynomially many distinct slope-change heights across all wires on every regular line of a polynomial-size coverage graph?",
+  "family": "CHECK",
+  "test": "Independently assess each stated claim under its hypotheses.",
+  "verifies": "ac-transfer",
+  "summary": "Under the summand premise $L(k)\\le S(k+1)$. With $s$ gates and first coordinates at most $B$, each fixed line has at most $sB$ break heights.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The selector face preserves sharing and yields a physical maximum on every open wall. Counting active scalar slopes controls all break heights, including simultaneous or irrelevant changes.",
+  "prior": "Grochow, Mulmuley and Qiao, arXiv:1605.02815v1, Theorem 16, give size-preserving monotone Newton face restriction. Akian, Gaubert and Marchesini, arXiv:1309.7319v2, Proposition 2, give the univariate root multiplicity rule. Combined priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-check/review.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-check/Layers.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-check/Breaks.lean"
+  ],
+  "published": "2026-12-31T22:23:20Z",
+  "obligation": "compile",
+  "premises": "One acyclic graph per size, using only raw prices, zero, addition and maximum. Each physical gate costs one with arbitrary sharing. The parity output on signed integer prices has the assumed decomposition $R+2J$ with $R$ the correlation hull and $J$ a nonempty lattice polytope. Separately, $s$ gates and a common first-coordinate cap $B$ on every wire vertex suffice on each fixed line.",
+  "gap": "Only the two geometric claims in the historical pin were checked. The summand implication is an input. Polynomial size alone supplies no polynomial cap in this argument. No verdict on other implications or later work.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T22:03:47Z",
+      "test": "Try to break the reduction with a selector bit: setting its mixed prices to zero leaves mixed words that can beat the desired tie, especially on signed inputs. Test whether excluding these words by taking a face can actually be implemented for every wire using only free input substitutions, deletions and bypasses, without paid constants, extra gates or duplicating shared gates. Challenge persistence of a nonpoint tie under an arbitrary lattice summand, projection and inherited addition faces. Independently try to force repeated slope changes with a shared subgraph, equal slopes or simultaneous ties, and charge genuine changes to distinct integral slope increments per physical wire, including the input count.",
+      "exposure": "No prior project proof, evidence, discussion or search exposure to this claim. Only the assignment, repository instructions, goal, scoped startup texts and neutral ticket seen. Familiar with elementary convex geometry."
+    },
+    "pin": {
+      "at": "2026-12-31T22:05:38Z",
+      "revision": "ba9058d93680e78278d3ff088fb9dc27c48f7d00",
+      "files": {
+        "programs/geometric-complexity/sprints/exact-apex-coverage/TRANSFER.md": "2b8246bdd8472ae0cb3820916bc2ef6874838043e9bcd6aceb413c4fbd53ce5d"
+      }
+    }
+  }
+}
