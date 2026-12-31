@@ -1,0 +1,42 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "recovering-unique-disjointness",
+  "run": "udisj-dec31",
+  "id": "ud-red",
+  "question": "Can cheap shared additions defeat every allowed extraction after redesign? Attack the best proposed rule with a scalable example. Allow new preimages, dual choices, row groups and lift replacement. Price both sides. A bad supplied lift or a cheap $Q$ with unknown positive cost only refutes the corresponding intermediate assertion.",
+  "family": "RED",
+  "test": "Allow all permitted changes of lift and row groups, charging both sides.",
+  "verifies": null,
+  "summary": "At $k=\\lceil40\\log D\\rceil$ on coordinate cubes with visible singles, equal-budget replacement cuts the group count from $\\Omega(2^k/\\sqrt{k})$ to $O(2^k/D^{4/5})$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=udisj-dec31/ud-dual",
+    "uses=cancellation-dec30/paired-slack",
+    "extends=cancellation-dec30/paired-columns"
+  ],
+  "subjects": [
+    "geometry",
+    "extension complexity"
+  ],
+  "significance": "At $k=\\lceil40\\log D\\rceil$ replacement saves at least order $D^{4/5}/\\sqrt{\\log D}$ in the number of fully observed coordinate groups at the same inequality budgets. The unrestricted bound remains open.",
+  "prior": "DUAL already proves the supplied obstruction with visible singles. Braun et al. Theorem 1 compares nested polyhedra. The new comparisons include partial single readouts and one lift with vertex, offset and residual columns shared across tightenings. The coloring construction pays for all these choices. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/result.md",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/pairs.md",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/pairs.py",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/Pairs.lean",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/tightening.md",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/tightening.py",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/Tightening.lean",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/replacement.md",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/replacement.py",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/Replacement.lean",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/colors.md",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/colors.py",
+    "programs/geometric-complexity/sprints/recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-red/Colors.lean"
+  ],
+  "published": "2026-12-31T00:51:18Z",
+  "obligation": "slack",
+  "premises": "For arbitrary initial real lifts of $Q_0$ and $C_n+Q_0$, the same signed sorting addition costs $2ng$ negative and $4ng$ positive inequalities, $g=O(n\\log n)$. Every group keeps all columns with one translation, shared preimages and fresh optimization. The coupled lower bound assumes readable free singles. One replacement at that budget covers every fixed coordinate cube with $k\\ge\\lceil24\\log D\\rceil$ even under projection.",
+  "gap": "The replacement guarantee still exceeds the useful group count. Explicit examples admit one exact group via a noncoordinate exposure and have expensive true sums. A cheap starting pair with room for the addition is unknown. No obstruction survives arbitrary redesign and embedding here."
+}
