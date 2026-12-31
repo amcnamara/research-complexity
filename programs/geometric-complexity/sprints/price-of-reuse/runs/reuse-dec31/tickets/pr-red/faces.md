@@ -47,6 +47,8 @@ The [domination and addition rules](addition.md) now give $`P\le 2L`$ for (3) an
 
 **Physical split.** In the direct product presentation, take supporting multipliers on each factor. At any genuine switch the retained positive payment is at most one by the disjoint probe identity. It is covered by the added negative payments alone, of sum at least $`Mc\ge1`$. Splitting proportionally to those payments on each diagonal is one simultaneous legal choice on at most $L$ positions, retaining every original positive witness. It does not preclude a different split using many old rows. An arbitrary replacement has the same numerical ceiling, but need not offer those particular physical recipients.
 
+**Adverse pin from REGISTER.** In ordinary bit coordinates, minimize $`x_s(1+x_u+2x_v+3x_i)`$ for a spare $s$. This exposes precisely $`x_s=0`$. For the dense perturbation $`\pm E_{ui}+\delta\sum_{j\ne u}\eta_j E_{uj}`$ on bit pairs it has score $`\delta\eta_s`$, nonzero when both factors are nonzero. Thus that segment can be fixed before a single payload. Both free signed pair axes above have zero score, including after complements. The same distinction holds for a generic pin by the four-word argument. The [replay](faces.py) checks this particular exposing price.
+
 ## 3. Changes to the pair
 
 [Ordinary padding](../../../../../recovering-unique-disjointness/runs/udisj-dec31/tickets/ud-extract/padding.md) first gives $`(Q+R,2R)`$ before adding $Z$, at total cost at most $`a+2b+2L`$. Choose $M$ using these padded bodies in that order. Padding **after** the addition gives $`(Q+R+2Z,2R+2Z)`$. One can pay $`a+2b+3L`$ by the direct operation, or use scaling on the two copies of $Z$ to pay $`a+2b+2L`$.

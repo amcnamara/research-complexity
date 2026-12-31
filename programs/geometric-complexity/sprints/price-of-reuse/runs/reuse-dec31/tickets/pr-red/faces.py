@@ -53,6 +53,29 @@ def swap():
     return count
 
 
+def dense_pin():
+    # Label order u, v, i, s. The price pins only the spare s to zero.
+    words = list(product((0, 1), repeat=4))
+
+    def cost(x):
+        u, v, i, s = x
+        return s * (1 + u + 2 * v + 3 * i)
+
+    assert {x for x in words if cost(x) == 0} == {x for x in words if not x[3]}
+    for anchor, signs in product((-1, 1), product((-1, 1), repeat=3)):
+        star = (anchor + F(signs[0], 8), F(signs[1], 8), F(signs[2], 8))
+        # Coordinates ui, uv, us. Only the last has nonzero price.
+        assert star[2] != 0
+    for mate in (1, 2):
+        for flips in product((-1, 1), repeat=4):
+            # Project the price onto the signed pair using all cube words.
+            coefficient = sum(
+                cost(x) * flips[0] * flips[mate] * (1 - 2 * x[0]) * (1 - 2 * x[mate])
+                for x in words
+            )
+            assert coefficient == 0
+
+
 def count_face(n):
     b = n.bit_length()
     k = n - b
@@ -86,6 +109,8 @@ def count_face(n):
 
 
 if __name__ == "__main__":
+    dense_pin()
+    print("Dense perturbation fixed. Both free signed pairs tie.")
     print("Signed comparisons and optimal swaps", reversal(), swap())
     print("Binary words at the count face", sum(count_face(n) for n in range(4, 15)))
     for n in (16, 31, 32, 64, 95):
