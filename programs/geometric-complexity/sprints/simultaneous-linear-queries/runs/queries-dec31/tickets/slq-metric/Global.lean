@@ -58,6 +58,32 @@ theorem residualDeficit (D u t k g r b : ℝ) (hd : 0 < D)
     mul_le_mul_of_nonneg_right few ht.le,
     mul_le_mul_of_nonneg_right small (add_pos hd ht).le]
 
+/-- Equations (43) and (44). The second diverging subspace is in a
+preimage of the limiting kernel on the first subspace. -/
+theorem summedDeficit (D b p j e r : ℝ) (hd : 0 < D)
+    (hj : j ≤ D) (erase : 1024*r ≤ D)
+    (rankW : b-p ≤ (b+D)/16384 + p/500) (rankA : p-j ≤ (b+D)/65536)
+    (preimage : e ≤ b-j+r) : b ≤ 2*D ∧ 200*(b-j) ≤ D ∧
+        150*e ≤ D ∧ 120*(r+e) ≤ D := by
+  have hb : b ≤ 2*D := by linarith
+  have h : 200*(b-j) ≤ D := by linarith
+  exact ⟨hb,h,by linarith,by linarith⟩
+
+/-- The two successive pivot charges in (45). -/
+theorem noDistortedFactor (D u t e b r price : ℝ) (hd : 0 < D)
+    (side : 1024*u ≤ D) (many : D ≤ 6*t)
+    (first : b ≤ 2*D) (he : 0 ≤ e) (second : 150*e ≤ D)
+    (small : 120*(r+e) ≤ D) (cost : price ≤ 3*u*D)
+    (params : D*t ≤ u*t+D*t/8+price+b*e+e*t+(r+e)*(D+t)) : False := by
+  have ht : 0 < t := by linarith
+  linarith only [cost,params,mul_pos hd ht,
+    mul_le_mul_of_nonneg_right side ht.le, mul_le_mul_of_nonneg_left many hd.le,
+    mul_le_mul_of_nonneg_right first he, mul_le_mul_of_nonneg_left second hd.le,
+    mul_le_mul_of_nonneg_right side hd.le, mul_le_mul_of_nonneg_right second ht.le,
+    mul_le_mul_of_nonneg_right small (add_pos hd ht).le]
+
+#print axioms summedDeficit
+#print axioms noDistortedFactor
 #print axioms sharedDeficit
 #print axioms blockDeficit
 #print axioms residualDeficit
