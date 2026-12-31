@@ -72,7 +72,32 @@ def test_lists():
           "mean, unmasked maximum and two-mask maximum", mean, max(costs.values()), worst)
 
 
+def test_partial():
+    # Every coordinate functional of the answer has disjoint input support.
+    # The number of nonzero supports is its exact real rank.
+    for m in (2, 4, 6, 8, 10, 12):
+        j = m*m
+        d = m+j-1
+        good = 0
+        rank_sum = 0
+        for x in product((-1, 1), repeat=m):
+            coeff = x+(sum(x),)*(j-1)
+            rank = int(any(coeff[:m])) + sum(v != 0 for v in coeff[m:])
+            rank_sum += rank
+            if sum(x) == 0:
+                good += 1
+                paid = set(range(m))
+                assert rank == 1
+                assert all(k in paid or v == 0 for k, v in enumerate(coeff))
+            else:
+                assert rank == j and len(coeff) == d
+        assert good*(m+1) >= 2**m >= 2*good
+        assert 2*rank_sum >= j*2**m
+    print("partial coverage, balanced words and exact ranks on 5460 sign inputs")
+
+
 if __name__ == "__main__":
     assert __debug__, "enable assertions"
     test_balance()
     test_lists()
+    test_partial()

@@ -81,3 +81,20 @@ To see that the lengths grow, for any fixed nonzero $`W\in E`$ an output with no
 ## Scope of the amplification
 
 The requirement of success on every word is important in (12). If only a fraction is cheap, a complete scheme with a sufficiently cheap fallback is still needed to bound the mean. [The dense-sign test](binary.md#from-a-dense-sign-family-to-all-signs) instead permits missing words on full data spaces. [DIMENSION's grid lemma](https://github.com/amcnamara/research-complexity/blob/048643d44f75d821aeab8025d7d38e65a9946549/programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-dimension/density.md) treats partial coverage on the original integer grid. The three hypotheses differ. The estimates above do not by themselves construct a sequence with unbounded ratio.
+
+### Adverse case for mixing the two hypotheses
+
+Take even $m$, $`j=m^2`$ and
+
+```math
+ E=\{[y,\mathbf1 c^\top]: y\in\mathbb R^m,\ c\in\mathbb R^{j-1}\},
+ \qquad d=m+j-1.
+```
+
+Every row and column is needed for injective coordinate restriction. Store the $`L=d`$ independent coordinates. On balanced signs just the $m$ readings of $y$ recover all outputs. These words have fraction $`\binom m{m/2}/2^m\ge1/(m+1)=\exp(-o(m))`$ since the central binomial coefficient is maximal. Their cost satisfies $`m\log_2(2L)=o(d)`$. On **every** unbalanced word, including the all-positive one, the output
+
+```math
+ (x^\top y,(\mathbf1^\top x)c)
+```
+
+has rank $j$ as a linear function of the data. Thus even a new dictionary needs $j$ readings on each such word. At most half the signs are balanced, by flipping the first sign, so the mean cost of any complete scheme on this space is at least $`j/2`$. This refutes a conversion from the partial-coverage estimate to the mean estimate on the same space. The density method in [binary.md](binary.md) uses **full** matrix data. The example supplies no lower bound for the original grid.
