@@ -40,8 +40,8 @@
   "cutoff": "2026-12-31T19:30:34Z",
   "review": "2026-12-31T22:30:34Z",
   "status": "accepting",
-  "as_of": "2026-12-31T07:12:32Z",
-  "catalog_revision": 32,
+  "as_of": "2026-12-31T07:13:04Z",
+  "catalog_revision": 33,
   "tickets": [
     {
       "id": "sf-matrix",
@@ -77,9 +77,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T06:32:19Z",
-      "expires_at": "2026-12-31T08:09:28Z",
+      "expires_at": "2026-12-31T08:12:43Z",
       "description": "Can the minimum across all binary words be removed at subcubic cost?",
-      "checkpoint_at": "2026-12-31T07:09:28Z"
+      "checkpoint_at": "2026-12-31T07:12:43Z"
     },
     {
       "id": "sf-kernel",
@@ -87,10 +87,10 @@
       "family": "KERNEL",
       "test": "Optimize the representatives $t_{xj}-s_j$ modulo the kernel simultaneously over words. Force a common small correction in (2), or show its absence forces cubic cost. Permit duplicate and disjoint generators before measuring the kernel.",
       "verifies": null,
-      "state": "active",
+      "state": "done",
       "epoch": 1,
       "claimed_at": "2026-12-31T06:32:22Z",
-      "expires_at": "2026-12-31T08:12:07Z",
+      "expires_at": null,
       "description": "Can changing representatives in the kernel of $U$ eliminate the shared deficit?",
       "checkpoint_at": "2026-12-31T07:12:07Z"
     },
@@ -293,9 +293,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T06:32:24Z",
-      "expires_at": "2026-12-31T08:10:37Z",
+      "expires_at": "2026-12-31T08:12:43Z",
       "description": "Can the complete mixed winning faces force cubic cost on an arbitrary sum?",
-      "checkpoint_at": "2026-12-31T07:10:37Z"
+      "checkpoint_at": "2026-12-31T07:12:43Z"
     },
     {
       "id": "sf-amplify",
@@ -442,6 +442,18 @@
       "expires_at": "2026-12-31T08:12:05Z",
       "description": "Can the strongest surviving arguments be composed on one pair at the claimed asymptotic cost?",
       "checkpoint_at": "2026-12-31T07:12:05Z"
+    },
+    {
+      "id": "sf-check-02",
+      "question": "For integers $n,k\\ge1$, put $N=n+1$, $D=\\binom N2$, and let $C_n\\subset\\mathbb R^D$ be the convex hull of $p(x)$ listing all singles and unordered distinct pair products of $x\\in\\{0,1\\}^n$. Count all inequalities of each real lift, allowing free equations, arbitrary affine outputs and unbounded fibers. Is the following statement valid with one absolute constant $C>0$?\n\nFor every linear subspace $V$ of dimension at least $CN(k+1)^7$, there exist $c_\\star,c_B\\in C_n$ with $c_B-c_\\star\\in V$ for every $B\\subseteq[k]$, one $\\lambda>0$ and affine scores $w_A$ for nonempty $A\\subseteq[k]$ with common maximum zero attained simultaneously on $C_n$. Write $\\delta_A=(1+|A|)/(2(k+1)^2)$. The claimed values are $-w_A(c_\\star)=\\lambda\\delta_A$ and $-w_A(c_B)=\\lambda((1-|A\\cap B|)^2+\\delta_A)$. The section $C_n\\cap(c_\\star+V)$ has extension complexity at least $2^{k/16}-1$.\n\nFor any nonempty polytope $Q=\\mathrm{conv}\\{q_j\\}$ and any lift of $R=C_n+Q$ with $b$ inequalities fixed for all prices, choose a preimage of each $c_B+q_j$ arbitrarily, fixed across prices. For every decomposition of its slacks $s_i(B,j)=m_i(B)+e_i(j)+G_{(i,j),B}$ into nonnegative terms the same points must give $b+\\mathrm{rank}_+(G)+1\\ge2^{k/16}$.\n\nFor the same class of lifts choose instead arbitrary preimages of all $p(x)+q_j$, with slack table $S_{(i,j),x}$. Subtract any $0\\le E\\le S$ of nonnegative rank at most $T$ on these indices and write $u=S-E$. Fix any $j_0$ and let $f_{ij}(x)=u_{(i,j),x}-u_{(i,j_0),x}$. Regard these as functions of independent uniform signs $\\sigma_0,\\ldots,\\sigma_n$ via $x_l=(1-\\sigma_0\\sigma_l)/2$. Write $\\widehat f_{ij}(e)$ for the coefficient of $\\prod_{l\\in e}\\sigma_l$ in the multilinear expansion. Let $h$ be the dimension of the span of the parts of these functions of degree greater than two. For a uniform $t$-subset $I$ of the $N$ labels, form $B_I$ with rows $(i,j)$ and columns the two-element subsets $e$ of $I$, with entries $\\widehat f_{ij}(e)$. For $4\\le t\\le\\sqrt N/4$ and $b+T+1<2^{k/16}$, is $\\Pr[\\dim\\ker B_I\\ge Ct(k+1)^7]\\le64 t^6\\sqrt h/N^2$ valid?",
+      "family": "CHECK",
+      "test": "What restrictions on translated slacks follow from affine sections of the correlation polytope?",
+      "verifies": "sf-mix",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "What restrictions on translated slacks follow from affine sections of the correlation polytope?"
     }
   ]
 }
