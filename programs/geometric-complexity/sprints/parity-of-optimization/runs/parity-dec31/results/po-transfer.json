@@ -1,0 +1,31 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "parity-of-optimization",
+  "run": "parity-dec31",
+  "id": "po-transfer",
+  "question": "Is the one-bit formulation sufficient in both complexity directions? Audit only the two published directions in TRANSFER.md section 1 under their original premises. Check the forward conditional on V3 Corollary 1.5 and the converse with a polynomial-time generator on unary length, keeping binary data and nonuniform size separate. Check theorem text, indexing, constants, bit accounting, assumptions and attribution. No new reductions or designs. For binary words $x$ of length $n$, let $p(x)$ list singles and all distinct unordered products, $D=n(n+1)/2$, $C_n$ their hull and $h_n$ its maximum support. Target $S(n)\\ge 2^{\\Omega(n^\\delta)}$ for absolute $\\delta>0$, where $S(n)$ is the least physical gate count of one DAG per length with $F(w)\\equiv h_n(w)\\pmod 2$ for every signed $w\\in\\mathbb Z^D$, including ties. Only prices and zero, binary addition and maximum, exact intermediate values, arbitrary depth, repeats, fan-out and full redesign. Charge each physical gate once. Allow arbitrary lattice $Q$ in $C_n+2Q$ at no description cost. Decisive exclusion must beat every polynomial on arbitrarily large lengths. No fixed exponent, formula, depth or summand restriction, or adding charges at incompatible prices suffices. Distinguish a failed inference from impossibility. Report Open absent a decisive theorem. No transfer of exclusions to unrestricted real affine circuits or pairs. Structural research only. No cryptanalysis or solver development. No design, construction or search for algorithms, optimizers or decision procedures for NP-complete problems. Only lower bounds, necessary conditions, rigorous failure tests and audits of existing claims. This scope overrides broader brief or role defaults. Use only published comparison evidence. No other run contact or changes. First decision. Try to break the existing argument by varying input bit lengths independently of unary length and withholding uniformity. Decide which direction still follows and locate the first missing premise.",
+  "family": "TRANSFER",
+  "test": "Try to break the existing argument by varying input bit lengths independently of unary length and withholding uniformity. Decide which direction still follows and locate the first missing premise.",
+  "verifies": null,
+  "summary": "Under V3, $P=NP$ implies uniform polynomial parity circuits. The converse needs no V3 with a polynomial-time unary generator. Size alone gives $\\mathrm{NP}\\subseteq\\mathrm{P}/\\mathrm{poly}$ here.",
+  "outcome": "conditional",
+  "links": [
+    "uses=cancellation-dec30/uniform-cost"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The audit of input lengths identifies where advice enters and why an exact positive support bound alone cannot settle the parity question. Lean covers the wire invariants, magnitude growth and score arithmetic. Compilation is external.",
+  "prior": "Audit of TRANSFER §1 at c691460ccd4b460f8770211cf61912e67aab2ca0. V3 is Kolman, Koreček and Tiwary v1, Corollary 1.5. Mohamed v3, Lemma 13.1, gives the same three pair identities after Hertrich and Loho, Proposition 4.2. Karp supplies completeness. Lucas §2.3 has a related quadratic penalty. Priority of the one-bit combination remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-transfer/audit.md",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-transfer/Audit.lean",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-transfer/checks.md",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-transfer/Score.lean",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-transfer/replay.py"
+  ],
+  "published": "2026-12-31T17:52:12Z",
+  "obligation": "compile",
+  "premises": "One zero-error binary maximum and addition DAG with zero per $n$ on all signed integer prices, including ties. Arbitrary depth and reuse. Under $P=NP$, binary value time is polynomial in $n$ and all input bits. V3 Corollary 1.5 (1 to 4) gives one exact signed DAG generated in time polynomial in $n$. The published parity conversion costs at most $4s+1$ gates for $s$ signed gates. The reverse uses a polynomial-time generator on $1^{m+1}$ for explicit graphs on $m$ vertices and exact arithmetic before parity.",
+  "gap": "Withholding the generator leaves polynomial advice and no justified polynomial-time source of graph descriptions. Without V3 the forward argument stops at binary value computation. Open whether every polynomial size bound fails at arbitrarily large lengths under full sharing and arbitrary even error. No lower bound transfers here to unrestricted real affine graphs or pairs."
+}
