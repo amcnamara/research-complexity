@@ -1,0 +1,65 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "parity-of-optimization",
+  "run": "parity-dec31",
+  "id": "po-check-accuracy",
+  "question": "Let $k\\ge2$, $N=1+k+\\binom{k}{2}$, $e=(1,0,\\ldots,0)$ and $c_x=(0,(x_i)_i,(x_i x_j)_{i<j})$ for binary words $x$ of length $k$. Write $C=\\mathrm{conv}\\{c_x\\}$ and $K=\\mathrm{conv}(C\\cup\\{e\\})$. The support of a compact convex set $D$ is $h_D$, its maximizing face at $w$ is $D^w$. Use a finite acyclic graph on $N$ signed prices and zero with only binary additions and maxima, all values exact, unlimited depth, fan-out, repetitions and sharing. Every physical gate costs one. Coordinate points and zero at the inputs, Minkowski sum and convex hull of union define the wire polytopes. Let $P$ be the Minkowski sum of the polytopes of all physical maximum wires once each, including unused ones. Put $Q=P\\cap(P+C-e)$. There is no prescribed output or complexity condition on $Q$.\n\nA simple apex wall for $x$ has $w\\cdot e=w\\cdot c_x>w\\cdot c_y$ for every $y\\ne x$. A price there is generic if every exposed wire difference belongs to the real span of $e-c_x$. Is the condition that at every such generic price of every such wall at least one maximum has a nonpoint face equivalent to $P+C=Q+K$? Is it also equivalent to the existence of any nonempty compact convex $T$ with $P+C=T+K$?\n\nFor any integer $B\\ge0$ fixed before the graph let $\\epsilon=2^{-B}$, $B_1$ the unit ball in the sum norm and $f_i$ the coordinate vectors. Can a single graph with at most $O(N^2(B+1+\\log N)^2)$ physical gates, with an absolute constant, satisfy all of the following simultaneously? At every nonzero real price $w$, for every vertex $p$ of $P^w$, every $r$ with $|w_r|=\\|w\\|_\\infty$ and every $u$ with $\\|u\\|_\\infty\\le1$, require $p-\\epsilon\\,\\mathrm{sign}(w_r)f_r+u\\in P$ if $w\\cdot u\\le0$ and $p+u\\in P$ if $w\\cdot u\\le-\\epsilon\\|w\\|_\\infty$. Require $Q+K\\subseteq P+C\\subseteq Q+K+\\epsilon B_1$. At every generic simple apex wall price of every word of weight at least two require that all exposed wire faces be points.\n\nEvaluate only these structural statements, with separate verdicts on the exact equivalences and the uniform claim. No algorithm design, solver development or cryptanalysis.",
+  "family": "CHECK",
+  "test": "Freeze your independent adverse test and prior exposure on this statement before disclosure.",
+  "verifies": "po-sum-centers",
+  "summary": "Generic apex coverage is equivalent to $P+C=Q+K$, with $Q$ the unique compact convex remainder. Uniform accuracy $2^{-B}$ at prescribed precision still permits every generic wall of weight at least two to be missed.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Checked both exact equivalences, both inward displacements and the sum-norm inclusions. One graph of $O(N^2(B+1+\\log N)^2)$ gates meets the uniform bounds while every wire exposes a point on each generic apex wall of weight at least two. Geometric and cost arguments retain written steps.",
+  "prior": "Compare Shephard via Castillo et al. Theorem 3.3 for weak summands, and Telgarsky Lemma 3.8 and Corollary 3.9 for folding. The exact unit jump and simultaneous price bounds need separate arguments. Previous reviews disclosed. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-accuracy/review.md",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-accuracy/controls.py",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-accuracy/Support.lean",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-accuracy/Box.lean"
+  ],
+  "published": "2026-12-31T20:39:13Z",
+  "obligation": "signed",
+  "premises": "For $k\\ge2$ use the binary correlation base and its height-one apex. Exact signed prices, binary sums and maxima, unrestricted sharing, depth and repeats. Count all physical gates and sum all maximum polytopes once including unused ones. No designated output or cost bound on $Q$. Fix $B\\ge0$ before the graph. Both moves apply for every nonzero real price, exposed vertex and tied largest coordinate.",
+  "gap": "The graph can depend on $B$. A positive tolerance chosen beforehand cannot certify even one generic weight-two contact. A numerical inference would need a defect bound for the same graph beyond the allowed error. No representation cost for the remainder follows.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T20:27:50Z",
+      "test": "For the exact equivalences, first try to separate an arbitrary compact summand from the proposed intersection by comparing the two possible support subtractions at a simple apex tie. Test the zero word, a lone primitive segment, a missing bend on a relative patch, duplicated or unused maxima, and intersections with several base winners. Check whether generic tests control all directions and whether nonpoint width can fall below the required unit. For the simultaneous claim, test the smallest base and precision zero, then arbitrarily small positive precision. At a vertex exposed by several nearby prices, pair each required displacement with a second supporting price. Stress every tied largest coordinate, opposite signs, tangent displacements and equality at both error thresholds. Check that one intersection witness yields the stated sum-norm error without a dimension loss, that point faces persist at every required generic wall, and that one physical gate count pays for all prices and tolerances at the fixed precision.",
+      "exposure": "I conducted the earlier po-check, po-check-wall and po-check-flags reviews. I previously read the sprint and program background, transfer note, the published terminal wall and flag arguments, their comparisons and controls. I know the lattice summand and edge parity arguments, wall concentration, and first changes on flags, including dense generic sets and repeated or bypassed wires. I have not examined the proof or result of this accuracy claim. For this assignment I used only the requested instructions and the blinded statement."
+    },
+    "pin": {
+      "at": "2026-12-31T20:28:17Z",
+      "revision": "3383abdb236b32a7d2bcea2534994f72bce66141",
+      "files": {
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/Fold.lean": "7a01a73f8efdd982510062327cd2c16cce596017e0f708857c68aa06164adbaf",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/Levels.lean": "284ea4709e865f9370efd16a3337066c277e6ab4d9883a8b3237e5de76721d0b",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/Mask.lean": "216ccf1ea733d2501fc03d711dfe79fab19d2a250065b4c9e599a84aa54e9830",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/Minors.lean": "44f06a899a7413e0e9d4849c6f26d708e4b67f1de8d64f2b3cc31d06fd5c92a8",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/Mirrors.lean": "c58c0fdb4e7f2e5af9c9428ea7ab27321005d3b0e5351982da102cb9c5a6ad28",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/Moves.lean": "28f10db24f2cd7be6925dbcb098e66f4a03c5cbea85ef44b352cbb3c3a012f34",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/Precision.lean": "1fad0ee93f15d58db2e1327229c3136bfe356b8a382117675b68081d71bf24ac",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/Section.lean": "a46894d39c740f8b7e70e23f67d4bf945e0519089b4ed3930ac32292ea9b1ee9",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/bits.md": "d87c19f4e9d481a5a84e4ffd3ec7aa9bb58440cb893e6d406bb34104030b2b1a",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/contributors.md": "7ce7270d2c8e810ef1b3ef5519a41f0eb76718ab899bdc724fe137ae52f292be",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/levels.md": "d9ca80980983cf57f223cad9e2ee4dbc0d232db9ee4032c9d54c2230c2ab15c8",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/levels.py": "791de0fedaafcb26fe37fbfe2299618e85a1a6e00e5faeafb4a4b1f8761df642",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/minors.py": "ee5ac4edcbbb9595c506989a2ac28730e66d26e7fc0ab0cb9956922cff82680e",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/mirrors.py": "00506b0d4f17e348a93c629880d74b96d63b8dfdd2592c6bd88b3d6c1a27a649",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/moves.md": "9406e8e41584a74a82d74b36321274b57f028687b5d123b83c02caf9c3db65c7",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/moves.py": "1738327c1bf946e1349ddddc3f2c3a7e88c8561641069701c9188a7efa08cad8",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/precision.md": "37c576e555002d283819cd4734b31bf4296939af045f5942c21bdc78c5b169ec",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/precision.py": "6d70a4e88b61ea53c8e348069290c156bb4cb0e805d42d6a4869013287fe0e50",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/rays.md": "047b3a55d11fee266bcd38d07972d004630cb3051358cd9eb8eed9c98fdf0ebf",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/replay.py": "5366334db20aea0a69db1a0c9ba93d371e40b7d1f56471388e256a1aa5440965",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/result.md": "9a1a9f881aee4083ebc2c765238cb953b932d7563ba348229a8ee87087d927d1",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/sections.md": "1880acd4ad7b498686731808465bca8c77c7e9c1fe982aaaab71df216627fdc1",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-centers/sections.py": "2935f266cef52ff327a525a141b8d20413d040ee4234b9087576330c40ced85e",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/results/po-sum-centers.json": "10edd1ff742e1b00cea014befc5835975804d244a3c93c124597f3f4076ee847"
+      }
+    }
+  }
+}
