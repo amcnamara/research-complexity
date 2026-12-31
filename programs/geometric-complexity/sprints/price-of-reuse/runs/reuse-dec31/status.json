@@ -16,8 +16,8 @@
   "cutoff": "2026-12-31T17:57:34Z",
   "review": "2026-12-31T18:57:34Z",
   "status": "accepting",
-  "as_of": "2026-12-31T13:52:46Z",
-  "catalog_revision": 9,
+  "as_of": "2026-12-31T13:54:07Z",
+  "catalog_revision": 10,
   "tickets": [
     {
       "id": "pr-register",
@@ -103,9 +103,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2026-12-31T12:59:31Z",
-      "expires_at": "2026-12-31T14:49:28Z",
+      "expires_at": "2026-12-31T14:54:07Z",
       "description": "If the negative terms can be shared, must the positive formulation become expensive?",
-      "checkpoint_at": "2026-12-31T13:49:28Z"
+      "checkpoint_at": "2026-12-31T13:54:07Z"
     },
     {
       "id": "pr-red",
@@ -130,6 +130,19 @@
       "claimed_at": "2026-12-31T13:36:39Z",
       "expires_at": null,
       "description": "What diagonal scores are possible on ordinary register switches after a common addition?"
+    },
+    {
+      "id": "pr-check-03",
+      "question": "Can one path separate large payments across stages and retain rank after deleting physical rows?\n\nFor all sufficiently large $n$, let $C_n$ be the convex hull of the bits and distinct unordered pair products $p(x)$ of binary words. Let $Q$ be any nonempty polytope with real lifts of $Q,R=Q+C_n$ of sizes $a,b$ with $a+b\\le n^3$. Put $\\lambda=n^9$, $Q_* = Q+\\lambda R$ and $R_*=(1+\\lambda)R=Q_*+C_n$. Is the product and rescaling cost at most $a+2b$, with both assertions below holding for every presentation of these two bodies of total size $a_*+b_*\\le 2n^3$? Count each physical inequality once, with arbitrary real coefficients and sharing, free equations, affine projections, possibly unbounded fibers and all real objectives.\n\nSet $d=2\\lfloor n/6\\rfloor$, $m=\\lfloor n/3\\rfloor$, $r=\\lceil\\log_2(d+1)\\rceil$, $t=\\lfloor n/(3r)\\rfloor$, $k=\\lfloor d/(256\\log_2 n)\\rfloor$. Use $d$ data bits $x$, $m$ payload bits $y$, $t$ unsigned binary registers $u_h$ of $r$ bits, and zero spares in the indicated words. At stage $h$ branch on every data mask $A$. With $z=\\sum_{i\\in A}x_i-u_h$ minimize in order $z(z+1)/2-zy_j$ for $j=1,\\ldots,m$, then $z^2$, linearizing bit squares. Add a sufficiently large positive multiple of the preceding cumulative price at each step to implement successive minimization on the bodies and target. Fix one price and optimal nonnegative multipliers at each node.\n\nFor every leaf $V$ fix a terminal optimizer $q_V^0$ of $Q$. Write $c_V(X,y)$ for the word image with data support $X$, payload $y$ and each register set to the count of $X$ in the corresponding mask of $V$. For each $|X|\\le 2,y=0$ and each $|X|\\le 1,y=e_j$ choose a negative preimage of $(1+\\lambda)q_V^0+\\lambda c_V(X,y)$. Use their uniform average as the one lifted terminal optimizer over $q_V$ in $Q_*$. Fix common positive preimages of $q_V+p$ for all tested word images $p$, across all prices. Keep all cross evaluations. A payment is a multiplier times physical slack.\n\nFor mask $A$ at a leaf and step $j$ use data support $B$ disjoint from $A$, payload $e_j$, earlier registers at their counts on $B$, current register one and later registers zero. At every such probe retain positive payments at least $1/(2b_*)$, fixing one such payer in advance for each probe. At each prefix order all masks retained on the same positive position by decreasing multiplier at the paying substep, with fixed tie breaks. A switch starts at an earlier mask and ends at a later retained occurrence on this position whose probe data meet the start mask in exactly one bit. Its demand $p_e$ is the end payment. Its raw column $Y_{\\ell e}$ is the payment on negative row $\\ell$ at the start price on that end's fixed optimizer. Its normalized column divides by $\\sum_\\ell Y_{\\ell e}$. A split divides each demand nonnegatively with shares at most the corresponding raw entries. Disjoint intervals mean disjoint half-open intervals within a source order.\n\nFor arbitrary choices above, draw a path with independent mask bits of probability $1/3$. With probability $1-2^{-\\Omega(d)}$, can one choose a single disjoint probe data set at each stage, common to all its steps, giving $tm$ distinct positive sources on this path with both properties below? Use the same path and choices throughout. For switches starting on the path in these properties, the end may change the current mask and keeps every other mask of the path.\n\n1. For each source one legal switch starting at the path mask has $k$ distinct marked negative positions each with raw entry at least one. Marked sets at different stages are disjoint. For the very same marked positions and sources, by reselecting disjoint families in their respective sibling orders at the same prefixes, one simultaneous split gives each marked position more than $2^{d/256}$ from its source. The reselected switches need not start on the path. No separation is stipulated for additional unmarked payments.\n\n2. Partition the first $k\\lfloor m/k\\rfloor$ payload steps at each stage into consecutive groups of $k$. In each group can at least $\\lceil k/2\\rceil$ steps each use one legal switch starting on the path, with the same end mask, end leaf and end data set in that group, so their normalized columns remain linearly independent after deletion of any $k$ physical negative rows? These switches may differ from those of the first property. Give separate verdicts on the two properties and on their simultaneous quantifiers.",
+      "family": "CHECK",
+      "test": "Assess both assertions and simultaneous choices with a fresh falsification test and prior exposure record. After freeze use the supplied immutable parent for the comparison and report scope, costs, controls and gap.",
+      "verifies": "pr-design",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2026-12-31T13:53:17Z",
+      "expires_at": "2026-12-31T14:53:57Z",
+      "description": "Can one path separate large payments across stages and retain rank after deleting physical rows?",
+      "checkpoint_at": "2026-12-31T13:53:57Z"
     }
   ]
 }
