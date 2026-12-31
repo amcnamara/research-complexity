@@ -1,0 +1,68 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "parity-of-optimization",
+  "run": "parity-dec31",
+  "id": "po-check-links",
+  "question": "For $k\\ge2$ put $N=1+k+\\binom{k}{2}$. At prices $w=(\\alpha,y)$ let $H_xw=\\alpha-\\sum_{i\\in x}y_i-\\sum_{\\{i,j\\}\\subseteq x}y_{ij}$ for each $x\\subseteq[k]$, and let $X$ be the cone where all $H_x$ are nonnegative. Use a finite shared acyclic graph on the raw coordinates and zero with exact addition and binary maximum, counting all physical gates once, unrestricted depth and fan-out, no output condition. Take wire polytopes by coordinate points and zero, Minkowski sums and convex hulls of unions. A graph covers if at every generic price with $H_xw=0$ and all other forms strictly positive some physical maximum has a nonpoint exposed face. Here generic excludes prices where an exposed wire difference is outside the span of $H_x$.\n\nUse the common normal fan of all physical maxima. A high chamber is a closed full-dimensional cone whose interior meets the interior of $X$. Write $r_i$ for the absolute gap of comparison $i$. On every high chamber $T$ and for all words consider identities $H_xw=\\sum_i\\lambda_{Tix}r_i(w)$ throughout $T$ with nonnegative coefficients, omitting identically zero terms. The word set of a comparison on $T$ is the set of words with strictly positive coefficient. Stability means that the word set agrees across each facet between high chambers on whose relative interior that comparison's gap is positive. Coefficient values may vary.\n\nFor $A\\subseteq[k]$ take $w_A$ with apex one, singles one on $A$, internal pairs minus two and all other entries zero. Select simultaneously one full high chamber incident to each $w_A$. Count distinct word sets for each label over these selected chambers, including the empty set and including sets on chambers where the gap vanishes at the given price but not identically. Does every size $s$ covering graph admit an augmentation retaining it, polynomial in $s$, with stable identities on all high chambers?\n\nFor any positive $h$, prescribe subsets $B_{Ai}$ of words for $1\\le i\\le h$ with union over $i$ equal to $\\{x:|A\\cap x|\\ne1\\}$ for each $A$. Given any size $s$ covering graph, does there exist a covering graph after unrestricted redesign of size $s^{O(1)}+O(h)$, with stable identities on every high chamber, realizing exactly these sets at $h$ dedicated maxima on one simultaneous selection of incident chambers, with at most one distinct set at every other comparison on those chambers? The lists and witness coefficients carry no representation cost.\n\nSeparately, cover all disjoint pairs $(A,x)$ of subsets of $[k]$ by rectangles between the two copies of the power set, avoiding every pair with $|A\\cap x|=1$. Overlaps are allowed and column incidence is unrestricted. For any fixed complement size $n$ and integers $b\\ge0$, $1\\le r$, $2r\\le n\\le k$, assume each row of size $k-n$ lies in at most $2^b$ rectangles. For $M$ distinct column sets after restricting the columns to words of size $r$ and $d=2r-1+\\lfloor b(n-2r+1)/r\\rfloor$, must $M\\sum_{j=0}^{\\min(k,d)}\\binom{k}{j}\\ge\\binom{k}{n}$? If rows of size $\\lceil k/2\\rceil$ each lie in at most $2^{o(k)}$ rectangles, must there be at least $2^{k-o(k)}$ distinct column sets? In the graph setting with $g=2^{o(k)}$ physical maxima, must every assignment of identities even without stability and every simultaneous selection of incident chambers give at least $2^{k-o(k)}$ distinct word sets at some comparison, possibly depending on the choices?\n\nGive separate verdicts on stabilization, prescribed list realization, and the incidence claims including their graph consequence. Structural audit only, no algorithm design, solver development or cryptanalysis.",
+  "family": "CHECK",
+  "test": "Freeze your independent adverse test and prior exposure on this statement before disclosure.",
+  "verifies": "po-sum-links",
+  "summary": "Confirmed polynomial stabilization and prescribed lists. With $g=2^{o(k)}$ maxima, every simultaneous selection forces $2^{k-o(k)}$ sets at some label even without stability.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=parity-dec31/po-sum-centers"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The finite row bound survives merging duplicate restrictions. A single physical label must carry almost the full exponent in distinct word sets under the stated subexponential incidence premise. Exact replay and Lean cover the finite bridge and selected boundary steps. Geometry and asymptotics use written proofs.",
+  "prior": "Published apex identities and prices at 3383abdb236b32a7d2bcea2534994f72bce66141. Zhang, Naitzat and Lim, Proposition 5.1 covers signed arithmetic. Kaibel and Weltge, Theorem 1 and page 3 address unrestricted rectangle count. Pinto defines two-sided local incidence. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-links/review.md",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-links/Links.lean",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-links/Incidence.lean",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-links/controls.py",
+    "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-check-links/replay.py"
+  ],
+  "published": "2026-12-31T21:42:45Z",
+  "obligation": "signed",
+  "premises": "Exact shared binary sums and maxima on raw coordinates and zero, with generic simple wall coverage. All physical gates count once, with unrestricted depth and fan-out, no output, free coefficients and free lists. Nonnegative identities on whole high chambers, stability on strict links. Stabilization retains the graph. The $h$ prescribed lists allow redesign at cost $O(s^5+h)$. Incidence charges only the specified row layer. The graph consequence holds for every assignment and simultaneous chamber choice even without stability.",
+  "gap": "No upper bound on attainable support counts follows here from charged graph size and one shared set of predecessors covering the full walls. The expensive label may depend on the choices. No small graph is supplied or excluded.",
+  "review": {
+    "freeze": {
+      "at": "2026-12-31T21:27:34Z",
+      "test": "For stabilization first try to force incompatible word supports along a chain of adjacent high chambers where one absolute gap stays positive, using extreme rays that force zero coefficients at opposite ends. Include repeated and bypassed gates and gaps zero only on a facet. For prescribed lists, test two bits with one label, then empty, overlapping and alternating lists. Check whether coincident incident chambers or a positive-gap path between selected chambers forces equal sets. Track all auxiliary maxima, including gaps zero at the selected price only, and test a hidden product of the number of labels with graph size. For incidence, restrict to a single row layer, collapse duplicate column sets, and test if a single family can serve far apart row complements while avoiding exactly one intersection. Stress the zero budget, unit column size, the boundary where complement size is twice column size, and integer rounding. Check the asymptotic parameter choice and whether the graph extraction respects local row incidence and one simultaneous selection without stability.",
+      "exposure": "I conducted po-check, po-check-wall, po-check-flags and po-check-accuracy. I have seen sprint and program context, the transfer and parity arguments, terminal walls, flags, apex coverage and the all-maximum summand criterion. The accuracy source also summarized high chambers, comparison cones, shared loads, ordered approaches and rectangle counts for singleton intersection. I know those leads and earlier comparison material. I have not reviewed the proof of the present claims. This assignment began with the instructions and the blinded statement only."
+    },
+    "pin": {
+      "at": "2026-12-31T21:28:02Z",
+      "revision": "a26e48e62af5f5ad6736d319aa60dae345e6cdfc",
+      "files": {
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/Counts.lean": "ec111920d67232545d3f61d1f648244eae32224a98b59d5db3fdfae5a48c6273",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/Forced.lean": "4a70d757b0440a2f315a97ae3fe6cf608aa158b9af2a85ca7ad01cc5b194a6d8",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/Lists.lean": "1fdd90024ae1569846a19615f8220e396c588c25b073237f171d598c6f7bc474",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/LocalMask.lean": "6c27ab6a33347874862e3891d4649fe487080010abb78e7bb4c386e01d814b80",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/Propagation.lean": "613d303da9dbbcc03ebac592abddc5c0c98861bcd9cfdae0e14f158d225ae710",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/Residual.lean": "86358454107603f7ea98617b69794c8b1eaec6574c6de5a0a17b37824fb1a33b",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/Restriction.lean": "f68fb866d824228925b31d1a552909140b6cd4ea59153e0c9059b53f606f074e",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/Separation.lean": "3e0ae8b593dfbe0ecbfb92648a0049d1c3557b648ff4040b276c7069d6e8dd6c",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/Switch.lean": "f7611daffb142661442569f9f1fc282312bd5ca815f47bb10a9b117e8fc169ff",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/Weights.lean": "78b5c3de8b5b2da8c41cf618cee3b379be902110966da833865fd9c876fd491f",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/components.md": "d686fdafa553c4cb877f9e123e602a45627ef052baf7b86c830aaa057346c485",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/components.py": "7db7cabfd81f88626cedb8cb14c4b622dee49363b4cbd2da69a02b0d826e0fa8",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/count.md": "a8da5ea1ac1df47f8a45a19af7ef66ec6e4afa60fe5d4ff432a0035e3f90fba2",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/counts.py": "f7a6acf588b8cbb75fee70e42e59f1f79ef31937657d44097cecdc1844f1fb97",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/lists.md": "0d7eb736529b54cccf2c86d50c6dd7abaaf02fc6420c8b243f9f59fa8bed50b7",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/lists.py": "977e2b45977034ffbb13b3d661797011c478e4cea3498895fbaea87d6b4d33ad",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/paths.py": "1cf2ba41390ea4f7a416cbe69bbe16f67899bbaeaf14bc4ec6f90bf9090a6e54",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/restriction.md": "1a3beb5afa10e27850041583209574732862e7a378ab11c82389cf3e290fff70",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/restriction.py": "e41cbf34a8101789cc0d074731897a9d1fb7115a0475f9439d92c79db3d30a54",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/result.md": "e96e58ac0b318dfa7b12f7517a4d803be406549a0edd9958bc56d8e122fb8543",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/stability.md": "10029f7f993630864f7b13b77c4a28536c70123d7a92b6eed0d7bae985fe3262",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/switch.md": "489d1438173dc55563b654c620d914b9890d4fb953e54524f6d27723a00c92e2",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/tickets/po-sum-links/switch.py": "20f35fb7b34e89619d0f95bdbbf10c5aa941ee8e5faf91c5d067d3e59642f991",
+        "programs/geometric-complexity/sprints/parity-of-optimization/runs/parity-dec31/results/po-sum-links.json": "aaed53f0f30140d8d0548f1af97832fcb7b77d67bc2e4288011a6ed83d6fe8fa"
+      }
+    }
+  }
+}
