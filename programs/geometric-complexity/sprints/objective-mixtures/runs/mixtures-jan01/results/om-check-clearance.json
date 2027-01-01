@@ -1,0 +1,58 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-clearance",
+  "question": "Consider only this structural statement. Let $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, $d=\\binom k2$. Actual prices $w\\in\\mathbb R^d$ are the pair inclusion probabilities of every real probability distribution on the $r$-subsets of $[k]$. For $y\\in\\mathbb R^d$ write $M(y)=\\sum_{i<j}y_{ij}/\\binom r2$, $p_i(y)=\\sum_{j\\ne i}y_{ij}/(r-1)$. For each word $x=(s,t,V)$ with bits $s,t$ and $V\\subseteq[k]$, define $a_x$ by $y^\\top a_x=t(1-s)M(y)+(s-t)\\sum_{i\\in V}p_i(y)+\\sum_{\\{i,j\\}\\subseteq V}y_{ij}$. The zero word is a common winner. Let $H\\subset\\mathbb R^d$ be a nonempty polytope of polynomial real lift size. Write $Z$ for all its vertices winning on a nonempty relatively open portion of the probability simplex. For each $z\\in Z$ assume that on its entire maximizing normal cone $N_z$ every $y^\\top a_x\\ge0$ and that $\\{y\\in N_z:\\|y\\|_\\infty=1\\}$ has infinity-norm diameter at most $2/C$ where $C=32dU+2$, $U\\ge(n+2)^2$. Under just these geometric premises, is there one polytope $Z\\subseteq Q\\subseteq H$ with $\\mathrm{xc}(Q)\\le 2^{2r}n^{O(1)}$ and one finite $\\gamma\\ge1$ such that $\\gamma q-a_x\\in\\gamma H$ for every $q\\in Q$ and every word? Does this give one common nonnegative factorization of $w^\\top a_x+\\gamma(h_Q(w)-w^\\top q)$ of polynomial width for the entire simplex and all vertices $q$ including losses and ties? Equations are free, fibers may be unbounded. Verify only the conditional geometric comparison and its price, with a fresh adverse test and exposure freeze before the single source revision. No external premise audit, general signed objectives, cryptanalysis, solver development or related algorithmic work.",
+  "family": "CHECK",
+  "test": "Can one polytope of lift cost $2^{2r}n^{O(1)}$ retain all the specified winners and admit every required translation at a single scale?",
+  "verifies": "om-switch-outer",
+  "summary": "Under the cone sign and diameter assumptions, one $Q$ retains all open winners at cost $2^{2r}n^{O(1)}$. One scale covers every word and point, with shared factor width at most $\\mathrm{xc}(H)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "All open winners can be kept with a single real lift using $2^{2r}n^{O(1)}$ inequalities in place of one translated copy for each of $2^{3r}$ subsets. The common factor width still depends only on the outer lift.",
+  "prior": "The exposed-list and facet-shrink reports give common dilation on the retained list and the marked facet criterion. The prefix lift covers a restricted union. Compare Conforti, Di Summa and Faenza, arXiv:1711.00891v1, Theorem 1, and Braun et al., arXiv:1204.0957v3, Theorem 1 proof. Here contact forces the shared slots to cover every residual choice, and pointwise support gives exact multipliers on the continuum. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-clearance/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-clearance/Clearance.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-clearance/check.py"
+  ],
+  "published": "2027-01-01T13:17:40Z",
+  "obligation": "pin",
+  "premises": "For $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, $d=\\binom{k}{2}$, take all pair marginals of real laws on $r$-subsets and the four specified word modes. Assume a nonempty polytope $H$ of polynomial real lift size. At every open winner $z\\in Z$, require all word signs on $N_z$ and diameter at most $2/(32dU+2)$ on its unit infinity norm section, $U\\ge(n+2)^2$. Equations free, fibers possibly unbounded. One $Z\\subseteq Q\\subseteq H$ of lift cost at most $2^{2r}n^{O(1)}$ and one finite $\\gamma\\ge1$ give $\\gamma q-a_x\\in\\gamma H$ for all $q\\in Q$ and words $x$. Fixed column slacks in the scaled outer lift give width at most $\\mathrm{xc}(H)$ simultaneously on the whole simplex, with exact ties and losses.",
+  "gap": "Only the conditional comparison in all.md is checked. Existence of the outer body with the cone properties is assumed. A polynomial lift for $Q$ remains open. A last group of $2r$ labels at near-pure laws costs exponentially many slots in this representation alone. The geometry and lift assembly remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T13:02:43Z",
+      "test": "Try to force the naive cost of one translated copy for each of the words on all three banks. Use prices arbitrarily near a pure mask with many zero-hit, one-hit or two-hit words and tiny positive coefficients elsewhere. Test whether grouping by a mask or by a common large coordinate loses a factor for the choice of that mask, or leaves an omitted word with a negative reading on an active facet. Challenge strictness at the stated diameter endpoint, a boundary winner outside the open-winner list, a lower-dimensional body, new vertices from truncation, and a common clearance scale when inactive slacks are arbitrarily small. On ties and strict losers test the sign of translation and whether one fixed lifted column suffices even with a line in a fiber.",
+      "exposure": "I have checked thirteen earlier assignments in this run, covering mixed cuts, prices, signed rank, patterns, binary arrays, simultaneous ranks, regional redesign, local rank, coefficients, inherited bases, winner lists, triple edges and counts. I know the common-zero and pair readings, changes of support face, projection and slack interpolation, and some related program findings. Earlier searches and reports may have exposed overlapping material. I have not opened a revision for the current check."
+    },
+    "pin": {
+      "at": "2027-01-01T13:03:27Z",
+      "revision": "7aca51992ced687a54caaf81d0ca57e26d98addf",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/All.lean": "609b5bf897eb0dc4956d384a1bbf00ff5fdd78f027a0e4700aa94dc720834b2c",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/Cone.lean": "510bfe6f478098aad9ce7aa2bca7e59d5f35bcc5b5453a6af31134e061e13e93",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/Faces.lean": "3e58eb449a3448b2b4df803bcc887c53bba0d63f3df379bad78b4aaade44c132",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/Menu.lean": "fc9ee5223a16de380f9c23e8ca00d6fe86512be4b4b9a61e20fa548f764535e3",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/Prefixes.lean": "e03e47514b7b00006a7b95cec8e481acb9d64ae8977b67ed380ec31882069e3b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/all.md": "0ef553a2ede3d1baa0e2e4b506d632ef24fdcbbef0510b4ba3b11e2a528adc43",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/all_rows.py": "41a5f5312ee4ec8024633a2d9859543c56d584c6a1ac75be7de56107ace5c28c",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/checks.md": "5578ef7b900349b832b005c885d8765f3a15de05dcbe21d6ec64a855cd4f90e4",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/cone.md": "536920d69b23ae015bada0bf4c13b807d63e6837c89936f83863e6ce55923f52",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/cone.py": "6d540fd61124bdc98a57e498f1e7a563d958c0064ca389b35dbf6d3adde5c0c5",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/contacts.md": "3fa4dfaaa35989abd9863cbb3a1c62fa37cc7456ad22e9b717526499c93dfac7",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/fibers.md": "44f2af5967f96f31640057945673eba858bea1ef2ab57cb2b0da8d7563ef093b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/fibers.py": "8a6618f7eadcc69fe06ee77903a0e52a01ff63902c3556bdbb50c3f7c1d09098",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/gates.md": "43c1bedd479e94b2516e2a37003dec8edd3ccfcf8a2045aac7b67358bd70a667",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/menu.md": "7d4e46ffd212426816874bd3f0d399774b303e9fa05d676256646ab896d035f3",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/menu.py": "0b4bd365910bdcb06c06a48001c32a864755704b7b967913e06e1648203b2315",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/prefixes.md": "f0c6d6bfb8b97f79163a013f1561513673a24f7488043af2c303d98579141a3a",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-outer/prefixes.py": "3aa7d374e4bb86a14dcf75b57f203562aadf407befc99d151627c593eaec6e19"
+      }
+    }
+  }
+}
