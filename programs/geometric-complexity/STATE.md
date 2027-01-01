@@ -1,6 +1,18 @@
-# Geometry and Topology of Computation · 31 December 2026
+# Geometry and Topology of Computation · 1 January 2027
 
 [Overview](README.md) · [Control](CONTROL.md) · [Questions](FRONTIER.md) · [Prior art](LITERATURE.md) · [Proof register](OBLIGATIONS.md)
+
+## Objective mixtures at closeout
+
+**Open.** [The final review](sprints/objective-mixtures/runs/mixtures-jan01/reports/2027-01-01-174251-closeout.md) concerns a family of prices with a known common target winner. Put $`r=\lfloor n/12\rfloor`$ and $`D=n(n+1)/2`$. The [direct price](sprints/objective-mixtures/MODEL.md) $`B(n)`$ pays for one added body and one nonnegative factorization of all losses across all mixtures. Each word and each vertex of the body has to be covered, including ties and strict losers. A full cancellation pair supplies such a table, so $`B(n)\le V(C_n)`$.
+
+**Slack.** [Incomparable winner lists](sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-lists/review.md) give $`B(n)\ge(4-o(1))r^2\log_2 r`$ uniformly. [Counting target zero sets](sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-count/review.md) alone cannot improve the order. The [grouped rank test](#recovering-unique-disjointness-at-closeout) retains its common-column and shift hypotheses.
+
+**Pin.** [Two supplied bodies](sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-prices/review.md) require exponential width after averaging even at fixed singleton frequencies. Under the [V4](LITERATURE.md#virtual-formulations) zero-function comparison premise, [one redesigned lift](sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-trace/review.md) with the [shorter depth](sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-depth/review.md) gives $`B(n)\le\exp(O(\sqrt r\log(r+2)))`$. [Centered comparison](sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-centered/review.md) gives the same rate on a specified body. These checks leave the external input and polynomial cost open.
+
+**Faces.** The [one-facet review](sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-facet/review.md) reduces the uniform incidence question to one prescribed mask while allowing changes in size and budget constant. The [triple test](sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-cells/review.md) forces cubic cost or cubic contacts if all optimizer regions have only original price vertices. When both costs are $`O(N^2\log N)`$ on $`N`$ labels, the [repaired packing comparison](sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-packing/review.md) forces $`N^{4-o(1)}`$ distinct pairs of triples at new prices. The missing step is to charge simultaneous exclusions or switches to distinct inequalities after arbitrary redesign. [Earlier mixed-face estimates](#mixed-faces-at-closeout) keep their radius and face hypotheses.
+
+Whether the direct price grows faster than $`D\log D`$ remains open. A cheap direct table would still leave the full signed price, shared maxima and class questions unresolved.
 
 ## Recovering unique disjointness at closeout
 
