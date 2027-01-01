@@ -1,0 +1,53 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "tensor-prices",
+  "run": "tensor-prices-jan01",
+  "id": "tp-check-joint",
+  "question": "For $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, let $p(x)$ list the single bits and pair products on $n$ bits with distinguished slots $s,t,v_1,\\ldots,v_k$. For each $r$-subset $A$ of $[k]$ put $u_A(y)=-y_t+y_{st}+\\sum_{i\\in A}(y_{tv_i}-y_{sv_i})-\\sum_{i\\lt j,\\ i,j\\in A} y_{v_i v_j}$. Take every real probability mixture $u$ of these forms. For any one nonempty physical polytope $Q$ in the same space let $a$ be its minimum number of real linear lift inequalities with free equations, arbitrary affine projection and unbounded fibers allowed. Let $b$ be exact nonnegative rank over the reals of $-u(p(x))+\\max_{z\\in Q}u(z)-u(v)$ on all such mixtures against every pair of a Boolean word $x$ and a vertex $v$ of $Q$. A single factorization must pay every tie, strict loser and boundary law. Is there one $Q$ per size with polynomial $a$ and $a+b\\le\\exp(O(n^{1/3}\\log(n+2)))$? Limit the verdict to this structural cost.",
+  "family": "CHECK",
+  "test": "Decide the stated structural bound independently.",
+  "verifies": "tp-escape-plane",
+  "summary": "Confirmed one polynomial-lift $Q$ per size with $a+b\\le\\exp(O(n^{1/3}\\log(n+2)))$ for every real mixture and all word and vertex pairs.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tensor-prices-jan01/tp-escape-residual",
+    "uses=tensor-prices-jan01/tp-check-grid",
+    "uses=mixtures-jan01/om-check-depth"
+  ],
+  "subjects": [
+    "geometry",
+    "nonnegative rank"
+  ],
+  "significance": "This replaces the earlier square-root exponent on the direct mixture price and excludes a $2^{\\Omega(\\sqrt n)}$ lower bound for that price. The physical lift stays polynomial.",
+  "prior": "The verified grid transfer and deletion invariant supply the comparison graph and depth. Kurpisz, Potechin and Wirth Theorem 1 treats the full Boolean cube. The rational affine slice meets de Klerk and Vallentin Theorem 1.1. The revised cap degree uses the pinned construction after exposure. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-joint/review.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-joint/Joint.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-joint/Kernel.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-joint/stress.py"
+  ],
+  "published": "2027-01-01T19:25:20Z",
+  "obligation": "slack",
+  "premises": "For $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, one nonempty physical polytope per size, real linear lifts with free equations and arbitrary affine projection. Every probability mixture on the specified masks uses one lift point across all word and vertex pairs. One common dilation, exact nonnegative rank, all ties, boundary laws and strict losers included. The centered rational approximation is used only on the finite encoded grid.",
+  "gap": "Only the direct structural price is confirmed. Polynomial total cost remains open because the moment order and the nested test depth both grow. No upper bound on virtual extension complexity follows. The separate planar minimum and the restricted sparse lower test are outside this verdict.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T19:11:41Z",
+      "test": "Focus on the s=0,t=1 branch where exactly one and two hits both vanish. Try to break a common cheap list by mixing masks from two overlapping families, including a vanishingly rare third mask, and testing both sides of a change of maximizing vertex. Compare laws with equal one- and two-point marginals. Check whether tied and nearly tied columns can all be charged by the same nonnegative factors, without a rowwise choice of column functions or one factor per law. Independently derive the support and loss on the proposed lift, check physical vertices versus lifts, and count every label and lift inequality including rounding for r=3 and nonperfect cubes.",
+      "exposure": "Returning reviewer for seven earlier tensor-prices checks, including the opening price check, contacts, powers, spectrum, grid, shrink and threshold. I have read the sprint and transfer setup, related records on mixture and contact methods and earlier search results. I know the earlier square-root scale comparison and the need to pay every loser. I reviewed the separate two-count shifted Hamming calculation as background. I have not knowingly studied a proof of this cube-root structural cost. Previous listings or searches could have contained related entries."
+    },
+    "pin": {
+      "at": "2027-01-01T19:11:56Z",
+      "revision": "0967b2fa1365fab5c78af3c45fd6e8573b2353b7",
+      "files": {
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-escape-plane/Hits.lean": "e52bd645a4dcbd2c17a8b6a3d86b0dff748cf2f27c2a34b9380ca334582035a9",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-escape-plane/checks.py": "e04f60e576b44b60fe24eaca33e2ee0a49f90143716ba36ab1657041ca336a47",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-escape-plane/hit.md": "fe48e7c14e379298d4665a6386e2db7add033306f203d0351d2fae2950d23f86",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-escape-plane/limits.md": "f167c006b3b96f53f9923ceb0cb8541899aa7aa19e1db2fc3e555e9e82e9c1f5",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-escape-plane/limits.py": "f604de60da1cd715f6adaaf23e6473bfec8d769008a1c78f30a6a75cdce2c9c4",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-escape-plane/plane.md": "62594dd10fa698574bc84ccd0fcd0f3fe5e622ed356a4201595e5719eb7d515a",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-escape-plane/review-notes.md": "bb8042295676d13bfb50ca1abc6d119b8692ada11b230d19a65255cd43062ea3"
+      }
+    }
+  }
+}
