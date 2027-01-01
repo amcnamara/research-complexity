@@ -12,7 +12,9 @@ CUT · [transfer](../../../../../../OBLIGATIONS.md) · author candidate from `4c
 
 Here the one comparison $Y$ must be nonnegative and lie between $`(1-\epsilon)S`$ and $`S=M+T_Q`$ on the whole continuum. It must equal $S$ for every zero-word column, every contact and every pair whose original vertex projects to a vertex within $R$ edges of **any** projected winner at the row. Include all ties. The cost bound is uniform over positive tolerances. We allow the dilation to depend on the tolerance.
 
-One common row function, the minimum normalized nonzero word form, supplements the deficit dictionary. The key is to require many intermediate sign comparisons between each two word forms. An edge in the projected polytope can reverse at most one of their distinct intervening hyperplanes. The construction uses no invisible slot.
+One common row function, the minimum normalized nonzero word form, supplements the deficit dictionary. The key is to require many intermediate sign comparisons between each pair of word forms. An edge in the projected polytope can reverse at most one of their distinct intervening hyperplanes. The construction uses no invisible slot.
+
+For $`R\ge1`$ the [deficit column criterion](cone.md) shows why a supplement is necessary when using only nonnegative combinations of deficit columns at polynomial cost. It leaves the gap of one in (1) for unrestricted rank. The [finite replay](replay.md) includes projected ties, duplicate images, nonvertices and adverse rows.
 
 ## The price space and the comparisons
 

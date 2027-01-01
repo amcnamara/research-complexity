@@ -6,7 +6,7 @@ CUT · [transfer](../../../../../../OBLIGATIONS.md) · author candidate. This co
 
 Use the [direct table](../../../../TRANSFER.md#1-the-actual-table) at $`r=\lfloor n/12\rfloor\ge3`$, $k=3r$, with all mask laws, words and vertices. For **every** nonempty real physical polytope $Q$ let $P$ be its projection to visible pair coefficients. Write $T$ for the original vertex deficits, $M$ for the word table with no vertex index, and $S$ for their sum on paired columns. The following are equivalent.
 
-1. For some nonnegative matrix $A$, the comparison $Y=TA$ satisfies $Y\le S$, pays every contact exactly, and pays the **single word reading the pair 12** exactly at every original vertex projecting to a neighbor of any projected winner at that row.
+1. For some nonnegative matrix $A$, the comparison $Y=TA$ satisfies $`Y\le S`$, pays every contact exactly, and pays the **single word reading the pair 12** exactly at every original vertex projecting to a neighbor of any projected winner at that row.
 2. There is a vertex of $P$ winning on **all** actual prices, and $M=TN$ for some nonnegative $N$.
 3. The entire exact table satisfies $S=TE$ for some nonnegative $E$.
 
@@ -23,7 +23,7 @@ This uses no prescribed relative accuracy, no zero-word restriction off contacts
 
 Use the linear identification with pair space from [the construction](visible.md#the-price-space-and-the-comparisons), which preserves the visible graph. Put $`e=e_{12}`$. The word setting the two indicated labels and no other bits has loss $`p(w)=w^\top e`$. The pure rows missing that pair span $`e^\perp`$.
 
-Indeed the pair vectors of all $r$-subsets of a set of $k-1$ labels span its full pair space. For coefficients annihilating all of them, interchange two chosen labels $i,j$. The differences of their coefficients against the other labels sum to zero on every subset of size $r-1$ of those others. Exchanging elements there makes all differences equal, hence zero. All pair coefficients are therefore equal and the original vanishing gives zero. Apply this once omitting label 1 and once omitting label 2. The two spaces together contain every coordinate except 12.
+Indeed the pair vectors of all subsets of size $r$ drawn from $k-1$ labels span its full pair space. For coefficients annihilating all of them, interchange two chosen labels $i,j$. The differences of their coefficients against the other labels sum to zero on every subset of size $r-1$ of those others. Exchanging elements there makes all differences equal, hence zero. All pair coefficients are therefore equal and the original vanishing gives zero. Apply this once omitting label 1 and once omitting label 2. The two spaces together contain every coordinate except 12.
 
 Choose a mixture $`w_0`$ of these pure rows avoiding every equality between vertices of $P$ whose difference is outside the line $`\mathbb R e`$. Each such equality misses some allowed row by the span calculation. Finitely many proper hyperplanes cannot cover the relative interior of their hull. All projected winners at $`w_0`$ now lie on a common line parallel to $e$. Their face is
 
