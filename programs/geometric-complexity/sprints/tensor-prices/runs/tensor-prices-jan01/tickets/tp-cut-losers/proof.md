@@ -17,7 +17,7 @@ In fact, for the flags lift of size $`p=n^{O(1)}`$ the two separate charges are
  a\le mp,\qquad \mathrm{rank}_+(Y)\le d+p.                      \qquad (2)
 ```
 
-The size bounds are uniform over positive tolerances. The physical dilation may depend on the tolerance. The row and column functions are arbitrary finite nonnegative reals. No choice of location, cut, law or test is needed to define $Y$. This rules out a superpolynomial obstruction from this condition at any prescribed polynomial radius. It leaves room for a gain over $`D\log D`$.
+The [sharper count and physical controls](stress.md) reduce $m$ to $`dR+1`$ in these bounds and give a matching example for the selection step. The size bounds are uniform over positive tolerances. The physical dilation may depend on the tolerance. The row and column functions are arbitrary finite nonnegative reals. No choice of location, cut, law or test is needed to define $Y$. This rules out a superpolynomial obstruction from this condition at any prescribed polynomial radius. It leaves room for a gain over $`D\log D`$.
 
 ## Placing copies in the given space
 
@@ -69,7 +69,7 @@ For the charge, factor $`T_v(w)=\sum_{i=1}^p f_i(w)g_i(v)`$ by lift duality. Fix
 
 ## Dilation and the limits of exactness
 
-Use [ESCAPE, §§2–5](../tp-escape/flags.md) at `0472b75f210815668f2ea2896af33010f7d6fefd`, with the [independent review](../tp-check-contacts/review.md) at `53953758afc181a0f8088cba385858107269c6dc`. The input consists of a pair-space polytope $E$ of polynomial lift size $p$ and a common nonnegative predictor $H$ of width $d$. Its row factors are barycentric weights by face dimension, with word losses at flag vertices as column coefficients. It equals $M$ at contacts. For each column it is affine on every closed winning cell. On the finite list of cell vertices and all columns choose $C\ge1$ so that $`|M-H|\le C T_v`$, using agreement when the denominator vanishes. Affinity and the triangle inequality give the same bound throughout each cell. No lower bound on a positive deficit in the continuum is needed.
+Use [ESCAPE, §§2–5](../tp-escape/flags.md) at `0472b75f210815668f2ea2896af33010f7d6fefd`, with the [independent review](../tp-check-contacts/review.md) at `53953758afc181a0f8088cba385858107269c6dc`. The input consists of a pair-space polytope $E$ of polynomial lift size $p$ and a common nonnegative predictor $H$ of width $d$. Its row factors are barycentric weights by face dimension, with word losses at flag vertices as column coefficients. It equals $M$ at contacts. For each column it is affine on every closed winning cell. On the finite list of cell vertices and all columns choose $`C\ge1`$ so that $`|M-H|\le C T_v`$, using agreement when the denominator vanishes. Affinity and the triangle inequality give the same bound throughout each cell. No lower bound on a positive deficit in the continuum is needed.
 
 Now use $`\lambda E`$ in (3), still writing $v$ and $`T_v`$ in undilated units. Set $`\delta=\min(\epsilon,1/2)`$, $`\lambda\ge 2C/\delta`$ and take $`A=H+(\lambda-C)T_v`$ on that copy. The choice (5) is unchanged by common positive scaling. Formula (6) becomes
 
