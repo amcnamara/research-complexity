@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "tensor-prices",
+  "run": "tensor-prices-jan01",
+  "id": "tp-check",
+  "question": "Fix at least two sites with finite nonempty index sets and nonnegative weights on their nontrivial unordered bipartitions $C$, summing to one. For a nonzero nonnegative real tensor $X$, let $K_C(X)$ be the convex hull of arrays between zero and $X$ entrywise having matrix rank at most one across $C$. For a probability law $P$ on positive entries put $h_C(X,P)=\\min_{R\\in K_C(X)}\\sum_{e:P(e)>0}P(e)\\log_2(X_e/R_e)$, with infinite loss at a missing entry. Define $F(X)=2^{\\sup_P\\sum_C w_C h_C(X,P)}$, $F(0)=0$ and $F^0(X)=F(\\mathbf1_{X>0})$.\n\nDecide separately for both functions whether they are nonincreasing under products of sitewise nonnegative linear maps, additive on direct sums tagged at every site, and submultiplicative on Kronecker products paired site by site. Is $F^0$ multiplicative? For weights concentrated on one cut, does $F$ equal the minimum sum of nonnegative weights of members of $K_C(X)$ of rank at most one across that cut whose weighted sum dominates $X$ entrywise? State any necessary restrictions.",
+  "family": "CHECK",
+  "test": "Decide each claim in the statement independently.",
+  "verifies": "tp-price",
+  "summary": "With one common law both prices are locally monotone, additive on tagged sums and submultiplicative. The support price is multiplicative and the one-cut numerical price equals fractional cover cost with excess allowed.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Confirms the opening price rules. Three Lean lemmas check the independent certificate argument in part. No unrestricted cost bound follows here.",
+  "prior": "Csiszár et al. Lemma 15 and Theorem 16(i) cover the support channel and convex corner products. Boreland et al. Corollary 6.8 gives the maximum entropy identity. Chee et al. Lemma 4.6 covers matrix supports. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check/review.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check/adverse.py",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check/Certificates.lean"
+  ],
+  "published": "2027-01-01T17:32:20Z",
+  "obligation": "slack",
+  "premises": "Section 2 only. Finite nonnegative real tensors, fixed normalized cut weights, one law across cuts, product local nonnegative maps, tags at every site and sitewise pairing. One cut charges the total weight of individually dominated atoms with aggregate excess allowed.",
+  "gap": "No verdict on numerical multiplicativity or later PRICE work. To use $F$ after redesign, exhibit a large price for each affordable body and charge construction of its common test tensor to the same representation.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T17:21:44Z",
+      "test": "Possible failure: a joint product rectangle saves on log loss by correlating the two factors, or local merging forces different pulled-back laws for different cuts. First test overlapping rectangles on the three-entry L support and its square: project every joint rectangle to the factors, test the product of independent log-optimality certificates against all of them including non-product choices, with laws allowing zeros. Try to extend per cut at a single common product law. Test merges with unequal input masses against a common conditional preimage kernel, separately for Boolean support. Check tag leakage via cross minors and the single-cut price by separation including boundary laws and zero tensors.",
+      "exposure": "No previous exposure to this assignment, parent proof or run evidence. Only the statement, GOAL and scoped instructions read. Familiar with convex duality, fractional covers and entropy in general."
+    },
+    "pin": {
+      "at": "2027-01-01T17:23:37Z",
+      "revision": "4529bbda0f9b89ce95cd552baaf13095d3828b3b",
+      "files": {
+        "programs/geometric-complexity/sprints/tensor-prices/TRANSFER.md": "1e1ee8c938b67226a5b78fb51c0ffa49bea280d089d1d69ea599492bbaba390b"
+      }
+    }
+  }
+}
