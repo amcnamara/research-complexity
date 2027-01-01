@@ -1,0 +1,13 @@
+# Checking contacts with changing classes
+
+The [proof](symmetry.md) at `04c8bcbdc82149ac89e7e92dd83b1db1a4db8e20` uses the [same comparison pin](incidence-checks.md). These are author checks.
+
+* [Exact arithmetic](symmetry.py) checks the formal binomial identities and replacement differences in 5,355 cases including 1,135 with a negative formal weight. In 2,688 entries on two three-slot systems at $r=2$, direct averages over the conditional masks agree with the corrected products for every label subset and all three shifts. The assignments include empty and overfilled classes. Of those entries 1,711 need a nonzero combined correction. The same file checks 4,130 large-count intervals and entries, and 20 band lists through five classes with successive ratios as small as $`2^{-160}`$. The band tests concern the scalar implication given (2), without implementing generic forms or building the entire summand.
+* [Lean 4.19.0](Symmetry.lean) checks the separated fractions, signed integration under the moment identities, telescoping, the large-count self-term and scalar reserve, size differences and the offset charge. The seven axiom reports at trust zero use only `propext`, `Classical.choice` and `Quot.sound`. See [the shared slack check](Edges.lean) for the finite lift identity. The general moment counts, projection, simultaneous factor assembly, cost, cell interpolation and face conclusion remain hand proofs.
+* I compared both semantic indexes for partial exchangeability, aggregate moments and nonnegative rank. The closest program controls were [GLUE](../om-glue/patterns.md) and [DESCENT](../om-descent/profiles.md). The [Fontana and Semeraro count identity](https://iris.polito.it/retrieve/2f194e60-a60a-4a7e-996f-357ed563e661/ExchBern_jspi_Rev2.pdf#page=27) at (5.1)–(5.2) uses a specified partition. Here the partition may change with the row, and even the assigned class sizes may be wrong at the columns. The count identity also follows directly by symmetrization. Citation and reference lookups for `arXiv:2101.07693` and `10.1016/j.jspi.2022.11.005` returned no links under [the coverage limits](incidence-checks.md). I checked the repository copy of the primary statement. Edition differences, priority and independent verification remain open.
+
+```sh
+d=programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-outer-incidence
+python3 -B "$d/symmetry.py"
+(cd lean && LEAN_PATH="$(printf '%s:' "$HOME"/Workspace/math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Symmetry.lean")
+```
