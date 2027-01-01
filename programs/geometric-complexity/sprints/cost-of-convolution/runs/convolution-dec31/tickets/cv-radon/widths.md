@@ -18,13 +18,13 @@ These are lower requirements for weaker observations. They do not increase the k
 
 ## A patch and two actual faces of each lift
 
-Fix a direction $u$ whose value on $p_x$ is
+Fix a direction $u$ whose value on $`p_x`$ is
 
 ```math
  -x_n-\sum_{i\lt n}x_i x_n=-x_n\Big(1+\sum_{i\lt n}x_i\Big).
 ```
 
-The whole zero face has $x_n=0$. Its opposite is the single all-ones word of value $-n$. Let $L$ drop all coordinates involving the last bit, let $`p_*`$ be the remaining all-ones vertex, and put
+The whole zero face has $`x_n=0`$. Its opposite is the single all-ones word of value $-n$. Let $L$ drop all coordinates involving the last bit, let $`p_*`$ be the remaining all-ones vertex, and put
 
 ```math
  K_+=F_K(u),\qquad K_-=F_K(-u),\qquad H_K=L(K_+)+(-L(K_-)).

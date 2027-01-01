@@ -45,10 +45,10 @@ theorem literalChords {S : Type*} (b : S → I → ℝ)
   · simpa [si, sj, sl, ui, uk] using eq s u
   simpa [si, sj, sk, sl] using eq s s
 
-private theorem line (sep : Chords p) (room : Spare I) (z : I) (x : I → E)
+private theorem line (allowed : Set ℝ) (sep : Chords p) (room : Spare I) (z : I) (x : I → E)
     (edge : ∀ a b, a ≠ z → b ≠ z → a ≠ b →
-      ∃ s ∈ Set.Icc (0 : ℝ) 1, x a - x b = s • (p a - p b)) :
-    ∃ s ∈ Set.Icc (0 : ℝ) 1, ∃ d : E, ∀ i, i ≠ z → x i = s • p i + d := by
+      ∃ s ∈ allowed, x a - x b = s • (p a - p b)) :
+    ∃ s ∈ allowed, ∃ d : E, ∀ i, i ≠ z → x i = s • p i + d := by
   obtain ⟨a, b, ab, az, _, bz, _⟩ := room z z
   obtain ⟨s, hs, hab⟩ := edge a b az bz ab
   refine ⟨s, hs, x b - s • p b, ?_⟩
@@ -94,25 +94,25 @@ private theorem parallel (sep : Chords p) (room : Spare I) (x : I → I → E)
         abel
   exact sub_eq_zero.mp (sep i k j l ik jl ij il _ _ h).1
 
-/-- From the two families of exposed segments to two scales and a single translation.
+/-- The same proof works for fractions of edges and arbitrary signed coefficients.
     Values x i i are arbitrary and never used. -/
-theorem commonScales [Nonempty I] (sep : Chords p) (room : Spare I) (x : I → I → E)
+theorem scalesIn [Nonempty I] (allowed : Set ℝ) (sep : Chords p) (room : Spare I) (x : I → I → E)
     (columns : ∀ j i k, i ≠ j → k ≠ j → i ≠ k →
-      ∃ s ∈ Set.Icc (0 : ℝ) 1, x i j - x k j = s • (p i - p k))
+      ∃ s ∈ allowed, x i j - x k j = s • (p i - p k))
     (rows : ∀ i j l, j ≠ i → l ≠ i → j ≠ l →
-      ∃ s ∈ Set.Icc (0 : ℝ) 1, x i j - x i l = s • (p l - p j)) :
-    ∃ a ∈ Set.Icc (0 : ℝ) 1, ∃ b ∈ Set.Icc (0 : ℝ) 1, ∃ t : E,
+      ∃ s ∈ allowed, x i j - x i l = s • (p l - p j)) :
+    ∃ a ∈ allowed, ∃ b ∈ allowed, ∃ t : E,
       ∀ i j, i ≠ j → x i j = t + a • p i - b • p j := by
   classical
-  choose a ha d hd using fun j => line sep room j (fun i => x i j) (columns j)
+  choose a ha d hd using fun j => line allowed sep room j (fun i => x i j) (columns j)
   have negRows : ∀ i j l, j ≠ i → l ≠ i → j ≠ l →
-      ∃ s ∈ Set.Icc (0 : ℝ) 1, -x i j - -x i l = s • (p j - p l) := by
+      ∃ s ∈ allowed, -x i j - -x i l = s • (p j - p l) := by
     intro i j l ji li jl
     obtain ⟨s, hs, h⟩ := rows i j l ji li jl
     refine ⟨s, hs, ?_⟩
     rw [← neg_sub (p l) (p j), smul_neg, ← h]
     abel
-  choose b hb e he using fun i => line sep room i (fun j => -x i j) (negRows i)
+  choose b hb e he using fun i => line allowed sep room i (fun j => -x i j) (negRows i)
   have hr : ∀ i j, j ≠ i → x i j = (-b i) • p j + -e i := by
     intro i j ji
     rw [neg_smul, ← neg_add, ← he i j ji, neg_neg]
@@ -133,6 +133,29 @@ theorem commonScales [Nonempty I] (sep : Chords p) (room : Spare I) (x : I → I
   rw [hd j i ij, ca j o, t]
   abel
 
+/-- Closed segments for a convex summand. -/
+theorem commonScales [Nonempty I] (sep : Chords p) (room : Spare I) (x : I → I → E)
+    (columns : ∀ j i k, i ≠ j → k ≠ j → i ≠ k →
+      ∃ s ∈ Set.Icc (0 : ℝ) 1, x i j - x k j = s • (p i - p k))
+    (rows : ∀ i j l, j ≠ i → l ≠ i → j ≠ l →
+      ∃ s ∈ Set.Icc (0 : ℝ) 1, x i j - x i l = s • (p l - p j)) :
+    ∃ a ∈ Set.Icc (0 : ℝ) 1, ∃ b ∈ Set.Icc (0 : ℝ) 1, ∃ t : E,
+      ∀ i j, i ≠ j → x i j = t + a • p i - b • p j := by
+  exact scalesIn (Set.Icc (0 : ℝ) 1) sep room x columns rows
+
+/-- Signed slopes of linear pieces on the cones of the difference body. -/
+theorem signedScales [Nonempty I] (sep : Chords p) (room : Spare I) (x : I → I → E)
+    (columns : ∀ j i k, i ≠ j → k ≠ j → i ≠ k →
+      ∃ s : ℝ, x i j - x k j = s • (p i - p k))
+    (rows : ∀ i j l, j ≠ i → l ≠ i → j ≠ l →
+      ∃ s : ℝ, x i j - x i l = s • (p l - p j)) :
+    ∃ a : ℝ, ∃ b : ℝ, ∃ t : E,
+      ∀ i j, i ≠ j → x i j = t + a • p i - b • p j := by
+  simpa only [Set.mem_univ, true_and] using
+    (scalesIn Set.univ sep room x
+      (by simpa only [Set.mem_univ, true_and] using columns)
+      (by simpa only [Set.mem_univ, true_and] using rows))
+
 /-- The common affine terms cancel when two equal width germs are
     compared at zero and at a positive displacement. -/
 theorem slopeBalance {cr cq cc sr sq sc t : ℝ} (ht : 0 < t)
@@ -142,8 +165,20 @@ theorem slopeBalance {cr cq cc sr sq sc t : ℝ} (ht : 0 < t)
   apply mul_left_cancel₀ ht.ne'
   linarith
 
+/-- On a specified cone, cancellation of the two gaps and an interior
+    linear piece force the same difference at a possibly tied boundary ray.
+    The two linear slopes are measured at the fixed interior direction. -/
+theorem coneValue {r q r' q' dr dq ru qu t : ℝ} (ht : 0 < t)
+    (R : r' = r + t * dr) (Q : q' = q + t * dq)
+    (balance : r + t * ru - r' = q + t * qu - q') :
+    ru - qu = dr - dq := by
+  apply mul_left_cancel₀ ht.ne'
+  linarith
+
+#print axioms coneValue
 #print axioms literalChords
 #print axioms commonScales
+#print axioms signedScales
 #print axioms slopeBalance
 
 end RadonWidth
