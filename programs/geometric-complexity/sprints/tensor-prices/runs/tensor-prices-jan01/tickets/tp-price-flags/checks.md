@@ -35,7 +35,7 @@ The suggested adverse test is a mixture with positive weights at many widely sep
 | [Span recovery](spans.md) at `ba1121648` | One polynomial change on all marked rows works for a choice of those very winners, and for the stated identifiable spans. | The joint lower test already uses equal weights. The upper test covers arbitrary weights in the family. |
 | [Rank](rank.md) at `30ead38db` | For moment rank at most $h$ and all segments to uniform, cost is $`k^{O(1)}\exp(O(h^{1/4}\log(h+2)))`$, including open perturbations. | At general rank this still allows superpolynomial cost. |
 
-A useful threshold for another test is the factor $8l$ in the retained ellipsoid, where $l$ counts effective moment directions including the constant. This factor gives a count cap on the order of $`\sqrt l`$ and the proof uses square degree on the order of $`l^{1/4}`$. A constant bound in the required directions would suffice for polynomial cost by this argument. Arbitrary matrix domination need not have constant loss. A lower bound must also allow decreasing the slots in different ways, since the multiplier restriction fails on the polynomial example.
+A useful threshold for another test is the factor $8l$ in the retained ellipsoid, where $l$ counts effective moment directions including the constant. This factor gives a count cap on the order of $`\sqrt l`$ and the proof uses square degree on the order of $`l^{1/4}`$. A constant bound in the required directions would suffice for polynomial cost by this argument. The [marked facet test](cap.md) shows the linear loss is necessary for uniform domination over inputs, even for arbitrary allowed centers. A better argument could exploit the absence of actual violations specifically on genuine inputs. A lower bound must also allow decreasing the slots in different ways, since the multiplier restriction fails on the polynomial example.
 
 ## Formal and finite checks
 
@@ -45,6 +45,7 @@ The Lean toolchain is 4.19.0 at `6caaee842e94` with Mathlib `c44e0c8ee63ca166450
 * [Centers.lean](Centers.lean) checks nine steps including the threshold arithmetic, scalar consequence of determinant expansion, localization, sums of errors, weighted halving and the ordering identity. [centers.py](centers.py) checks 3,072 signed grid readings, 192 surviving violations, three matrix updates, 1,152 tensor evaluations, 99 interpolation tests and 546 residual steps, including deliberately unequal weights.
 * [Matching.lean](Matching.lean) checks six statements including cross intersections and the exponent controlling repeated color requirements. [matching.py](matching.py) checks 12,288 marked signs, 6,561 colorings, 1,296 ordered pairs of a nontrivial matching, inclusion moments and threshold rounding.
 * [spans.py](spans.py) checks 480 prefix patterns, the dual product identity, five independent coordinate product examples and 729 recovered projector entries. [Rank.lean](Rank.lean) checks six statements including the score on a two-exchange ball and the scalar floor and projection error bounds. [rank.py](rank.py) checks 140 compressed moments against direct uniform expectation, three ball spans, 56 positive scores and 486 projector entries with and without a dominant uniform background.
+* [cap.py](cap.py) checks 160 word formulas, five large parameter choices and 21,143 pair incidences across 373 lines for the uniform domination limitation.
 
 The geometric transfers, interval symmetrization, full spectral and determinant arguments, the cap identity, rectangle estimate, bit theorem, matrix constructions, asymptotic bounds and compilation to one physical lift rely on the indicated hand proofs and external results. The finite checks run specified small examples. They do not build an optimizer or verify the general inequalities by computation.
 
@@ -53,7 +54,7 @@ d=programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/t
 for name in Flags Centers Matching Rank; do
   (cd lean && LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/$name.lean") || exit 1
 done
-for name in flags centers matching spans rank; do
+for name in flags centers matching spans rank cap; do
   python3 -B "$d/$name.py" || exit 1
 done
 python3 -B programs/geometric-complexity/sprints/tensor-prices/controls.py
