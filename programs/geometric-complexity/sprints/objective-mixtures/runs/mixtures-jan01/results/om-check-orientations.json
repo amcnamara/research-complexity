@@ -1,0 +1,70 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-orientations",
+  "question": "One conditional structural review only. Let $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, $d=\\binom{k}{2}$. The actual prices $w$ are the pair frequencies of every probability mixture of $r$-subsets of $[k]$. Words $x=(s,t,V)$ have two bits and $V\\subseteq[k]$. Write $y^\\top a_x=t(1-s)M(y)+(s-t)\\sum_{j\\in V}p_j(y)+\\sum_{\\{j,l\\}\\subseteq V}y_{jl}$ where $M(y)=\\sum_{j<l}y_{jl}/\\binom r2$, $p_j(y)=\\sum_{l\\ne j}y_{jl}/(r-1)$. Zero is a known common winner.\n \nTake polynomially many homogeneous comparisons $u_a(y)=\\max_{b=0,1}(L_{ab}^\\top y+\\sum_{j<a}m_{abj}u_j(y))$ with real $m_{abj}\\ge0$. Let $F=\\{s\\ge0:s_{a0}+s_{a1}=1+\\sum_{j>a,b}m_{jba}s_{jb}\\}$, $\\pi(s)=\\sum_{a,b}s_{ab}L_{ab}$, $H=\\pi(F)$ with support $\\sum_a u_a(y)$. Take a polynomial list $A_i$ of linear forms in $(y,u)$ nonnegative on the exact graph. For each vertex $z$ write $N_z$ for its normal cone and $W_z=\\{y\\in N_z:y^\\top a_x\\ge0\\ \\forall x\\}$. Assume each vertex with $W_z\\ne N_z$ is assigned a single index $i$ for which $W_z=\\{y\\in N_z:A_i(y,u(y))=0\\}$. Let $Z_i$ collect those assigned to $i$. The active faces for index $i$ are all maximizing faces $H^w$ for actual prices with $A_i(w,u(w))>0$. Let $F_w$ be the whole preimage of $H^w$ in $F$.\n \nAre these three conditions equivalent at polynomial cost in $n$? (i) At some finite common $\\gamma\\ge1$ per size, one polynomial-width nonnegative factorization pays $w^\\top a_x+\\gamma(h_H(w)-w^\\top z)$ for all actual prices, words and vertices, including all ties and losers. (ii) For each $i$ a polynomial-lift polytope inside $H$ contains $Z_i$ and misses all its active faces. (iii) For each $i$ a polynomial-lift polytope inside $H$ contains every active face and misses $Z_i$, and the same lift admits an affine choice of preimages of $\\pi(s)$ on each entire active $F_w$, possibly different maps per face. Free equations and unbounded fibers allowed. Give scoped verdicts on these implications only. Assume the stated geometry. No general signed objectives, cryptanalysis, solver development or related algorithms. Fresh test and prior exposure freeze before one revision.",
+  "family": "CHECK",
+  "test": "Do both orientations of face separation have polynomial cost exactly when the stated joint width is polynomial?",
+  "verifies": "om-dual-losers",
+  "summary": "Under the comparison and guard hypotheses, polynomial joint width is equivalent to each face separation test. The test retaining active faces includes affine sections on their full flow preimages.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Both orientations characterize a shared factorization with exact losses and ties. The proof explains how to charge one lift per guard even when distinct active faces use different affine maps.",
+  "prior": "The fixed contact cone and shifted guard in contact.md and marked.md isolate equality. Compare Sadraddini and Tedrake, arXiv:1903.05214v1, Theorem 1, and Bogart, Contois and Gubeladze, arXiv:1111.3880v3, Proposition 2.1. Here an affine section on a face extends off that face with allowance proportional to the gap. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-orientations/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-orientations/Flow.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-orientations/control.py"
+  ],
+  "published": "2027-01-01T13:31:23Z",
+  "obligation": "slack",
+  "premises": "For $r=\\lfloor n/12\\rfloor\\ge3$, use all pair marginals of real laws on $r$-subsets of $[3r]$ and all specified word modes. Assume the polynomial comparison system with nonnegative earlier coefficients, its entire flow lift $F$, and polynomially many linear guards nonnegative on the true graph. Each marked vertex has one assigned guard whose zeros on its normal cone are exactly the correct word signs. One factorization pays $w^\\top a_x+\\gamma(h_H(w)-w^\\top z)$ at a common finite $\\gamma\\ge1$ per size for all prices, words and vertices. Each separator lies inside $H$. The orientation retaining active faces requires one common lift per index with an affine section on each whole $F_w$. Count polynomially many real inequalities, with equations free and unbounded fibers allowed.",
+  "gap": "Only the equivalence of (i), (ii) and (iii) in affine.md is confirmed. The guard assignment and geometry are assumed. Existence of polynomial separators is open. Pointwise inclusion alone supplies no affine selection for a prescribed lift. The geometric construction, duality and resource counts remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T13:20:02Z",
+      "test": "Try to break reversal of the two inclusions on a tied square face. Separate lifts at its four corners can obey all incidence tests but force incompatible diagonal sums, particularly with several comparison choices projecting to the same point. Test a whole preimage including degenerate comparisons, a free line and distinct branch weights, and charge any choice per face. Let active prices tend to a zero guard while a losing vertex becomes tied. Look for a ratio that blows up, a sign error in the word shift, or a width charge per price or word when moving from a common factorization to one polytope and back. Include empty assignments and no active prices.",
+      "exposure": "I reviewed fourteen earlier tickets in this run on mixed cuts, prices, signed rank, patterns, binary arrays, simultaneous ranks, regional redesign, local rank, coefficients, inherited bases, winner lists, triple edges, counts and clearance. I know the pair readings, common zero, support faces, comparison lifts, shifted slack factorizations, facet tests and grouped translation argument. I saw some related program reports, headings and searches and may have seen overlapping ideas. I have not opened a source for this assignment."
+    },
+    "pin": {
+      "at": "2027-01-01T13:20:55Z",
+      "revision": "244684f083b371c33f53cc530d9a22de9fe0dc63",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/Columns.lean": "6d219d449783dfe72706e9d2c840019c6fbb5971e4433ca0786ac4f235c5775d",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/Dimension.lean": "b6974e6f17461f55546eac94eb8badc7c7db2d1b353bfec40c17e2d0ee20205b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/Faces.lean": "49b94c10cd3cbe7d2de8cba191711f9ab112ca8f773a59dad5b89e41ee2d9882",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/Marked.lean": "056510296227c0c017b3404fcf4f7b2dc05006c437e4f90ce9c0d076681ffa95",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/Payment.lean": "052d283cbdcc0ba556e992af9e9bcc3f521860f3b0d374cba7bee9c875c648a2",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/Prefix.lean": "bc00586cc2130b6f4a7e62f436323ec23947e26576900c31c9de488e79a79939",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/Refit.lean": "3117b9951718600e591be21e63affd14fb62c123a2f3401fcac38050b68eb474",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/Subface.lean": "5e0035db3c70d3155f20643b9c2d9bb0427e23152ec225c0c92b128aae744547",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/Support.lean": "ed0fc1672a13a2812d13631a70c11ba1fca2b8acffda72f30708636da3a49012",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/Volume.lean": "abeb6b6d11890a129c6ac062acd1c84e78393672b36b7329b92b021508a14923",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/affine.md": "790866d6b9a2e249e43da5ba84395df2ae7435635cebda232d519d28ce9855c9",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/affine.py": "c8cfa87769b0efb7e190217f39c42d80fec627d57b39b2dc88bd3aea3fa05453",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/checks.py": "49e1c53a70c571f3b4cb0c3d3b85dea73bf64f3e86091d16ecd2b70c5f3f6a57",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/columns.md": "062f9bbc8b9f5781253d241aed540754ddfc5238c3a91a4649e88c81714621d8",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/contact.md": "8b67a154d61f959e357b49f013a7cb91701c344690a680c91abb23118af1b5c1",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/dimension.md": "be0b6999b8592223474e8a9c05dd622a0d0053e92fa620c2e9cdba3e6766268a",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/dimension.py": "6d727141c89437f3fdc66f7810da334bf3743b6a7ba0ef5ddd0d3737f08bc9b5",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/faces.py": "fc3f98de3af14a03df998a8b2cf647decd2297d6b2ad79cf8319633e56bdf49a",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/marked.md": "0b90315863ba6dc12f4f516cc8560b8b386b2629b3f180d6539bf7d2cd5cfec5",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/marked.py": "ac54bd54197d7936b1681a75890752499da44c296f2254b41b49f0345be47617",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/payment.md": "6edfd3655ac6048308771fde9196fd19fb5a4e13c82618dbdc457040d14de6c9",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/prefix.md": "63dbb31ed160371a36f7c7bc8c1732f5472d21b94d63c35ea1fe2dea6350492e",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/prefix.py": "8f60d1d165f96c3907cc9c2495c560a400d10c0df2d991dc33fc87263cf667c9",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/refit.md": "645bc36ccebb9aa494b85b800d8b88b72aaa8dad5e45351de41b0890db1dde69",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/refit.py": "d7ef72b71f103a7895378a771204832113e11aade68afe14cc4ceec046ddbeea",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/subface.md": "8ba522908c02867c64c2b6c9b8bc67485fe21e7dc6236ab0971d565975f89f93",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/subface.py": "0ae93ccf790858737f78b3f0b5cd5d995ab67099b9fdd5d925fd9fd31ede6791",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/supports.py": "2c6f5db4daba2522140cc76f24bfd80964a890ed6e46ee2c2bf829e096f7ad00",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/volume.md": "c449884e146597d373a9cad1581b4b07eabb3d387a3305b2af76fc9d343cec30",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual-losers/volume.py": "1bc0a3b701f56040243327734fb5381f11f0ba0f6482685b5f09217134a5bcf7"
+      }
+    }
+  }
+}
