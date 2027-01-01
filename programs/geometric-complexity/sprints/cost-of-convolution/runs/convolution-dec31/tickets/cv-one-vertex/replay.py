@@ -27,6 +27,7 @@ def main():
             [f"--root={temp}", "-o", str(parent.with_suffix(".olean")), str(parent)],
             [str(HERE / "Cone.lean")],
             [str(HERE / "Star.lean")],
+            [str(HERE / "Incidence.lean")],
         ):
             subprocess.run(lean + args, cwd=REPO / "lean", env=env, check=True)
 
