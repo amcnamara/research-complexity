@@ -20,8 +20,8 @@
   "cutoff": "2027-01-01T16:42:51Z",
   "review": "2027-01-01T17:42:51Z",
   "status": "accepting",
-  "as_of": "2027-01-01T15:59:44Z",
-  "catalog_revision": 48,
+  "as_of": "2027-01-01T16:00:00Z",
+  "catalog_revision": 49,
   "tickets": [
     {
       "id": "om-split",
@@ -454,9 +454,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T12:45:29Z",
-      "expires_at": "2027-01-01T16:58:15Z",
+      "expires_at": "2027-01-01T16:59:55Z",
       "description": "Can one small lift keep all open winners separated from all marked facet supports after arbitrary redesign?",
-      "checkpoint_at": "2027-01-01T15:58:15Z"
+      "checkpoint_at": "2027-01-01T15:59:55Z"
     },
     {
       "id": "om-group-incidence",
@@ -601,6 +601,18 @@
       "claimed_at": "2027-01-01T15:39:23Z",
       "expires_at": null,
       "description": "Do both cut bounds and the projected dimension bound hold on a common set for each specified representation?"
+    },
+    {
+      "id": "om-check-facet",
+      "question": "One structural CHECK on the common-zero mixture family. For large $r$, use the $r$-subsets $A$ of $[3r]$ and their pair incidence vectors $w_A$. Write $w$ for any convex mixture. For a word $x=(s,t,V)$ with two bits and a subset of $[3r]$, define the vector $a_x$ by $w_A^\\top a_x=t(1-s)+(s-t)|A\\cap V|+\\binom{|A\\cap V|}{2}$. For a nonempty polytope $Q$ in pair space write $h_Q(w)=\\max_{q\\in Q}w^\\top q$. Let $B(12r)$ be the minimum over $Q$ of $\\mathrm{xc}(Q)$ plus the nonnegative rank of $[w^\\top a_x+h_Q(w)-w^\\top q]$ on all mixtures against all words and vertices of $Q$ at once. Use real lifts with equations free and possibly unbounded fibers.\n\nTake any full-dimensional polytope $P$ in this space. Let $Z$ be its vertices maximizing on a nonempty relatively open region of the mixture simplex. Mark a facet $G$ of $P$ if its outward normal $y_G$ satisfies $y_G^\\top a_x<0$ for some word. Require all $Z$ to avoid every mark. In any lift by $p$ inequalities take arbitrary preimages of $Z$ with positive slack supports $J_z$, and supporting certificates of the marks with positive multiplier supports $I_G$. Let $h$ be the minimum lift cost of a polytope in $[0,1]^p$ containing every $\\mathbf1_{J_z}$ and disjoint from every face $\\sum_{i\\in I_G}\\xi_i=0$.\n\nFix in advance a mask $A$, a pin in $A$ and a perfect matching on its complement. Take $F=P^{w_A}$ the maximizing face. Let $L$ consist of the inequalities having positive slack somewhere over $F$, with $p_A=|L|$. Define $h_A$ by the same indicator question on $L$, intersecting both kinds of supports with $L$. Retain only $Z\\cap F$ and facets $G$ meeting $F$ in a ridge of $P$ with $y_G^\\top a_x<0$ for some $x=(0,1,V)$ where $V$ consists of the pin and exactly one endpoint per matched pair.\n\n(i) Must $F$ be a facet and $h_A\\le h$ and $B(12\\lfloor(r-2)/3\\rfloor)\\le h_A+4p_A+1$ for every choice above? (ii) Is the condition $h_A=\\omega(r^2\\log r)$ uniformly over all such choices with $p\\le K r^2\\log r$ for every fixed $K>0$ equivalent to the same condition for $h$? Obtain separate verdicts on these statements only. Freeze a fresh independent challenge and prior exposure before receiving the one revision. Only this structural geometry, no general objective, solver or cryptanalytic work.",
+      "family": "CHECK",
+      "test": "Freeze an independent test and prior exposure before a single source revision. Test the two statements separately, including quantifiers and costs.",
+      "verifies": "om-outer-incidence",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Does one prescribed pure face give the stated bounds on the local indicator price and the same uniform growth decision?"
     }
   ]
 }
