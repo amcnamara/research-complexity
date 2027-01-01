@@ -16,7 +16,7 @@ def main():
     paths = [str(p) for p in (ROOT.parent / "math/.lake/packages").glob("*/.lake/build/lib/lean")]
     with TemporaryDirectory() as tmp:
         env = dict(os.environ, LEAN_PATH=os.pathsep.join([tmp] + paths))
-        for name in ("Threshold",):
+        for name in ("Threshold", "Overlap"):
             command = lean + ["-o", str(Path(tmp) / (name + ".olean")), str(HERE / (name + ".lean"))]
             subprocess.run(command, cwd=ROOT / "lean", env=env, check=True)
 
