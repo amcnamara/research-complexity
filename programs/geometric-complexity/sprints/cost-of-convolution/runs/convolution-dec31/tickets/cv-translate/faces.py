@@ -65,7 +65,33 @@ def marked_bits(k):
     return len(codes), sum(bool(left) for left in surviving.values())
 
 
+def local_only():
+    # R=[0,8], Q=C=[0,4]. Six simplex vertices, with five extra
+    # marked rows cutting two singletons and a cycle of three edges.
+    values = (0, 4, 1, 2, 3, 2)
+    marks = ({0}, {1}, {2, 3}, {3, 4}, {2, 4})
+    domains = []
+    for label in subsets(range(len(marks))):
+        left = set(range(len(values))).intersection(*(marks[j] for j in label))
+        if not left:
+            continue
+        # Endpoints read directly off the supplied increasing intervals.
+        images = sorted(values[i] for i in left)
+        domains.append((-images[-1], 8 - images[0], (-1) ** (5 + len(label))))
+    def total(x2):
+        return sum(w for l, r, w in domains if 2 * l <= x2 <= 2 * r)
+    assert len(domains) == 9
+    # Every endpoint is integral. Doubled midpoints and endpoints
+    # cover all the cells and one exterior region on either side.
+    assert all(total(x) == int(0 <= x <= 8) for x in range(-1, 10))
+    assert total(-6) == total(14) == 1
+    assert total(-9) == total(17) == 0
+    print("partial Euler discrepancies at doubled sample points",
+          [(x, total(x)) for x in range(-9, 18) if total(x) != int(0 <= x <= 8)])
+
+
 if __name__ == "__main__":
+    local_only()
     for dim in range(1, 6):
         print("dim, feasible labels, groups, point checks", dim, *face_groups(dim))
     for bits in range(4, 9):

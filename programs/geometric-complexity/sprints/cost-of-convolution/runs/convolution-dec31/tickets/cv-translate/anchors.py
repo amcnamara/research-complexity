@@ -74,7 +74,41 @@ def check(table, g, t, anchors):
           f"augmented_rank={len(features)} menus={len(seen)} codimension={nullity}")
 
 
+def signed_residuals():
+    # Three prescribed basis words. The first three bit columns are
+    # independent, and the remaining four use these signed relations.
+    fixed = {(0, 0, 0, 0, 0, 0, 0), (1, 0, 0, 1, 0, 1, 0),
+             (0, 1, 0, 1, 1, 0, 0), (1, 1, 1, 1, 0, 0, 1)}
+    image, section, fiber = set(), set(), set()
+    whole, face, pulled = [], [], []
+    for word in product(range(2), repeat=7):
+        x, y, z = word[:3]
+        sums = (x + y - z, y - z, x - z, z)
+        t = tuple(v - a for v, a in zip(word[3:], sums))
+        cost = sum(u * (u - 1) for u in t)
+        binary = all(u in (0, 1) for u in t)
+        assert cost >= 0 and (cost == 0) == binary
+        column = [1, *word, *(u * v for u, v in combinations(word, 2))]
+        whole.append(column)
+        if not binary:
+            continue
+        face.append(column)
+        image.add(t)
+        if x == y == z == 0:
+            section.add(t)
+        if not any(t):
+            fiber.add(word)
+        if t[0] * t[1] == 0:
+            pulled.append(column)
+    assert fixed <= fiber and image == section == set(product(range(2), repeat=4))
+    ranks = rank(whole), rank(face), rank(pulled)
+    assert len(fiber) == 4 and ranks == (29, 25, 22)
+    print("signed example, image, zero fiber, augmented ranks",
+          len(image), len(fiber), *ranks)
+
+
 if __name__ == "__main__":
+    signed_residuals()
     for case, blocks, selectors in [(EDGE_POINT, 2, 2), (PENTAGON, 1, 3)]:
         for count in range(3):
             check(case, blocks, selectors, count)

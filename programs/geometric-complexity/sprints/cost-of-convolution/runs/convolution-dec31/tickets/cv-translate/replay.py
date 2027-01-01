@@ -29,6 +29,7 @@ def main():
             [str(HERE / "Weighted.lean")],
             [str(HERE / "Anchors.lean")],
             [str(HERE / "Faces.lean")],
+            [str(HERE / "Local.lean")],
         ):
             subprocess.run(lean + args, cwd=REPO / "lean", env=env, check=True)
 
