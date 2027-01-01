@@ -16,8 +16,8 @@
   "cutoff": "2027-01-01T19:20:45Z",
   "review": "2027-01-01T20:20:45Z",
   "status": "accepting",
-  "as_of": "2027-01-01T18:17:33Z",
-  "catalog_revision": 18,
+  "as_of": "2027-01-01T18:17:50Z",
+  "catalog_revision": 19,
   "tickets": [
     {
       "id": "tp-price",
@@ -113,8 +113,7 @@
       "epoch": 1,
       "claimed_at": "2027-01-01T17:21:50Z",
       "expires_at": null,
-      "description": "Can moving the cut force high cost for every compatible sum of squares of one tractable source?",
-      "checkpoint_at": "2027-01-01T18:17:30Z"
+      "description": "Can moving the cut force high cost for every compatible sum of squares of one tractable source?"
     },
     {
       "id": "tp-check-contacts",
@@ -240,6 +239,18 @@
       "expires_at": "2027-01-01T19:15:51Z",
       "description": "Can one lift of counting cost put each winning region inside a simplex of the price hull with shared contact coordinates?",
       "checkpoint_at": "2027-01-01T18:15:51Z"
+    },
+    {
+      "id": "tp-check-grid",
+      "question": "For $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, $d=\\binom k2$, let $K$ be the cone of pair indicators of all $r$-subsets of $[k]$. Put $m(y)=\\sum_{i<j}y_{ij}/\\binom r2$, $z_i(y)=\\sum_{j\\ne i}y_{ij}/(r-1)$ on symmetric pair arrays without diagonal. For binary $x=(s,t,v_1,\\ldots,v_k)$ put $A_x(y)=m(y)t(1-s)+(s-t)\\sum_i z_i(y)v_i+\\sum_{i<j}y_{ij}v_iv_j$, and $W=\\{y:\\forall x,\\ A_x(y)\\ge0\\}$. For any nonempty real polytope $Q$ in pair space take columns all $(x,q)$ with $q$ a vertex, entries $A_x(y)+h_Q(y)-y^\\top q$, retaining ties and losers. Let $B$ minimize extension complexity of $Q$ plus joint exact nonnegative rank on all $y\\in K$ of mass one. Count inequalities only with free equations, arbitrary affine projections and unbounded fibers. Put $H=d!2^{k(d-1)}$, $U=2^{\\lceil d(d+1)/4+d\\log_2(8H)\\rceil}$, $J=\\lceil\\log_2(4HU+2)\\rceil$, $N=2d^2J$. Decode all $N$-bit strings as integer arrays $Y$ by subtracting two unsigned $dJ$-bit numbers in each coordinate. Define $G$ like $B$ restricting rows to $Y/m(Y)$ for nonzero $Y\\in K$. Let $p$ be the least extension complexity of a polytope in the cube containing every string with $Y\\in K$ and excluding every string with $Y\\notin W$. Let $\\sigma$ minimize exact nonnegative rank of the Hamming distance table between those two sets minus one common positive real constant from every entry, keeping entries nonnegative. Decide $G\\le B$, $\\sigma\\le p+1$, $p\\le\\sigma+2N$, $p\\le G+6N$ and $B\\le\\mathrm{poly}(n)(1+p)$ with a uniform polynomial. Structural existence only.",
+      "family": "CHECK",
+      "test": "Decide the stated comparisons independently.",
+      "verifies": "tp-escape-residual",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "How do the unrestricted exact price, its finite restriction and a shifted Hamming price compare?"
     }
   ]
 }
