@@ -1,0 +1,49 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-coeff",
+  "question": "Use only structural geometry of the fixed common-zero family. Let $r=\\lfloor n/12\\rfloor$, $k=3r$, $D=n(n+1)/2$. For each $r$-mask $A$ the linear reading on moment coordinates is $u_A(y)=-y_t+y_{st}+\\sum_{i\\in A}(y_{tv_i}-y_{sv_i})-\\sum_{i\\lt j,\\ i,j\\in A}y_{v_iv_j}$. Rows are all probability mixtures $\\lambda$, with $u_\\lambda=\\sum_A\\lambda_Au_A$. Target columns are all binary words $x$ evaluated on their singles and distinct pair products $p(x)$. Let $G_\\lambda(x)=-u_\\lambda(p(x))$, $d=\\mathrm{rank}(G)$. A real nonempty polytope $Q\\subset\\mathbb R^D$ has cost $\\mathrm{xc}(Q)$ in lift inequalities with equations free and fibers possibly unbounded. Put $T_\\lambda(q)=h_Q(u_\\lambda)-u_\\lambda(q)$, $K_q=\\{\\lambda:T_\\lambda(q)=0\\}$ and let $R(Q)$ be the maximum nonnegative rank of $G$ on a full-dimensional $K_q$ relative to the mixture simplex. If $R(Q)=d$, for each vertex $q$ choose a full cell containing $K_q$, any full cell if empty, and any nonnegative factorization of $G$ of width $d$ on that cell. Extend its row coefficients $c_{qi}(\\lambda)$ affinely to the simplex using the independent word factors. Let $b_*(Q)$ be the minimum nonnegative rank of the matrix on all rows and all columns $(q,i)$ with entries $c_{qi}(\\lambda)+M_{qi}T_\\lambda(q)$ over all those choices and constants $M_{qi}\\ge0$ making entries nonnegative. Is there an absolute $C$ such that for all sufficiently large $n$, for every $Q_0$ with $R(Q_0)=d$, some $Q$ in the same dimension has $\\mathrm{xc}(Q)\\le\\mathrm{xc}(Q_0)+Cn^2$, $R(Q)=d$ and $b_*(Q)\\ge(3/2)^{\\lfloor r/100\\rfloor}$? No joint table hypothesis. Review just this implication. No solver development, work toward algorithms for hard problems, or extension to general signed objectives.",
+  "family": "CHECK",
+  "test": "How large can the minimum shared width of shifted regional coefficients be when the maximum regional rank equals ordinary rank?",
+  "verifies": "om-kernel-bases",
+  "summary": "Given $R(Q_0)=d$, at most $4n^2$ extra inequalities suffice for $R(Q)=d$ and optimized coefficient width at least $(3/2)^{\\lfloor r/100\\rfloor}$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "An independent limit of the recombined summands gives the same exponential bound despite moving coefficient zeros and unrestricted shifts. The lift shares the test directions across all regions.",
+  "prior": "Gillis and Glineur Theorem 1 gives the nested-polytope comparison. Kaibel and Weltge Theorem 1 uses the rectangle count. Lim and Comon Proposition 6.2 gives closedness at bounded nonnegative rank. Balas gives the convex hull comparison. The issue here is simultaneous exact contacts under all local basis choices. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-coeff/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-coeff/Contact.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-coeff/tied_bases.py"
+  ],
+  "published": "2027-01-01T11:37:52Z",
+  "obligation": "slack",
+  "premises": "Fixed common-zero family, all mixtures and words, $\\ell=\\lfloor r/100\\rfloor\\ge16384$. For each real polytope with $R(Q_0)=d$, one new body in the same dimension uses one old lift plus at most $4n^2$ inequalities, allowing unbounded fibers. Exact tied rows work for every choice of containing cells, width-$d$ bases, affine extensions and feasible nonnegative shifts. No joint hypothesis.",
+  "gap": "The conclusion applies to optimized shifted coefficients of the constructed body. It gives no conversion from arbitrary joint dictionaries to these coefficients at comparable width and no bound on the cost of obtaining the starting body. The full geometry and counting induction are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T11:26:11Z",
+      "test": "Try to erase the proposed obstruction by changing the full-cell basis separately at every vertex and choosing unbounded, unequal surcharges. Compare two simplicial cones of minimum width containing the same rows, with coefficients having different zero sets. At a boundary vertex with several valid containing cells, try to make a needed cross zero positive through both basis choice and the deficit on a losing row. Test a very large dilation of the starting body and invisible summands, and check whether the surviving incidence pattern still forces the stated base and exponent within the additive budget.",
+      "exposure": "Earlier here I reviewed mixed cuts, fixed prices, signed rank, bounded patterns, binary arrays, simultaneous kernel ranks, the conditional region redesign and the unconditional local rank construction. I know the affine extension and surcharge argument, nested supports, mixture model, exposed-face and rectangle methods. I have seen related file names and search snippets including questions about local bases. Incidental exposure is possible. I have not opened the revision for this assignment."
+    },
+    "pin": {
+      "at": "2027-01-01T11:26:37Z",
+      "revision": "94f5db634625d51b31b1ee885ff7ae80967616ef",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-bases/Dilation.lean": "1872523d69bf10e3a88722fd8cad51839aa0f1ef5733689b73578c8ed7a63d51",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-bases/Marker.lean": "a4c564dcaf4a6af94dd5e8efad6bf2b516cb77a1eb8d316aa7a2ecdb7101ec08",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-bases/Regions.lean": "7c0610975dce8319c24c2aa944f136ba17abe0083f42b16fc7a8aedeebeaebc3",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-bases/dilation.md": "4ca2d81e8dd450105b82cec9d1c66d1afc7654a3c84d06490c5c3d3c3947a4c3",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-bases/dilation.py": "67784bffc1f11073da4339f756506a0f35ee909c38db78bd7b5ea9b36c4ae656",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-bases/marker.md": "984c7aa0230a124966299d5dd84d099f0882c4f7e7bcb6391d4dfaed3e756351",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-bases/marker.py": "821389516e2ec7c6f34da5b52bbf044bd0f0507372295280ed9c79d381efe18f",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-bases/regions.py": "246f4c6b982b258931b92c6b762e37518fb83cfe7f33bf74c53a3f5108149528",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-bases/separation.md": "e4c2be0a12b037094e326ac2c923200d092f1408e1856179a01e5b44c53a756a"
+      }
+    }
+  }
+}
