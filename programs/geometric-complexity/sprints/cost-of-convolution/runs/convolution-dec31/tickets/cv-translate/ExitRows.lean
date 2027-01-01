@@ -162,4 +162,70 @@ theorem independent (slack : Fin k → V → ℝ)
 #print axioms physical_trace
 #print axioms release
 #print axioms independent
+
+/-- Test indices still present in every selected domain. The application
+    restricts to feasible labels and uses the geometric facet equivalence. -/
+def region (E : Finset (Finset (Fin n))) (L : Finset (Finset (Fin k))) :
+    Set (Finset (Fin n)) :=
+  {a | a ∈ E ∧ ∀ I ∈ L, ¬ Changes rows wins I a}
+
+/-- Every distinguishing collection contains a large subfamily whose
+    intersections reflect the entire reversed inclusion order. -/
+theorem irredundant (cost : ∀ v, Covered (wins v) b)
+    (separates : ∀ a ∈ tests, ∃ I ∈ labels, Changes rows wins I a) :
+    ∃ L ⊆ labels, tests.card ≤ L.card * (small n b).card ∧
+      (∀ a ∈ tests, ∃ I ∈ L, Changes rows wins I a) ∧
+      ∀ P ⊆ L, ∀ Q ⊆ L,
+        region rows wins tests P ⊆ region rows wins tests Q ↔ Q ⊆ P := by
+  classical
+  let good := labels.powerset.filter fun L =>
+    ∀ a ∈ tests, ∃ I ∈ L, Changes rows wins I a
+  have full : labels ∈ good :=
+    mem_filter.mpr ⟨mem_powerset.mpr (Subset.refl _), separates⟩
+  obtain ⟨L, hL, least⟩ := good.exists_min_image Finset.card ⟨_, full⟩
+  obtain ⟨inside, cover⟩ := mem_filter.mp hL
+  have sub := mem_powerset.mp inside
+  refine ⟨L, sub, price rows wins cost cover, cover, ?_⟩
+  intro P hp Q hq
+  constructor
+  · intro incl i hi
+    by_contra absent
+    have smaller : L.erase i ∈ good := by
+      refine mem_filter.mpr ⟨mem_powerset.mpr ((erase_subset _ _).trans sub), ?_⟩
+      intro a ha
+      by_contra bad
+      have keep : ∀ j ∈ L.erase i, ¬ Changes rows wins j a :=
+        fun j hj h => bad ⟨j, hj, h⟩
+      have left : a ∈ region rows wins tests P := by
+        refine ⟨ha, ?_⟩
+        intro j hj
+        exact keep j (mem_erase.mpr ⟨fun e => absent (e ▸ hj), hp hj⟩)
+      obtain ⟨j, hj, hit⟩ := cover a ha
+      by_cases e : j = i
+      · subst j
+        exact (incl left).2 i hi hit
+      exact keep j (mem_erase.mpr ⟨e, hj⟩) hit
+    exact (not_lt_of_ge (least _ smaller)) (card_erase_lt_of_mem (hq hi))
+  · intro subPQ a ha
+    exact ⟨ha.1, fun i hi => ha.2 i (subPQ hi)⟩
+
+/-- One witness suffices to reduce every conjunctive implication
+    with the specified consequent to a single inclusion. -/
+theorem single_consequent {X Y : Type} (T : Y → Set X) (j : Y) (z : X)
+    (h : ∀ i, z ∉ T i ↔ T i ⊆ T j) (family : Set Y) :
+    (∀ x, (∀ i ∈ family, x ∈ T i) → x ∈ T j) ↔ ∃ i ∈ family, T i ⊆ T j := by
+  classical
+  constructor
+  · intro imply
+    by_contra bad
+    have hz : ∀ i ∈ family, z ∈ T i := by
+      intro i hi
+      by_contra miss
+      exact bad ⟨i, hi, (h i).mp miss⟩
+    exact (h j).mpr (Set.Subset.refl _) (imply z hz)
+  · rintro ⟨i, hi, inc⟩ x hx
+    exact inc (hx i hi)
+
+#print axioms irredundant
+#print axioms single_consequent
 end ExitRows
