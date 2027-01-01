@@ -1,0 +1,47 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-convolution",
+  "run": "convolution-dec31",
+  "id": "cv-check-target",
+  "question": "Let $C_n$ be the hull of binary singles and distinct pair products in dimension $D=n(n+1)/2$. Fix an edge $e$ of $C_n$. Use one real identity $R=C_n+Q$ for every signed real objective including ties, with nonempty polytopes as images of affine lifts having $b$ and $a$ inequalities respectively, arbitrary free affine equations, possibly unbounded fibers and complete redesign. For each pair of vertices $x$ of $C_n$ and $q$ of $Q$ fix any positive lift preimage $z(x,q)$ of $x+q$, with no consistency required at repeated sums.\n\nLet $W$ span all $z(x,q)-z(x',q)-z(x,q')+z(x',q')$. Form $G$ by adding to $W$ the span of all $\\sum_x d_x z(x,q_0)$ with $\\sum_x d_x=0,\\ \\sum_x d_x x=0$, for any fixed $q_0$. For a target facet take its outward normal $u$. Use any nonnegative combination of original positive inequality slacks equaling the deficit from $h_R(u)$ at the positive output modulo free equations. Charge the rank on each of $G,W$ of the linear slack parts with strictly positive multipliers.\n\nIs it true that at all sufficiently large sizes and for each prescribed edge there are $2^{\\Omega(D\\log_2 D)}$ distinct actual target facets containing the edge, also exposing facets of $R$, on each of which EVERY such certificate simultaneously has the following two lower bounds? For $a+b\\le n^p$ at fixed $p>2$, require $\\Omega_p(D)$ on $G$ and $\\Omega_p(n/\\log_2 n)$ on $W$. For $a+b\\le C D\\log_2 D$ at fixed $C>0$, require $\\Omega_C(D\\log_2 D)$ on $G$ and $\\Omega_C(n/\\log_2 n)$ on $W$. The assertion applies to each fixed table and the facets retained may depend on it. Evaluate these structural assertions only.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and independent test. Wait for supervisor citation and pin before evaluation.",
+  "verifies": "cv-target-rows",
+  "summary": "At each edge and fixed table, $2^{\\Omega(D\\log D)}$ actual facets force both active ranks in every certificate under either stated budget.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The same actual target facets expose facets of the sum and force both ranks within each individual certificate, even with repeated sums and arbitrary maximizing vertices.",
+  "prior": "Reviewed only the complete cv-target-rows pin at 75ff62e00cfef754f903a8a77798960d42293bf3. The mixed count uses the quoted Kaibel–Weltge rectangle estimate. Its required special case was checked directly. No priority review.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-check-target/review.md"
+  ],
+  "published": "2027-01-01T03:01:36Z",
+  "obligation": "faces",
+  "premises": "Fix an edge, one exact real $R=C_n+Q$ for all signed prices and ties, affine lifts and an arbitrary complete preimage table. Charge original strictly positive support rows. For $D=n(n+1)/2$ and $a+b\\le n^p$ with fixed $p>2$, ranks on $G,W$ are respectively $\\Omega_p(D),\\Omega_p(n/\\log n)$. For $a+b\\le CD\\log D$ with fixed $C>0$, they are $\\Omega_C(D\\log D),\\Omega_C(n/\\log n)$. Only the positive count $b$ enters the estimates.",
+  "gap": "No gap found for these two bounds. Facet selection can depend on the table. Six local Lean lemmas replayed. Geometry, LP duality application, counting and simultaneous selection were checked by hand. No verdict on sharing, controls or other claims.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T02:54:53Z",
+      "test": "First stress the difference between mixed and fixed-column affine defects. Use a square target and a parallel segment summand with coincident sums, once with an additive hidden entry nonlinear in the target vertex and once changing a single representative of a repeated sum. Compare the two spans, the choice of base column and what a basis of positive rows on each span actually determines. Try to lose a facet through a change of maximizing negative vertex, an unsigned residual or a different certificate for the same normal. Require genuine ambient facets through the prescribed edge, distinct after restriction, and independent upper counts for facets admitting even one cheap certificate on either space. Check that their union still leaves the stated exponent in both budgets, including the smaller logarithmic rank on mixed differences.",
+      "exposure": "Same CHECK session as cv-check, cv-check-rank, cv-check-fan and cv-check-local. Earlier deferred reading included opening assignments and tests, researcher standards, obligation defaults, checkout and publication metadata, historical TRANSFER.md model and A–C. On the cv-micro pin I saw the result and proof map, headings, shallow.md, portions of ranks.md including statements about many traces and rank rates, steps.md and both Lean files. This included edge normalization, prefix and pivot arguments, hidden rank and support counts. On cv-fan-order I read the result, portions of order.md and verification.md and ran the mesh and Lean checks, including exposure to flag counts. On cv-translate I saw its result, headings, portions of local.md, anchors.md and exits.md, mentions of other bounds, Local.lean, Anchors.lean, part of ExitRows.lean and anchors.py. This included normalized graph facets, section and ambient-facet transfer, rank selection and common negative points. I wrote all four reviews. Related ideas are familiar. I have not followed the linked references, read the sprint brief or program ledgers, run broader searches, or previously seen the present two-subspace proof or verdict. Only the prompt, scoped instructions, GOAL.md and masked show and claim preceded this freeze on the new ticket."
+    },
+    "pin": {
+      "at": "2027-01-01T02:55:25Z",
+      "revision": "75ff62e00cfef754f903a8a77798960d42293bf3",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-target-rows/Rows.lean": "78e915cfed0c0805e89797ea41e31d320b88e72a76d06a5d654ee840a51ae5fb",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-target-rows/binary.md": "0b6a2ef35f633f18783189dd993ba5bbabae6aba050f9fe3947ef534696d756d",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-target-rows/control.md": "9054ff717b501c18a2ad5b73d0a474848b87379964c4d957efe711e92e5d2c38",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-target-rows/controls.py": "9b77dd32c18ed61290bc44e842a83ab65808ef0f500ed03826937543dcc90336",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-target-rows/facets.md": "2e9254875a4f4d027e5a818b101d1db1eb9b1f78710ed13e45ddee3f13304315",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-target-rows/result.md": "c68b827e416d70d59dae71c6ed7e6c913b91dfba231e87d61e36c33ed726d1b1",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-target-rows/rows.md": "6feb19b93b5c3419787bd8e5d9fc352e120b117b47756d6a6f9cc02f67da9138",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-target-rows/sharing.md": "e00bb316ee71a32f9c2f7b15e16f941ce3d858f32e6484e8457aeb8b8c6ae35a",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/results/cv-target-rows.json": "3f8515b168dad2c7267c159b3aeb55b3c88426b6b56073eeefd30a8fd51a1ceb"
+      }
+    }
+  }
+}
