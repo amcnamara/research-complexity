@@ -1,0 +1,43 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-convolution",
+  "run": "convolution-dec31",
+  "id": "cv-check-fan",
+  "question": "Let $P$ be a full-dimensional compact real polytope of dimension $d\\ge1$ and let $F$ be the number of complete flags of nonempty faces, one face of every dimension zero through $d$. Use outward normal fans of maximizers of all real linear functionals, retaining all ties and all closed cones including the zero cone. A fan refines another when every cone of the former lies in a cone of the latter and both fans cover the same space.\n\nIs there an absolute constant $A$ such that, for every such $P$, there exists a normal fan $\\Delta$ of a full-dimensional real polytope in the same space refining the normal fan of $P$, with a single map $L:\\Delta\\to 2^{[m]}$ satisfying $S\\subseteq T\\iff L(S)\\subseteq L(T)$ for every pair of cones in $\\Delta$, where $m\\le A(d\\log_2(d+1)+\\log_2 F)$? The cost here is only the number of Boolean coordinates. There is no assumption on the number of refined cones or realization of labels as inequalities. Evaluate this exact structural assertion only.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and independent test. Wait for supervisor citation and pin before evaluation.",
+  "verifies": "cv-fan-order",
+  "summary": "Confirmed a polytopal refinement with one exact order embedding on all cones using $O(d\\log_2(d+1)+\\log_2 F)$ bits.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The number of coordinates depends additively on the logarithm of the flag count even for a single labeling that must reflect every cone inclusion.",
+  "prior": "Only the complete cv-fan-order pin at ea797bce1c1bb363a442d403aa1788f7aaf92a90 was used. The AKS sorting-network size bound remains an established external input. The Goemans implication for weak orders was checked by hand.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-check-fan/review.md"
+  ],
+  "published": "2027-01-01T02:36:36Z",
+  "obligation": "scale",
+  "premises": "Full-dimensional compact real polytope, $d\\ge1$, with $F$ complete flags of nonempty faces. One full-dimensional polytopal refinement in the same space and one Boolean order embedding of all its closed cones, including zero and ties. The cost counts Boolean coordinates only.",
+  "gap": "No bound on the number of refined cones or realization of the labels as tight rows. The fan geometry, separation lemma and asymptotics are hand checks. Lean covers the suffix and masking counts under hypotheses. The small mesh tests use distinct names.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T02:30:05Z",
+      "test": "A count of maximal flags might conceal a separate long identifier at every rank. First stress an iterated pyramid over a polygon with arbitrarily many vertices compared with the dimension. Track the same polygon choice through many ranks and subchains, testing whether one global label can separate a missing ray from a closed cone even when their local descriptions agree elsewhere. Check both directions by reducing false containment to a missing ray, including the zero cone. Also test a nonsimplicial cone sharing faces with neighbors and the one-dimensional endpoint case. Demand a coherent full-dimensional polytopal refinement and verify the additive bit budget without multiplying the flag logarithm by the dimension.",
+      "exposure": "Same CHECK session as cv-check and cv-check-rank. Earlier deferred reading included the opening run status and tests, researcher standards, role defaults and shared checkout metadata, historical TRANSFER.md headings and model through C, and the cv-micro pin for the two rank claims (result and proof map, headings, shallow.md, portions of ranks.md, steps.md, both Lean files and references there). I wrote both earlier reviews. This exposed me to cancellation, shared incidence, face flags, wall perturbations, trace counts and their limitations, including mentions of earlier fan work. I did not read the linked sources, full sprint brief, program ledgers, local search results or any proof or verdict for this Boolean fan claim. General knowledge of polytopal fans, subdivisions, posets and coding. On this ticket I saw only the assignment, GOAL.md, scoped instructions and masked show and claim before freezing."
+    },
+    "pin": {
+      "at": "2027-01-01T02:30:37Z",
+      "revision": "ea797bce1c1bb363a442d403aa1788f7aaf92a90",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-fan-order/Variation.lean": "273fce3c498e6063464bd12e62c849e437202e91dcf6d0c869efdabeb2f8932f",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-fan-order/mesh.py": "e85d1dd0af76f231076a786cbd1f4853a0c4249d9b70e1d8173d2b5cde4db972",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-fan-order/order.md": "10393e904addec5849f735fcb319d39fd3e38bff1b2c13b53eae97ed75a9ba2e",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-fan-order/verification.md": "b599128012dac5e14b7f53cfcf74753c468a874937f51edb10ad8463e1a20570",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/results/cv-fan-order.json": "86810d8e2717b57903ec71443eedf3654fb8d23af674f0440b7a57005b86150f"
+      }
+    }
+  }
+}
