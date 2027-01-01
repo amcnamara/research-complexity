@@ -1,0 +1,42 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "exact-apex-coverage",
+  "run": "apex-dec31",
+  "id": "ac-subtract-span",
+  "question": "For $k\\ge2$ let $p(x)$ list singleton bits and unordered distinct pair products of $x\\in\\{0,1\\}^k$, $d=k(k+1)/2$, $e=(1,0)$, $c_x=(0,p(x))$, $C=\\mathrm{conv}\\{c_x\\}$ and $K=\\mathrm{conv}(C\\cup\\{e\\})$. One fixed acyclic graph per size takes all real price coordinates $(a,y)\\in\\mathbb R^{1+d}$ and zero as inputs. Binary additions and maxima count once per physical gate at arbitrary depth, with unlimited reuse, repeated inputs and discarded wires. Slope polytopes start at coordinate and zero points, using Minkowski sums and convex hulls of unions respectively. At every price $a=p(x)^\\top y>p(z)^\\top y$ for every $z\\ne x$ where all tied vertex differences within any one wire are parallel to $e-c_x$, some physical maximum must have a nonpoint maximizing face. Identical slopes do not count. All wires count, no designated output. Write $L(k)$ for minimum exact coverage cost. Test a new geometric step in the paid-face route. Let $V(G)$ be the real linear span of all wire support functions, including raw inputs. Allow any globally convex member $h_M$ of this span as a support function, even with negative coefficients. Set $n=4\\lfloor k/4\\rfloor=4r$, $r\\ge1$. For balanced $2r$-sets $X,B$ on the first $n$ bits use the rows from your layers.md with height $r^2$, singles $2r-1$ on $B$, pairs $-2$ inside $B$, spare singles $-1$, other coordinates zero. At fixed $X$ extend it by zeros, use the uniform marks $|B\\cap X|=r$ with mean price $z_X$. Can every exact cover of size $s$ admit a list of at most $(s+k)^{O(1)}$ such bodies, each with a real lift of at most $(s+k)^{O(1)}$ inequalities, such that on a constant fraction of balanced words some listed $M$ has an exposed segment of difference $\\lambda(e-c_X)$ at $z_X$, $\\lambda>0$, and $\\mathbb E h_M(w_B)-h_M(z_X)\\le n^{2-2\\delta}\\lambda$ for some fixed $\\delta>0$? This would force the target via layers.md (6). Separate the bare geometric existence test in the whole span even for one body per word from paying for a simultaneous list and for the lifts. A signed expression alone gives neither payment. Compare reports/mask-loss.md at 10b6e25713cf6b11665415368f78b72c6abbd4c2. Optimizing old slot coefficients is already defeated, but the replacement keeps every old function in the span. Test whether the fan itself can force high loss on all such convex members, or establish a quantified transfer with the weakest truly needed payment. Restrict to structural positive and adverse tests. Keep a control on a proper set of walls distinct from an obstruction in full covers. First discriminating test. Start with a contact split among several pieces on complementary cones. Can convexity force large transverse jumps through adjacent faces even after arbitrary signed cancellation of the functions of all actual intermediate wires? Check a true apex contact at its mean and its extension to nearby prices. Compare a simple unsplit hinge, the removable shifts in mask-loss.md and a rigid pyramid with competing directions. Require a costed implication or a precise surviving obstacle. Structural geometry only. The target is to exclude every polynomial bound for $L(k)$, ideally $2^{\\Omega(k^\\delta)}$ for fixed $\\delta>0$. Preserve exact subtraction versus approximation, arbitrarily small positive margins, one last maximum with shared suppliers and several witnesses, and exponentially many irrelevant breaks. No cryptanalysis or solver development, including theoretical algorithms for NP-complete problems or steps toward them. No winner search, decoding, computing optima, witness extraction, constructive class direction or class conclusions from controls. These limits supersede broader options in earlier texts.",
+  "family": "SUBTRACT",
+  "test": "Start with a contact split among several pieces on complementary cones. Can convexity force large transverse jumps through adjacent faces even after arbitrary signed cancellation of the functions of all actual intermediate wires? Check a true apex contact at its mean and its extension to nearby prices. Compare a simple unsplit hinge, the removable shifts in mask-loss.md and a rigid pyramid with competing directions. Require a costed implication or a precise surviving obstacle.",
+  "verifies": null,
+  "summary": "Two shifted copies preserve exact coverage and force loss greater than $n^2\\lambda$ for every convex wire combination exposing a segment of length parameter $\\lambda>0$ at any balanced mean.",
+  "outcome": "candidate",
+  "links": [
+    "extends=apex-dec31/ac-subtract",
+    "uses=parity-dec31/po-check-accuracy",
+    "uses=parity-dec31/po-sum-centers",
+    "uses=cancellation-dec30/pooled-directions"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The signed span fails a geometric prerequisite of the paid layer argument at linear overhead. Even all compatible chamber functions can fail in a separate full cover. Exposing faces changes the guarantee, and on another family the sharp order of distinct prices needed for a constant fraction is $\\Theta(\\sqrt{k})$ with the stated external input.",
+  "prior": "The earlier physical slot obstruction in mask-loss.md preserves every old wire as a difference. Wang and Yost v4 Theorem 1.1(1) gives individual pyramid rigidity. Here all intermediate wires participate in the span and the separate chamber example includes every prefix. Only the additional sharp price count invokes the external September 2026 average sensitivity theorem. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/checks.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/shear.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/Shear.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/Average.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/replay.py",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/fan.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/Fan.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/exposures.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/Exposures.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/profiles.py",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/prices.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/Prices.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-subtract-span/planes.py"
+  ],
+  "published": "2027-01-01T00:02:48Z",
+  "obligation": "faces",
+  "premises": "One exact graph on all real prices with $s$ physical binary additions and maxima, $g$ maxima, arbitrary sharing, depth and unused wires. Every globally convex real linear combination of all actual wires is eligible. Full uniform balanced marks on $n=4r$ free bits, $r\\ge1$. Two shifted copies cost at most $8s+2m+2$ gates and $2g+1$ maxima for $m=s+5+2\\lceil\\log_2 n\\rceil$. No assumption on small covers, lists or lifts.",
+  "gap": "The supplied span can fail on every word even before list or lift costs. A change of presentation or a polynomial list of arbitrary common exposures paying both lifts and loss remains open. Chamber and price variants have separate exponential examples. No unrestricted lower bound on $L(k)$. Author proofs, selected Lean lemmas, independent review pending."
+}
