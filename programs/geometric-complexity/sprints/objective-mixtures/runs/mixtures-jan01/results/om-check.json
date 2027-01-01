@@ -1,0 +1,45 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check",
+  "question": "For sufficiently large integer $n$, put $D=n(n+1)/2$, $r=\\lfloor n/12\\rfloor$, $k=3r$. Let $\\lambda$ range over all probability distributions on the $r$-subsets $A$ of $[k]$. For $V\\subseteq[k]$ write $G_\\lambda(V)=\\sum_A\\lambda_A(\\lvert A\\cap V\\rvert-1)(\\lvert A\\cap V\\rvert-2)/2$.\n\nTake a nonempty finite set $Z$. Let $T_\\lambda(z)\\ge0$ have minimum zero over $Z$ for every mixture. Each difference between two columns is affine in $\\lambda$, and at point masses is a polynomial of degree at most two in the membership bits of $A$. Suppose $G_\\lambda(V)+T_\\lambda(z)=c_\\lambda^\\top f(V,z)$ and $T_\\lambda(z)=d_\\lambda^\\top j(z)$ identically, with nonnegative real factors of lengths $b$ and $a$ respectively. The columns are fixed across mixtures.\n\nOn each side take any linear space $L_+,L_-$ respectively containing the span of differences of its column vectors. For each vector of either space its pairing with the corresponding row vector is affine in $\\lambda$ and at point masses has degree at most two in the membership bits. For $L$ on $N$ coordinates write $L_J$ for vectors supported in $J$. Define $w(L)$ by minimizing over trees with these coordinates as leaves and all internal degrees three the maximum over edge cuts $J,J^c$ of $\\dim L-\\dim L_J-\\dim L_{J^c}$. Set the width to zero for at most one coordinate.\n\nAre there absolute $\\delta,c\\gt0$ such that $b\\lt 2^{\\delta n}$ implies (i) $b\\,w(L_+)\\ge cD^2$ and (ii) $a\\,w(L_-)\\ge cD^2$? Give separate verdicts. No size cap is imposed on $a$.",
+  "family": "CHECK",
+  "test": "Do the two proposed size and width implications hold for all the stated tables?",
+  "verifies": "om-split",
+  "summary": "For the pinned mixture table, $b\\lt2^{\\delta n}$ forces both $b\\,w(L_+)\\ge cD^2$ and $a\\,w(L_-)\\ge cD^2$, with no cap on $a$",
+  "outcome": "confirmed",
+  "links": [
+    "uses=udisj-dec31/ud-geometry",
+    "uses=udisj-dec31/ud-pair"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Both products constrain any admissible containing spaces despite changing minimizers. The selection and asymptotic bounds are hand proofs with partial Lean and rational checks.",
+  "prior": "Kaibel–Weltge v6, Theorem 1 supplies the disjoint-pair count. Kashyap (23)–(24) gives the cut parameter. PAIR treated polynomial-size physical lifts. The present proof checks the historical extension to the mixture table and the uncapped negative length. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check/selection.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check/Contacts.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check/stress.py"
+  ],
+  "published": "2027-01-01T09:57:14Z",
+  "obligation": "faces",
+  "premises": "For all sufficiently large $n$ and all mixtures in the statement, both fixed nonnegative column systems share the same offsets on finite nonempty $Z$ with minimum zero. The containing spaces have affine readings, quadratic on pure masks. Only $b\\lt2^{\\delta n}$ is required, with no cap on $a$. One selection proves (i), two prove (ii). Both hold with $\\delta=c=2^{-120}$.",
+  "gap": "Historical numerical table only. Large widths can coexist with inexpensive factors. A stronger size bound still needs a limit on reusing the same inequalities across mixtures. The current SPLIT argument and the model transfers are outside this pin.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T09:44:06Z",
+      "test": "Try to absorb the hard matrix by a shift whose optimizer varies with the mixture. Test independent two-coordinate choices for each signed quadratic cost (width one), and arbitrary added null directions. For each side separately cut a low-width tree into small blocks, count dimensions lost to all interfaces and ask whether an affine slice through a full-support mixture can still vary enough hard rows while keeping a common minimizing column or additive block certificates. Check the cost of reconstructing a nonnegative factorization, especially when the minus length is unbounded, and look for failure from nonaffine individual row entries or width zero.",
+      "exposure": "No prior exposure to this result or its proof. I read the assignment, GOAL, checkout instructions, researcher skill and independent review workflow. I know generic nonnegative rank and tree separator arguments."
+    },
+    "pin": {
+      "at": "2027-01-01T09:44:24Z",
+      "revision": "37eca07c921aacacf8b7458c253a48b0ae2c019b",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/reports/2027-01-01-mixed-cuts.md": "4a07e415e4ecf57ef0384291c39f7523380a60909030cd5bdb768b0e182a9175"
+      }
+    }
+  }
+}
