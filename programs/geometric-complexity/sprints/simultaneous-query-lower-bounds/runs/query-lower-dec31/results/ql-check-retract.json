@@ -1,0 +1,68 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "simultaneous-query-lower-bounds",
+  "run": "query-lower-dec31",
+  "id": "ql-check-retract",
+  "question": "On the uniform sign cube $\\{-1,1\\}^u$ consider functions with values in $\\mathbb R^u$, and let $\\mathcal H=\\{x\\mapsto W^\\top x: W\\in\\mathbb R^{u\\times u}\\}$. For a real function space $V$ containing $\\mathcal H$ and a finite family $J\\subseteq V$, let $B(V,J)$ be the least nonnegative factor for which a single distribution of real linear maps $P:V\\to\\mathcal H$, fixing $\\mathcal H$ pointwise, satisfies $\\Pr_P[P f\\ne 0]\\le B(V,J)\\Pr_x[f(x)\\ne 0]$ simultaneously for every $f\\in J$. A nonzero image means a function that is not identically zero. Activity counts a whole vector once. The distribution may depend on $V$ and $J$. Does there exist an absolute $\\beta>37/100$ such that for every sufficiently large integer $u$ there is one such $V$ with a generating set $F$ of at most $u^3$ functions for which all three assertions hold together? First, $B(V,F)=\\Omega(u^\\beta)$. Second, $B(V,I)=O(\\log u)$ uniformly over all linearly independent lists $I$ in that same space. Third, $B(V,J)=o(\\sqrt u)$ uniformly over all finite $J\\subseteq V$ in that space, with no restriction on their size. Give separate verdicts on these three assertions with the common choice of space. No broader claim is assigned.",
+  "family": "CHECK",
+  "test": "Decide the stated joint existence question under its full quantifiers. Report independent checks and exact review boundaries.",
+  "verifies": "ql-vector-retract",
+  "summary": "In one space, a cubic generating set forces $\\Omega(u^{380/1027})$ retraction loss, every independent list admits $O(\\log u)$ and all finite families admit uniform $o(\\sqrt u)$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Dependence can force polynomial loss even though each independent list in the same space has logarithmic loss. A common law still controls arbitrarily large finite families in that space.",
+  "prior": "Checked only ql-vector-retract at 4e4dc9ea2a38fb08fa6e0406953ea1787e14030a, schedule.md (1) and the underlying retention.md. Its attribution compares lossless expansion with Zimand and rank condensation with Forbes and Guruswami. The comparisons were not separately audited. Prior exposure to the opening transfer and full-grid reviews was frozen before reading this proof.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-retract/review.md",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-retract/families.py",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-retract/sizes.py",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-retract/FiberRank.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-retract/Charge.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-retract/Independent.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-retract/OneAnchor.lean",
+    "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-retract/replay.py"
+  ],
+  "published": "2027-01-01T01:37:25Z",
+  "obligation": "slack",
+  "premises": "For each sufficiently large integer $u$, on uniform signs with real vector outputs, one fixed space $V$ contains all homogeneous linear maps $\\mathcal H$. Retractions are linear, fix $\\mathcal H$ and use a single law per test family. Count the whole nonzero vector once and an image only if nonzero as a function. On the pinned mixed schedule $|F|\\le u^3$, $V=\\mathrm{span}(F)$ and $380/1027>37/100$. The same height gives $B(V,I)\\le4+\\log_2(2u^3)$ for every independent list and $B(V,J)\\le n+1$ for all finite families with $n^2/u<42^{-h}$ and $h\\to\\infty$. No external research premise.",
+  "gap": "No missing step for the three assigned assertions on this space. Existence of the color maps, the path and table accounting, scalar active-set estimate and asymptotic conversion are hand proofs. Lean verifies the collision-to-rank argument, propagation under the recurrence, integer comparisons, the independent-list distribution under sublist caps and the common first-difference retraction. Priority remains open.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T01:15:45Z",
+      "test": "I will test whether the separation comes from silently choosing a different kernel per function or treating dependent generators as independent. On small exact spaces I will list all jointly killable subfamilies by testing whether their span intersects $\\mathcal H$ trivially, including distinct lifts of the same quotient vector and a longer minimal dependence modulo $\\mathcal H$. I will compare weighted unavoidable survivors against weighted whole-vector activity for one common distribution, then repeat on independent sublists and on extra sparse linear combinations outside the generators. For the proposed space I will test the generator lower bound against every allowed kernel, the independent bound against concentrated weights on sublists, and the unrestricted bound against arbitrarily many dependent cancellations. I will track all three scales through dimension rounding and extension to intermediate sizes with a single fixed space, checking strict exponent slack and uniform little-o separately.",
+      "exposure": "I previously reviewed the opening sign transfer and grid implication (ql-check) and the full-grid upper construction (ql-check-build) in this run, including their proofs and checks. I saw sprint and program context, sign dictionaries, signed address composition and related measurement bounds in those reviews. I have no known prior exposure to the proof of this three-part retraction claim. For this assignment I read only the prescribed goal, skill, independent review workflow and statement before freezing."
+    },
+    "pin": {
+      "at": "2027-01-01T01:16:12Z",
+      "revision": "4e4dc9ea2a38fb08fa6e0406953ea1787e14030a",
+      "files": {
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/Cancellation.lean": "f0faed8b82ab472775fd3c124c96685fe554b1043b83df34375d93609d98c250",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/Entropy.lean": "37c0c5447bb0d6ef14926c8564b41bb86b84b403172455de82a921a557093ead",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/Glue.lean": "abb8699bd2aee080bb25b414406134ec229b30acf454c22f056fb569f9c145ed",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/Marginals.lean": "f46e97c3e746c4d1a7ce1bf15803b232899dfc29338034c8f6359bcaee6cb525",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/Prefixes.lean": "a97e0795a2bc188f2d174beec76365d3b961256ecdf9d06633b45b8ae0157aa3",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/Retention.lean": "8304a332ac7c50f0108c156b1a26ebe003e111d4a4a81b92f7b05c033902f1ec",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/Thinning.lean": "681b458d747da5a8a422132b13b35cb8019a8756c6bab201f4e606d4f779c7f7",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/anchors.md": "a3949eea73061287e419bbe24b4f884a024764259e4ffad29045b5e39ec2d95a",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/anchors.py": "533dd1f84101ae091cb942e4dcef0207b4360b91457396d6932cd9c6b0c64c99",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/blocks.py": "e92c54beec166552986bf1ccf55b1fe0f948b95ae3cf54a573df2bf15e6969ed",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/entropy.md": "39ccdf64706fe6986dfe74d03e255868fe1124365d1895904b2c30838042aa8d",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/entropy.py": "50af29b266002c9723863eaa4e05f0722fed953f183cb9f5753d8d8855abe889",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/glue.md": "591279433870c16e0a4dc351810339de786b791fe502eab94feeb73e36acc2cf",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/glue.py": "aebda3e90f80a6cccb84f78b5a9ae1606704a79a934983976e67056bb643ae26",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/prefixes.md": "055838a395a074aa6dee0dac48c1f50dd32ae545312215a438b14fdd24dcba62",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/prefixes.py": "b0b7efeb4af6798bfd4fdb0d004fd28346640d5b734b604f7b6581b605aa8bf8",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/result.md": "7d05132bf0f7bb1ceddaa6eb5138aca1e456279d3c25c1c5b4e85f4075efedab",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/retention.md": "76fd9fd0209df9157d9fd86a35e11137dd45e5954868efe1132d15810af16e1c",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/retention.py": "2303b305462d45f30bba7095843a4255de99b73943ed3557e97c0b53cc2d3ff6",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/sampling.md": "133a5265f7ada57285080b366c735979f5dd569576e313fdce8819b7215e2dbf",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/schedule.md": "d69c50153377c1d5efe4c8e855b0c2d540ecf991be86d6da56e421904bb0fc16",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-vector-retract/schedule.py": "56afd9e0cd89844542f39da324b0d20903821bcc8fa43dbd0ab4b8b091bb57e8",
+        "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/results/ql-vector-retract.json": "9eb5170ec88b33a13585d0fb5e53fab0cf70c77dca1b753b2a7879f799f04240"
+      }
+    }
+  }
+}
