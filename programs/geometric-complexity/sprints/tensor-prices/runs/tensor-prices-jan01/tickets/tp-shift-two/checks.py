@@ -273,8 +273,34 @@ def check_products():
     print("Whole table", len(words)**2, "grouped square entries", count)
 
 
+def check_rank_identity():
+    # Verify the orthogonal decomposition with both sides multiplied by 2*N^2.
+    count = 0
+    for n in range(2, 8):
+        v = [2*i-n for i in range(n+1)]
+        assert sum(v) == 0 and sum(a*a for a in v) == n*(n+1)*(n+2)//3 > 2*n
+        assert 2+(n-2)*(n+1) > 0
+        z = {x: [n*(2*((x >> i) & 1)-1) - v[x.bit_count()] for i in range(n)]
+             for x in range(1 << n)}
+        assert all(sum(row) == 0 for row in z.values())
+        for i in range(n):
+            for j in range(n+1):
+                assert sum(row[i] for x, row in z.items() if x.bit_count() == j) == 0
+            # Differences on layer one give the coordinate-sum-zero subspace.
+            assert [u-w for u, w in zip(z[1 << i], z[1])] == [
+                2*n*((i == j)-(j == 0)) for j in range(n)]
+        for x, y in product(z, repeat=2):
+            a, b = x.bit_count(), y.bit_count()
+            low = (2*(a == b)+n-2)*n*n - n*v[a]*v[b]
+            high = sum(u*w for u, w in zip(z[x], z[y]))
+            assert low-high == 2*n*n*((x ^ y).bit_count() - (a != b))
+            count += 1
+    print("Orthogonal decomposition entries", count)
+
+
 if __name__ == "__main__":
     check_charts()
     check_lines()
     check_merges()
     check_products()
+    check_rank_identity()

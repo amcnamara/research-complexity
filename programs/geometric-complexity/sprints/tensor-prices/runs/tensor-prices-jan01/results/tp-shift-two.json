@@ -1,0 +1,35 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "tensor-prices",
+  "run": "tensor-prices-jan01",
+  "id": "tp-shift-two",
+  "question": "Keep the SHIFT circuit transfer model only. The asymptotic ceiling and the nonexplicit square gap mark a change of decision within SHIFT. Test the finite square before the power limit. Is $\\inf_{0<e\\le1}\\mathrm{rank}_+((L-eJ)^{\\otimes 2})^{1/2}$ superlinear, preferably $N^{1+\\Omega(1)}$, for a named explicit Boolean predicate family in NP? Target a structural lower bound on an explicit family, or a ceiling ruling out an identified proposed witness for every permitted shift on that family. Keep the same shift in both copies, exact nonnegative product count and unrestricted sharing over the two grouped sides. Challenge any lower argument with the dyadic two-copy comparison and the simultaneous moment maps from your opening work. Preserve the confirmed scope of earlier reviews. A bound for one large shift or an example selected by counting alone cannot imply this circuit lower bound. No general optimization or algorithmic transfer. Structural mathematics only. No cryptanalysis, solver development or steps toward algorithms for cryptographic or NP-complete problems. Checkpoint the competing mechanism and first adverse test. Same roster and clock. Protect through handback by 20:20:45 UTC or an earlier decisive result.",
+  "family": "SHIFT",
+  "test": "Can the exact rank per copy of the shifted Hamming square force a superlinear bound for an explicit Boolean predicate?",
+  "verifies": null,
+  "summary": "Every symmetric Boolean predicate has square cost per copy $O(N)$ at every shift $0<e\\le1$. Thue–Morse of the Hamming weight attains $\\Theta(N)$.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tensor-prices-jan01/tp-shift",
+    "extends=alg-dec27/bt-gram",
+    "uses=alg-dec27/bt-linear",
+    "uses=tensor-prices-jan01/tp-check-powers"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "Boolean circuits"
+  ],
+  "significance": "The same linear list restricts to $L-J$ for every symmetric cut. Taking the parity of the digits of Hamming weight gives ordinary square rank $(N+1)^2$ for $N\\ge4$, so the order is tight.",
+  "prior": "Hrubeš (2020) Theorem 2.3 and the reviewed threshold bound already control small shifts here. The parity fold and Batcher merge enter a new full-cube comparison at unit shift. Subtracting the magnitude of a count difference has a stronger permutation obstruction. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-two/result.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-two/counts.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-two/formal.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-two/Counts.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-two/checks.py"
+  ],
+  "published": "2027-01-01T18:15:37Z",
+  "obligation": "transfer",
+  "premises": "Full accepting-by-rejecting Hamming cut on $N$ bits. Both copies use the same $0<e\\le1$. Every exact real nonnegative product counts, with arbitrary functions on the two grouped sides. One common decomposition subtracts weight disagreement on the whole cube. Gate composition requires distinct input leaves.",
+  "gap": "This excludes symmetric predicates and read-once formulas of symmetric gates. An explicit superlinear square lower bound remains open for other predicates. Lean reaches the square assuming the local width bound, whose construction is a hand proof pending independent review. No general transfer."
+}
