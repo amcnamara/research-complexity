@@ -20,8 +20,8 @@
   "cutoff": "2027-01-01T16:42:51Z",
   "review": "2027-01-01T17:42:51Z",
   "status": "accepting",
-  "as_of": "2027-01-01T11:13:32Z",
-  "catalog_revision": 23,
+  "as_of": "2027-01-01T11:14:14Z",
+  "catalog_revision": 24,
   "tickets": [
     {
       "id": "om-split",
@@ -237,8 +237,7 @@
       "epoch": 1,
       "claimed_at": "2027-01-01T11:02:19Z",
       "expires_at": null,
-      "description": "Can the joint budget be changed as stated so that every optimizer region and every fixed translation obey the proposed rank bounds?",
-      "checkpoint_at": "2027-01-01T11:13:32Z"
+      "description": "Can the joint budget be changed as stated so that every optimizer region and every fixed translation obey the proposed rank bounds?"
     },
     {
       "id": "om-switch-local",
@@ -275,9 +274,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T11:05:16Z",
-      "expires_at": "2027-01-01T12:12:22Z",
+      "expires_at": "2027-01-01T12:13:46Z",
       "description": "Can one shared set of factors pay for all local basis coefficients after adding multiples of the actual vertex losses?",
-      "checkpoint_at": "2027-01-01T11:12:22Z"
+      "checkpoint_at": "2027-01-01T11:13:46Z"
     },
     {
       "id": "om-dense-pools",
@@ -301,9 +300,21 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T11:05:18Z",
-      "expires_at": "2027-01-01T12:11:51Z",
+      "expires_at": "2027-01-01T12:14:13Z",
       "description": "Can a pair-sensitive outer lift pay every blend of the convex order family with two arbitrary masks at counting cost?",
-      "checkpoint_at": "2027-01-01T11:11:51Z"
+      "checkpoint_at": "2027-01-01T11:14:13Z"
+    },
+    {
+      "id": "om-check-local",
+      "question": "For integers $n$ with $r=\\lfloor n/12\\rfloor\\ge 1$ let $k=3r$, $D=n(n+1)/2$. Use real coordinates $y$ for $n$ singles and all distinct pairs, with designated bits $s,t,v_1,\\ldots,v_k$. For a word $x\\in\\{0,1\\}^n$ let $p(x)$ be its singles and pair products. For each $r$-subset $A$ of $[k]$ let $u_A(y)=-y_t+y_{st}+\\sum_{i\\in A}(y_{t v_i}-y_{s v_i})-\\sum_{i\\lt j,\\ i,j\\in A}y_{v_i v_j}$. Use all probability mixtures $\\lambda$ of the masks, $u_\\lambda=\\sum_A\\lambda_Au_A$, $G_\\lambda(x)=-u_\\lambda(p(x))$, and $d=\\mathrm{rank}(G)$ over the reals. For a nonempty polytope $Q\\subseteq\\mathbb R^D$ let $T^Q_\\lambda(z)=\\max_{q\\in Q}u_\\lambda(q)-u_\\lambda(z)$ for $z\\in Q$ and $K^Q_z=\\{\\lambda:T^Q_\\lambda(z)=0\\}$. Real lift cost $\\mathrm{xc}$ counts inequalities, with free equations and possibly unbounded fibers. Nonnegative rank counts nonnegative real products with one fixed column map for every row.\n\nWithout assuming the existence of any inexpensive joint table, is there a family of nonempty real polytopes $Q$ in the stated spaces, with $\\mathrm{xc}(Q)=n^{O(1)}$, satisfying $\\max_{z\\in Q}\\mathrm{rank}_+(G|_{K^Q_z})=d$? Each region includes all ties, with every word present. The restriction to an empty region has rank zero. Column maps may be chosen separately for different regions. No joint bound is asked for. Review only this structural statement on the prescribed common-winner prices.",
+      "family": "CHECK",
+      "test": "Can a polynomial lift attain ordinary target rank as the maximum over all closed optimizer regions without a joint premise?",
+      "verifies": "om-switch-local",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can a polynomial lift attain ordinary target rank as the maximum over all closed optimizer regions without a joint premise?"
     }
   ]
 }
