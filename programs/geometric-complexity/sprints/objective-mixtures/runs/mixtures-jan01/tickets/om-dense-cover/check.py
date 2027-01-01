@@ -6,6 +6,20 @@ from itertools import combinations, combinations_with_replacement, product
 checks = Counter()
 
 
+def direct_prices():
+    def values(s, t, j):
+        direct = t*(1-s)+(s-t)*j+j*(j-1)//2
+        v = s-t+j
+        return direct, v*(v-1)//2
+    assert values(1, 0, 0) == (0, 0)
+    for s, t, j in product(range(2), range(2), range(257)):
+        direct, factored = values(s, t, j)
+        assert direct == factored >= 0
+        if (s, t) == (0, 1) and j <= 3:
+            assert direct == int(j in (0, 3))
+        checks["direct price identities"] += 1
+
+
 def edges(n):
     return combinations(range(n), 2)
 
@@ -253,6 +267,7 @@ def flow_test(n):
 
 
 if __name__ == "__main__":
+    direct_prices()
     for n in range(2, 6):
         for p in product(range(n), repeat=n):
             packed_keys(list(p))

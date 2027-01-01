@@ -15,8 +15,10 @@ At a pure mask with hit count $j$ the loss by substitution is
 
 ```math
  t(1-s)+(s-t)j+\binom j2
-   = (s-t+j)(s+1-t+j)/2 .
+   = (s-t+j)(s-t+j-1)/2 .
 ```
+
+**Correction to the first posting.** The second factor has a minus one. For $`(s,t,j)=(1,0,0)`$ the two expressions are both zero. The earlier plus one gave one on the right. The identity follows by expanding with $`s^2=s`$ and $`t^2=t`$. The [finite control](check.py) also checks all four modes and the monochromatic specialization.
 
 Consecutive integers have nonnegative product here and zero word loss is zero. This persists under every mixture. Fixed preimages of all word and negative vertex sums, with support dual multipliers, give $`B(n)\le V(C_n)`$ even with unbounded fibers, since the optimum is attained and equation slacks vanish. This gives no inherited floor for $B$. With the specified old extension at one fixed order both reading spaces are the quadratic mask functions. For the direct prices use the constant, singleton and pair slots. For the extension use quadratic dependence and differences of second-part words from the common winner, taking singles and doubletons to span the moment coordinates. A linear section identifies readings and fixed interpolation gives columns. In the reverse direction one additional factor handles the first-part target losses. This comparison is only for the one order.
 
