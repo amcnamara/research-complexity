@@ -1,0 +1,50 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "tensor-prices",
+  "run": "tensor-prices-jan01",
+  "id": "tp-check-threshold",
+  "question": "Let $N=dm$ bits form $d$ fixed disjoint equal blocks of length $m$, $M=(m+1)^d$. For any nonconstant Boolean labeling $F$ of the count grid let $L$ be the accepting by rejecting Hamming matrix on words, $J$ all ones and $r$ exact nonnegative rank over the reals. Write $C_p(F)=\\inf_{0<e\\le1}r((L-eJ)^{\\otimes p})^{1/p}$ for $p=1,2$. One common shift per product, arbitrary functions of the entire row tuple and entire column tuple, all products counted. Do $C_1=O_d(N+M^{1/3})$ and $C_2=O_d(N+M^{1/6}\\sqrt{\\log(m+1)})$ hold for every labeling, and $C_1=\\Omega_d(N+M^{1/3})$ and $C_2=\\Omega_d(N+M^{1/6})$ simultaneously for all but a fraction $2^{-\\Omega_d(M)}$ as $m$ grows? Separately for all nonconstant predicates on $n$ individual bits, is $C_1\\le10\\cdot 2^{\\lceil n/3\\rceil}$?",
+  "family": "CHECK",
+  "test": "Decide the stated bounds independently.",
+  "verifies": "tp-shift-threshold",
+  "summary": "Confirmed both universal upper bounds and simultaneous typical lower bounds. For individual bits the same construction sharpened to six lists gives $C_1\\le6\\cdot2^{\\lceil n/3\\rceil}$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tensor-prices-jan01/tp-shift-joint"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "Boolean circuits"
+  ],
+  "significance": "The grouped square has superlinear typical cost per copy at seven blocks. The individual-bit bound gives separating polytopes of extension complexity $O(2^{n/3})$.",
+  "prior": "Hrubeš and Talebanfard, Theorems 2.1 and 5.1, Hrubeš, distance Lemma 6, separation Theorem 2.5 and CCC 2024 Theorem 13. Earlier bt-universal sign counting handles real shifts. The six lists refine the pinned three-address construction after exposure. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-threshold/review.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-threshold/Six.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-threshold/Lower.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-threshold/stress.py"
+  ],
+  "published": "2027-01-01T19:10:38Z",
+  "obligation": "transfer",
+  "premises": "Nonconstant Boolean labelings of the count grid of $d$ fixed disjoint blocks of length $m$, $M=(m+1)^d$. Exact real nonnegative rank on full words, arbitrary factors on grouped rows and grouped columns, all products counted. One common $0<e\\le1$ per power and labeling. The joint lower bounds hold outside a fraction $2^{-\\Omega_d(M)}$ as $m$ grows. The bit bound allows any total nonconstant predicate.",
+  "gap": "The square estimates still differ by $\\sqrt{\\log(m+1)}$ at six blocks. Ordered pairs of separate labels need not be optimal for grouped factors. No explicit hard family, factor evaluation bound or circuit separation. The verdict covers the assigned finite powers and bit bound.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T18:54:54Z",
+      "test": "Probe the two-copy estimate at dimensions six and seven with adjacent counts and many different words of the same count. Try to force a mixed product cost proportional to the one-copy price times N, or inconsistent positive shifts at different block boundaries. For the lower tail, test collapse of ordinary rank for unbalanced or boundary-only labelings, and count the possible labelings with arbitrary real lift parameters including degeneracies, checking for an extra logarithm in the exponent. Restrict to a fixed opposite pair in the second copy even at unit shift. Test the explicit individual-bit constant in every residue class modulo three and on tiny predicates.",
+      "exposure": "Returning reviewer for tp-check, tp-check-contacts, tp-check-powers, tp-check-spectrum, tp-check-grid and tp-check-shrink. I know earlier sprint evidence on shifted Hamming rank, fixed powers, separators, partial inputs and support costs. I consulted Hrubeš and Hrubeš–Talebanfard in earlier checks. Listings and prior searches could have shown related results. I have not knowingly read a proof of these threshold bounds."
+    },
+    "pin": {
+      "at": "2027-01-01T18:55:19Z",
+      "revision": "f07d6d668ddfed9452410fd8eb3082d910ce75d5",
+      "files": {
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-threshold/Packing.lean": "dc38ae9da08a750a45a8afc02cbb403193f9a5065095c10b994bb6f00279aa76",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-threshold/Square.lean": "0c51248f0549b872cd8ebf30ea9fe4137fdd751da9ef06891142334a74bbe685",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-threshold/checks.py": "a7387c07b435da8aea687dc698d27dea0f9b21aa9448f3d0b2058cf050d5cf86",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-threshold/intermediate.md": "99f5001dba6c456352f2b6eed335909ced2ea2ed260c65fe9ee875acf614109b",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-threshold/packing.md": "a4c25e09f7b8b0e4175dfe00e5f6aa8fc95ad2d9e61f43d1940a4b010bff2165",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-threshold/prices.md": "57b3caec7c78d23acb674b16604e802367e79240c16a0b51cb087b5e07358d69"
+      }
+    }
+  }
+}
