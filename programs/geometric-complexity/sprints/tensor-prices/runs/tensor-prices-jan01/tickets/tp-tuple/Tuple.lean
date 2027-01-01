@@ -122,6 +122,56 @@ theorem obstruction
 end Colors
 #print axioms obstruction
 
+section Transfer
+/-- Emit a rectangle on a new column if any of its representatives carried it. -/
+theorem union_cover {D : I → Z → Prop} {S : I → C → Prop} (cov : Cover D J)
+    (rep : C → Z → Prop) (trace : ∀ i c, S i c ↔ ∃ z, rep c z ∧ D i z) :
+    Cover S J := by
+  obtain ⟨L, R, h⟩ := cov
+  refine ⟨L, fun j c => ∃ z, rep c z ∧ R j z, ?_⟩
+  intro i c
+  rw [trace]
+  constructor
+  · rintro ⟨z, hz, hd⟩
+    obtain ⟨j, l, r⟩ := (h _ _).mp hd
+    exact ⟨j, l, z, hz, r⟩
+  · rintro ⟨j, l, z, hz, r⟩
+    exact ⟨z, hz, (h _ _).mpr ⟨j, l, r⟩⟩
+
+theorem at_cost {D : I → Z → Prop} {S : I → C → Prop} (cov : Cover D (Fin a))
+    (rep : C → Z → Prop) (trace : ∀ i c, S i c ↔ ∃ z, rep c z ∧ D i z)
+    {row : Fin t → Word m → I} {col : Fin t → Word m → C} (test : Tests S row col) :
+    3^m ≤ a^t * 2^m := by
+  simpa using pullback (union_cover cov rep trace) test
+
+/-- T is the undilated total deficit. H and U are the component
+deficit and its dominating point's deficit. The correction ignores
+both the word and the other summand. -/
+theorem debit {M H U T γ δ ε : ℝ} (hm : 0 ≤ M) (hu : 0 ≤ U)
+    (hut : U ≤ H) (ht : H ≤ T) (hg : 0 ≤ γ) (he : 0 ≤ ε) (lt : ε < 1)
+    (scale : γ ≤ ε * δ) :
+    let S := M + δ * T
+    let Y := M + γ * (U + (T - H)) + (δ - γ) * T
+    Y + γ * (H - U) = S ∧ Y ≤ S ∧ (1-ε) * S ≤ Y ∧
+      (0 < S ↔ 0 < Y) ∧ (T = 0 → Y = M) := by
+  dsimp only
+  have h0 := mul_nonneg hg (sub_nonneg.mpr hut)
+  have hh := (mul_le_mul_of_nonneg_left (show H - U ≤ T by linarith) hg).trans
+    (mul_le_mul_of_nonneg_right scale (hu.trans (hut.trans ht)))
+  have lo : (1-ε) * (M + δ * T) ≤ M + γ * (U + (T-H)) + (δ-γ) * T := by
+    linarith [mul_nonneg he hm]
+  refine ⟨by ring, by linarith, lo, ⟨fun hs =>
+    (mul_pos (sub_pos.mpr lt) hs).trans_le lo, fun hy => by linarith⟩, ?_⟩
+  intro h
+  have hz : H = 0 := le_antisymm (ht.trans_eq h) (hu.trans hut)
+  have uz : U = 0 := le_antisymm (hut.trans_eq hz) hu
+  simp [h, hz, uz]
+
+#print axioms at_cost
+#print axioms debit
+end Transfer
+
+
 section Scaling
 /-- Reuse one set of row multipliers for the dominated column and the true deficit.
 `u` is a dominating point with deficit `U`. The full error is charged to losers. -/
