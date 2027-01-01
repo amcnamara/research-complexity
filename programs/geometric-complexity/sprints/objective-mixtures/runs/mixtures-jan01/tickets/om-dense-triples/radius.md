@@ -42,3 +42,20 @@ If $`\rho\gt1/(16N^2)`$, use the same prescribed blocks and zero cross entries a
 In each row the gap between a matched frequency and any other frequency, including the zero diagonal, is at least $`(N-4)/(m(N-2))\ge1/N`$. After the factor $`1/2`$ in the symmetric reading this gives a gain of at least $`\rho/(2N)`$ at $`\mu_P`$. The correction changes any triple's value by at most $`3\eta\cdot32N^2\rho=3\rho/(32N)`$ since $w$ stays fixed. This leaves at least $`13\rho/(32N)`$. The symmetric term also changes each edge by at most $`\rho`$, so the whole difference on any one triple has absolute value at most $`4\rho`$. Moving to $`\lambda`$ costs at most $`4\rho/(16N)`$, proving (1).
 
 For the fixed-single rows in [section 5](projection.md#5-the-missing-cost-on-this-projection), take a positive tight law $`\mu`$ within $`1/(32N)`$ of uniform and use $`0\lt\epsilon\le1/(256N)`$ with $`4\epsilon\lt\min_f\mu(f)`$ on all tight atoms. Each signed displacement before scaling has norm at most eight, with negative part of mass at most four. This yields legal rows in the ball. A further strict decrease of $`\epsilon`$ can retain any specified strict pair order of $`\mu`$. No lower bound on a newly positive frequency is needed.
+## The smallest possible change with fixed singles
+
+One can sharpen [the sparse test](projection.md#5-the-missing-cost-on-this-projection) from eight weights to **four**. Given any moving triple $`abc`$ on three distinct matched pairs, write $`a',b'`$ for the mates of $a,b$. Add to $`\mu`$ the signed change
+
+```math
+ \epsilon\left(\delta_{abc}+\delta_{bb'a'}-\delta_{aa'b}-\delta_{bb'c}\right).
+```
+
+Every changed mask contains $b$. The last three triples are tight. The total mass and all singles are unchanged. In edge readings the displacement divided by $`\epsilon`$ is precisely
+
+```math
+                 e_{ac}+e_{a'b'}-e_{aa'}-e_{b'c}.
+```
+
+Both decrements are legal for $`\epsilon\lt\min_f\mu(f)`$ on the tight list. Use the previous explicit bound on $`\epsilon`$ as well and twice $`\epsilon`$ smaller than the least strict pair gap. This stays in the same strict order. For the matched face all tight atoms have the same reading, equal to one. Their losses on the selected words are zero. Thus both the support changes and the target losses are exactly as in the original test. Convex combinations of these rows realize all the local switches. For the lower bound take the rows with three positive representatives. Each **individual** row of that cubic witness uses only the four changes above, however small the common scale. The separate correction affine in singleton frequencies from section 5 remains available when testing supplements.
+
+These two sparsities are sharp even before imposing the contact conditions. Three distinct binary incidence vectors cannot be collinear. On a coordinate where two differ, a binary point on their line must have parameter zero or one. A nonzero difference of laws with zero singleton changes is therefore supported on at least four masks. Likewise any change of pair readings with fixed singles is a symmetric edge array with every row sum zero. Every incident vertex of its support has degree at least two. With at most three nonzero edges only a triangle could remain, and alternation around an odd cycle forces all three weights to vanish. This proves minimality for a nonzero change of price. Attaching the fixed core preserves all these counts.
