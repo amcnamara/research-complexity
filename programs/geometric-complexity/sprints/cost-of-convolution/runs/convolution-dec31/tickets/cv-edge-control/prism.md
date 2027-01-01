@@ -1,0 +1,39 @@
+# Large contacts on the open wall of every pyramid edge
+
+**A supplied pair can pass both numerical tests.** In each dimension $`D\ge7`$, a full-dimensional binary pyramid has one pair costing at most $`6D+32k+32`$ inequalities with $`2^k-1`$ contacts of ambient codimension at most six on **both** sides at **each** edge, for every integer $`k\ge2`$. For each choice of $D,k$ the same pair works globally. The nearby prices expose just that edge on the target. Taking $`k=D`$ gives the first count at linear cost. Taking $`k=\lceil D\log_2 D\rceil`$ gives both requested scales at once at the baseline cost.
+
+This tests the numerical conclusion in [cv-micro, quantifiers](../cv-micro/shallow.md#quantifiers) at `b0c82295ffc5abf63193191063cec464e0627f03`, taken as given. It is an author counterexample to a general cost inference. It does not review the source argument or reproduce its target geometry.
+
+## A fixed pair
+
+Write $C$ for the pyramid on the unit cube in $`n=D-1`$ variables. Its base has last coordinate zero and its apex is $`(0,1)`$. The inequalities $`0\le t\le1`$ and $`0\le x_i\le1-t`$ cost $`2D`$. Scaling a base point proves the description and shows that the vertices are binary. The edges are the cube edges and all segments from the apex to base vertices. Indeed any face involving the apex and the base is their join with the exposed base face. This is the [sprint's apex control](../../../../LITERATURE.md), also compared with [the earlier cover test](../../../../../exact-apex-coverage/runs/apex-dec31/reports/caps.md). Those two references are pinned at `9af5988a529233edf6999dc38d3ddf97b788b813`.
+
+Put $`M=2^k`$. Use the polygon $B$ of [cv-cost, one bounded lift](../cv-cost/counts.md#one-bounded-lift-and-its-normal-fan) at `b92657a4b6147bbcee4cfbf11e228b07f680a345`. Its lower vertices are $`(i,\binom i2)`$ for $`1\le i\le M`$. Two more vertices have height $`M^2`$ at the extreme abscissae. The convex hull of the lower vertices is affinely equivalent to the hull of consecutive parabola points. [Bogomolov, Fiorini, Maksimenko and Pashkovich, v2, Lemma 1](https://arxiv.org/pdf/1401.8138v2#page=3) give a bounded lift with at most $`2\lfloor\log_2(M-1)\rfloor+2=2k`$ inequalities. For the hull with the two new vertices, take three nonnegative masses totaling one. Scale the first lift and its affine output by the first mass, and weight the two extra points by the others. Zero mass forces zero in the scaled lift by boundedness. Thus the price is at most $`2k+3`$.
+
+Let $`B_*`$ be the Minkowski sum of the four independent coordinate reflections of $B$, including the identity. For either sign in each coordinate it has an edge normal to $`(\sigma j,\tau)`$ for every $`1\le j\lt M`$. In the appropriate reflection the normal pulls back to $`(j,-1)`$. The deficit at a lower vertex $i$ is $`(i-j)(i-j-1)/2`$, vanishing on precisely the two consecutive points. The two high vertices have positive deficit. Other summands cannot remove this edge since exposed faces add. The normal is nonzero, so the sum face is a segment. Its direction line determines $j$ for fixed signs.
+
+Use the first four base coordinates as two planes. In the remaining $`n-4`$ base coordinates take the cross-polytope $L$, the convex hull of the signed coordinate vectors. Set
+
+```math
+ Q=B_*\times B_*\times L\times[-1,1],\qquad R=C+Q.
+```
+
+Take products of bounded lifts and add their outputs when forming a sum. The simplex on the signed vectors costs $`2(n-4)`$ rows. Including the interval, the negative lift has $`a\le8(2k+3)+2(D-5)+2`$ rows. The positive lift has $`b\le2D+a`$. Thus $`a+b\le6D+32k+32`$ including the two copies of the common addition.
+
+## Every edge, all signs
+
+Fix an edge. For an apex edge let $u$ be its binary base vertex. For a base edge let $u$ be either endpoint and call the changing coordinate free. There is no free coordinate for an apex edge. Select one of the two planes avoiding the free coordinate. Write $i,l$ for its axes. Write $`s_a=2u_a-1`$ on each fixed axis.
+
+At the joining price $`w_0`$, give the free axis and selected plane price zero. Give each other base axis price $`s_a`$. Use as height price the number $H$ of positive base prices. The base maximizers form a square for an apex edge or a three-cube for a base edge. The apex ties with them. This price is nonzero and exposes a proper join of the apex with that base face. A join with the **edge itself as a factor** is a stronger requirement addressed separately.
+
+Now perturb the plane price to $`\delta(s_i j,s_l)`$, with $`\delta\gt0`$. Keep the remaining base coordinates unchanged. The best base value is $`H+\delta(ju_i+u_l)`$ by the coordinate inequalities. On an apex edge set the height price equal to this. On a base edge set it to $`H-\delta`$. This gives exactly the required tie in each case, regardless of the signs. All prices can be taken arbitrarily close to $`w_0`$ with one small $`\delta`$ for the finite list. On any fixed polytope the new faces lie in the old faces for sufficiently small perturbations by the positive gaps at losing vertices. This applies also to $Q$ and $R$.
+
+On $Q$ the active plane costs one dimension and the other costs at most two. In the cross-polytope factor all but at most one of the prices have absolute value one. At least one does. The exposed simplex is spanned by the corresponding signed coordinate vectors and has codimension at most two. The interval costs at most one. Consequently $`\dim Q^w\ge D-6`$. Also $`R^w=C^w+Q^w`$, so $`\dim R^w\ge D-6`$. For either body its face direction space intersects the active plane in exactly the edge line. It contains this line by addition and is orthogonal to the price. Thus even the direction spaces on **each side** are pairwise distinct for this edge. For any $`z\in C^w`$ the pairs $`(z+q,q)`$ for $`q\in\mathrm{relint}(Q^w)`$ give the specified visible contact and motion of dimension $`\dim Q^w`$.
+
+## Exactness and limits
+
+Every support deficit in a Minkowski sum is the sum of two nonnegative deficits. This proves the full face identity for every real objective including zero and all ties. For bounded lifts the normalized signed fiber identity at **every** real parameter follows from [the checked equivalence](../cv-check/review.md) at `9af5988a529233edf6999dc38d3ddf97b788b813`. In short, closed fibers contribute the indicator of $R$ by convexity. Relative interior fibers of the negative lift of dimension $d$ over the relative interior of $Q$ have dimension $`d-\dim Q`$. After the sign $`(-1)^d`$ their contribution under subtraction is the Euler convolution inverse of $`I_Q`$, as in [Pukhlikov and Khovanskii, English translation, Section 2, Theorem 2](https://www.math.toronto.edu/askold/1992-Alg-An-2-english.pdf#page=7). No precision or genericity promise enters the cost comparison. Allowing unbounded fibers in the virtual model includes these bounded pairs.
+
+Deleting the common addition leaves $`R'=C`$, $`Q'=\{0\}`$, costing $`2D+0`$. Negative motion then vanishes. Thus abundant contacts on the displayed pair are compatible with low cost and are removable. This example cannot answer a hypothesis requiring the motion on every redesign. It also repeats the same target edge. Even **all** nonempty target faces number only $`2\cdot3^n+1`$, by the cube face count and joining with the apex. No choice of prices can realize $`2^{\Omega(D\log D)}`$ different target ties here.
+
+**Checks.** [prism.py](prism.py) passed 5,728 reflected polygon inequalities for $`M=4,8,16`$ and 3,584 nearby prices on all 256 edges in dimension seven for $`M=8`$, with both $`\delta=1/2`$ and $`\delta=1/101`$. It compares explicit supporting values and equality sets on all pyramid vertices, including all four plane signs. Replay with `python3 -B prism.py` in this directory. The proof for all dimensions, the row accounting and face argument are by hand. No independent check or priority claim attaches to this deduction.
