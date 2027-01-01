@@ -25,7 +25,8 @@ def main():
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(paths))
         for args in (
             [f"--root={temp}", "-o", str(parent.with_suffix(".olean")), str(parent)],
-            [str(HERE / "ExitRows.lean")],
+            [f"--root={HERE}", "-o", str(Path(temp) / "ExitRows.olean"), str(HERE / "ExitRows.lean")],
+            [str(HERE / "Weighted.lean")],
         ):
             subprocess.run(lean + args, cwd=REPO / "lean", env=env, check=True)
 
