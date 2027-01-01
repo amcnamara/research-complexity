@@ -20,8 +20,8 @@
   "cutoff": "2027-01-01T16:42:51Z",
   "review": "2027-01-01T17:42:51Z",
   "status": "accepting",
-  "as_of": "2027-01-01T10:29:46Z",
-  "catalog_revision": 15,
+  "as_of": "2027-01-01T10:30:45Z",
+  "catalog_revision": 16,
   "tickets": [
     {
       "id": "om-split",
@@ -107,9 +107,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T09:44:42Z",
-      "expires_at": "2027-01-01T11:28:51Z",
+      "expires_at": "2027-01-01T11:30:05Z",
       "description": "Can a small set of factors absorb every required subtraction?",
-      "checkpoint_at": "2027-01-01T10:28:51Z"
+      "checkpoint_at": "2027-01-01T10:30:05Z"
     },
     {
       "id": "om-overlap",
@@ -132,9 +132,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T09:44:48Z",
-      "expires_at": "2027-01-01T11:28:18Z",
+      "expires_at": "2027-01-01T11:30:45Z",
       "description": "Can a cheap body with dense coupled coordinates defeat the mixture test?",
-      "checkpoint_at": "2027-01-01T10:28:18Z"
+      "checkpoint_at": "2027-01-01T10:30:45Z"
     },
     {
       "id": "om-glue",
@@ -158,9 +158,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T09:44:49Z",
-      "expires_at": "2027-01-01T11:24:06Z",
+      "expires_at": "2027-01-01T11:30:39Z",
       "description": "Can one inexpensive outer lift give every mixture the correct support?",
-      "checkpoint_at": "2027-01-01T10:24:06Z"
+      "checkpoint_at": "2027-01-01T10:30:39Z"
     },
     {
       "id": "om-reverse",
@@ -209,6 +209,18 @@
       "claimed_at": "2027-01-01T10:18:01Z",
       "expires_at": null,
       "description": "Can the stated two size bounds hold simultaneously for all mixtures with at most $M$ different label membership strings?"
+    },
+    {
+      "id": "om-check-binary",
+      "question": "For an integer $n$ let $r=\\lfloor n/12\\rfloor\\ge5$, $k=3r$ and $m=r-2$. Let $\\lambda$ run through all probability distributions on $r$-subsets $A$ of $[k]$. For every $V\\subseteq[k]$ put $G_\\lambda(V)=\\sum_A\\lambda_A(\\lvert A\\cap V\\rvert-1)(\\lvert A\\cap V\\rvert-2)/2$. Use a nonempty finite list $Z$ and $T_\\lambda(z)\\ge0$ with minimum zero at each mixture. Every two-column difference is affine in the weights and at pure masks is a polynomial of degree at most two in the membership bits of $A$. Assume exact identities $G_\\lambda(V)+T_\\lambda(z)=c_\\lambda^\\top f(V,z)$ and $T_\\lambda(z)=d_\\lambda^\\top j(z)$ with nonnegative real vectors of lengths $b,a\\ge1$ respectively. All columns are fixed and all losses and ties included.\n\nPut $M=\\mathrm{span}\\{j(z)-j(z'):z,z'\\in Z\\}$. Let $P$ on $M$ send each such difference to the list of corresponding pure loss differences and put $H=\\ker P$. For every mixture assume some nonnegative row vector $d$ representing its negative losses on the same $j$ has positive support $J$ with $\\dim(\\mathrm{pr}_J H)\\le h$, for a nonnegative integer $h$. Representatives may vary arbitrarily.\n\nUse $N(t,l)=\\sum_{i=0}^{\\min(t,l)}\\binom ti$ and $e=1+\\lceil 2^{146}\\log_2^8(2b)(\\log_2\\log_2(4b))^2\\rceil$. Must $N(a,h)N(a,m)N(m,6e)^m\\ge2^{m^2}$ hold? In particular for $b=n^{O(1)}$ and $h=O(n)$ must $a\\ge 2^{\\Omega(n)}$? For polynomial $b$ must the hull of the pure loss lists $(T_A(z))_A$ have $2^{\\Omega(n)}$ facets relative to its affine hull without imposing a bound on $h$ for other representations? Limit the review to these structural statements.",
+      "family": "CHECK",
+      "test": "Do the stated bounds on negative width and the number of facets follow for these mixture tables?",
+      "verifies": "om-descent",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Do the stated bounds on negative width and the number of facets follow for these mixture tables?"
     }
   ]
 }
