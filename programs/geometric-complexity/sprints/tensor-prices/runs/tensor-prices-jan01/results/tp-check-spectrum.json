@@ -1,0 +1,60 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "tensor-prices",
+  "run": "tensor-prices-jan01",
+  "id": "tp-check-spectrum",
+  "question": "Fix at least two sites and nonnegative weights summing to one on their unordered nontrivial cuts. Allow all finite nonempty index sets. For nonzero nonnegative $X$, let $K_C(X)$ be the convex hull of nonnegative arrays at most $X$ entrywise that have matrix rank at most one across $C$. Put $F(X)=2^{\\sup_P\\sum_C w_C\\min_{R\\in K_C(X)}\\sum_{e:P(e)>0}P(e)\\log_2(X_e/R_e)}$ for probability laws on its positive entries, with infinite missing loss. Set $F(0)=0$, $F^0(X)=F(\\mathbf 1_{X>0})$, $F_\\infty(X)=\\lim_{p\\to\\infty}F(X^{\\otimes p})^{1/p}$. Consider functions $\\phi$ from all such tensors to nonnegative reals, equal to one on the scalar unit, nonincreasing under products of local nonnegative linear maps, additive on sums tagged at every site, multiplicative for products paired site by site and satisfying $F^0\\le\\phi\\le F$ everywhere.\n\nIs $F(X)^2/F(X^{\\otimes 2})$ unbounded already over strictly positive square matrices at two sites? For each fixed tensor $X$ is the set of all $\\phi(X)$ exactly $[F^0(X),F_\\infty(X)]$? Can the upper endpoint be attained by one such function simultaneously equal to $F$ on every binary tensor and on every nonnegative matrix of ordinary rank at most two placed at any two sites with other indices trivial? At two sites for each $0<\\lambda\\le1$ can a single such function take the value $2/(1+t^{2\\lambda})$ on every two by two matrix with diagonal entries one and both other entries $t$, simultaneously for all $0<t\\le1$? Give separate verdicts on these statements and identify external premises.",
+  "family": "CHECK",
+  "test": "Decide the four mathematical statements independently on the indicated domains.",
+  "verifies": "tp-price",
+  "summary": "Confirmed the unbounded square gap, attainable interval $[F^0(X),F_\\infty(X)]$ per target, simultaneous binary and rank-two calibration, and all prescribed two-site noise curves.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tensor-prices-jan01/tp-check"
+  ],
+  "subjects": [
+    "slack"
+  ],
+  "significance": "The square gap is unbounded on positive matrices. A chosen regularized value can still be used with one multiplicative function calibrated on all binary tensors and rank-two placements.",
+  "prior": "Bugár and Vrana, Proposition 3.15 and Corollary 3.24, supply the published envelope theorem used in the pin. An independent compact averaging argument verifies the needed step without that premise. Related support and cycle tests predate this check. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-spectrum/review.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-spectrum/compact.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-spectrum/Cycle.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-spectrum/Averages.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-spectrum/Simultaneous.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-spectrum/stress.py"
+  ],
+  "published": "2027-01-01T18:15:04Z",
+  "obligation": "slack",
+  "premises": "Fix finite sites, a cut law, full tags, paired products and nonnegative local maps, on all finite nonempty alphabets. One law across cuts in the weighted log loss. At one cut, dominated atoms may pay excess in aggregate. For each chosen target select one function on the entire domain. At two sites each $\\lambda\\in(0,1]$ gives a single function for all $0<t\\le1$.",
+  "gap": "No efficient construction of the selected function or guarantee of a common maximizer across all targets. A larger slack lower bound needs a charge surviving every affordable redesign. The compact-family lemma and diagonal estimate have Lean proofs. Applying them to the tensors and deriving interpolation are hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T17:58:16Z",
+      "test": "Test a directed cycle with very unequal positive costs and its transpose, using the swap pairing in a square to look for a cheap rank-one cover of diagonal pairs. Track all off-diagonal demands and avoid an invalid binary support limit. For the interval try to break simultaneous lower bounds by taking mixed direct sums and powers of two tensors, including the zero tensor and cuts of weight zero. Check whether a separation theorem really supplies a single global additive point and whether interpolation ruins additivity. For rank two test nonsquare matrices with zero rows and very different extreme ratios, across distinct placed pairs. For the continuum try a local row sum before and after the fractional entrywise power, and test simultaneous products for two distinct noise parameters. Seek a proof with explicit premises if these tests survive.",
+      "exposure": "Returning CHECK with prior tp-check, tp-check-contacts and tp-check-powers. I have read the sprint, program, source comparisons, portions of TRANSFER including the binary cut test and numerical setup, the prior assigned proof material and controls, and related spectral literature including CLT. I know the setting and several proposed directions. I may have seen related titles, filenames or leads during those checks. I have not intentionally opened the present proof or scripts for this assignment. I cannot claim a fresh session."
+    },
+    "pin": {
+      "at": "2027-01-01T17:58:45Z",
+      "revision": "e179894bd4c3b5b8ba23757f0865c1ac91d1cc38",
+      "files": {
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/Power.lean": "8a4163585dbb08d96920a35c8ffbfe92bea7fe2c372e5e521cd76686781bde9b",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/Wire.lean": "416894b8d60b1013db2733e6cb2660baf36387dd5eafa52245180ccc4987b3dd",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/cube.py": "9ad944a531b4f18ef2e417d7d2eac3cf3a47c19a33e5518d7f1fa73f47ca6b6f",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/limit.md": "3a664ab0c5cb6816267a0a76bf5e789f5ae2b5ffa8f9d5056aeea74c486943fd",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/local.py": "42e01b95ea388e9e5a42a677a1140fb8d58bc7afc7f33702894c510ce08e081f",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/mixed.md": "bf192bb6663ac50dc2f3081109025ed3bbd4d584902757e038ec2974e23249ec",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/mixed.py": "08d8b31055ca5242508888d1387582094bc0322c504f95de350df6badd1d5206",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/patterns.md": "99e9df9a7cc16683ff05cdc0b3bde80d7167171a587f9649b1a285af88f2b83b",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/patterns.py": "e545327b173eda2f71f1c6ac8c48466d040b39c35b53dba4df3d1c3e1cb6a0fd",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/power.md": "1212ae4eaef2360ea8d9bb075c7fb181b27f84b6ed74801ade7d900916c2e303",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/result.md": "da8d9ad03cb5feb385712f0c4fa65ffd33179bd8524161f90a109dd8ffea9226",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/spectrum.md": "afe3f3f20348f4d5b5730e13e65ead9fd368418c706db2d5b3a132bbf27506de",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/square.md": "242359092a58aec75dd094753f534ae5c282f510b1ef77d9fcf39b5a67ddc369",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price/square.py": "2071de0cc26637de07d754618c01e48a308162c1a8f7d18219fec787f713929a",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/results/tp-price.json": "9a4b8d7876e6ff3aa93548f716add70d1af852b248d9f8292319534e315816b9"
+      }
+    }
+  }
+}
