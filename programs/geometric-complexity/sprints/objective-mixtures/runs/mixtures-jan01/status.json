@@ -20,8 +20,8 @@
   "cutoff": "2027-01-01T16:42:51Z",
   "review": "2027-01-01T17:42:51Z",
   "status": "accepting",
-  "as_of": "2027-01-01T11:00:47Z",
-  "catalog_revision": 17,
+  "as_of": "2027-01-01T11:02:16Z",
+  "catalog_revision": 18,
   "tickets": [
     {
       "id": "om-split",
@@ -93,9 +93,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T09:44:43Z",
-      "expires_at": "2027-01-01T12:00:25Z",
+      "expires_at": "2027-01-01T12:02:16Z",
       "description": "Can one signed combination of columns expose a failing mixture for any cheap factorization?",
-      "checkpoint_at": "2027-01-01T11:00:25Z"
+      "checkpoint_at": "2027-01-01T11:02:16Z"
     },
     {
       "id": "om-kernel",
@@ -142,9 +142,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T09:44:43Z",
-      "expires_at": "2027-01-01T11:59:59Z",
+      "expires_at": "2027-01-01T12:01:56Z",
       "description": "Can local factorizations on all optimizer cells use a single small dictionary?",
-      "checkpoint_at": "2027-01-01T10:59:59Z"
+      "checkpoint_at": "2027-01-01T11:01:56Z"
     },
     {
       "id": "om-outer",
@@ -228,8 +228,19 @@
       "epoch": 1,
       "claimed_at": "2027-01-01T10:47:53Z",
       "expires_at": null,
-      "description": "Must one mixture force both stated ranks for every representative, even for two fixed tables of columns?",
-      "checkpoint_at": "2027-01-01T11:00:47Z"
+      "description": "Must one mixture force both stated ranks for every representative, even for two fixed tables of columns?"
+    },
+    {
+      "id": "om-check-regions",
+      "question": "For integers $n$ with $r=\\lfloor n/12\\rfloor\\ge 3$ let $k=3r$, $D=n(n+1)/2$. Use real coordinates $y$ for $n$ singles and all distinct pairs, with designated bits $s,t,v_1,\\ldots,v_k$. For a word $x\\in\\{0,1\\}^n$ let $p(x)$ be its singles and pair products. For each $r$-subset $A$ of $[k]$ let $u_A(y)=-y_t+y_{st}+\\sum_{i\\in A}(y_{t v_i}-y_{s v_i})-\\sum_{i\\lt j,\\ i,j\\in A}y_{v_i v_j}$. Use all probability mixtures $\\lambda$ of the masks, $u_\\lambda=\\sum_A\\lambda_Au_A$, $G_\\lambda(x)=-u_\\lambda(p(x))$, and $d=\\mathrm{rank}(G)$ over the reals. For a nonempty polytope $Q\\subseteq\\mathbb R^D$ let $T^Q_\\lambda(z)=\\max_{q\\in Q}u_\\lambda(q)-u_\\lambda(z)$ for $z\\in Q$ and $K^Q_z=\\{\\lambda:T^Q_\\lambda(z)=0\\}$. Real lift cost $\\mathrm{xc}$ counts inequalities, with free equations and possibly unbounded fibers. Nonnegative rank counts nonnegative real products with one fixed column map for every row.\n\nSuppose $\\mathrm{xc}(Q)\\le a$ and the matrix with entries $G_\\lambda(x)+T^Q_\\lambda(z)$ on every mixture, every word and every vertex of $Q$ has nonnegative rank at most $b$, including ties and all losing columns. Set $m=a+b+D+3$. Must there exist a nonempty polytope $P$ in the same space with $\\mathrm{xc}(P)+\\mathrm{rank}_+([G_\\lambda(x)+T^P_\\lambda(z)]_{\\lambda,(x,z)})=O(a+b m^2\\log m)$ on that entire domain for $P$, for which both $\\max_{z\\in P}\\mathrm{rank}_+(G|_{K^P_z})=d$ and $\\max_{z\\in P}\\mathrm{rank}_+([G_\\lambda(x)+T^P_\\lambda(z)]_{\\lambda,x})\\le d+1$? The two maxima allow a different factorization for each point with empty row restrictions of rank zero. No input precision or regularity hypothesis. Limit the review to these structural implications.",
+      "family": "CHECK",
+      "test": "Can the joint budget be changed as stated so that every optimizer region and every fixed translation obey the proposed rank bounds?",
+      "verifies": "om-group",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "Can the joint budget be changed as stated so that every optimizer region and every fixed translation obey the proposed rank bounds?"
     }
   ]
 }
