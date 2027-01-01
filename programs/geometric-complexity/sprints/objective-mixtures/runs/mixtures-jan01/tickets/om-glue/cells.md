@@ -70,5 +70,5 @@ Three distinct zeros would give $`a=b=c=0`$ and contradict payment. Each member 
 ```sh
 d=programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue
 python3 -B "$d/cells.py"
-(cd lean && LEAN_PATH="$`(printf '%s:' "`$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)" "$`HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../`$d/Fold.lean")
+(cd lean && LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Fold.lean")
 ```

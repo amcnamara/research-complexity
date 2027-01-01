@@ -110,7 +110,7 @@ The support count and basis encoding are elementary. [Gillis and Glineur, v1, De
 ```sh
 d=programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue
 python3 -B "$d/ties.py"
-(cd lean && LEAN_PATH="$`(printf '%s:' "`$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)" "$`HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../`$d/Ties.lean")
+(cd lean && LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Ties.lean")
 ```
 
 **Remaining decision.** Equations (4)–(6) force extensive use of signed kernel changes on any near-budget dictionary. They allow the same high-dimensional spaces to serve every other mixture. Establishing or excluding this reuse on all words and losing columns is the missing implication for an improvement over (1). No upper bound at that scale, unrestricted signed-objective conclusion or class implication is claimed.
