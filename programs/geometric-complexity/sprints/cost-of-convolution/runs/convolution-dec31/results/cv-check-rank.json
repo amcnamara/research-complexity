@@ -1,0 +1,47 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-convolution",
+  "run": "convolution-dec31",
+  "id": "cv-check-rank",
+  "question": "Let $p(x)$ be the singles and unordered pair products of $x\\in\\{0,1\\}^n$, $C_n=\\mathrm{conv}\\{p(x)\\}\\subset\\mathbb R^{n(n+1)/2}$. Write $P^w$ for the entire maximizing face of a polytope at a signed real linear objective $w$. Fix any edge $e$ of $C_n$. Consider one pair $R=C_n+Q$ for all objectives and ties, with nonempty compact polytopes $Q,R$ given as affine images of two nonempty real polyhedra with $a,b$ weak inequalities respectively, free equations and possibly unbounded fibers. Write $m=a+b$. Allow arbitrary redesign of both lifts.\n\nIs there a nonzero $w_0$ depending only on the edge and $n$, with $e\\subseteq C_n^{w_0}$, for which the following assertions hold for all such presentations? Write $R_0=R^{w_0}$. In any sufficiently small open neighborhood of $w_0$ take a finite set $T\\subset Q^{w_0}$ meeting $Q^w$ for every $w$ there with $C_n^w=e$. Fix any $c\\in e$. For each $q\\in T$ fix one paired column of preimages of $q$ and $c+q$ in the corresponding lifts. Use these same columns throughout. Let $H$ be the subspace of the span of their pairwise differences on which both visible linear projections vanish.\n\nFor each relative facet $Y$ of $R_0$ with $e\\subseteq C_Y$ and $T_Y=\\{q\\in T:c+q\\in Y\\}\\ne\\varnothing$, let $C_Y$ be the projection onto $C_n$ of the inverse image of $Y$ under addition on $C_n\\times Q$. A subset of the combined inequality indices selects $T_Y$ if the columns where all its inequalities are tight are exactly those indexed by $T_Y$. Allow any mixture of rows from either side and the empty subset. Its rank is the rank of their linear parts restricted to $H$ in the paired coordinates. Let $s_Y$ be the least selecting rank, with $+\\infty$ if no selection exists.\n\nFor all sufficiently large $n$, if $r\\ge0$ bounds $s_Y$ on every such facet, does $(1+r)\\log_2^3(1+m)=\\Omega(n)$ hold with an absolute implied constant? Separately, for every fixed $p>2$, if $m\\le n^p$, must there be at least $2^{\\Omega_p(n/\\log_2^2 n)}$ distinct such traces with $s_Y=\\Omega_p(n/\\log_2^3 n)$? Evaluate the two quantitative statements only in this exact structural model.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and independent test. Wait for supervisor citation and pin before evaluation.",
+  "verifies": "cv-micro",
+  "summary": "Confirmed $(1+r)\\log_2^3(1+m)=\\Omega(n)$ under a uniform rank cap and the distinct high-rank trace bound for polynomial budgets.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Pooling selectors pays for visible dimension loss once. Repeated facets with one trace contribute a single label, so the polynomial-budget conclusion counts distinct traces.",
+  "prior": "Only the complete cv-micro pin at 818a7b2b4290e21e407b4fead4c8ea82230b19ee was used. The needed Kaibel–Weltge rectangle bound as stated there was checked by a direct induction.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-check-rank/review.md"
+  ],
+  "published": "2027-01-01T02:24:49Z",
+  "obligation": "faces",
+  "premises": "At any prescribed edge, fix the joining objective before the lifts. Use one real $R=C_n+Q$ for all objectives and ties, with $m=a+b$ original inequalities, free equations and possibly unbounded fibers. Fix any finite list covering the nearby open edge wall and the same paired columns throughout. Minimize selecting rank on their common hidden subspace over arbitrary mixtures of rows.",
+  "gap": "These are necessary conditions on each redesign. There is no upper bound on the mixed ranks here that rules out polynomial size. The trace geometry, joint selection and rates were checked by hand. The pinned Lean files cover supporting algebra and counting only.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T02:18:17Z",
+      "test": "Low rank on hidden directions need not bound the number of rows needed for an intersection. First stress this with cube columns having zero hidden kernel and exponentially many rank-zero intersections, then with a nonaffine hidden coordinate and mixed rows dependent modulo visible linear forms. Check whether keeping a hidden basis loses the exact trace on the other columns. Require a valid way to account for the remaining visible conditions without counting traces by bases alone. Challenge the local-to-global step at a tie on the boundary of the edge cone, with arbitrary representative columns and added points of T. For the second bound, charge all facets with the same exceptional trace only once and check whether the first estimate survives after that charge, including the absolute constants and logarithmic losses.",
+      "exposure": "Same CHECK session as cv-check. After its freeze I saw the run status with opening assignments and tests (including redesign, relabeling, hidden faces, shared rows and direction tests), the researcher standards, the CHECK and TRANSLATE obligation defaults, checkout filenames and workflow metadata. I read the pinned historical TRANSFER.md model and A–C and its headings, independently checked its cancellation, two-cap and incidence claims and wrote the cv-check review, including the missing step from many incidences to many original rows. That scope excluded the rest of the scientific reading. I have not read the sprint brief, program state or register, other team proofs, index results or any source or verdict for this rank statement. I know general polytope, slack and linear algebra facts. For this ticket only the prompt, GOAL.md, scoped workflow and skill and masked show and claim preceded this freeze."
+    },
+    "pin": {
+      "at": "2027-01-01T02:18:45Z",
+      "revision": "818a7b2b4290e21e407b4fead4c8ea82230b19ee",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-micro/Micro.lean": "462a79761d0309f0545a5dba186f349d16fad4766faa7bffc2147f9594fe099c",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-micro/Steps.lean": "738e518438a48a8ff9474150b37dde7581825755af9711fc8807842b72f4689d",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-micro/contact.md": "6a873aa6d3e8ec671378d536899a1479eca2396b9c9e20666784bae8cdf0f59b",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-micro/controls.py": "beef897ec9e7b2cb29d67a0d9d25db8911ae8a1c04e8cbb018412c8f2d010cca",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-micro/ranks.md": "9c49e87f0ac4b74b855f71e4d3be2eccd0a61cc7d6c6db9f11226cc7ca08631f",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-micro/result.md": "0ce72e263c5515d1a659cb5cec4e427cca52bd312c52c2f271a98a1cf410a8c3",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-micro/shallow.md": "c8648d4e1a733f0159f4fca59290ea5bf38336e19daeb6fc32d50b55f57bf524",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-micro/steps.md": "15925eb0c398f4c0e559f723e2ebef21c65a10ebc0f7e9fcad9490291d0bdafa",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/results/cv-micro.json": "e8f9f692e369f0c1a7c4a8e83ad89f8260c4206c19955cd4c2f686beb905b0b8"
+      }
+    }
+  }
+}
