@@ -1,0 +1,46 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-rank",
+  "question": "For integers $d,b\\ge1$, let $\\lambda$ range over the whole probability simplex on subsets $J\\subseteq[d]$, and let $Y$ range over all subsets of $[d]$. Use $G_\\lambda(Y)=\\sum_J\\lambda_J(\\lvert J\\cap Y\\rvert-1)(\\lvert J\\cap Y\\rvert-2)/2$. Take a finite nonempty set $Z$ and real $T_\\lambda(z)\\ge0$ with minimum zero over $Z$ at each mixture. Every two-column difference is affine in $\\lambda$ and at the point masses is a multilinear polynomial of degree at most two in the membership bits of $J$. For one fixed $\\alpha\\gt0$, suppose $\\alpha G_\\lambda(Y)+T_\\lambda(z)=c_\\lambda^\\top f(Y,z)$ identically, with nonnegative real factors of length $b$ and fixed columns for every pair, including all losses and ties. For each pair $z,z'$ write the point-mass difference divided by $\\alpha$ as $c-\\sum_{i\\in J}l_i+\\sum_{i\\lt j,\\ i,j\\in J}B_{ij}$. Define its vector $y$ by $y_{0i}=c-2l_i$ and $y_{ij}=c-2l_i-2l_j+4B_{ij}$ for $1\\le i\\lt j\\le d$. Is there an absolute $C$ such that $\\dim\\mathrm{span}\\{y(z,z'):z,z'\\in Z\\}\\ge\\binom{d+1}{2}-C\\log_2^8(2b)\\log_2^2\\log_2(4b)$ for all such tables?",
+  "family": "CHECK",
+  "test": "Does the deficit in the dimension of the signed difference vectors depend only on the width at the stated rate?",
+  "verifies": "om-descent",
+  "summary": "For the full mixture table with quadratic offset differences and fixed nonnegative columns, the signed dimension deficit is at most $2^{146}\\log_2^8(2b)(\\log_2\\log_2(4b))^2$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=udisj-dec31/ud-extract"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The loss in signed dimension depends only on width, even when minimizers switch. Independent real duality checks uniform cancellation on the full span of tied differences. Lean verifies that step, with the selection and perturbation checked by hand.",
+  "prior": "Braun and Pokutta, ECCC TR13-056 revision 5, Theorem 4.4, gives the shifted rank bound. EXTRACT supplies the linear selection estimates. Mixed cuts (3) had a dimension loss depending on the selected cube size. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-rank/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-rank/Dual.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-rank/masks.py"
+  ],
+  "published": "2027-01-01T10:16:17Z",
+  "obligation": "faces",
+  "premises": "All mixtures of subset masks and all words, a common scale $\\alpha\\gt0$, finite nonempty offset list with minimum zero, affine differences quadratic on pure masks and exact nonnegative factors of length $b$ with fixed columns for all pairs. The shifted rank comparison pays $2b+2\\binom m2+1$ factors for $m=2+t(t+1)$.",
+  "gap": "Near-full dimension remains compatible with the conclusion. Charging persistence across restrictions would require a separate bound on reuse of the same factors. The diameter alternative and model transfers are outside this review.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T10:05:21Z",
+      "test": "Try concentrating every missing linear functional on one star, especially the index zero star, then test the opposite extreme of a spread-out space of pair equations. Counting independent pivots need not supply many disjoint constraints. Check whether collapsing coordinates to literals or fixing them to constants can actually constrain all quadratic readings while retaining a full hard trace. Track the one-dimensional kernel of the map to signed pairs, the normalization of column differences on ties and all logs including small b. Try to construct an optimizer-changing offset that defeats the promised dimension.",
+      "exposure": "Earlier CHECK reviews in this run covered the mixed-cuts width products and fixed-price examples. I read the sprint, model, program state, sparse checks, paired stars, mixed faces, the symmetric rank selection argument and rectangle comparisons. Search snippets previously showed other fixed-frequency order bounds. I know the earlier dimension loss proportional to the ambient size and signed pair coordinates. I have not read a proof of this specific polylogarithmic loss claim."
+    },
+    "pin": {
+      "at": "2027-01-01T10:05:41Z",
+      "revision": "ab5e9809d14d79fbc5b38b1864cd241adcded81f",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/Descent.lean": "07afc6ee5ad1d859433b5b46dcd355ff283b7223da9b0a8611e4a0227f6844cf",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/check.py": "3e5904f75256f558fdae9f3f2417828bde45e5c133964acb904eaed0d060e734",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/checks.md": "a1034b119b80c165e3a79cee094163a546682e556ba56407f0b8fe7aaac71d96",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/descent.md": "03fee2b64af2288e7fdc0b4d82f2eb10a97c3fd209383517a5e2815479ba529d"
+      }
+    }
+  }
+}
