@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "tensor-prices",
+  "run": "tensor-prices-jan01",
+  "id": "tp-cut-ever",
+  "question": "Within CUT on the same direct model, replace local graph distance by a simultaneous test. Require one joint nonnegative comparison between $(1-\\epsilon)S$ and $S$ on every entry, equal to $S$ on every zero-word column and at every word and price for each vertex that ever wins on any legal price, including boundary ties. Can this test have polynomial physical lift and width at every positive tolerance after arbitrary redesign, or does it recover the exact growth question? Attack the boundary example in visible.md first. Keep all columns, actual mixtures, shared factors, projected coincidences and distant losers. Any restriction to the convex hull of exposed vertices must pay its actual lift cost. No new constant-only refinements. Structural mathematics only. Keep $B,V$ distinct. No general optimization, cryptanalysis, solver development or steps toward algorithms for cryptographic or NP-complete problems. Checkpoint the charge and cheapest adverse case. Same clock through handback by 20:20:45 UTC or earlier decisive evidence.",
+  "family": "CUT",
+  "test": "Test the full set of boundary winners against the visible comparison and price its convex hull.",
+  "verifies": null,
+  "summary": "Exact payment at all prices for every vertex that ever wins recovers the polynomial growth question for $B$ at the same size, for every positive tolerance.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tensor-prices-jan01/tp-cut-visible",
+    "uses=tensor-prices-jan01/tp-tuple",
+    "uses=mixtures-jan01/om-dual-losers",
+    "extends=winners-dec31/uw-cones-boundary"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Positive tolerance disappears from the optimized price. The same-size transfer preserves polynomial affordability. Adding $O(D)$ lift inequalities and row functions to any supplied witness can force winner hull cost $2^{\\Omega(D/\\log D)}$ on a subsequence. The weaker replacement explicitly preserves the dictionary on the unguarded example.",
+  "prior": "The supervisor small-entry argument already implies the growth comparison after a size change. PRICE at f07d6d668 gives the two-anchor transfer. The direct proof combines the threshold list and rare-label support composition. DUAL and the marked facet report inform the cone test. Earlier crossing endpoints and the graph bound of Göös, Jain and Watson inform the boundary construction. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/ever.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/same.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/hull.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/half.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/replay.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/Ever.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/Slots.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/Hull.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/Half.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/checks.py",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/slots.py",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-cut-ever/half.py"
+  ],
+  "published": "2027-01-01T19:09:25Z",
+  "obligation": "transfer",
+  "premises": "All direct laws, words and physical vertices with every boundary tie and every losing entry. At $r=\\lfloor n/12\\rfloor\\ge6$ and every $\\epsilon>0$ the optimum $C_\\epsilon(n)$ equals the minimum lift cost plus the shared exact width of all deficits and all word columns over vertices winning anywhere. Dilation and nonnegative column maps prove this identity. A single face and continuous two-pin copies give $C_\\epsilon(n)\\le B(n)\\le O(k^{11}\\log k)(1+C_\\epsilon(n))$ at $k=3r$, with redesign allowed. The smaller-size bound has no multiplier.",
+  "gap": "This recovers the polynomial growth question. The growth of $B$ itself and the separate virtual price $V$ remain unresolved. The exact winner hull can be prohibitively expensive. A half mixture with the original body repairs the bare zonotope, but the cost of avoiding only the bad contact faces of a given cone is open in general. Author proofs, finite controls and selected Lean lemmas, without independent review."
+}
