@@ -1,0 +1,51 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-convolution",
+  "run": "convolution-dec31",
+  "id": "cv-check-gap",
+  "question": "For $n\\ge2$ let $p_i$ be the vector of singles and distinct pair products of binary word $i$, $C_n$ their convex hull and $D=n(n+1)/2$. Let $R,Q$ be nonempty compact polytopes in this space, images of real polyhedra with $b,a$ inequalities respectively under affine maps. Charge both lifts, with arbitrary free affine equations, possibly unbounded fibers and complete redesign. Take the same pair for all signed real prices and ties. There is no sum identity or diameter hypothesis. Write $f=h_R-h_Q$ using support functions of maxima, and $g_f(x,y)=f(x)+f(y)-f(x+y)$.\n\nFor every ordered pair $i\\ne j$ and every $x,y$ in the same closed cone where $p_i$ maximizes and $p_j$ minimizes on $C_n$, require $|g_f(x,y)|\\le\\varepsilon(\\|x\\|_2+\\|y\\|_2)$ with $\\varepsilon\\ge0$. Assume $f(e_a)=1$ on each positive coordinate axis unit vector, including pairs. Put $s=4e_{12}+e_1$ and $v=4e_{12}-e_1$. Require $g_f(s,v)=0$ and $g_f(-s,-v)=1$.\n\nDoes $|f(u)-h_{C_n}(u)|\\le 2^{30} n\\varepsilon\\|u\\|_2$ hold for every real $u$? Writing $t=\\lfloor n/2\\rfloor$ and $m=n-t$, for fixed $K>0$ and $0<\\gamma\\le 2$ does $\\varepsilon\\le Kn^{-1-\\gamma}$ imply $b\\ge(\\gamma/2)tm\\log_2 n-O_K(n^2)$ for all sufficiently large $n$? For $n\\ge8$ and $\\varepsilon\\le 2^{-31}n^{-5}$ does $2^b\\ge(m!)^t$ hold? Evaluate these structural assertions only.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and independent test. Wait for supervisor citation and pin before evaluation.",
+  "verifies": "cv-gap-stability",
+  "summary": "Calibrated gaps give error at most $2^{30}n\\varepsilon$ on unit prices and both stated lower bounds on the positive inequality count.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Centering at one selector price cancels the common error in the average without any diameter or sum hypothesis. A positive face and box status identify the selected price even with ties.",
+  "prior": "Complete cv-gap-stability parent pinned at 9ce143a83cf1eba80aa279286cc45846ba8f32cc. Independent tetrahedron cut test and review of the supplied structural argument only. No priority review or external lower bound.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-check-gap/review.md"
+  ],
+  "published": "2027-01-01T03:14:26Z",
+  "obligation": "pin",
+  "premises": "Fix one real pair of compact polytope images for all signed prices and ties. Charge both affine lifts with free equations and arbitrary fibers. Use the absolute gap bound on each closed ordered extremal cone, all positive unit axes and the two exact signed probes. With $t=\\lfloor n/2\\rfloor$, $m=n-t$, fixed $K>0$ and $0<\\gamma\\le2$, $\\varepsilon\\le K n^{-1-\\gamma}$ gives $b\\ge(\\gamma/2)tm\\log_2 n-O_K(n^2)$. At $n\\ge8$ and $\\varepsilon\\le2^{-31}n^{-5}$ one has $2^b\\ge(m!)^t$.",
+  "gap": "No gap found in the three calibrated assertions. Twelve local Lean declarations replayed. The wall geometry, norm estimates, centering, common positive face count and rates were checked by hand. No verdict on other claims or priority.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T03:08:03Z",
+      "test": "First try an undetectable perturbation on the smallest display. At $n=2$ write prices as scores on a tetrahedron modulo constants. Test independent changes on two-level cuts against the parallelogram inside each fixed max and min cone, then check translations and independent forward and reflected support scales against the axes and BOTH signed probes. In higher dimensions challenge compatibility at ties and skinny cones. Require a norm ledger showing that passing from cone additivity to one global estimate costs at most the stated linear factor without any Lipschitz or diameter bound. For each cost claim try to reuse one positive face for different orders with a varying negative maximizer and only approximate ties. Check the loss budget at the closest distinct orders, how multiplicities enter the logarithmic coefficient, and the finite threshold including odd size and the smallest allowed size. Do not infer exact contact from a small deficit.",
+      "exposure": "Same CHECK session as five completed reviews. Earlier deferred reading included opening assignments and tests, researcher standards, obligation defaults, checkout, run and publication metadata. I saw historical TRANSFER.md, model and A–C for cv-check. For cv-check-rank I saw the cv-micro result, proof map, headings, shallow.md, parts of ranks.md, steps.md and both Lean files, including edge normalization, prefix and pivot traces, supports and ranks. For cv-check-fan I saw the cv-fan-order result, parts of order.md and verification.md and ran mesh and Lean checks, including flag counts. For cv-check-local I saw the cv-translate result, headings, parts of local.md, anchors.md and exits.md, Local.lean, Anchors.lean, part of ExitRows.lean and anchors.py, including graph facets, common points and transfers. For cv-check-target I saw the cv-target-rows result and metadata, headings, parts of facets.md, rows.md and result.md including mentions of sharing and controls, and Rows.lean, replaying six local lemmas. This included tied prefixes, facet counts, restricted supports and the rectangle estimate. I wrote the five reviews. Prior prompts, linked source descriptions and mention of other bounds are familiar. I have not followed external references, opened the sprint brief or program ledgers, run broader searches or knowingly seen the present proof or verdict. On this ticket only the prompt, checkout instructions, GOAL.md, scoped skill and workflow, masked show and claim preceded this freeze."
+    },
+    "pin": {
+      "at": "2027-01-01T03:08:37Z",
+      "revision": "9ce143a83cf1eba80aa279286cc45846ba8f32cc",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/Centered.lean": "b7e7b8bf08db87d314165296e0ec2116ebb1aa4c5f5ac1a5dc7e2e610418e3a4",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/Faces.lean": "32bd0f03dc7f1859d6808baf2aa031c0fb8a5b714d0933bbc9356de28a245bf8",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/Sums.lean": "8b07c642243124c22215f21e27a355d643d0ff3d5a2fe0dee684385593c27c74",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/Walls.lean": "1ba09ebd4b43604ec39bd0b44c47ac15315ca51e8aa4e16266b52948f36a19e8",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/centered.md": "86926a0d06ccf9acddd752162b994bf5bbceed7186da2b68da9b1c92e3f878e1",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/faces.md": "5f7fc10585ab0e371febcfcb82f0f7be8f072e4f10da4a48318692b172ab61c3",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/faces.py": "9c3e9ae0b11980881d8e75abab81b0252893d25532a1634ec2c17ba1f4ca78ed",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/result.md": "3b475fc5fc41a89782dd1f19553d3e97944b2fc3610a0db9a453a235bbd78333",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/stability.md": "d59c649d87dbd82d250f570c31af347e9369fc007d1bbf3998e2dcddcf7d4b8a",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/sums.py": "297ca027d7903ed9a8a32283b1b7435f05e27bdc514bf339c852796b3b4f116d",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/walls.md": "b3f36395294801ad766bdb813a36225ab55ddd9d53c18c4234b1d4fa1889c1f8",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-gap-stability/walls.py": "d778e5c64233531a853c89b03d5a0e7a48ef3b0bed7d7f9a4413b420292ae4d0",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/results/cv-gap-stability.json": "473beda61741109025330f6503b864e9be0bf325c4f63f119947300c1c5e6a52"
+      }
+    }
+  }
+}
