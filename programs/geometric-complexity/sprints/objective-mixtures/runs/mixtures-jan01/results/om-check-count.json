@@ -1,0 +1,71 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-count",
+  "question": "Check only these structural counting statements. For $r=\\lfloor n/12\\rfloor\\ge 1$, $k=3r$ and $D=n(n+1)/2$, a binary word of length $n$ has bits $s,t,v_1,\\ldots,v_k$ and unused bits. Write $j_A=\\sum_{i\\in A}v_i$. For every probability law $\\lambda$ on the $r$-subsets of $[k]$ put $G_\\lambda(x)=\\mathbb E_\\lambda[t(1-s)+(s-t)j_A+\\binom{j_A}{2}]$, with the fixed zero target winner. Let $Z_\\lambda$ be its zero set on all binary words. Is $\\log_2|\\{Z_\\lambda:\\lambda\\}|=\\Theta(D\\log D)$? For a fixed nonempty polytope $Q\\subset\\mathbb R^D$ with real lift cost $a$ counting inequalities only, free equations and possibly unbounded fibers, let $E_\\lambda$ be the vertices maximizing $u_\\lambda(y)=\\mathbb E_\\lambda[-y_t+y_{st}+\\sum_{i\\in A}(y_{tv_i}-y_{sv_i})-\\sum_{i<j,\\ i,j\\in A}y_{v_iv_j}]$. Are there at most $(2D+1)^D\\,2^a$ distinct products $Z_\\lambda\\times E_\\lambda$ for this $Q$?\n \nSeparately, for $h\\ge 1$ let $N_h$ count equivalence classes of ordered pairs of finite spanning sets $A,B\\subset\\mathbb R^h$ with $a^\\top b\\in\\{0,1\\}$ for every $a\\in A,b\\in B$. Require each set maximal for inclusion with the other held fixed. Equivalence sends $(A,B)$ to $(M^{-\\top}A,MB)$ for an invertible real $M$. Is $\\log_2 N_h=\\Theta(h^2\\log h)$, with the same order of lower bound even among classes having representatives $A\\subseteq\\{-1,0,1\\}^h$, $B\\subseteq\\{0,1\\}^h$? Are these equivalence classes, without the representative restriction, precisely maximal binary matrices of real rank $h$ without duplicate rows or columns up to independent row and column permutations, where maximal means no enlargement by distinct rows or columns at the same rank? Give scoped verdicts. No general objective extension, cryptanalysis, solver development or related algorithmic work.",
+  "family": "CHECK",
+  "test": "How many distinct target zero sets and inequivalent maximal binary configurations can occur in the stated dimensions?",
+  "verifies": "om-dual",
+  "summary": "Confirmed $\\Theta(D\\log D)$ bits for mixture zero sets and $\\Theta(h^2\\log h)$ bits for maximal two-level classes, including the lower bound with ternary rows and binary columns.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A separate construction with tied thresholds confirms both lower counts after accounting for basis changes. Fractional witnesses suffice to certify the quadratic count in the original dimension. Seven Lean lemmas check key steps. Small exact checks compare both equivalences and expose a cancellation missed by spanning tests alone.",
+  "prior": "Fiorini, Macchia and Pashkovich, arXiv 1806.06011v1, Remark 3 and Lemma 6 cover the correspondence. Corollary 16 and Theorem 19 give exponents $\\Omega(h^2)$ and $O(h^2\\log^3 h)$. Theorem 18 covers the restricted upper bound after transposition. Lev and Yuster give the subset sum fact. The vector product results of Kupavskii and Tsarev are Theorems 3 and 4 in v1. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-count/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-count/Count.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-count/check.py"
+  ],
+  "published": "2027-01-01T12:59:31Z",
+  "obligation": "slack",
+  "premises": "All exact probability laws on the stated $r$-subsets, all words and a fixed zero target winner. For one $Q$ with $a$ real lift inequalities, free equations and possibly unbounded fibers, at most $(2D+1)^D 2^a$ products of target zeros and maximizing vertices occur. Ordered maximal spanning configurations correspond exactly to duplicate-free maximal binary matrices of real rank $h$ up to independent row and column permutations.",
+  "gap": "Counting products alone cannot force more than order $D\\log D$ from support counts at $a=O(D\\log D)$. Incidence or loss constraints under joint redesign remain open. No verdict on other parent results, realizability by polytopes or cones, or unrestricted mixture cost.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T12:46:33Z",
+      "test": "Try to collapse the lower family by replacing a support with another having the same degree-two data, using opposite parity triples and nested supports. Check all modes, unused bits and the logarithmic factor after padding to exact mask size. For the upper count test whether arbitrary real probabilities really permit a bounded integral encoding, and test a lift with a line, redundant inequalities and a tied face. For maximal pairs, try to merge ostensibly different examples by basis changes, or force coefficients outside the ternary alphabet by completion. Count small closed examples with fixed independent vectors and bound orbit multiplicities before claiming the logarithmic gain. Challenge the matrix correspondence with a simultaneous row and column extension whose restrictions might duplicate old rows and columns.",
+      "exposure": "I have checked twelve previous assignments in this run, covering mixed cuts, prices, signed rank, patterns, binary arrays, simultaneous ranks, regional redesign, local rank, coefficients, inherited bases, winner lists and triple edge subdivisions. I know the common-zero formulas, parity trades, support counting, rectangle methods and basic rank factorizations. Related statements or citations may have appeared in earlier records or searches. I have not examined a proposed revision for this check."
+    },
+    "pin": {
+      "at": "2027-01-01T12:47:31Z",
+      "revision": "49a04c91a242d20902e9cbf1258785eabf828664",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/Balanced.lean": "35dc2980848fd8c8f8fb4697e2b36f9d5d49bf5339744b324ef15df205e94e9b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/Center.lean": "eb720b22ac34d73b27ab620c12b8593229891c4469a89c32cddc11c079bf8abc",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/Corners.lean": "e07ac0d48b1bda87e6eb26f0f00dfcf05dcad5dd5530ff559a195b19e118439b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/Exposed.lean": "7b5a4cafcc273b7fcfd11dafe0f6328d6e54f0e512590788a49cd7a8b75f535c",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/Levels.lean": "7e134b57015e251c067a7a1a3ed5c2b46e9002cdf18d23d3505a3f731f4b7ae3",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/Separate.lean": "f5cbda10a635490eab24cdc15e0bd72e237c8a55521577e31c60e61f395fc89b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/Sparse.lean": "9fe1ba409b0f199e4c57f193ae084be5d0113428c904f9240124ae21a8b686a5",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/Tags.lean": "010e55f0c6c51d369f1f41f6d2eb18e262d95d5e0e3247766bfd353df9287932",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/Tie.lean": "98a85991b1b0200fc2aef8192f28d08e66201d0de39dcbe26f746e477a5f064a",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/Witness.lean": "44f10932115d5fcc90fbdeda4944b458a6aad8231d2d1ab9586d27d12d194175",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/balanced.md": "9fdbb9f45f7ae9c1ccbd1f8d10ebeec4421536aaebdd6e7b1c550d0121df2fac",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/balanced.py": "b246a89d95b07961ac33b280d6176adef942100673d503c051b1009ed65ae624",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/center.md": "2110ecf75f6061979a72c13f7d7d85337e4401ea1143be98572a4c3ec9f2083e",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/corners.md": "55ee24774b3c278aee35929ed12a3aac995ca216a2224cb40ede5e550f8c873c",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/corners.py": "eb7c987008dec98d61b5ab8f7ac7fd664d1ad4f1d5b8a70481327b93875100ca",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/exposed.md": "77ca37453d5f15be39fc5f5ef6d03ab254b6480dd6cfae1a5538f6dce82686fa",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/exposed.py": "db950ef39064d9526c03fb9dbdd1e2b1ef68371ac3ac5965503ba1c2db838bf3",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/levels.md": "8c455fbf356f5d19588026b66d0bdf8e6ebe73ef09659d3c1e17135f6d98c5c4",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/levels.py": "bcecca5795651ac7898793111baba5efeb397ab6bb02955489125ba713f5cec4",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/prefix.md": "17f8203e2c11df3a6bd8c760ad260dbc20266dbea2e50a66e4b88d61d3046c59",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/prefix.py": "aa2abdcc2256713d0e210ca0492dd9392d017d014f13eddfd7c52525e972f6aa",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/result.md": "1c916bfe11e2224a875b60f82d3f9571331a189ef1cee8daf4f38a8273724fc9",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/separate.md": "92f2ca1e7e3f47eeab9583d341ec4942f3cdf6fefbd8fda47605167421f5a8f4",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/separate.py": "fa55ba0b8a8b1c27dad1fc4d05b92f41010336b4daa69b3b073d3eb3c543ddb7",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/sparse.py": "5c0d5e3139ebda3ae1bb057bcd07e34284ef829a246eca8f0159d2fb67adc024",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/support.md": "ac9421732ffc5c4415494f6aab4c3083c751d37551cb937715acc97463d6c217",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/tags.md": "6e92a7cc2134d6f8b5ce2df4d1a3a2a22d84e2b20ea32937a704b1fa592ca0eb",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/tags.py": "0363bbe7c3e7087b988bc2ba91d9b4e41439838575bedfa60cc583f6faee9bc7",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/tie.md": "4447dda1d72d9710e6fac3d5f4f4d08d04db80038e460d33c09676ff79df98b4",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/tie.py": "886af60ef8e9f1e619dae881bdc2b0f3e6d31fef570c5a13737f2c6cac06b479",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/results/om-dual.json": "246baab1c9502dc08ccd3da00d584a760b83e2234d72d1cbb3f39ccf4f86d7ca"
+      }
+    }
+  }
+}
