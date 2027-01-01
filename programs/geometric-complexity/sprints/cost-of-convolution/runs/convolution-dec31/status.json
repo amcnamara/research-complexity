@@ -16,8 +16,8 @@
   "cutoff": "2027-01-01T06:34:31Z",
   "review": "2027-01-01T07:34:31Z",
   "status": "accepting",
-  "as_of": "2027-01-01T04:09:57Z",
-  "catalog_revision": 29,
+  "as_of": "2027-01-01T04:11:18Z",
+  "catalog_revision": 30,
   "tickets": [
     {
       "id": "cv-translate",
@@ -353,8 +353,7 @@
       "epoch": 1,
       "claimed_at": "2027-01-01T03:52:10Z",
       "expires_at": null,
-      "description": "On the same incident facets, how much error in the individual row payments can the two rank lower bounds tolerate?",
-      "checkpoint_at": "2027-01-01T04:09:46Z"
+      "description": "On the same incident facets, how much error in the individual row payments can the two rank lower bounds tolerate?"
     },
     {
       "id": "cv-weight-error",
@@ -365,9 +364,21 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T03:54:12Z",
-      "expires_at": "2027-01-01T05:07:50Z",
+      "expires_at": "2027-01-01T05:11:18Z",
       "description": "How small must uniform error be for fixed signed domain weights to require every negative face group?",
-      "checkpoint_at": "2027-01-01T04:07:50Z"
+      "checkpoint_at": "2027-01-01T04:11:18Z"
+    },
+    {
+      "id": "cv-check-pay",
+      "question": "For $n$ bits let $C_n$ be the convex hull of the singles and unordered distinct bit products in $D=n(n+1)/2$ coordinates. Use an exact sum $R=C_n+Q$ of compact nonempty polytope images for all signed objectives including ties. Charge $b$ positive and $a$ negative inequalities in the two real affine lifts, with free equations and possibly unbounded fibers. Allow full redesign. Consider the following tests in fixed bit coordinates, for sufficiently large $n$.\n\nSet $m=t=\\lfloor n/16\\rfloor$ and $k=3\\lfloor n/12\\rfloor$. Use disjoint fields for payload $x$ of length $m$, selectors $y$ of length $t$, switches $s,d$, a binary matrix $U$ with positions $(i,j)$ for $1\\le i,j\\le m$ and $j\\in\\{1,2,3\\}\\cup[i,i+3]$, and $k$ further bits $v$. Absent positions and unused bits are zero. Let $X$ be the moment columns of the following words. In the first part $d=0$, $v=0$ and the payload is arbitrary. Either $y$ has one entry on with $s=0,U=0$, or $y=0,s=1$ and $U$ is an allowed permutation matrix. In the second part $d=1$, $y,s,U$ vanish, and only $x_1,x_2,v$ can vary.\n\nA label is a list of $t$ permutations $\\pi_a$ on $[m]$ and a subset $A\\subseteq[k]$ of size $k/3$. In the first part put $j_i=\\pi_a(i)$ for selector $a$ or let $j_i$ be the position assigned to $i$ by the permutation matrix. Set $H=\\sum_i(2j_i-1)x_i-(\\sum_i x_i)^2$. In the second part use $H=(T-1)(T-2)$ for $T=x_1+1-x_2+\\sum_{j\\in A}v_j$. Assume the tested prices $u$ have $h_{C_n}(u)-u\\cdot z=H(z)$ for all $z\\in X$. Take these restrictions as hypotheses, with no assertion to check about existence or the behavior on other words.\n\nLet $V$ be all vertices of $Q$. Fix one positive lift preimage over each $z+q$ in the complete table $X\\times V$, allowing different preimages at equal sums. Denote the original slacks by $s_i(z,q)$. For any positive supporting certificate with nonnegative multipliers $\\lambda_i$ representing the deficit of $R$ at $u$ modulo equations, take arbitrary signed arrays $P_i$ on this table with $\\sum_{i=1}^b\\|P_i-\\lambda_i s_i\\|_\\infty\\le1/(1024b^2n^2)$. Extend the readings linearly from the formal pair basis $e_{zq}$. Let $W$ span all $e_{zq}-e_{z'q}-e_{zq'}+e_{z'q'}$. Let $G$ add to $W$ all $\\sum_z c_z e_{zq_0}$ at one fixed $q_0\\in V$ with $\\sum c_z=0$ and $\\sum c_z z=0$. For $U'=G,W$ let $r_{U'}$ be the rank of $P_i$ restricted to $U'$ over just the indices with $\\lambda_i>0$.\n\nFor $b\\le n^p$ at fixed $p>2$, can one discard a fraction at most $2^{-\\Omega_p(D\\log D)}$ of the lists of permutations and at most $2^{-\\Omega_p(n)}$ of the subset labels after fixing the table, so that $r_G=\\Omega_p(D)$ and $r_W=\\Omega_p(n/\\log n)$ for every remaining pair of labels, every such price, every certificate and every allowed choice of arrays? Under $b\\le K D\\log D$ for fixed $K>0$, do the same assertions hold with $r_G=\\Omega_K(D\\log D)$ and constants allowed to depend on $K$? Review only these structural implications.",
+      "family": "CHECK",
+      "test": "Freeze prior exposure and independent test. Wait for supervisor citation and pin before evaluation.",
+      "verifies": "cv-payment-scale",
+      "state": "open",
+      "epoch": 0,
+      "claimed_at": null,
+      "expires_at": null,
+      "description": "What ranks are required for signed perturbations of the individual payments on one fixed table?"
     }
   ]
 }
