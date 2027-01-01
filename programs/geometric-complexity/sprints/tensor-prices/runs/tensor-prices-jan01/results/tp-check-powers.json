@@ -1,0 +1,51 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "tensor-prices",
+  "run": "tensor-prices-jan01",
+  "id": "tp-check-powers",
+  "question": "For a finite nonnegative matrix $Y$ let $r(Y)$ count terms in a smallest exact sum of nonnegative real outer products and put $\\rho(Y)=\\lim_{p\\to\\infty}r(Y^{\\otimes p})^{1/p}$, grouping all row indices and all column indices. The empty power has rank one. If $A=UM$, $B=VM$ for a common finite nonnegative matrix $M$ and nonnegative matrices $U,V$ of the same shape, with $A\\ge B$ entrywise, is $r((A-\\delta B)^{\\otimes b})\\le r(M^{\\otimes b})+b\\,r(A-B)\\,r(M^{\\otimes(b-1)})$ for every integer $b\\ge1$ and $0\\le b\\delta\\le1$?\n\nFor any nonconstant Boolean predicate on $N\\ge3$ bits let $L$ be its accepting-by-rejecting Hamming distance table and $X_e=L-eJ$ with $J$ all ones. Is $r(X_e^{\\otimes p})$ nondecreasing on $-\\infty<e\\le1$ for every positive integer $p$? Does $\\inf_{0<e\\le1}\\rho(X_e)=\\lim_{e\\downarrow0}\\rho(X_e)=\\rho(L)\\le2N$ hold with the power limit at each fixed shift? At every single fixed $0<e\\le1/N$ do all positive integers $p$ satisfy $r(X_e^{\\otimes p})^{1/p}\\le(2N+1)2^{(N/p)\\lceil p/N\\rceil}$? Give separate verdicts on these claims only.",
+  "family": "CHECK",
+  "test": "Decide each stated exact comparison independently within the given domains.",
+  "verifies": "tp-shift",
+  "summary": "Confirmed the common-map block bound and, for full Hamming tables on $N\\ge3$ bits, monotonicity at every power, shift infimum $\\rho(L)\\le2N$ and the fixed-shift finite bound.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "transfer"
+  ],
+  "significance": "The shift infimum of the exact asymptotic cost cannot give superlinear lower bounds on these tables. A transfer would need control of one-copy cost or the work to construct the factors.",
+  "prior": "The discussion after Theorem 2.3 in Hrubeš gives a bound of one on a possible decrease for the single-copy comparison. Chee, Le and Ta v3, Theorem 3.7, characterize asymptotic rank. The earlier threshold bound depends on the circuit. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-powers/review.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-powers/Congruence.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-powers/adverse.py"
+  ],
+  "published": "2027-01-01T17:57:10Z",
+  "obligation": "transfer",
+  "premises": "Exact nonnegative real product counts with arbitrary functions of the two grouped tuples. For $A=UM\\ge B=VM$ with nonnegative maps and data, share one decomposition per exceptional position when $0\\le b\\delta\\le1$. For a full nonconstant Boolean partition with $N\\ge3$, compare every $e\\le1$ by nonnegative maps or full rank. Keep the shift fixed through powers, with $0<e\\le1/N$ for the finite estimate.",
+  "gap": "The four comparisons give no construction bound for the shared factors or comparable upper bound on one-copy cost. No general solver simulation follows. Lean checks the symmetric step under moment hypotheses. Geometry, rectangular padding, limits and partial blocks have hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T17:45:50Z",
+      "test": "Challenge the block inequality at the endpoint using unequal scalar ratios, with zeros. Treat odd negative words as demands on neighboring even words and check for overdraw at every level, including grouping all coefficients before rank counting. For monotonicity try odd majority where neither class contains the cube center, so a naive constant-column or constant-row argument may fail. Seek a nonnegative restriction or an actual rank drop by inspecting the two convex hulls including intersections and strict separation. For the limit test whether appending J inflates the asymptotic base, and force the order of quantifiers by first fixing a whole block. For the finite bound check the final partial block, especially p=N+1 and N=3, without using a shift that tends to zero with p.",
+      "exposure": "Completed tp-check and tp-check-contacts. Read sprint and program context, Section 2 of TRANSFER plus Sections 1, 5 and 6 and supplied controls output, SHIFT question, sources overview including CLT and the Hamming application. Saw commit titles claiming exact block counts and a linear asymptotic ceiling, and names of SHIFT files. Thus I know the proposed direction, but have not read the SHIFT proof or its test code."
+    },
+    "pin": {
+      "at": "2027-01-01T17:46:46Z",
+      "revision": "24184a290dc9911adb3e249d473a5a0cf85c59d6",
+      "files": {
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift/Blocks.lean": "c7c6284c9f052647cb172c2c33fbf6e33b0e9243e59e3e0e54f52f1ed3dfe0eb",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift/Group.lean": "7f6e0d05c155c04a30690eedfd743a4a2868a65b4630ab8b2a7e0e5a670e163f",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift/Maps.lean": "7fec0ee7b133cf4b6ff1018d65c4dd127c1a1d834059b925c0437899687b79d5",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift/blocks.md": "b77aaba284a6fb6b494b56f56f5fe084b9b767058eb0a14c5d2eb2b4a75cacd7",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift/checks.py": "95ba33abfe4202f7afdbc4bb8288c994f39401d89e4912f537851c25a8727899",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift/comparison.md": "dcf9282abedd258a3d6df3e7b72772496e0dad5d11b51d2099d87e1d9d2a587e",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift/finite.md": "501d8fcedf74cac0aed2cb765a9806df9e48d6de32d2c84f612c40e32c19f2be",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift/group.md": "670377555d7481dcbaf8397f95ce5c8c1cddf2faed510771cefc0bda56903940",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift/maps.py": "36ae8daa0fd5f2f0b016859f4234cda2e2e14d242a9aec9d0cc557fe7f89135f",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift/moments.md": "f78840156a194ceb9be4c12a70f9084e0fe23cb00dc84c1373be4a2d8ecba36e",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift/verification.md": "c10159f26acb2f0b2e91c093601a86247833aba1834880fa316f18002c2f9a73"
+      }
+    }
+  }
+}
