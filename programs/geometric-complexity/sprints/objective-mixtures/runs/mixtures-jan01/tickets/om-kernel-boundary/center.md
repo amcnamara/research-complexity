@@ -22,7 +22,7 @@ The key is to make **every auxiliary vertex win on an open set of actual mixture
 For $`r=\lfloor n/12\rfloor`$, $`k=3r`$, a pure mask $A$ and $`j=|A\cap V|`$, direct substitution gives
 ```math
  -u_A(p(x))=t(1-s)+(s-t)j+\binom j2
-          = (s-t+j)(s+1-t+j)/2\ge0 .
+          = (s-t+j)(s-1-t+j)/2\ge0 .
 ```
 The factors are consecutive integers and the zero word wins throughout. Thus the support of $`C_n+Q`$ on each mixture is the support of $Q$. Fix one lift preimage per sum of a word point and a vertex. Optimal supporting multipliers combine its inequality slacks into the joint entry, since the image maximum is finite and attained. Equations have zero slack and unbounded fibers cause no change. This proves $`B(n)\le V(C_n)`$. No floor for $B$ follows. For the [specified historical prices](../om-kernel/segment.md#model-and-scope-check), both spaces of mask readings equal the quadratic restrictions. In the direct display the constant, single and pair slots give them. In the older display second-part word differences supply the direct readings and the specified extensions are quadratic. Linear sections therefore preserve all negative deficits, and the other part costs one extra fixed target column factor. This is a comparison for **one fixed order only**.
 
