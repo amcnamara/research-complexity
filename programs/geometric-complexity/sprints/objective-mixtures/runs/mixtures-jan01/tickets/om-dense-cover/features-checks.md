@@ -1,0 +1,13 @@
+# Checks on the common-feature obstruction
+
+DENSE · [faces](../../../../../../OBLIGATIONS.md). Author checks of [the matching test](features.md) at `caabecb300e0e6cdb2d579e6e9e305a4fa47e0aa`. Use [the replay commands](checks.md#replay) with [features.py](features.py) and [Features.lean](Features.lean).
+
+The finite test uses integer arithmetic. It tests the proof identities on particular configurations, including sizes below the sufficient asymptotic threshold.
+
+* With repeated physical copies of the first $d$ powers starting at degree zero, $`1\le d\le6`$, the selected ordered tensors reproduced 556 target tensors including diagonal targets. The first argument has degree at most $`d-1`$ and the second at most $`2d-2`$. The explicit interpolations use distinct physical labels on every selected pair. An exceptional coordinate carried only at one earlier label is discarded with an earlier basis.
+* On 18 labels in dimension three, 816 off-diagonal triples passed the cyclic equality. The first three bases gave the required trilinear table and skew correction on all 729 triples of the nine remaining labels, including repeated indices in the algebraic extension.
+* With a separate indicator for each label, all 5,880 matching and triple combinations on eight labels gave the exact nonnegative table, using a third of each deficit per pair. Thus the feature restriction matters even to this elementary check.
+
+The eight `#print axioms` reports contain only `propext`, `Classical.choice` and `Quot.sound` with warnings fatal and trust zero. `constant_four` and `nonnegative_sum_zero` check the height and tightness identities. `correct`, `skew` and `mates` check the form identities, `descends` checks a relation in the symmetric table, `diagonal` checks the final scalar contradiction, and `budget` covers the number of labels using the upper bound $`d^2`$ on the alternating dimension. The basis selections, construction of the forms, tensor span, application to all matching deficits and contact consequence are hand arguments.
+
+[The earlier comparison](split-checks.md#comparison) covers the approximation literature and DOI and preprint checks. This barrier uses a common span of **third-label functions** in a decomposition restricted to the three ordered choices of a distinguished pair. It does not follow from a bound on approximating the full matching polytope. Additional offline semantic queries on skew tensors and cyclic sums, and title queries on matching polytope nonnegative rank, gave no primary result with these hypotheses. The local program vectors were stale. Only the [assigned baseline](checks.md#comparisons) and the present ticket enter the proof. Literature priority and independent verification are open.
