@@ -28,6 +28,7 @@ def main():
             [str(HERE / "Cone.lean")],
             [str(HERE / "Star.lean")],
             [str(HERE / "Incidence.lean")],
+            [str(HERE / "Tuples.lean")],
         ):
             subprocess.run(lean + args, cwd=REPO / "lean", env=env, check=True)
 
