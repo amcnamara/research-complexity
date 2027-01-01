@@ -27,6 +27,7 @@ def main():
             [f"--root={temp}", "-o", str(parent.with_suffix(".olean")), str(parent)],
             [f"--root={HERE}", "-o", str(Path(temp) / "ExitRows.olean"), str(HERE / "ExitRows.lean")],
             [str(HERE / "Weighted.lean")],
+            [str(HERE / "Anchors.lean")],
         ):
             subprocess.run(lean + args, cwd=REPO / "lean", env=env, check=True)
 
