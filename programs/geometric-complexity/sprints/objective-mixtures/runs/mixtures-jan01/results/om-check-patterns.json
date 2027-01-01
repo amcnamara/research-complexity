@@ -1,0 +1,45 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-patterns",
+  "question": "Let $n\\ge12$, $r=\\lfloor n/12\\rfloor$, $k=3r$ and $M\\ge2$ be integers. Use the real space of singles and unordered distinct pairs on $n$ positions including $s,t,v_1,\\ldots,v_k$. For binary $x$, let $p(x)$ list the singles and pair products. For each $r$-subset $A$ of $[k]$ use $u_A(y)=-y_t+y_{st}+\\sum_{i\\in A}(y_{t v_i}-y_{s v_i})-\\sum_{i\\lt j,\\ i,j\\in A}y_{v_i v_j}$. Write $u_\\lambda=\\sum_A\\lambda_Au_A$ for a probability mixture on these masks. The all-zero word is a common target winner. Allow all real mixture weights for which the $k$ label strings $(1_{i\\in A})_{A:\\lambda_A\\gt0}$ have at most $M$ distinct values. The partition may vary from row to row.\n\nPut $H=(1+(M-1)\\binom M2)24^M$. Is there for each $n,M$ one nonempty real polytope $Q$ in this space, the affine image of a real polyhedron with at most $11MkH$ inequalities and free equations, and one set of fixed columns $f(x,q)\\in\\mathbb R_{\\ge0}^b$ on all binary words and all vertices of $Q$ with $b\\le12MkH+2^M H(1+2k+4\\binom k2)$, such that for every allowed mixture some $c_\\lambda\\in\\mathbb R_{\\ge0}^b$ satisfies $c_\\lambda^\\top f(x,q)=-u_\\lambda(p(x))+\\max_{z\\in Q}u_\\lambda(z)-u_\\lambda(q)$ simultaneously, including ties and all losses? The question is only this structural statement on the given common-winner family.",
+  "family": "CHECK",
+  "test": "Can the stated two size bounds hold simultaneously for all mixtures with at most $M$ different label membership strings?",
+  "verifies": "om-descent",
+  "summary": "Both size bounds hold simultaneously for all common-winner mixtures with at most $M$ membership patterns per row, including every tie and loss.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "One fixed set of columns works across all allowed partitions with no minimum positive weight. The independent check permits arbitrary fixed preimages, including fractional choices at a tied vertex that loses on another row.",
+  "prior": "DENSE, segments.md (5) at ba570853c34418fbcf763174913c108e2cc76a42 gives the replacement identity for the two-mask comparison. Braun, Fiorini, Pokutta and Steurer, arXiv:1204.0957v3, Theorem 1 concerns slack matrices of nested polyhedra. Priority is open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-patterns/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-patterns/Patterns.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-patterns/checks.py"
+  ],
+  "published": "2027-01-01T10:27:22Z",
+  "obligation": "faces",
+  "premises": "For $n\\ge12$, $r=\\lfloor n/12\\rfloor$, $k=3r$ and $M\\ge2$, use the given common-winner prices and every probability mixture with at most $M$ support membership strings. The partition may vary. With $H=(1+(M-1)\\binom M2)24^M$, one real image polytope uses at most $11MkH$ inequalities and free equations. Its fixed nonnegative columns use at most $12MkH+2^M H(1+2k+4\\binom k2)$ factors.",
+  "gap": "The dependence on $M$ leaves the cost for unrestricted membership patterns open. The proof assumes real coefficients and establishes no bit bound or guarantee for other prices.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T10:18:10Z",
+      "test": "Try to break a shared realization with several distinct membership strings having identical inclusion probabilities. Use three disjoint equal masks at equal weights and a crossing family with the same marginals. Include repeated labels, unused labels, and a vanishing positive weight that splits a class. Test whether one fixed column for a tied image vertex with several preimages works against all such rows, including outside losers, and whether any support gap assumed uniform silently fails. Recount all inequalities and factors jointly across row-dependent partitions, including M=2 and the smallest slice.",
+      "exposure": "I have reviewed mixed-cuts width products, fixed-price examples and the full-mixture signed rank claim earlier in this run. I know the family, sprint and program documents, sparse tests, rank selection, exposed faces, switching examples and some search snippets on fixed-frequency order bounds. This is the same session. I cannot exclude prior incidental exposure to related construction ideas. I have not inspected a revision for this assignment or inferred its identity."
+    },
+    "pin": {
+      "at": "2027-01-01T10:19:07Z",
+      "revision": "82679b11ed95c501163d89990f42e3d558935f40",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/Descent.lean": "07afc6ee5ad1d859433b5b46dcd355ff283b7223da9b0a8611e4a0227f6844cf",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/check.py": "3e5904f75256f558fdae9f3f2417828bde45e5c133964acb904eaed0d060e734",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/checks.md": "a1034b119b80c165e3a79cee094163a546682e556ba56407f0b8fe7aaac71d96",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/descent.md": "03fee2b64af2288e7fdc0b4d82f2eb10a97c3fd209383517a5e2815479ba529d",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/profiles.md": "da0b99bac6d556e70337351ffa0d3c6a0242102fe5f2d71cee29edfa3ef6aff3"
+      }
+    }
+  }
+}
