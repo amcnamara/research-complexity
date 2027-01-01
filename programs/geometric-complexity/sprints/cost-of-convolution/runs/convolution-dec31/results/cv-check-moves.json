@@ -1,0 +1,44 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-convolution",
+  "run": "convolution-dec31",
+  "id": "cv-check-moves",
+  "question": "Let $p(x)$ list the singles and distinct pair products of a binary word on $n$ bits, $C_n$ their convex hull in dimension $D=n(n+1)/2$. Take any nonempty compact real polytope images $R,Q$ with one exact identity $R=C_n+Q$ for all signed real objectives and every tie. Count inequalities in both real affine lifts, with free equations, possibly unbounded fibers, arbitrary redesign and no numerical size cap. For a price $u$ write $P^u$ for the whole maximizing face on $P$. Let $C_n^u$ be a facet. For a fixed visible linear space $S$, require $(p(x)+q+S)\\cap R^u\\ne\\varnothing$ for every tested word $x$ and every vertex $q$ of $Q^u$. The space can depend on the pair and price. The move and destination can depend on both points. Use the entire ambient winning face for destinations.\n\nFirst test all binary words. Assume that on one subcube, with all but $m\\ge cn$ bits fixed for a fixed $0<c\\le1$, the slack $h_{C_n}(u)-u\\cdot p(x)$ is a positive multiple of $\\sum_{i=1}^m(2\\pi(i)-1)a_i-(\\sum_{i=1}^m a_i)^2$, where $a_i$ are those free bits and $\\pi$ is a permutation. Does this force $\\dim S=\\Omega_c(D)$ at all sufficiently large sizes, independently of the extension off that subcube?\n\nSeparately, test only one subcube with $k\\ge9$ free bits, $3\\mid k$, and all other bits fixed. Assume that on it the facet slack is a positive multiple of $(|A\\cap U|-1)(|A\\cap U|-2)$ where $U$ is the support of the free bits and $|A|=k/3$. Does this force $\\dim S\\ge k-3$? Check only these two structural conclusions.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and independent test. Wait for supervisor citation and pin before evaluation.",
+  "verifies": "cv-winning-faces",
+  "summary": "With every negative winner tested, the prefix restriction forces $\\dim S=\\Omega_c(D)$ on all words and the two-level restriction forces $\\dim S\\ge k-3$ on its subcube.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Every winning summand vertex must be tested for the cancellation argument. The lower bounds allow destinations that are convex mixtures of ambient winners outside the supplied subcube.",
+  "prior": "Reviewed only the complete cv-winning-faces pin at 1dd24d565bde8840eb8bd3f355a79e7b62126ea0. Both slack restrictions are hypotheses. No external comparison or priority review.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-check-moves/review.md"
+  ],
+  "published": "2027-01-01T03:40:42Z",
+  "obligation": "faces",
+  "premises": "Fix one exact real $R=C_n+Q$ for all signed prices and ties, one price exposing a target facet, and one visible linear space $S$ for all tested words and every vertex of $Q^u$. Moves can end anywhere in $R^u$. Both lifts count with free equations, no size cap and arbitrary fibers. Test all words for the prefix restriction with $m\\ge cn$ at fixed $c>0$, and only the stated subcube for the two-level restriction with $k\\ge9$, $3\\mid k$ and $|A|=k/3$.",
+  "gap": "No gap found for either displacement statement. Three Shadow.lean lemmas replayed. Quotient separation, signed isotropy, extension to outside assignments, both Hamming tails and the losing subcube proof were checked by hand. No verdict on paying rows, controls, later work or priority.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T03:36:22Z",
+      "test": "First stress the universal quantifier over the summand face. Use a square with a parallel segment and contrast moving one chosen endpoint with moving both. In the quotient by the proposed space, try to hide a missing interval by changing the winning summand. Then allow destinations on arbitrary other slices and mixtures of tight words. For the prefix case try to evade the count by releasing the fixed bits, or by using just the prefix chain as the destination face. Check that the quadratic pair coefficients really constrain every outside fiber and that the rank argument uses exactly the stated test set. For the two-level case start at $k=9$ with three counted and six uncounted bits. Vary the uncounted bits while leaving the counted support empty and try to absorb their pair readings in single-coordinate moves or convex mixtures of off-slice winners. Look for a loss of one dimension from an affine offset. Audit the exact integer bound and every dependence on the extension, signs and endpoint quantifiers.",
+      "exposure": "Same CHECK session as seven completed reviews. Prior deferred reading includes opening assignments and tests, researcher standards, obligation defaults, run, checkout and publication metadata. I saw the historical TRANSFER.md model and A–C in cv-check. For cv-check-rank I saw the cv-micro result, proof map, headings, shallow.md, parts of ranks.md, steps.md and two Lean files including edge normalization, prefix traces, pivots, supports and ranks. For cv-check-fan I read the cv-fan-order result, parts of order.md and verification.md and ran mesh and Lean checks, including flag counts. For cv-check-local I saw the cv-translate result, headings, parts of local.md, anchors.md and exits.md, Local.lean, Anchors.lean, part of ExitRows.lean and anchors.py, including normalized graph facets, common points and local transfer. For cv-check-target I saw cv-target-rows result and metadata, headings, parts of facets.md, rows.md and result.md including mentions of sharing and controls, and Rows.lean, replaying six lemmas. In particular the prefix and two-level slacks, their joint facet construction, arbitrary table representatives, restricted ranks and rectangle estimates are familiar. For cv-check-gap I saw the cv-gap-stability result, headings, parts of result.md, walls.md, stability.md, faces.md and centered.md and four Lean files, replaying twelve lemmas including wall comparisons and face counts. For cv-check-single I saw the cv-one-vertex result and headings, sections of result.md, cone.md and incidence.md, Cone.lean and parts of Incidence.lean and incidence.py. I checked projected fibers, displacement and menu incidence, replaying one lemma and scoped finite checks. I wrote all seven reviews. Prior prompts, mentions of other results and linked source descriptions may overlap. I have not followed external references, read the sprint brief or program ledgers, run broader searches or knowingly seen the current move-space proof or verdict. On this new ticket only the prompt, checkout instructions, GOAL.md, scoped skill and workflow, masked show and claim preceded this freeze."
+    },
+    "pin": {
+      "at": "2027-01-01T03:36:55Z",
+      "revision": "1dd24d565bde8840eb8bd3f355a79e7b62126ea0",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-winning-faces/Shadow.lean": "0a70fbfcd5ade07a097d0d238f729c122b181f7570a291307fffbd3b5b28d5c7",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-winning-faces/checks.py": "81a8636f7ada7a2807c0dafc5b77cf1251e59025197009e4119e8f2f6a6d7671",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-winning-faces/projection.md": "7c677abfcd72a81a0e1aee402177c3ff5e3facc7be11396e7a553e411748b7d2",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-winning-faces/result.md": "ce86fb7efd6dfe458abe199a9e319baa0a780371a4bcded5af4492756f184f52",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-winning-faces/rows.md": "467481a19165eb95767e82a2b37580a5cf2013d64cf301998b97af045453c399",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/results/cv-winning-faces.json": "91d13fb0a7718e81ccf870e81e1043f73d6570a17da7d5995edff88cd88479dd"
+      }
+    }
+  }
+}
