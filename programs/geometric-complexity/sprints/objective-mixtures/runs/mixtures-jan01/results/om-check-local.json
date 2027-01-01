@@ -1,0 +1,43 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-local",
+  "question": "For integers $n$ with $r=\\lfloor n/12\\rfloor\\ge 1$ let $k=3r$, $D=n(n+1)/2$. Use real coordinates $y$ for $n$ singles and all distinct pairs, with designated bits $s,t,v_1,\\ldots,v_k$. For a word $x\\in\\{0,1\\}^n$ let $p(x)$ be its singles and pair products. For each $r$-subset $A$ of $[k]$ let $u_A(y)=-y_t+y_{st}+\\sum_{i\\in A}(y_{t v_i}-y_{s v_i})-\\sum_{i\\lt j,\\ i,j\\in A}y_{v_i v_j}$. Use all probability mixtures $\\lambda$ of the masks, $u_\\lambda=\\sum_A\\lambda_Au_A$, $G_\\lambda(x)=-u_\\lambda(p(x))$, and $d=\\mathrm{rank}(G)$ over the reals. For a nonempty polytope $Q\\subseteq\\mathbb R^D$ let $T^Q_\\lambda(z)=\\max_{q\\in Q}u_\\lambda(q)-u_\\lambda(z)$ for $z\\in Q$ and $K^Q_z=\\{\\lambda:T^Q_\\lambda(z)=0\\}$. Real lift cost $\\mathrm{xc}$ counts inequalities, with free equations and possibly unbounded fibers. Nonnegative rank counts nonnegative real products with one fixed column map for every row.\n\nWithout assuming the existence of any inexpensive joint table, is there a family of nonempty real polytopes $Q$ in the stated spaces, with $\\mathrm{xc}(Q)=n^{O(1)}$, satisfying $\\max_{z\\in Q}\\mathrm{rank}_+(G|_{K^Q_z})=d$? Each region includes all ties, with every word present. The restriction to an empty region has rank zero. Column maps may be chosen separately for different regions. No joint bound is asked for. Review only this structural statement on the prescribed common-winner prices.",
+  "family": "CHECK",
+  "test": "Can a polynomial lift attain ordinary target rank as the maximum over all closed optimizer regions without a joint premise?",
+  "verifies": "om-switch-local",
+  "summary": "Without a joint-table premise, one polynomial-size real lift gives maximum regional nonnegative rank $d=\\mathrm{rank}(G)$ on the prescribed mixtures.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=cancellation-dec30/common-box-rank"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Even all ties inside one optimizer region can have nonnegative rank equal to ordinary rank at polynomial lift cost. Charging separate excess ranks within individual regions cannot establish a general joint price.",
+  "prior": "The earlier GROUP redesign needs a feasible joint table. SWITCH retains comparisons of intermediate V4 signals with the common-box-rank lift to remove that premise for regional rank alone. Hertrich and Loho v4, Proposition 4.2, gives related sign splitting. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-local/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-local/RegionCone.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-local/positive_pairs.py"
+  ],
+  "published": "2027-01-01T11:24:42Z",
+  "obligation": "pin",
+  "premises": "The prescribed common-winner prices on all size-$r$ masks, all probability mixtures and all words. One real polytope in the original space, with free equations. Every closed optimizer region includes its ties and gets one fixed column map. The input V4 is an external preprint, Black et al., Hexagon 2612.00451v1, Lemmas 4.3, 8.1 and 8.3 and Proposition 8.5. No prior joint-table hypothesis.",
+  "gap": "The word generators can differ from one cell to the next. The lift size does not bound the price of sharing generators with all losing translations. The geometric transfer and cost are checked by hand, using the cited preprint as an external result. Lean covers five local steps.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T11:15:10Z",
+      "test": "At r=3 split the nine labels into two parts of sizes four and five and use the uniform distribution on triples meeting both. All pair frequencies are positive, yet a target column vanishes on the whole support. Mix in tiny monochromatic weights in competing directions. Test whether the predicted region can hide a large zero-pattern obstruction inside a tie where every pair coordinate stays positive. Demand one nonnegative cone of d generators for the entire closed region and check the cost of separating these hidden zeros without a preexisting joint dictionary. Also check the rank and boundary cases at r=1 and r=2.",
+      "exposure": "I have reviewed mixed cuts, fixed prices, signed rank, bounded patterns, binary arrays, simultaneous kernel ranks and the conditional optimizer-region redesign in this session. In particular I know the conditional section, perturbed multiplier, ratio and local basis arguments, the independent pivot proof and an adverse small cell on triples. Earlier searches, filenames and snippets may have exposed related results. I have not inspected a new revision for this assignment."
+    },
+    "pin": {
+      "at": "2027-01-01T11:15:35Z",
+      "revision": "f3280aebbcf669d73a6d2855a89386d02aa496e0",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-switch-local/local.md": "11c573c0b2aa9a6efdebe2549f06c5936c27c2f50e4ea7ae473ca37ac634ccd5"
+      }
+    }
+  }
+}
