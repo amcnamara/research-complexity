@@ -1,0 +1,51 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "exact-apex-coverage",
+  "run": "apex-dec31",
+  "id": "ac-check-projection",
+  "question": "How much wall rank can remain after projection and pruning? For $k\\ge2$ let $p(x)$ list the singleton and distinct unordered pair products of a binary word, $D_k=1+k(k+1)/2$, $H_x=(1,-p(x))$ and $h_x(w)=H_x\\cdot w$ for real prices $w=(a,y)$. Inputs are the raw coordinates and zero, with each physical binary addition and maximum in a finite acyclic graph counted once, arbitrary depth, sharing, repeated inputs and discarded wires. Slope polytopes start as points and use Minkowski sum and convex hull of a union respectively. A simple wall has $h_x=0$ and all other gaps positive. It is generic at prices where all equally priced vertex differences within any one wire are parallel to $H_x$. Exact coverage means some maximum has a nonpoint exposed face at every generic simple contact. There is no output.\n\nPruning fixes any selection of maxima to one input each simultaneously, with redirections followed through the graph, and may discard gates subject to retaining all dependencies of the remaining graph. Value rank is rational column rank of all wire values on an arbitrary dense sample in each entire simple wall, modulo raw coordinate columns. For an original table also stack two assignments of scalar height readings at each sample in those same columns, with height input one and the other inputs zero. Add at sums, take the larger input's reading at strict comparisons and allow any rational convex combination at ties, consistently per physical wire in each assignment. At every sample some wire must have different readings between the two assignments. Take rational rank modulo the stacked raw columns.\n\nFor $k-\\lceil\\sqrt{k}\\rceil\\le n\\le k$, choose any $c\\in\\mathbb R^{D_k}$ with all gaps nonnegative and any common rational linear map $T:\\mathbb R^{D_n}\\to\\mathbb R^{D_k}$ satisfying $\\mathrm{cone}\\{T^\\top H_z:h_z(c)=0\\}=\\mathrm{cone}\\{H_x:x\\in\\{0,1\\}^n\\}$. Expose at $c$, force all strict comparisons there, project by $T^\\top$ and then allow any further pruning that leaves exact coverage on the smaller prices with the projected linear inputs.\n\nFor all sufficiently large $k$, writing $N=2^k$, can one graph with $g\\sim N^{9/5}$ physical maxima and $O(Nk^2+N^{21/20}k^6+N^{9/5}k)$ additions have all three properties jointly? It covers exactly with no cheaper pruning preserving full coverage, has rank $g$ in every original table, and has residual value rank at least $(1-2^{-\\Omega(k)})g$ uniformly for all the stated dimensions, exposures, maps, prunings and dense samples. Only this geometric question is in scope. No assertion about a size minimum, algorithms or class consequences.",
+  "family": "CHECK",
+  "test": "Independent statement-only review. Freeze a fresh prior exposure record and your own adverse test before reading any other material. Await the exact source from this supervisor. Pin the complete source before evaluation. Structural geometry only. No cryptanalysis, solver development including theoretical algorithms for NP-complete problems or steps toward them, optimization, extraction or class direction. Keep all traffic only with this supervisor via local Codex queue if send_message_to_thread is unavailable.",
+  "verifies": "ac-escape-pruned-rank",
+  "summary": "One irredundant exact cover of full original rank $g$ retains at least $(1-2^{-\\Omega(k)})g$ value rank after every allowed projection and coverage-preserving pruning.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry",
+    "reuse"
+  ],
+  "significance": "Full original rank and resistance to pruning can coexist with negligible rank loss under every allowed projection and further pruning. A size argument needs a stronger hypothesis.",
+  "prior": "The complete ac-escape-pruned-rank pin credits earlier direct survival and folding controls, a shattering bound and empty-rectangle arguments. Review restricted to this pin and the joint statement. Priority unassessed.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-check-projection/review.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-check-projection/SmallSupport.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-check-projection/ProbeRank.lean",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-check-projection/stress.md",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-check-projection/stress.py",
+    "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-check-projection/replay.py"
+  ],
+  "published": "2027-01-01T01:23:47Z",
+  "obligation": "signed",
+  "premises": "For all large $k$ one fixed graph with $N=2^k$, $g\\sim N^{9/5}$ physical maxima and $O(Nk^2+N^{21/20}k^6+N^{9/5}k)$ additions. Arbitrary sharing, exact generic walls, dense samples, consistent admissible paired readings for original rank. For every $k-\\lceil\\sqrt{k}\\rceil\\le n\\le k$ take any common rational map carrying the tight normal cone at a high center onto the smaller cone, force strict branches and allow any simultaneous fixed redirections and dependency-preserving discards leaving exact smaller coverage. Projected rank uses values alone modulo linear inputs.",
+  "gap": "This is a pruning test for a supplied graph. It gives no estimate for a true size minimum or for redesigns. The uniform incidence estimates and geometric realization are written arguments. Lean checks specific implications.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T01:11:13Z",
+      "test": "Try a maximal coordinate deletion in two ways: expose just a subcube, or expose at zero and identify all words above each surviving word by projection. Attack the remaining comparison count by jointly bypassing all but one supplier per fiber and recomputing downstream equalities. Then try oblique maps that make many otherwise different bends coincide or vanish on the smaller walls. Test a linear dependence modulo raw columns by restricting to entire wall interiors, and try hiding the last original dependence with two almost identical admissible readings that differ only on an irrelevant wire. Check simultaneous rather than single-gate minimality and whether genericity changes after rewiring.",
+      "exposure": "Previously reviewed ac-check in this session. I saw the sprint, program notes, historical TRANSFER.md, the basic wall and support model, shared-gate face restrictions, the earlier rank and cancellation context and literature searches. I checked a selector face and a bounded slope count. No prior sight of this particular construction, argument, tests or verdict to my knowledge."
+    },
+    "pin": {
+      "at": "2027-01-01T01:12:56Z",
+      "revision": "c934d1e0d30bc7d91e5072061d61d592fdf33ef9",
+      "files": {
+        "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-escape-pruned-rank/Alignment.lean": "0f13aaa8c89c225576fea89fcbca6639beee52eadd0c3613e55880ad6db1b9e3",
+        "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-escape-pruned-rank/Contacts.lean": "d081af4a1f4e4b4ebb111f172d68b03ca5221824bbf16867a1ec5ef9cbe36c07",
+        "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-escape-pruned-rank/checks.md": "be8fb40c5b115c494b9b98ddb4740eeb9cdfb0e0ae117823f796451a8e2c117f",
+        "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-escape-pruned-rank/fixtures.py": "c3574f971751a998415d3ef3d607205ab8a572ce391327ac616aee1357425ab0",
+        "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-escape-pruned-rank/incidence.md": "3d55117dae4d3942fabbff59a30f07df1a64446160fb14066d6057bd0dd69ed6",
+        "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/tickets/ac-escape-pruned-rank/pruned-rank.md": "aed0cf3f770a6f899c2e53d73b6fe39ae4797257f5f763f1f4e84b697eaad7a9",
+        "programs/geometric-complexity/sprints/exact-apex-coverage/runs/apex-dec31/results/ac-escape-pruned-rank.json": "adfb0c35aece68b11e9ca3e81b68106c7b591b7c7ccf7e26222ddc46516f57d2"
+      }
+    }
+  }
+}
