@@ -1,0 +1,56 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-convolution",
+  "run": "convolution-dec31",
+  "id": "cv-check-local",
+  "question": "Let $C_n$ be the convex hull of binary singles and distinct pair products, in dimension $D=n(n+1)/2$. For $z\\in C_n$ let $M(z)$ be the symmetric matrix of size $n+1$ with top left entry one, remaining diagonal and other entries of the first row and column the singles, and remaining off-diagonal entries the pair coordinates. Assume $(\\operatorname{rank}M(z)-1)\\log_2(n+1)\\le n/2$.\n\nTake real polyhedra with $b$ and $a$ inequalities, free affine equations and possibly unbounded fibers, mapped affinely onto nonempty polytopes $R$ and $Q$ respectively, with $R=C_n+Q$ as sets, simultaneously for all signed objectives and ties. Both lifts count and can be redesigned arbitrarily. Write $W:B\\to Q$ for the second map. Mark a subset $K$ of the negative inequalities. For each $I\\subseteq K$ let $B_I$ be the face where the inequalities in $I$ are tight, keeping every unmarked inequality for feasibility. Let $T_I=R+(-W(B_I))$, empty when $B_I$ is empty.\n\nIs it true that for each fixed $p\\ge1$ there are constants $c_p>0$ and $n_p$ such that for $n\\ge n_p$ and $b\\le n^p$, any single function of the bits $(1_{T_I}(x))_{I\\subseteq K}$ giving $1_{C_n}(x)$ for every $x$ in some open neighborhood of $z$ requires $|K|\\ge c_p n^2/\\log_2\\log_2 n$? The neighborhood, function and marks may all depend on the point and the presentation. There is no upper bound on $a$. Evaluate only this structural assertion.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and independent test. Wait for supervisor citation and pin before evaluation.",
+  "verifies": "cv-translate",
+  "summary": "Confirmed $|K|=\\Omega_p(n^2/\\log_2\\log_2 n)$ for exact local membership under the moment-rank and positive-cost bounds.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A test near one eligible point must distinguish exits through actual incident facets, even when the rule, marks and neighborhood depend on that point.",
+  "prior": "Only the cv-translate pin at 00eb0698031175440f45d71683aa99e186926eb5 was used. The ordinary real independent-set extension bound of Göös–Jain–Watson is an external premise in the all-size form stated in anchors.md. No additional preprint premise was used.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-check-local/review.md"
+  ],
+  "published": "2027-01-01T02:53:15Z",
+  "obligation": "transfer",
+  "premises": "One real $R=C_n+Q$ for all objectives and ties, free equations, possibly unbounded fibers, $b\\le n^p$ for fixed $p\\ge1$ and no upper bound on negative cost. At $(\\mathrm{rank}\\,M(z)-1)\\log_2(n+1)\\le n/2$, one arbitrary function reads all sublist bits of marked original negative rows throughout some ambient neighborhood of $z$. Unmarked rows remain in force.",
+  "gap": "This lower bound is for each chosen point separately. It gives no sum across neighborhoods. The all-size external lower bound was taken as stated. Lean checks finite algebraic steps, while the section, ambient facet transfers, coverage and asymptotics were checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T02:47:07Z",
+      "test": "The marked bits could separate outside directions one facet at a time without any one marked subset detecting a combination of normals. First test a square corner with a segment or square summand and marked endpoint faces. Compare all bits at the corner, across each neighboring edge and along a mixed normal, allowing a completely arbitrary decoder and vanishingly small neighborhoods. Check whether contacts that survive force all of a projected face or only one chosen point, even with unmarked constraints, redundant rows and unbounded fibers. Separately stress a low-rank nonvertex obtained by mixing a full binary subcube, which may have exponentially many supporting words relative to its affine rank. Check the loss from imposing every tie, the dependence on the positive budget alone and the two logarithms in the asserted rate.",
+      "exposure": "Same CHECK session as cv-check, cv-check-rank and cv-check-fan. Prior deferred reading included opening run assignments and tests, researcher standards, role defaults, shared checkout metadata, the historical TRANSFER.md model and A–C, and the pinned portions for the previous two reviews. I reviewed cancellation, labeled incidences and caps, the cv-micro result, proof map, shallow.md, parts of ranks.md, steps.md and both Lean files (edge perturbations, pivot and star estimates, trace and certificate counts, rectangle bound), then the cv-fan-order result, parts of order.md and verification.md, mesh and Lean checks (flags and global order labels). I wrote those reviews. Those sources included references to related work. I have not followed the references, read the sprint brief, program state or search results, or seen a proof or verdict for this local statement. Familiar with affine rank and convex geometry. This ticket started with the prompt, scoped instructions, GOAL.md and masked show and claim only."
+    },
+    "pin": {
+      "at": "2027-01-01T02:47:47Z",
+      "revision": "00eb0698031175440f45d71683aa99e186926eb5",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/Anchors.lean": "1e4d6f76582256d33e467958b5e6ca0ca33cb52c4ca69d88729684640807d06e",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/ExitRows.lean": "7cdb6267bd83cd498ed154039c8a75498c588c15dca24bebdef7ca8aa6818c29",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/Faces.lean": "4c6df182a9fadf7b1adca1f40fe3a51f5b6c3cc22e8a593f157fef014e19aaf4",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/Local.lean": "fac5faa00638dcc5ee0cc737ae1a7e5b653cc11d10b3e0947252a5c2e13dc3c4",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/Weighted.lean": "debe6fc792abbab357179ab49995fe04a3ec42a2e3fc48bbd07cb224e69f3e1d",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/anchors.md": "3d0f9a0c1dbb5f3f7b6812cc6c4b2fbb29912c9997404276a7c506894d264509",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/anchors.py": "e18c3b2ca2b815e66ca43e2037bcf108ba25ceb8a91413ed5b5f3f2717359ee4",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/audit.md": "7ec5d872cbeede6aa951c9cfd67ee57552e1ad43aeb306e19f831b6bfacf2773",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/controls.py": "91d3a62417aad205ea1c8d8778e78072a29e92625007fa18c0ecf0b28027c471",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/exits.md": "1384be243b238227dec86eb0d9ee720bad770e25572f6890c6e81b58d26f3f7e",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/faces.md": "31b696a9d72e6c9c0aa9c79a83488a21c49c61918fc8086e1a5ff8fd0eb50ffa",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/faces.py": "29d0a6304c3021b36e81b35b27370fb8355565fd8234fba520597355b1cb54c2",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/limits.md": "595e386a9dd778d14a0c80232c39990deeb9dfb5b4b6b9466c237a02538ee675",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/local.md": "32d63efcf191d8c8e2313d26fe0abcb85eac311bf92ade9b62e36622bde6a1f1",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/replay.py": "bb425fffb49c871e3abccf4242f351d118a9011a5c32034df4e73149aba348cc",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/result.md": "c9305fd0947998799b42ce578ae18c941e6c273242e455cb0e46773a5b2a23c9",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-translate/weighted.md": "f7856ea1319c3eb5857d90d33e5bb06b63ee64c111cf40224b5ed70ec581e25e",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/results/cv-translate.json": "e89b5be397e0b0099ab169868de35cf908289dde678cf6fced0771c823c37033"
+      }
+    }
+  }
+}
