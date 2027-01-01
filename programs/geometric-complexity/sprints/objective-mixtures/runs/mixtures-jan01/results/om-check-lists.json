@@ -1,0 +1,67 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-lists",
+  "question": "Use the fixed common-zero geometry only. Let $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, $D=n(n+1)/2$. For every $r$-mask $A$ the reading on moments is $u_A(y)=-y_t+y_{st}+\\sum_{i\\in A}(y_{tv_i}-y_{sv_i})-\\sum_{i\\lt j,\\ i,j\\in A}y_{v_iv_j}$. Use every probability mixture $\\lambda$, $u_\\lambda=\\sum_A\\lambda_A u_A$, every binary word $x$, its singles and distinct pair products $p(x)$, target losses $G_\\lambda(x)=-u_\\lambda(p(x))$, and any nonempty polytope $Q\\subseteq\\mathbb R^D$. Write $T_\\lambda(q)=h_Q(u_\\lambda)-u_\\lambda(q)$ and $E_\\lambda=\\{q\\in\\mathrm{vert}(Q):T_\\lambda(q)=0\\}$. Assume $G_\\lambda(x)+T_\\lambda(q)=\\sum_{i=1}^b c_{\\lambda i} F_i(x,q)$ with nonnegative real factors, for every mixture, every word and every vertex. Put $b_*=\\max_q|\\{i:F_i(0,q)=0,\\ \\exists x\\ F_i(x,q)>0\\}|$ over vertices and $a=\\mathrm{rank}_+(T)$ on these same vertices. Is the following true for all sufficiently large sizes? If $b_*<(3/2)^{\\lceil(\\log_2 r)^2\\rceil}$, there are $N$ pairwise incomparable sets $E_\\lambda$ with $\\log_2 N=(2+o(1))r^2\\log_2 r$ and $\\min\\{b,\\mathrm{xc}(Q)\\}\\ge a\\ge\\log_2 N$. Without any bound on $b_*$, is $\\mathrm{xc}(Q)+b\\ge(4-o(1))r^2\\log_2 r$ uniform over this whole class? Real lifts count inequalities only, with free equations and possibly unbounded fibers. Give separate verdicts on the two statements. Structural geometry only. No cryptanalysis, solver development, general signed objectives or related algorithmic work.",
+  "family": "CHECK",
+  "test": "How many pairwise incomparable sets of maximizing vertices are necessary at bounded local width, and what follows for the total cost?",
+  "verifies": "om-glue",
+  "summary": "Small local width forces incomparable winner lists with $\\log_2 N=(2+o(1))r^2\\log_2 r$. Uniformly $\\mathrm{xc}(Q)+b\\ge(4-o(1))r^2\\log_2 r$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A containment would force too many zero-word factors at one vertex. Both lift cost and joint width pay the deficit count separately. Above the threshold the width alone pays the uniform bound.",
+  "prior": "Kaibel and Weltge v6 Theorem 1 supplies the disjoint-pair count, Fiorini et al. Lemma 2.11 the support comparison, and Gouveia et al. Theorem 3.3 the lift comparison. The DUAL tag count and DENSE filler exchange precede the two-orientation argument for incomparable lists. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-lists/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-lists/Faces.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-lists/Lists.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-lists/trades.py"
+  ],
+  "published": "2027-01-01T12:14:43Z",
+  "obligation": "slack",
+  "premises": "Fixed common-zero geometry with $r=\\lfloor n/12\\rfloor$ sufficiently large, all mixtures and words, one nonnegative factorization on all old vertices including ties and losers. If $b_*<(3/2)^{\\lceil(\\log_2 r)^2\\rceil}$, the full maximizing vertex sets include an antichain with $\\log_2 N=(2+o(1))r^2\\log_2 r$ and $\\min\\{b,\\mathrm{xc}(Q)\\}\\ge a=\\mathrm{rank}_+(T)\\ge\\log_2 N$. The total bound is uniform with no local hypothesis. Real lifts allow free equations and unbounded fibers.",
+  "gap": "Both counting statements hold. They still permit extensive reuse of the same factors across mixtures. No conclusion above the counting scale or on other claims of the parent ticket. Counting asymptotics, exchange geometry and lift duality are hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T12:01:22Z",
+      "test": "Try to defeat the count by identifying mixtures before counting their winner sets. Use alternate distributions on triples with the same pair frequencies, with common filler labels for larger masks, so different lists of positive masks must produce identical winners. Mix these trades with repeated and permuted blocks and try to put many distinct frequency points on one tied face with a common winning vertex. Check whether the surviving witness really forces the local zero-word factor threshold with all rows at that vertex, and whether collisions, nested faces or choices of ordering consume the leading constant two. Test the uniform sum separately against arbitrarily redundant old factors and the complementary large-list regime, including the strict threshold and both payments.",
+      "exposure": "I previously checked mixed cuts, fixed prices, signed rank, bounded patterns, binary arrays, simultaneous kernel ranks, conditional regional redesign, unconditional local rank, shifted coefficients and full-region inheritance in this run. I know the mixture model, word zeros, positive support and rectangle arguments, counting exposed faces and paid changes of body. I have seen program and historical search snippets and file names. Incidental exposure is possible. I have not read a revision for this assignment."
+    },
+    "pin": {
+      "at": "2027-01-01T12:02:18Z",
+      "revision": "e5a7767f2013fd6cd7f2c99b5b5cee77ec3edaee",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/Blocks.lean": "f43eaf87c98e906ff4754daab402657b4573b3748b3fe529bdab275ef812d5e0",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/Fiber.lean": "8c47765bc5310665d9f03a791d53256d5b19a43fc5b18746b4b5360033918992",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/Fold.lean": "427df23d3fe4b2020e0d66851c03cbe2b999443977258c609877d687db04a02a",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/Guards.lean": "0f2acbfec3c449932af47be42888252fd9e2ed3bf26cb3d2ef28c45a5b83ea8c",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/Pairs.lean": "851860424d5ec8c99899e7ff33f6a7fe88f03f085f17639de97042565cfac241",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/Patterns.lean": "277711a9d18c55205059505982b5e6598e700c2b3879b0b4a1184f7103e8b4f0",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/Simplex.lean": "dc9149ebe8e7ae7bf2e3d85ee16778bfb894035d9c165dbdb037419d45f83b8d",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/Ties.lean": "0718762fb03d864c96d76b9c3438cb2841660e929982aff852f9bbe43c5271e8",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/blocks.md": "b5f93876e35e1684822a59234ce2931db949792bd515dc397ff511cdd24ba889",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/blocks.py": "2d2e75affc5281332c391ff41e68965cdc33b7004f4ec2c62129c9ddc56d5e6a",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/cells.md": "9ab758682bcd3a5e86657663d848ff3c9b9a604d2fd8c6cb813dc564ccb421fe",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/cells.py": "f9edf9966d65a60ab583b94ddc3f2d1c5c48620952a0bbbcf1f2e485a2a16df0",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/fiber.md": "eb13edbb61a40d72fa79a93bd46e4fffb6478d3b37fb395a1f836cdaf0d2cc96",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/fiber.py": "e7f2eda354f2ca7078a12fbd0946c9cdffe6a7e7b21393c394b418774605dab8",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/guards.md": "c3fb09c0a83064c03821f5125ee671c316422964a5a52cf4ed3bf125001eef50",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/guards.py": "8e9ebdc9c0ec375100fbf74bf1cd6fa0f084cfa5685761488a7f462002030eec",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/orders.md": "739d889816a72f665cf7fffd03e93fd4a6acfa86baa27a0c6e3498ac4c485ce2",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/pairs.md": "9979c27380ebbff774ede3e82e244a8e3431f1619a30fad4932a6bee62671321",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/pairs.py": "29d22b1d3f10a5fe1ad05e60e92d845e89a99938428ab10a1cd5ad414259dc11",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/patterns.md": "1f9af7eb6e01407edfe68eba33ac0ca1b49e29dcc7903b847ec1fa8a7ee08e13",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/patterns.py": "ffb1450d36f93002be27e35f979d0d1e1f3b15beb6e394de42ba61d880f01615",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/result.md": "93ca0855a0addb8c9b4abb40dc7abb7b608253d3ed476203604804a5902cb475",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/simplex.md": "f713eb540da4c61d21c928fd3b350ead24cb987fe144ecbcb0b92b666db8ebe4",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/simplex.py": "df5032ae59a6fd3b4222b87d67e3b4196790ea2158bcb67fcb75f00674c0bc60",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue/ties.py": "43439baeaf7f5c6812203ce7a9a5090c40583c45d5b238ff932eae962572012b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/results/om-glue.json": "1d29bcf85a5b8c102c4e06961a42f2dd4efa27f095a5fea62da2faf342c6ed11"
+      }
+    }
+  }
+}
