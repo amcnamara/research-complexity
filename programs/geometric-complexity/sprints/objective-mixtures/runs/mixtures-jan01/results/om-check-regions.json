@@ -1,0 +1,67 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-regions",
+  "question": "For integers $n$ with $r=\\lfloor n/12\\rfloor\\ge 3$ let $k=3r$, $D=n(n+1)/2$. Use real coordinates $y$ for $n$ singles and all distinct pairs, with designated bits $s,t,v_1,\\ldots,v_k$. For a word $x\\in\\{0,1\\}^n$ let $p(x)$ be its singles and pair products. For each $r$-subset $A$ of $[k]$ let $u_A(y)=-y_t+y_{st}+\\sum_{i\\in A}(y_{t v_i}-y_{s v_i})-\\sum_{i\\lt j,\\ i,j\\in A}y_{v_i v_j}$. Use all probability mixtures $\\lambda$ of the masks, $u_\\lambda=\\sum_A\\lambda_Au_A$, $G_\\lambda(x)=-u_\\lambda(p(x))$, and $d=\\mathrm{rank}(G)$ over the reals. For a nonempty polytope $Q\\subseteq\\mathbb R^D$ let $T^Q_\\lambda(z)=\\max_{q\\in Q}u_\\lambda(q)-u_\\lambda(z)$ for $z\\in Q$ and $K^Q_z=\\{\\lambda:T^Q_\\lambda(z)=0\\}$. Real lift cost $\\mathrm{xc}$ counts inequalities, with free equations and possibly unbounded fibers. Nonnegative rank counts nonnegative real products with one fixed column map for every row.\n\nSuppose $\\mathrm{xc}(Q)\\le a$ and the matrix with entries $G_\\lambda(x)+T^Q_\\lambda(z)$ on every mixture, every word and every vertex of $Q$ has nonnegative rank at most $b$, including ties and all losing columns. Set $m=a+b+D+3$. Must there exist a nonempty polytope $P$ in the same space with $\\mathrm{xc}(P)+\\mathrm{rank}_+([G_\\lambda(x)+T^P_\\lambda(z)]_{\\lambda,(x,z)})=O(a+b m^2\\log m)$ on that entire domain for $P$, for which both $\\max_{z\\in P}\\mathrm{rank}_+(G|_{K^P_z})=d$ and $\\max_{z\\in P}\\mathrm{rank}_+([G_\\lambda(x)+T^P_\\lambda(z)]_{\\lambda,x})\\le d+1$? The two maxima allow a different factorization for each point with empty row restrictions of rank zero. No input precision or regularity hypothesis. Limit the review to these structural implications.",
+  "family": "CHECK",
+  "test": "Can the joint budget be changed as stated so that every optimizer region and every fixed translation obey the proposed rank bounds?",
+  "verifies": "om-group",
+  "summary": "Starting from costs $a,b$, one redesign at total cost $O(a+b m^2\\log m)$ gives maximum regional nonnegative rank $d$ and translated rank at most $d+1$ at every point.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "A small optimizer region can require more than ordinary rank. After the paid redesign, even at ties, every full region attains ordinary rank. A charge beyond it must account for what is shared across regions or for the cost of changing the body.",
+  "prior": "SF-PIN orders exposed faces from a full positive lift. Gillis and Glineur, Theorem 1, interpret restricted nonnegative rank by nested polytopes. Basu and Roy, Theorems 2 and 4, supply the meeting radius. The common redesign also needs quantitative control of positive multipliers. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-regions/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-regions/RegionCheck.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-regions/boundary.py"
+  ],
+  "published": "2027-01-01T11:13:32Z",
+  "obligation": "slack",
+  "premises": "All mixtures of the stated size-$r$ masks, all words, all vertices, every tie and losing entry. The original real negative lift costs at most $a$ inequalities, with free equations and possibly unbounded fibers. One exact joint dictionary has width at most $b$. Set $m=a+b+D+3$ and $d=\\mathrm{rank}(G)$. The same redesigned body serves both maxima. Individual dictionaries can change with the point.",
+  "gap": "This gives an implication from a feasible starting table. Its polynomial affordability remains open. Individual dictionaries need not be shared at the local ranks. The polynomial overhead can exceed a tighter budget. No precision guarantee. Local Lean checks cover algebraic steps, with section geometry, radius application, basis choice and cost by hand.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T11:02:28Z",
+      "test": "Try to force an obstruction at a point whose winning set touches several faces of the mask hull. At ties the zero columns impose simultaneous zero patterns, so a region of small dimension or diameter need not sit inside a cone on d nonnegative generators. Test the pure boundary and the star of a nonsimplicial vertex. Then approach two walls at different speeds with losing rows. Check whether a single fixed column map for that point still fits d+1 when the extra gap goes to zero, including nonvertex points. Stress any uniform bound on scale with arbitrarily flat objectives and test the joint cost separately from per-point rank.",
+      "exposure": "I previously reviewed mixed cuts, fixed prices, signed rank, bounded membership patterns, binary arrays and the simultaneous kernel ranks here. I know the mixture model, mask layer, tied word restrictions, support counts, prefix arguments and some earlier results on winner lists and fixed-price examples. I have seen snippets and file names in earlier searches and parent listings, so incidental exposure is possible. I have not opened a new revision for this review."
+    },
+    "pin": {
+      "at": "2027-01-01T11:03:09Z",
+      "revision": "ba4565429874f80e54c594f736824f27498f147b",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/Blocks.lean": "786bd6295cade545603222a254e64355d60a8f15a126fd5b557c0911a81550ba",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/Cap.lean": "f4a4035fe207419476221b9639be852e792bd659938857beaee74eebf1da690c",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/Local.lean": "a8f59c55b5d9e2c9c2671c9c48c2a9555f4faff8db75b3deffad52bac3eee954",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/Ratio.lean": "6bf16def5de2c4884d9bd48147a368d7d8f56864d1e7d2b64e868fab438bfd40",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/Selector.lean": "d4f065b73c62bc4d2f970248b08604646d529385469292945eb555e30e4b533b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/Slice.lean": "98911bc8cc800c4fafb66a44eaa9ef58b6506c52d213f9a7e81b961b324f5699",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/cap.md": "81023854f258b10ccb11168cba3987aa2de89a9121b930771070d583d676908b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/cliques.md": "e47546478ad38705933ba2fc6254a9bc6fa31f0d277f62b330a32a149f80e622",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/collisions.md": "d1b551f4ce87de75e9af984bb7502973fecd33d24d1bd64a489eefd8d7536929",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/group.md": "7c0b84bbdaf94e2be7a5894be81288af42efda2554424183488670aaa5b7e491",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/local.md": "72911060b608d1e7dbecde555af4f8b0737dfe3e54858ef0b3dd311f3e7a2731",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/model.md": "d852d62812001c854354ff148b43c564afdaaa77123c35a59791a1a7d77754da",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/ratio.md": "244c152f92cb978b4d2b52db1ef3dc1337e791309d5af5e1ad2f31d0267963e7",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/redesign.md": "4919027a6e03b04d7e390d7bab49b2cf72a12479eeff5ab4d1e418913e026e87",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/shifted.md": "ee7e6f098f9a4a0f7656f877ea5fb530402f94292c16d7bc6a85d9e4ef09ddb8",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/slice.md": "1de023abda8e4612ca7ca8553289456b9f6ca1978898f297013f4eac1e42900e",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/sparse.md": "9318aa05a3662cded4542b4d073fbc2cc7ad2b77563acd7954d62be4da6e6f40",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/test_cap.py": "b49de54775718e065d200a38e123e05f8c9deea3a40c562426a6a1b714e6c05a",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/test_cliques.py": "1f939d8b1271ba4e02b70322f2c74d44ad5eae7d3a2a43e3035c61cf9844eef2",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/test_collisions.py": "1530ca26a55a43394f5bbd6b2f75a4858a7db73672ae19e929a133882cc5c2be",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/test_group.py": "b5a16f03fced16e793bbba42332bed9e25ddcc323cf2a784c0767e115b4fe63c",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/test_local.py": "ed4ff3794f550ef2d448e90e5949cd1a2ff2000667a1b3d3d7a766a3e36512d6",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/test_ratio.py": "a152a90bd8bc36c9ab7a30cfdc647877d5bf8419514033a60b1cd79155c2eefb",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/test_redesign.py": "df0a0212f73fc219242a65c4657168ea1431011a72b3ab9eecaf22938e7893a5",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/test_selector.py": "a1f4c1463b0325dda428370f216c6dddb5a06292db1bc39da23b97c35d975c8e",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/test_shifted.py": "2928670d922d49c91d14df2b655b79e0dea880d13c1459e2a2dc62debf5b5e01",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-group/test_slice.py": "c6be9b93c6e4025692caf3b6c9a9102cbb56725996284ccc97825912f5e3428c"
+      }
+    }
+  }
+}
