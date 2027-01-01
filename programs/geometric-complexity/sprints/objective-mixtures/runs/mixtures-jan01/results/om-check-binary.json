@@ -1,0 +1,54 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-binary",
+  "question": "For an integer $n$ let $r=\\lfloor n/12\\rfloor\\ge5$, $k=3r$ and $m=r-2$. Let $\\lambda$ run through all probability distributions on $r$-subsets $A$ of $[k]$. For every $V\\subseteq[k]$ put $G_\\lambda(V)=\\sum_A\\lambda_A(\\lvert A\\cap V\\rvert-1)(\\lvert A\\cap V\\rvert-2)/2$. Use a nonempty finite list $Z$ and $T_\\lambda(z)\\ge0$ with minimum zero at each mixture. Every two-column difference is affine in the weights and at pure masks is a polynomial of degree at most two in the membership bits of $A$. Assume exact identities $G_\\lambda(V)+T_\\lambda(z)=c_\\lambda^\\top f(V,z)$ and $T_\\lambda(z)=d_\\lambda^\\top j(z)$ with nonnegative real vectors of lengths $b,a\\ge1$ respectively. All columns are fixed and all losses and ties included.\n\nPut $M=\\mathrm{span}\\{j(z)-j(z'):z,z'\\in Z\\}$. Let $P$ on $M$ send each such difference to the list of corresponding pure loss differences and put $H=\\ker P$. For every mixture assume some nonnegative row vector $d$ representing its negative losses on the same $j$ has positive support $J$ with $\\dim(\\mathrm{pr}_J H)\\le h$, for a nonnegative integer $h$. Representatives may vary arbitrarily.\n\nUse $N(t,l)=\\sum_{i=0}^{\\min(t,l)}\\binom ti$ and $e=1+\\lceil 2^{146}\\log_2^8(2b)(\\log_2\\log_2(4b))^2\\rceil$. Must $N(a,h)N(a,m)N(m,6e)^m\\ge2^{m^2}$ hold? In particular for $b=n^{O(1)}$ and $h=O(n)$ must $a\\ge 2^{\\Omega(n)}$? For polynomial $b$ must the hull of the pure loss lists $(T_A(z))_A$ have $2^{\\Omega(n)}$ facets relative to its affine hull without imposing a bound on $h$ for other representations? Limit the review to these structural statements.",
+  "family": "CHECK",
+  "test": "Do the stated bounds on negative width and the number of facets follow for these mixture tables?",
+  "verifies": "om-descent",
+  "summary": "For polynomial $b$, the pure loss hull has $2^{\\Omega(n)}$ relative facets, and $a\\ge2^{\\Omega(n)}$ when every row admits a representative with $h=O(n)$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=mixtures-jan01/om-check-rank"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "One record of at most $h+m$ active indices preserves the item directions in a common quotient and bounds all mismatches per selector by $4e$. Lean verifies three local steps. Exact checks include redundant and noncanonical supports.",
+  "prior": "The pivot and DENSE estimates lost polylogarithmic factors in the exponent. The signed rank review supplies the explicit dimension allowance. Braun, Fiorini, Pokutta and Steurer, arXiv:1204.0957v3, Theorem 1 treats nested pairs. Priority is open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-binary/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-binary/Record.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-binary/fixtures.py"
+  ],
+  "published": "2027-01-01T10:40:42Z",
+  "obligation": "faces",
+  "premises": "All mixtures of size-$r$ masks, all words, a finite nonempty column list, fixed exact nonnegative columns, zero minimum and affine offset differences quadratic on the mask layer. With $m=r-2$ and the stated $e$, one valid negative representative per row with $\\dim\\mathrm{pr}_J H\\le h$ suffices for $N(a,h)N(a,m)N(m,6e)^m\\ge2^{m^2}$. Relative facet slacks of the reading hull give their own representation with $H=0$.",
+  "gap": "No restriction on other negative representations is needed for the intrinsic facet bound. Unrestricted negative width remains open if every representative at some rows has large projected kernel dimension. Many intrinsic facets can coexist with a smaller lift.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T10:31:02Z",
+      "test": "Try to break the count by using many redundant active rows with one shared invisible direction and different supports on overlapping tied faces. Check whether an encoding can be recovered from at most h and m coordinate indices when supports are not canonical, and whether real subspace dimension actually bounds binary incidence counts on a noisy restriction. Test the smallest slice, the transition where 6e saturates m, and growing h. Separately try to defeat the facet implication with duplicated or nonextreme loss lists in a proper affine subspace, including a point hull. Require exact zero minima after passing to relative facet slacks.",
+      "exposure": "This is the same session as the mixed cuts, fixed price examples, signed rank and bounded pattern reviews. I know the sprint, model, earlier sparse tests, rank and tie arguments, the explicit width-dependent rank loss constant, the prior geometric constructions and some search snippets including full-mixture face counts and fixed-frequency bounds. I have not inspected a revision for this ticket. Incidental exposure to related arguments is possible."
+    },
+    "pin": {
+      "at": "2027-01-01T10:31:32Z",
+      "revision": "63ba550922f2d985abac7758f359b8f94b737f4e",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/Binary.lean": "1014e4c62eb22a365c4bc36dca8a6f0f77f9b81cb5426c55881a9de8b2ffce8c",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/Descent.lean": "07afc6ee5ad1d859433b5b46dcd355ff283b7223da9b0a8611e4a0227f6844cf",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/Profiles.lean": "38d5e22a51abcf684094ec20677b4ae8b3132b75019aaadf88dba54af1a6e3aa",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/binary-checks.md": "f9e94a95f2b80c30255a1dd16627884ba94c7864db99adfa88bc935d8177dc2e",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/binary.md": "fdd857c0f343d6187b2786f248f9f56529f3c3a5ce09006ae03084d865b406a4",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/binary_checks.py": "13c798a8bb15b053bd1131c7dc383696e2eed050af41f0ec1edf56a996779d08",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/check.py": "3e5904f75256f558fdae9f3f2417828bde45e5c133964acb904eaed0d060e734",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/checks.md": "a1034b119b80c165e3a79cee094163a546682e556ba56407f0b8fe7aaac71d96",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/descent.md": "03fee2b64af2288e7fdc0b4d82f2eb10a97c3fd209383517a5e2815479ba529d",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/profile-checks.md": "00c164cb8bbe9f07e03f323354d1f5363dfafc0c8c7d30dcca2872302b386456",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/profile_checks.py": "daba1354b7ed39252c0fb07e7547f3debc309db226163c52992ae59939708ced",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-descent/profiles.md": "da0b99bac6d556e70337351ffa0d3c6a0242102fe5f2d71cee29edfa3ef6aff3"
+      }
+    }
+  }
+}
