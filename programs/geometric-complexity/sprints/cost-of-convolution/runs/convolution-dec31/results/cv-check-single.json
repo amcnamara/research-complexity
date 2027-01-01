@@ -1,0 +1,52 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-convolution",
+  "run": "convolution-dec31",
+  "id": "cv-check-single",
+  "question": "Let $C_n$ be the hull of binary singles and pair products of distinct bits, in dimension $D=n(n+1)/2$. Fix any vertex $z$. Take any one pair $R=C_n+Q$ of nonempty compact polytopes for all signed objectives and all ties, with real affine lifts $R=U(A)$ and $Q=W(B)$ having $b,a$ inequalities respectively. Both lifts count. Allow free affine equations, unbounded fibers and full redesign. For any marked set $K$ of physical inequalities of $B$, let $B_I$ for $I\\subseteq K$ consist of points of $B$ making every inequality in $I$ tight. All other inequalities including unmarked ones still constrain feasibility. For each nonempty $B_I$ write $P_I=W(B_I)$ and $T_I=R+(-P_I)$.\n\nSuppose one fixed real vector of coefficients on the feasible sublists satisfies $\\sum_I w_I 1_{T_I}(x)=1_{C_n}(x)$ at every point of an open neighborhood of $z$, using closed indicators. The marks, coefficients and neighborhood may depend on the presentation and vertex. Let $K_*$ be the union of the sublists $I$ with $w_I\\ne0$ and $P_I$ a singleton.\n\nIs it true that for every fixed $p\\ge 1$ there exist $c_p>0$ and $n_p$ such that for every $n\\ge n_p$ and $b\\le n^p$ one necessarily has $|K_*|\\ge c_p D$? No upper bound on $a$ is assumed. Evaluate this structural assertion only.",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and independent test. Wait for supervisor citation and pin before evaluation.",
+  "verifies": "cv-one-vertex",
+  "summary": "With polynomial positive cost, the local signed identity at one vertex forces $|K_*|=\\Omega_p(D)$ for the union of marks in nonzero singleton terms.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "For each required exposed negative point the contributing singleton terms have weight sum one. Even allowing duplicate names and signed cancellation, the selected sublists form an antichain on the counted indices alone.",
+  "prior": "Complete cv-one-vertex pin at 5ff266b69bdede0f2c6b586213768de8e33ad682. Checked the necessary polarity implication by the compact cap argument and the cited Kaibel–Weltge rectangle case by induction. No other evidence or priority review.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-check-single/review.md"
+  ],
+  "published": "2027-01-01T03:23:57Z",
+  "obligation": "transfer",
+  "premises": "Fix a vertex and an exact real pair $R=C_n+Q$ at every signed price and tie. Both affine lifts count, with free equations and arbitrary fibers. Use fixed real coefficients on the closed indicators in an open neighborhood, with all inequalities still constraining every feasible sublist. For fixed $p\\ge1$ assume $b\\le n^p$, with no cap on $a$. Count only the physical indices in nonzero singleton terms.",
+  "gap": "No gap found through (10) for the singleton union. The local identity, fixed point choices, displacement, probability and incidence deductions were checked by hand. Replayed the common winner lemma in Lean and the scoped marginal and menu cases. No verdict on stronger omitted row estimates, tuple tests or other claims.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T03:17:31Z",
+      "test": "Start at a square corner with a parallel segment summand. Compare the two endpoint translates, the full segment term and a projected interior point, testing the origin, both signs of each boundary ray and nearby off-ray points. Try to synthesize the corner from terms with a line using signed cancellations, including cancellations supported only on ties. Check whether a local test annihilates every nonsingleton image even in lower dimension and leaves a necessary covering by the active singletons. Then stress the count by allowing many sublists to name the same point, arbitrarily many unmarked constraints, and extra tight rows outside the chosen sublist. Require an argument for the union of the physical indices of precisely the contributing singleton terms, rather than the full marked set, number of terms or all tight rows. Trace how the polynomial positive budget forces a linear-in-dimension bound, independently of negative size, the neighborhood radius and coefficient signs.",
+      "exposure": "Same CHECK session as six earlier reviews. Deferred reading included opening assignments and tests, researcher standards, obligation defaults, checkout, run and publication metadata. I saw historical TRANSFER.md, model and A–C for cv-check. For cv-check-rank I saw the cv-micro result, proof map, headings, shallow.md, portions of ranks.md, steps.md and both Lean files including edge normalization, prefix traces, pivots, supports and ranks. For cv-check-fan I read the cv-fan-order result, portions of order.md and verification.md and ran mesh and Lean checks, including flag counts. For cv-check-local I saw the cv-translate result, headings, portions of local.md, anchors.md and exits.md, Local.lean, Anchors.lean, part of ExitRows.lean and anchors.py, including graph facets, common negative points and local transfer. For cv-check-target I saw cv-target-rows result and metadata, headings, parts of facets.md, rows.md and result.md including mentions of sharing and controls, and Rows.lean, replaying six local lemmas. That included the shared coefficient, facet count, restricted supports and rectangle estimate. For cv-check-gap I saw the cv-gap-stability result, headings, parts of result.md, walls.md, stability.md, faces.md and centered.md and four Lean files, replaying twelve local lemmas, including wall comparisons and face counts. I wrote all six reviews. Prior prompts, descriptions of linked work and mentions of other results may overlap. I have not followed external references, read the sprint brief or program ledgers, run broader searches or knowingly seen this proof or verdict. Only the prompt, checkout instructions, GOAL.md and scoped skill and workflow, masked show and claim preceded this new freeze."
+    },
+    "pin": {
+      "at": "2027-01-01T03:18:11Z",
+      "revision": "5ff266b69bdede0f2c6b586213768de8e33ad682",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/Cone.lean": "c7d8e51a0ef229abfb43a33fa1e588e7be7df8b40b02c57648c76a0bad884ca0",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/Incidence.lean": "164b000a686b3732fd1f59d4f78b80b471a9754526554b98e63ed8d0b42f4c39",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/Star.lean": "5fff6ba891574aff73c552f63b6fa8db100c25e3bad4905308a756f4271df08f",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/Tuples.lean": "8973227b2da341132ef549578f1e7e63a4cff1258c491f64dfc70fcaf082977a",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/cone.md": "7a6fd7bc214502483d1379d9f4f67cc6346e03e8a26315943c48ae9be8a88a46",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/incidence.md": "da333202573c4ee7a485d8ac3189845cc7ac2e1833ef5221f8ab323bb22ab5a0",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/incidence.py": "b5210fea012254c5eaf768693e2058b5d6c9add696391b5802b93a08c5ce7bcc",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/replay.py": "2930338797d16d7711c60f5542511d66479ab1bc6138125720e7b23df1642f92",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/result.md": "8de6f4333bb8c02f944a54653bd3918d25c18408ee7ee7539e1cd754b8567190",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/star.md": "f73e626d343d28a8d0d29f28e25f91392e3a9c592d5226a3f675bdd4937362d8",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/star.py": "73ff0d723e532dd38b7ec802a77f56caa21c12faebba4ba32554f59b3a6eb32e",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/tuples.md": "4a610d3141e5b2c44486114614f3dffc522c11959ddad3167af8315502e534b9",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-one-vertex/tuples.py": "0a8bbc29594c01bbfae9f5bb1872933e01acd7d53294543400b825cd06ba4d6a",
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/results/cv-one-vertex.json": "2fdfc3500666cfce9a2c1c15f601ac85e523469d64ef9834da78377d6c7ae894"
+      }
+    }
+  }
+}
