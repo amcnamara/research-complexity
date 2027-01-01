@@ -1,0 +1,33 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "tensor-prices",
+  "run": "tensor-prices-jan01",
+  "id": "tp-shift-joint",
+  "question": "Within SHIFT only, replace one count by two counts on disjoint equal halves of $N$ bits. Allow the truth value to depend arbitrarily on the ordered pair of counts. Can one explicit such family give $\\inf_{0<e\\le1}\\mathrm{rank}_+((L-eJ)^{\\otimes 2})^{1/2}\\ge N^{1+\\Omega(1)}$, or is there a universal linear ceiling on this whole class? Keep the same positive shift in both copies and arbitrary sharing across the two grouped sides. Charge every product. Test simultaneous disagreement of both counts in your full cube comparison and the competing small-shift price first. A lower bound for a common decomposition across all cuts alone does not answer this question. Structural circuit price only. No general optimization, cryptanalysis, solver development or steps toward algorithms for cryptographic or NP-complete problems. Checkpoint the charged operation and cheapest adverse case. Same clock through handback by 20:20:45 UTC or earlier decisive evidence.",
+  "family": "SHIFT",
+  "test": "Test the charge for two simultaneous disagreements on one cut.",
+  "verifies": null,
+  "summary": "Every Boolean table of two half-word counts has square cost per copy at most $5N+2$ for every $0<e\\le2/N$, verified in Lean.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tensor-prices-jan01/tp-shift-two",
+    "uses=alg-dec27/bt-linear",
+    "uses=alg-dec27/bt-review-eight"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "Boolean circuits"
+  ],
+  "significance": "One matrix working unchanged for all tables needs rank at least $N^2/4$, but on a chosen cut two lists of count labels pay for simultaneous disagreement. A predicate requiring both counts odd attains linear order.",
+  "prior": "The reviewed threshold comparison at depth three already implies a linear ceiling for very small shifts. Hrubeš and Talebanfard v1 Lemma 5 gives the neighbor inequality. Combining it with the count square or unit disagreement gives the explicit shift bounds. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-joint/result.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-joint/joint.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-joint/Joint.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-joint/checks.py"
+  ],
+  "published": "2027-01-01T18:28:36Z",
+  "obligation": "transfer",
+  "premises": "Full Hamming cut of any Boolean table of two counts on disjoint halves of $N=2m$ bits. Charge every nonnegative real product on the two grouped sides. Both copies use the same shift. The bound $5N+2$ per copy for $0<e\\le2/N$ needs no external mathematical premise.",
+  "gap": "The infimum is settled for two counts. The extension through shift one uses the one-count author candidate. The general explicit superlinear problem remains open. In a three-count analogue, grouping two counts into one label may cost quadratically many products. No broader transfer follows."
+}
