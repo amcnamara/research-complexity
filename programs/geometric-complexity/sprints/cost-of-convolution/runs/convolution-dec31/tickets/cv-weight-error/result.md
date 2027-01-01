@@ -1,0 +1,36 @@
+# How accurate must the signed membership test be?
+
+**Author candidate for [transfer](../../../../../../OBLIGATIONS.md).** No absolute $c$ makes error $`2^{-cD}`$ sufficient to force every least-face group over all polynomial-priced pairs. A sufficient tolerance is $`2^{-(b+3)D}`$, where $b$ is the positive lift cost and $`D\ge1`$. Under a normal fan refinement hypothesis one can use a sharper bound that is attained on simple polytopes.
+
+Use one exact real sum $`R=C+Q`$ for every signed real price with all ties. Charge both lifts, $b$ positive and $a$ negative inequalities, with equations free, unbounded fibers allowed and fresh choices after every redesign. Use feasible sublists of $k$ original negative inequalities, leaving every other row in force. The error is pointwise and absolute, including boundaries, on some open neighborhood of **each target vertex**. The same real coefficients apply at all those points. The pair and every individual closed membership bit remain exact.
+
+## Decision by observation
+
+| Hypothesis | What it buys |
+|---|---|
+| General pair, error at most $`2^{-(b+3)D}`$ | Every nonempty face group has the exact sign and deviates from its prescribed unit weight by at most $`1/4`$. There are at least $`N(Q)`$ nonzero terms and $`k\ge\log_2 N(Q)`$. [Threshold (3)–(6)](threshold.md) gives a local version. |
+| Each price face $`C^u`$ determines $`Q^u`$, with the direction space of $Q$ contained in that of $C$ | Error strictly below $`1/N(C)`$ forces every group. Under $`C=Q`$ simple, a specified group's sharp threshold is the reciprocal of the number of nonempty faces meeting that face. [Overlap (7)–(12)](overlap.md). |
+| Full-dimensional product of regular polygons, $`C=Q`$ | With $`O(D\log D)`$ total inequalities, the whole group can vanish at error $`2^{-(D/2)\log_2 D+O(D)}`$. This example disproves the dimension-only group implication. [Control 1](controls.md#1-full-dimensional-missing-group). |
+| A point in two coordinates times a cube | For any fixed $`c\gt0`$, $`O_c(D)`$ actual marks suffice at error $`2^{-cD}`$ despite $`\log_2 N(Q)=\Theta(D\log D)`$, with $`O(D\log D)`$ total inequalities. The target has codimension two. [Control 3](controls.md#3-even-the-logarithmic-mark-count-can-be-lost-on-a-different-body). |
+
+Here $N$ counts nonempty faces including the whole polytope. The counterexamples use other targets. They concern an inference on a pair, without constraining alternative summands for the control targets.
+
+**Why the price enters.** The [exact membership calculation](../cv-translate/local.md) at `00eb0698031175440f45d71683aa99e186926eb5` uses a difference of Euler integrals. For a point and an odd $m$-gon the uniform error is $`1/m`$, yet a single containment sum has error one, as [the actual height slice](controls.md#2-a-direct-stress-test-at-one-cap-height) shows. To control the loss, every domain tangent can be read from facets of the same $R$. Count the cells of their hyperplanes on the slice, including all ties, and pay once more for inversion on each face interval. Under refinement, observations just outside the target faces already give an explicit inverse with signed intersection entries.
+
+## What follows for the correlation target
+
+For $`C_n`$ with $`D=n(n+1)/2`$ and $`b\le n^A`$ for fixed $A$, error at most $`2^{-(n^A+3)D}`$ preserves the **single-vector** marked bound of [local formulas (5)](../../reports/2027-01-01-local-formulas.md) at `8b681f296643928d71a6cb4b4748053c95b20bc0`. Its prescribed target face suffices, giving at least $`(1/2-o(1))D\log_2 D`$ marks at the largest indicated block scale. This uses that report's geometric count as an input. Its menu of different vectors is outside the observation studied here.
+
+For every error strictly below $`1/2`$, thresholding at $`1/2`$ already gives an exact rule on the membership bits. The [local facet review](../cv-check-local/review.md) at `1c0b6e2ec8b9213e3f63281f16e74d74599ed9af` then gives $`\Omega_A(n^2/\log_2\log_2 n)`$ marks at a single vertex, separately from the face-group argument.
+
+A stronger conclusion at $`2^{-cD}`$ on this specific target would need control of the losses on its actual price faces or a separate marked-row argument. Neither the general counterexamples nor the earlier exact face counts decide it. There is no new all-large-size bound above order $`D\log D`$ on the unrestricted total, polynomial exclusion or independently reviewed new transfer here.
+
+## Evidence and attribution
+
+Proof pins are `e85bf4b5e3c0a98ce09c1ba6dcba19b296530301` for the threshold, `bad8a06cd3cb1a67240fe34f91f3d4cef8bae1ca` for the overlap formula and `c50972e6372732cba35d58c66d1b5ac630312699` for the controls. The initial adverse test was possible error accumulation in the Euler cap, comparing a simplex and many simultaneous cones. Prior exposure included authorship of [the parent](../cv-translate/result.md) and [the one-vertex comparison](../cv-one-vertex/result.md), including the exact polarity proofs. Starting revision `eb00870a31f786358bdd842879b51d64391ba970`. This bounded probe was decided before the 04:34:31 UTC review on 1 January 2027.
+
+The [sprint literature comparison](../../../../LITERATURE.md), [search record](../../../../SEARCH.md), [transfer](../../../../TRANSFER.md) and [model](../../../../../../CONTROL.md) fix the cost and historical context. [Pukhlikov–Khovanskii, Theorem 2 and Corollary 2](https://www.math.toronto.edu/askold/1992-Alg-An-2-english.pdf#page=7) concern exact inversion. [Lawrence, Theorem 16](https://link.springer.com/content/pdf/10.1007/BF02187915.pdf#page=17) and [Barvinok–Pommersheim, Theorem 2.7](https://library.slmath.org/books/Book38/files/barvinok.pdf#page=9) give classical polar valuations. [Stability of the Euler characteristic transform, Theorem 2](https://link.springer.com/article/10.1007/s00454-025-00763-0) addresses a different perturbation of embedded one-dimensional complexes. [Knill's published Theorem 4](https://people.math.harvard.edu/~knill/offprints/energyarticle.pdf#page=2) supplies the simplicial comparison for (11). The linked proofs give primary locators for the Euler interval signs and reflection costs.
+
+I compared local program and semantic paper searches on signed cone errors, valuations and reflection relations with external searches on polarity, intersection matrices, Euler stability and polygon lifts. The offline citation and reference samples covered Lawrence, Jagadeesan–Durst, Knill and Kaibel–Pashkovich under preprint and publication identifiers where found. Coverage included arXiv 316 updated through 29 December 2026, S2AG CS v2 of 10 November 2026 with citing years from 2020 and abstracts from 2018, and Crossref through July 2026. Several reference lists were absent. The publisher versions of the interval and reflection papers were unavailable for comparison with the cited preprints. Priority and independent review of this combined result remain open.
+
+From this directory use `python3 -B overlap.py`, `python3 -B polygon.py` and `python3 -B replay.py`. The integer tests and ten Lean lemmas check the finite identities, selected incidence and sign patterns and reflection indices. Each proof lists the remaining hand arguments. The formal checks do not certify the full geometric claims.
