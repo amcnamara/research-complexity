@@ -1,6 +1,6 @@
 # Which lost directions must be shared by many different pairings?
 
-GLUE · [slack](../../../../../../OBLIGATIONS.md) · author proof. Use the [direct prices and one-way transfer](contacts.md), the [prime cyclic shifts and cost notation](overlap.md), and the [whole winning faces](incidence.md). This strengthens the dimension tradeoff to a statement about the **same original inequalities**, active over and over at different choices of the common winner.
+GLUE · [slack](../../../../../../OBLIGATIONS.md) · author proof. Use the [direct prices and one-way transfer](contacts.md), the [prime cyclic shifts and cost notation](overlap.md), and the [whole winning faces](incidence.md). The [pairwise charge of SWITCH](../om-switch/intersections.md#3-intersecting-the-actual-row-sets) and its [triple adaptation by DENSE](../om-dense-triples/spaces.md#a-consequence-after-projection) already concern ranks of shared coordinates, including dependencies from other choices of winner. Here we count the **same original inequalities** across a growing number of choices simultaneously. See the [source comparison](overlap.md#local-precedents) for the scope of the two factor sides.
 
 ## Conclusions
 

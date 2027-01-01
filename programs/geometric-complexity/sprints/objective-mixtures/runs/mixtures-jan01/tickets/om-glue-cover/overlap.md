@@ -1,6 +1,6 @@
 # A cost for reusing inequalities across different pairings
 
-GLUE · [slack](../../../../../../OBLIGATIONS.md) · author proof. Use the [actual triple price, definition of contacts and one-way transfer](contacts.md). The new restriction is on the number of dimensions lost in the projection, with arbitrary subdivisions, arbitrarily many ties and unconstrained real coefficients.
+GLUE · [slack](../../../../../../OBLIGATIONS.md) · author proof. Use the [actual triple price, definition of contacts and one-way transfer](contacts.md). This adapts the signed matching and active-coordinate argument of [SWITCH, sections 1–3](../om-switch/intersections.md#3-intersecting-the-actual-row-sets) and [DENSE, equation (2)](../om-dense-triples/spaces.md#a-consequence-after-projection) to a hypothesis on contacts alone. It allows arbitrary subdivisions, arbitrarily many ties and unconstrained real coefficients.
 
 ## Result for the negative lift
 
@@ -131,7 +131,15 @@ This gives rank $`s^2-s`$ across distinct shifts, with zero dimension error and 
 
 Thus even with arbitrary redesign, width $`O(N^2\log N)`$ requires **both** excesses to be $`\Omega(N^2/\log N)`$. Zero or $`O(N)`$ excess on either side forces cubic width. This applies to factors on the full table after all permissible signed changes in the kernel. Testing some winning columns for a lower bound leaves all losing columns in the definition of cost. No upper bound is inferred.
 
-For the pure negative loss at arbitrary mixtures with $H$ as in (1), the same dimension argument for arbitrary factors gives (5) with $`s^2-s`$ replaced by $`t`$ and $`2D`$ added inside both parentheses. Indeed the column combinations from (4) evaluated against all rows still give just the linear edge differences. A single fixed word with all left labels positive, all right labels negative and the prescribed signs on $B$ also gives these negative entries on the rows (3) for every shift.
+For the negative loss at arbitrary mixtures with $H$ as in (1), the same dimension argument for arbitrary factors gives (5) with $`s^2-s`$ replaced by $`t`$ and $`2D`$ added inside both parentheses. Indeed the column combinations from (4) evaluated against all rows still give just the linear edge differences. A single fixed word with all left labels positive, all right labels negative and the prescribed signs on $B$ also gives these negative entries on the rows (3) for every shift.
+
+## Local precedents
+
+Use the assigned revision `3f3376a4f86bde944fa91a25a657cf7ba607685d`. The pairwise method and the counting-order negative exponents already occur in these sources. I made this comparison explicit after revisiting [the matching projection](../om-dense-triples/projection.md) for the many-way test.
+
+* [DENSE](../om-dense-triples/spaces.md#a-consequence-after-projection) already proves the negative dimension tradeoff at counting-order joint width. Its proof uses joint width in the input dimension estimate. Here the same signed identification only needs the contact bound, and the resulting inequality (1) also quantifies the dependence on that bound. The shift choice here uses one physical sign per left and right label and loses one constant per matrix column.
+* [SWITCH](../om-switch/intersections.md#3-intersecting-the-actual-row-sets) counts common indices even on arbitrary subcollections, including changes in the joint column factors invisible on all mixtures in the direct test. Its signed shifts give zero intersection between different graph spaces. Equation (5) here works on actual triples and treats the two opposing factor spans simultaneously. In particular one can charge the excess in the row factors directly by using the changes of actual laws (3). The common scalar on the row side is paid in (5).
+* [The many-way calculation](shared.md) uses the same source of pairwise rank. It specifies how many original indices must persist on a single list of shifts and treats simultaneous sharing on both factor sides. The comparison with these prior results is retrospective. This is no independent review of them.
 
 ## Verification and scope
 
