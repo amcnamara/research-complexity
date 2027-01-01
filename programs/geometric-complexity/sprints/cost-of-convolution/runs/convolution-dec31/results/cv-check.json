@@ -1,0 +1,39 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "cost-of-convolution",
+  "run": "convolution-dec31",
+  "id": "cv-check",
+  "question": "For a nonempty compact polytope $`C\\subseteq\\mathbb R^D`$, let $`V(C)`$ be the minimum total number of inequalities describing two polyhedra with affine images $Q,R$ that are nonempty polytopes satisfying $`R=C+Q`$. Descriptions may have unbounded fibers, arbitrary real coefficients and free equations.\n\nTake nonempty bounded polytopes $A,B$ given by weak inequalities and equations, affine maps $U,W$ to the same space, $`d=\\dim B`$ and $`F_z=\\{(a,b)\\in A\\times\\mathrm{relint}(B):U(a)-W(b)=z\\}`$. Does $`(-1)^d\\chi_c(F_z)=I_C(z)`$ for every real $z$ hold exactly when $`U(A)=C+W(B)`$? Use compactly supported Euler characteristic and the closed indicator.\n\nLet $`M(C)`$ be the minimum total inequalities in such bounded presentations satisfying the indicator condition. Does $`V(C)\\le M(C)\\le V(C)+2`$ hold? Separately, can explicitly encoded rational families be translated both ways in polynomial time at these inequality costs?\n\nLet $J$ index the rows of $B$ except those tight throughout. Put $`B_I=\\{b\\in B:\\text{rows in }I\\text{ tight}\\}`$ with $`B_\\varnothing=B`$. Set $`T_I=U(A)+(-W(B_I))`$, empty if $B_I$ is empty. For every presentation, including an incorrect one, is $`\\chi_c(F_z)=\\sum_{I\\subseteq J}(-1)^{\\#I}I_{T_I}(z)`$ at all real parameters?",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and your independent test. Await the supervisor citation and pin it before evaluation.",
+  "verifies": "cv-translate",
+  "summary": "Confirmed exact cancellation, $V(C)\\le M(C)\\le V(C)+2$ and the incidence formula even for incorrect presentations.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The two costs differ by at most two inequalities. All terms in the incidence identity refer to one list of rows.",
+  "prior": "Sole reviewed source is programs/geometric-complexity/sprints/cost-of-convolution/TRANSFER.md at 7c990686a1fd97d7e9d01037c810354f34c901fd, model and sections A–C only.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/tickets/cv-check/review.md"
+  ],
+  "published": "2027-01-01T01:41:43Z",
+  "obligation": "transfer",
+  "premises": "One fixed pair for every real parameter. The bounded model uses compactly supported Euler characteristic, relative interior in the second lift and its dimension sign. Both descriptions count inequalities with free equations and real coefficients. The virtual model allows unbounded fibers with bounded images. Rational bit accounting assumes explicitly supplied descriptions.",
+  "gap": "Incidences on the target alone do not suffice. The shared expansion gives no lower bound on distinct inequalities after redesign. The closed-fiber remark uses the unsigned count. This hand check covers only the historical claims, with no verdict on later parent work.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T01:36:40Z",
+      "test": "A collapsed face may leave an endpoint contribution with the wrong sign or hide an incorrect sum. First take a closed interval A and a triangle B projected to a segment with unequal endpoint fiber dimensions. Intersect its relative interior directly with translated closed strips at both ends, in between and outside, then shorten A, collapse W further, duplicate rows and add globally tight rows. Compare signed cell counts with inclusion-exclusion, including a false presentation. Test the converse by composing with the closed image indicator and checking cancellation on each nonzero displacement. For cost, try a lift with both lineality and a pointed unbounded fiber. Test whether equations removing lineality and one slack bound keep every image, and audit a uniform bit bound without listing vertices or knowing C.",
+      "exposure": "No previous exposure to this ticket, its evidence or a proposed verdict. Before freezing I saw the assignment, checkout instructions, GOAL.md, the scoped researcher skill and workflow, and the masked show and claim. General familiarity with polyhedral geometry, Euler characteristic and linear programming. No search."
+    },
+    "pin": {
+      "at": "2027-01-01T01:37:53Z",
+      "revision": "7c990686a1fd97d7e9d01037c810354f34c901fd",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-convolution/TRANSFER.md": "5fbf10095f5b41275f54322d5720786a0c554efad6c5ab46ad98d33c9a507df8"
+      }
+    }
+  }
+}
