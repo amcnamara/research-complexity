@@ -4,6 +4,8 @@
 
 This is a candidate for [signed reuse](../../../../../../OBLIGATIONS.md) in the [exact apex model](../../../../SPRINT.md). It extends the [wall record argument](../../reports/wall-rank.md) at `7f71c903cfc97f875f0634547ac8c871c8c4bb04`. The growth of the minimum is open.
 
+The [first separation](folding.md) gives an unbounded factor over ordinary deletion and slot bypasses. In the [reverse example](survival.md) every direct pullback retains a $`1-2^{-\Omega(k)}`$ fraction of the comparisons in value rank alone. This persists under [repeated projections with rank compression](survival.md#repeating-the-rank-test). Both examples are globally irredundant under bypasses and have full original record rank. Both exceed the minimum.
+
 ## Statement
 
 Use $`p(z)`$ for the vector of bits and all distinct pair products and $`H_z=(1,-p(z))`$. The graph on $k$ positions is fixed on all real prices, with coordinates and zero free, binary addition and maximum, arbitrary depth, reuse and discarded wires. Slope polytopes use point inputs, Minkowski sums and hulls of unions. On every simple wall $`H_z\cdot w=0`$, $`H_{z'}\cdot w\gt0`$ for all other labels, remove proper cuts by equalities between vertices in any one wire. Coverage requires a physical maximum with a nonpoint exposed face throughout the remainder. There is no designated output or tolerance.

@@ -95,4 +95,19 @@ theorem joint {I : Type} [Fintype I] {d b : ℕ} {V : Type}
   omega
 
 #print axioms joint
+
+/-- On a one-sided linear piece, a relation at the center and at the
+    stepped price descends with the same coefficients to first variations.
+    Include all raw forms among the columns. -/
+theorem variation {I : Type} [Fintype I]
+    (a u v : I → ℝ) (x y t : ℝ) (ht : t ≠ 0)
+    (base : x = ∑ i, a i * u i)
+    (step : x + t * y = ∑ i, a i * (u i + t * v i)) :
+    y = ∑ i, a i * v i := by
+  apply mul_left_cancel₀ ht
+  apply add_left_cancel (a := x)
+  rw [step, base, Finset.mul_sum, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+#print axioms variation
 end ApexSurvival
