@@ -64,3 +64,18 @@ Equivalently, hitting every support requires deletion of at least $`(1-\beta)m^3
 [Boxes.lean](Boxes.lean) checks the one-coordinate Cauchy–Schwarz step, the three powers, the averaging choice controlling lost favorable comparisons and the last sampling inequality. Lean 4.19 at trust zero, warnings as errors, reports only `propext`, `Classical.choice` and `Quot.sound`. [boxes.py](boxes.py) checks the box counts and parity upper bound on all 256 subsets for two values per bank, and 6,144 deletion tests with exact probabilities on four points. Reproduce with [the same commands](contacts.md#evidence-and-scope) and the indicated filenames. Uniformity of the matchings, the restriction to subfaces, the rank and contact arguments and the asymptotics are hand proofs, using the [prior proof and its source limits](parity.md#checks-priority-and-boundary-of-the-result). The moment inequality and elementary random deletion are standard. The application to supports of these full optimizer-region vertices is an author deduction with priority unresolved.
 
 A cheap projected body may have far more region vertices than inequalities. Even the large count (3) does not imply a comparable lift cost. The first missing step is a charge that cannot be reused on the many distinct supports. The argument concerns only the specified mixture family and gives no separate lower bound on the unrestricted joint minimum.
+
+## Formal check of the overlapping events
+
+[ReadThree.lean](ReadThree.lean) checks the simultaneous probability step here and in [the original matching argument](parity.md#uniformity). For the finite set of sample entries use `avg` with a list containing each entry once, any initial Boolean state and the chosen Bernoulli parameter. It successively averages over independent outcomes. For nonnegative functions $`f_i`$ of the entries, if every entry can affect at most three functions, `product_bound` proves
+
+```math
+             \left(\mathbb E\prod_i f_i\right)^3
+                            \le\prod_i\mathbb E(f_i^3).
+```
+
+For one coordinate the mixed coefficients after expanding the cubes are nonnegative by $`x^3+y^3+z^3\ge3xyz`$ on nonnegative arguments. Unaffected factors pull out. Taking cube roots of conditional third moments leaves the dependence on other coordinates within the original sets, so induction applies. `all_events` specializes to indicators with arbitrary individual probability bounds.
+
+In `matching` the center map has no two different indices sharing a position, and an event reads only triples sharing at least one position with its center. The lemma proves the bound of three on coordinate uses and the cubed joint probability bound $`b^{|I|}`$ for a common marginal upper bound $b$ over the centers indexed by $I$. Use the failure event intersected with the local old-edge bound, before selecting the sample. No conditioning on a matching being present in the sample is needed. A listing of the finite entries suffices since all assignments on that list have their product probabilities.
+
+Reproduce with the same Lean command replacing the filename by `ReadThree.lean`. All four axiom checks report only `propext`, `Classical.choice` and `Quot.sound`. Showing that the specific failure events have the required locality and marginal bounds, then summing over all matching choices, remains a hand argument.
