@@ -20,8 +20,8 @@
   "cutoff": "2027-01-01T16:42:51Z",
   "review": "2027-01-01T17:42:51Z",
   "status": "accepting",
-  "as_of": "2027-01-01T10:46:43Z",
-  "catalog_revision": 16,
+  "as_of": "2027-01-01T10:49:00Z",
+  "catalog_revision": 17,
   "tickets": [
     {
       "id": "om-split",
@@ -56,9 +56,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T09:44:41Z",
-      "expires_at": "2027-01-01T11:45:32Z",
+      "expires_at": "2027-01-01T11:49:00Z",
       "description": "Can a small pair avoid every large table with a common near-optimal translation?",
-      "checkpoint_at": "2027-01-01T10:45:32Z"
+      "checkpoint_at": "2027-01-01T10:49:00Z"
     },
     {
       "id": "om-switch",
@@ -93,9 +93,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T09:44:43Z",
-      "expires_at": "2027-01-01T11:45:18Z",
+      "expires_at": "2027-01-01T11:47:37Z",
       "description": "Can one signed combination of columns expose a failing mixture for any cheap factorization?",
-      "checkpoint_at": "2027-01-01T10:45:18Z"
+      "checkpoint_at": "2027-01-01T10:47:37Z"
     },
     {
       "id": "om-kernel",
@@ -106,9 +106,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T09:44:42Z",
-      "expires_at": "2027-01-01T11:46:43Z",
+      "expires_at": "2027-01-01T11:47:32Z",
       "description": "Can a small set of factors absorb every required subtraction?",
-      "checkpoint_at": "2027-01-01T10:46:43Z"
+      "checkpoint_at": "2027-01-01T10:47:32Z"
     },
     {
       "id": "om-overlap",
@@ -143,9 +143,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T09:44:43Z",
-      "expires_at": "2027-01-01T11:43:32Z",
+      "expires_at": "2027-01-01T11:48:47Z",
       "description": "Can local factorizations on all optimizer cells use a single small dictionary?",
-      "checkpoint_at": "2027-01-01T10:43:32Z"
+      "checkpoint_at": "2027-01-01T10:48:47Z"
     },
     {
       "id": "om-outer",
@@ -156,9 +156,9 @@
       "state": "active",
       "epoch": 1,
       "claimed_at": "2027-01-01T09:44:49Z",
-      "expires_at": "2027-01-01T11:46:29Z",
+      "expires_at": "2027-01-01T11:48:42Z",
       "description": "Can one inexpensive outer lift give every mixture the correct support?",
-      "checkpoint_at": "2027-01-01T10:46:29Z"
+      "checkpoint_at": "2027-01-01T10:48:42Z"
     },
     {
       "id": "om-reverse",
@@ -219,6 +219,19 @@
       "claimed_at": "2027-01-01T10:30:53Z",
       "expires_at": null,
       "description": "Do the stated bounds on negative width and the number of facets follow for these mixture tables?"
+    },
+    {
+      "id": "om-check-ranks",
+      "question": "For an integer $n$ let $r=\\lfloor n/12\\rfloor\\ge5$, $k=3r$ and $D=n(n+1)/2$. Let $\\lambda$ run through all probability distributions on $r$-subsets $A$ of $[k]$. For every $V\\subseteq[k]$ put $G_\\lambda(V)=\\sum_A\\lambda_A(\\lvert A\\cap V\\rvert-1)(\\lvert A\\cap V\\rvert-2)/2$. Use a nonempty finite list $Z$ and $T_\\lambda(z)\\ge0$ with minimum zero at each mixture. Every two-column difference is affine in the weights and at pure masks is a polynomial of degree at most two in the membership bits of $A$. Assume exact identities $G_\\lambda(V)+T_\\lambda(z)=c_\\lambda^\\top f(V,z)$ and $T_\\lambda(z)=d_\\lambda^\\top j(z)$ with nonnegative real vectors of lengths $b,a\\ge1$ respectively. All columns are fixed and all losses and ties included.\n\nTake $b=n^{O(1)}$. For any fixed negative representation $j$, let $M$ be the span of its column differences. Map each difference $j(z)-j(z')$ to $(T_A(z)-T_A(z'))_A$ at all pure masks, and denote the kernel in $M$ by $H$. For a mixture write $F=\\{z:T_\\lambda(z)=0\\}$ and $M_F=\\mathrm{span}\\{j(z)-j(z'):z,z'\\in F\\}$. Let $I$ be the positive support of any nonnegative $d$ with $T_\\lambda(z)=d^\\top j(z)$ for every $z$.\n\nIf $a=O(D\\log D)$, must some mixture satisfy both $\\dim\\mathrm{pr}_I H=\\Omega(D\\log D)$ for every such representative and $\\dim(H\\cap M_F)=\\Omega(D\\log D)$? If $a=n^{O(1)}$, must both ranks still be $\\Omega(D)$? Can a single mixture meet the respective bounds for any two such representations of the same negative table fixed in advance? Only these structural claims are in scope.",
+      "family": "CHECK",
+      "test": "Must one mixture force both stated ranks for every representative, even for two fixed tables of columns?",
+      "verifies": "om-dense",
+      "state": "active",
+      "epoch": 1,
+      "claimed_at": "2027-01-01T10:47:53Z",
+      "expires_at": "2027-01-01T11:48:57Z",
+      "description": "Must one mixture force both stated ranks for every representative, even for two fixed tables of columns?",
+      "checkpoint_at": "2027-01-01T10:48:57Z"
     }
   ]
 }
