@@ -1,0 +1,45 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "tensor-prices",
+  "run": "tensor-prices-jan01",
+  "id": "tp-check-grid",
+  "question": "For $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, $d=\\binom k2$, let $K$ be the cone of pair indicators of all $r$-subsets of $[k]$. Put $m(y)=\\sum_{i<j}y_{ij}/\\binom r2$, $z_i(y)=\\sum_{j\\ne i}y_{ij}/(r-1)$ on symmetric pair arrays without diagonal. For binary $x=(s,t,v_1,\\ldots,v_k)$ put $A_x(y)=m(y)t(1-s)+(s-t)\\sum_i z_i(y)v_i+\\sum_{i<j}y_{ij}v_iv_j$, and $W=\\{y:\\forall x,\\ A_x(y)\\ge0\\}$. For any nonempty real polytope $Q$ in pair space take columns all $(x,q)$ with $q$ a vertex, entries $A_x(y)+h_Q(y)-y^\\top q$, retaining ties and losers. Let $B$ minimize extension complexity of $Q$ plus joint exact nonnegative rank on all $y\\in K$ of mass one. Count inequalities only with free equations, arbitrary affine projections and unbounded fibers. Put $H=d!2^{k(d-1)}$, $U=2^{\\lceil d(d+1)/4+d\\log_2(8H)\\rceil}$, $J=\\lceil\\log_2(4HU+2)\\rceil$, $N=2d^2J$. Decode all $N$-bit strings as integer arrays $Y$ by subtracting two unsigned $dJ$-bit numbers in each coordinate. Define $G$ like $B$ restricting rows to $Y/m(Y)$ for nonzero $Y\\in K$. Let $p$ be the least extension complexity of a polytope in the cube containing every string with $Y\\in K$ and excluding every string with $Y\\notin W$. Let $\\sigma$ minimize exact nonnegative rank of the Hamming distance table between those two sets minus one common positive real constant from every entry, keeping entries nonnegative. Decide $G\\le B$, $\\sigma\\le p+1$, $p\\le\\sigma+2N$, $p\\le G+6N$ and $B\\le\\mathrm{poly}(n)(1+p)$ with a uniform polynomial. Structural existence only.",
+  "family": "CHECK",
+  "test": "Decide the stated comparisons independently.",
+  "verifies": "tp-escape-residual",
+  "summary": "Confirmed all five comparisons for the fixed grid, with $\\sigma\\le p$ and $p\\le G+4N$. One separator pays all real mixtures and losing columns with polynomial overhead.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=tensor-prices-jan01/tp-check-contacts"
+  ],
+  "subjects": [
+    "slack"
+  ],
+  "significance": "One fixed grid and one partial Hamming table suffice to test polynomial joint cost despite arbitrary real redesign. A bound must still be proved on this promise.",
+  "prior": "Hrubeš, Theorem 2.5 treats total Hamming separation. Braun et al., Theorem 1 covers sandwich slacks. Use LLL, Proposition 1.39 on dyadics and the comparison graphs reviewed in tp-check-contacts. The independent reverse proof evaluates the support of a lifted partial separator. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-grid/review.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-grid/Radix.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-grid/Costs.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-grid/stress.py"
+  ],
+  "published": "2027-01-01T18:36:31Z",
+  "obligation": "slack",
+  "premises": "For $r=\\lfloor n/12\\rfloor\\ge3$, use all signed encodings, with $K$ required and the exterior of $W$ forbidden. Real affine lifts count inequalities only. One body and one exact factorization pay every word and vertex on all unit mixtures, including ties and losers. The fixed polynomial overhead allows redesign, nonuniform rounding choices and unrestricted real coefficients.",
+  "gap": "The cost of separating this particular promise remains open. Polynomial overhead may lose counting order. The review covers the five structural comparisons only and supplies no circuit bound.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T18:18:13Z",
+      "test": "Try to break the passage from grid to continuum with an arbitrary real separator shaving an arbitrarily small neighborhood of a boundary ray, fractional bit strings, and many encodings of zero. Work at r=3 first. Probe mixed rows on an exposed zero-loss face with a narrow optimizer change, holding the same lift for all columns. Demand an exact sign or interpolation argument that pays every tied and losing column, with a uniform bit bound independent of all real coefficients. For the converse try to spend more than six cube budgets in dualizing the lift and enforcing strict rejection at a single negative integer slack. Check shifted Hamming conversions using a separator arbitrarily close to a rejected vertex and a redundant unbounded lift, especially the constant Farkas term.",
+      "exposure": "Previously completed tp-check, tp-check-contacts, tp-check-powers and tp-check-spectrum. I know the program, sprint, mixture and loss model, prior assigned proofs, and source comparisons including the V3/V4 transfer setting and shifted Hamming rank. Earlier searches and shared checkout listings could have shown related headlines or file names. I have not knowingly read the proof or code for this grid claim. This is a returning reviewer."
+    },
+    "pin": {
+      "at": "2027-01-01T18:18:37Z",
+      "revision": "aacbdcb5295355dcec68e91ff18700c13400a3c3",
+      "files": {
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-escape-residual/grid.md": "a5cb2c1daf8b1202a895649b813f01bf3ec86a66206ecfc0f10234b9b5d485c5",
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-escape-residual/local.md": "0d41e4f021995c541cf4a1c421f692a51b813708e8fbeff2db2675d765cc9ffb"
+      }
+    }
+  }
+}
