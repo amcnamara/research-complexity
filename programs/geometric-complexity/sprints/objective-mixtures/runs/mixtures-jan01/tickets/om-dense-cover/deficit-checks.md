@@ -1,0 +1,13 @@
+# Checks on active pairs and partial rank
+
+DENSE · [faces](../../../../../../OBLIGATIONS.md) · author checks of [the improved direction bound](deficit.md) at `f0be44dcdbb1ff3000bef04446cf15a463e4bf95`. Use [the replay commands](checks.md#replay) with [deficit.py](deficit.py) and [Deficit.lean](Deficit.lean).
+
+* On 3,906 sign lists, the active-pair count and final support bound held for spaces made of copies of independent coordinates or zeros. Every nonzero coordinate in a space surviving signed identifications can be witnessed there by assigning a consistent component values in $`\{-1,1\}`$ and all other coordinates zero.
+* On 994 pairs of observed supports, repeated sets of coordinate pivots were used on each row. Counts use the exact multiplicities of those sets. The same partial partner span is used on every tested row, so the residual kernel depends on it. The mean rank and final dimension bounds were checked before the exponential relaxation. This does not test arbitrary echelon coefficients.
+* All six `#print axioms` reports use only `propext`, `Classical.choice` and `Quot.sound`, with the pinned flags, warnings fatal and trust zero. `signed_count` and `discard` check the summed activity and triangle budget. `row_update`, `iterate` and `finish` prove the scalar recurrence bounds, including arbitrary chain length. `level` checks the lower bound on surviving patterns.
+
+The rank drops, the conditional averaging and echelon argument, the application of the opposite-copy formula and the passage to actual contacts are hand arguments. The estimate uses the same measurement family and prior comparisons as [the earlier simultaneous test](../om-dense-triples/spaces.md) and [the two-copy proof](pairs-checks.md). The improvement comes from retaining partial rank, then testing only fixed triangles. No outside theorem on random subspaces is assumed. Priority and independent verification remain open.
+
+## Additional root controls
+
+Replay [root.py](root.py) at `39e351ec4129ef87e6b508dbece966130091d966` by `python3 -B "$d/root.py"` with the same directory variable. For [the mixed labeling theorem](root.md) at `9c8139aa01c05a272907d635aad4166eb87548ba`, 403,905 conditional root cases used exact falling factorials through 304 labels. Two weighted averages of placements on 24 physical labels passed all 4,048 triangle checks and 48 target tests. These include a repeated root class, unbalanced graph classes, ordinary mate pairs, unpaired copies, a constant pair, and extra graph edges that touch other classes. The finite fixtures check admissible competitors and their actual budgets. The simultaneous choice of the tree list is by the proof.
