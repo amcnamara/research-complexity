@@ -1,0 +1,84 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-centered",
+  "question": "One structural CHECK. For $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$ and $d=\\binom k2$, let $w$ range over pair frequencies of all laws on $r$-subsets $A$ of $[k]$. The word $x=(a,b,V)$ has $a,b\\in\\{0,1\\}$, $V\\subseteq[k]$ and $G_x(w)=\\mathbb E[b(1-a)+(a-b)|A\\cap V|+\\binom{|A\\cap V|}{2}]$. Only the known common zero family. Put $A_jw=(w_l-w_j)_{l\\ne j}$, let $I$ pad with zeros to the index $12n^2$ and fix $L=\\mathrm{conv}\\{-e_j:1\\le j\\le d\\}+\\sum_{j=1}^d (I A_j)^\\top H$ in reading space with $e_j$ coordinate units. Assume the supplied fixed zero-function comparison premise for $H$ only. Its polynomial real support epigraph lift forces its retained homogeneous signals at equality, including scales, scaled bits and positive parts of contraction violations. There are polynomially many copies and steps of polynomial bit length. At nonzero nonnegative input one copy has valid endpoints through termination with $R_0$ the input, $a_i=\\|R_{i-1}\\|_\\infty$, $R_i=q_iR_{i-1}-a_iv_i$, integers $q_i\\ge1,v_i$ (vector $v_i$), positive live scales, $Ca_{i+1}\\le a_i$ for the supplied $C>2n^4$, and terminal zero. The recurrence holds on every valid endpoint prefix. Write $J$ for the minimum over $\\gamma>0$ of the common real nonnegative width of $G_x(w)+\\gamma(h_L(w)-w^\\top l)$ with all $w,x$ and every vertex $l$ of this same $L$, including ties and every loser. For $1\\le s\\le k-2$, test separately $J\\le k^{O(s+\\lceil k\\log(d+2)/(s+1)\\rceil)}$ and $J\\le k^{O(s+\\lceil7k/s\\rceil)}$, hence $J\\le\\exp(O(\\sqrt r\\log(r+2)))$. You may use prior established structural statements within scope. No external premise audit, extension to arbitrary objectives, solver or cryptanalytic work. Freeze an independent adverse test and all prior exposure before one revision.",
+  "family": "CHECK",
+  "test": "Freeze an independent adverse case and disclose all exposure before one exact pin. Check implications separately.",
+  "verifies": "om-kernel-radial",
+  "summary": "Under the supplied comparison premise, both centered width bounds hold. One dilation covers all words and vertices of $L$ with $J\\le\\exp(O(\\sqrt r\\log(r+2)))$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=mixtures-jan01/om-check-trace",
+    "uses=mixtures-jan01/om-check-depth"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Subtracting a positive minimum can leave the mask cone. The shared scalar correction restores the same law for an entire cap and preserves both depth guarantees on the fixed body.",
+  "prior": "Gouveia, Parrilo and Thomas v2, Theorem 2.4, concerns proper lifts and slack factorizations. The centered table also requires scalar recovery and uniform payment over losing vertices. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-centered/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-centered/Restore.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-centered/Scales.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-centered/Payment.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-centered/controls.py"
+  ],
+  "published": "2027-01-01T14:42:14Z",
+  "obligation": "slack",
+  "premises": "Known-zero mask family, $r\\ge3$, fixed centered $L$, supplied support lift for $H$ with forced signals and valid endpoint prefixes. One real dilation and common row factors for all words, ties and losers. Both trace depths apply to the restored representative.",
+  "gap": "The external comparison premise remains assumed. Polynomial width would require a cheaper simultaneous sign certificate or another geometric argument. No precision bound. The full lift and duality are checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T14:26:32Z",
+      "test": "Try the uniform law where every centered input is zero, perturb it by arbitrarily small nonuniform laws with several tied minima, and look for a strictly positive minimum whose subtraction yields a nonnegative reading outside the cone of mask frequencies. Check whether the lost constant direction can be restored in the leaf and in every word sign without pretending the centered reading is a law. Challenge zero scales, invalid prefixes and signed inputs at nonminimum indices. Force one scale and one factorization across boundary prices and losing vertices of exactly the supplied sum, and check each depth and the rounded rate separately.",
+      "exposure": "I completed eighteen earlier reviews in this run on mixed cuts, prices, signed rank, patterns, binary arrays, simultaneous ranks, regional redesign, local rank, coefficients, inheritance, lists, edges, counts, clearance, orientations, traces, subset partitions and depth. I know the conditional trace and contact arguments, pair and loss identities, both previous depth proofs and the cost arithmetic. Prior reviews and searches, especially the subset partition review, exposed titles and discussions of the centered body and auxiliary rank transfers in the pool and parity notes. These may overlap with this claim. I have read the statement but have not opened a source revision for this assignment."
+    },
+    "pin": {
+      "at": "2027-01-01T14:27:02Z",
+      "revision": "328bc07355d2ae2b561ae46b4e75b73a61ce7ecc",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Cap.lean": "16a8f7c50482f5a2ff8495b11a3c7bb86c73a3fcac247f8ca16f7f77c839a086",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Chain.lean": "6426d3389a882767fa3ae029bb587e5939292cf27a24cfe0f18672c5076d6ba2",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Comparisons.lean": "c0227c80846437e498664b997b0dcdcb936083d98e524cb617eae06acf3ef0a4",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Exchange.lean": "47f7cfdda8dd4dd90dfb393bdfad9a986cd6275b9b245b4a6cf17a878c01729b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Germ.lean": "7d9a47ec7591756de1736c35563f62b836f375bac7ca383b7d421bda0c67759e",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Interior.lean": "c1ded2768ce7e3a6be23e45120e807bea2de2c183d57c54e7a44a40d3fb91793",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Layers.lean": "33a91e29a634fb21c72d628995ef775bfc543b3b9da88b8bec5a510ca2bb4042",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Margins.lean": "a4f0a62c057faddcf9bef570b19b3005b374eb50611ad7c88d8d0b807037d57c",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Parity.lean": "8c2ed45ed8ac119f3962d1c9b37061e3cbc636bdebc7898b21db0ef8c4472a78",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Pools.lean": "8e180ac933b067b7fcc916e9f6402efbfcad263fcb4fb18d7946499bfb495fcb",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Radial.lean": "8e74dc16b4485cab39edf28b0a72152123f131550138c06d6126a148c650af21",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Section.lean": "8a35e7ef917dbf86d727f859fa8b8e04cf166e7e3f0e1761e971510a925f4843",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Tangent.lean": "e0a2d2e91fd919f58aaa092b4802c36d78406e2bbc0950c1044a4a56f2633c70",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/Thresholds.lean": "91edeed1ade8a5b04b6f5048f58229f3da93029e66ce4e0f2e13f0e2d8733460",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/averaging.md": "0efc4c93eb0bf71bb80c2d17b26de87e84ddbf1840bff3b3c2f61b63947a559a",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/cap.md": "208760ba54fbfa304c33bcadfc3d1b55a813299fee2a1cc602df3205fddc3e73",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/cap.py": "691f01d21014d4a047713d132a35cff0b37e1106dea156402fae1d5f680ff129",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/chain.md": "cb65f62e7d748d03af4f66dd8e2c9a8e6def8ceae4c4e550e8f043d51bf16df7",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/checks.py": "c2e7eea9d04454015131db90bc17bbb424d055dedc8843d7ab48c37929b83ccf",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/contacts.md": "51e637be7d66368786458263cbe44cad69770bc62fb0ae86520138bfa5e2ec9f",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/contacts.py": "4e2b388bcd0f1bde372fe8529cedd27b543a6cd51f8cfb7cd2df9142b9fca038",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/exchange.py": "c0de6de2735eba6d8669504c04043a24f590ec8de9f69e680efdab437bb8587b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/germ.md": "6b06deccf2c7e4cc289fdaa675bfc72d7364ea42e73e9099333f4c11f6ac9702",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/incidence.md": "43f896dcaaf963d6697dd569a0da7e9f03372b4bf648af3489e74cd86a0b63ec",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/interior.md": "3f1432b4624506d381d28f069e6d99119b7dcb35ee24bf52a0b46fe0cc1ad04f",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/interior.py": "b248999d0bac60a06d057c99fc37e06f26e4dfffd43d79bf723f52fec572ce18",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/layers.md": "b29aaa8810d41c986d561c3576d500102613c27fe1dd040eb4c3174e00e37b70",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/layers.py": "7cae06e1847f1616d7b026c0c79d355a296f87eebf3b254d961c914777315cb3",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/margins.md": "79345f85861c7436a898e1d2fe93e35f62719d0bd6eadc849630f95a496fe160",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/margins.py": "b6cf1c59e33371b8832a6afc749a87cdcdedd3c8cf160cd676bffd5b5b6acaa8",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/parity.md": "6d5bf0c591a20897be85a772ff0727b0c17c9909e020a8500fd1472887132b00",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/parity.py": "c46129bd702efe202b57fbc26c01e1861d1715303f70b9f6633caf688998b99a",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/pools.md": "5e95d1a687e4b1867110c8a7f7f53336c9a80d85ab0ee25ffccc8639d550e054",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/pools.py": "ff27c9fe722fb0e672dadf91e7874961134fcd4058580a44123b40267ed4a46f",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/radial.md": "479697c174c9b15dc94f900fe451a5615dbf70a4e36fb1cc25f0d500e9d774f8",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/section.md": "34f2f51fff358c5b38edf4603b3bcee7fe963dfcd284ff866ea3acfb6ce82c3f",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/tangent.md": "cf2b15cf192275427593f0736c01328b3f1727eadc7ebfb8c3a78bbeef5aa087",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/tangent.py": "33951b5cb55f15c16e6c487ab3237d8d92929bb11f20268ddf50ba26de55b8d5",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/thresholds.md": "8add46541e1f33b2769464ee1190371267af7f4e04638de6345d39c229fa351a"
+      }
+    }
+  }
+}
