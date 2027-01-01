@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-inherit",
+  "question": "Use the fixed common-zero geometry only. Let $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, $D=n(n+1)/2$. For every $r$-mask $A$ the reading on moments is $u_A(y)=-y_t+y_{st}+\\sum_{i\\in A}(y_{tv_i}-y_{sv_i})-\\sum_{i\\lt j,\\ i,j\\in A}y_{v_iv_j}$. Use every probability mixture $\\lambda$, $u_\\lambda=\\sum_A\\lambda_A u_A$, every binary word $x$, its singles and distinct pair products $p(x)$, target losses $G_\\lambda(x)=-u_\\lambda(p(x))$ and $d=\\mathrm{rank}(G)$. For a nonempty polytope $Q\\subseteq\\mathbb R^D$, put $T^Q_\\lambda(q)=h_Q(u_\\lambda)-u_\\lambda(q)$ and $K^Q_q=\\{\\lambda:T^Q_\\lambda(q)=0\\}$. Real lift cost counts inequalities only and allows unbounded fibers. Is there a polynomial $p(n)$ and for each size a single auxiliary body $L$ with lift cost at most $p(n)$ such that for EVERY $Q$ of lift cost $a$ admitting joint nonnegative width $b$ for $G_\\lambda(x)+T^Q_\\lambda(q)$ on all words and all its vertices, $R=Q+L$ has lift cost at most $a+p(n)$ and the following property? Each full-dimensional winning region of $R$ relative to the mixture simplex gets one nonnegative target factorization of width $d$. Each vertex $v$ of $R$ uses that of some full region containing its entire $K^R_v$, any full region if empty. Extend its coefficients $c_{vi}$ affinely from that full region to the simplex through the independent word factors. For some common $M\\ge0$, the matrix $c_{vi}(\\lambda)+M T^R_\\lambda(v)$ on all mixtures and all columns $(v,i)$ is nonnegative with nonnegative rank at most $b+p(n)$. Test only this implication, including every tie and loser. No general signed objectives, solver development or related algorithmic work.",
+  "family": "CHECK",
+  "test": "Can a fixed addition give a common polynomial overhead for sharing bases from containing full regions at every vertex?",
+  "verifies": "om-kernel-boundary",
+  "summary": "Given joint width $b$, one fixed polynomial-cost addition permits full-region bases with shared shifted width at most $b+p(n)$, including ties and losers.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "An auxiliary point can move a common short distance for every nondistinguished coordinate. Thus even a new full region with a different old winner uses the original joint factors once plus a single auxiliary family.",
+  "prior": "The earlier shared-region result allowed a separate basis on a smaller winning set. Centering permits full-region inheritance with the same auxiliary winner. Hertrich and Loho Proposition 4.2 and Gouveia, Parrilo and Thomas Theorem 3.3 provide comparison results for decompositions and lift slacks. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-inherit/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-inherit/SameLabel.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-inherit/adjacent.py"
+  ],
+  "published": "2027-01-01T11:58:22Z",
+  "obligation": "slack",
+  "premises": "Fixed common-zero geometry with $r=\\lfloor n/12\\rfloor\\ge3$, all mixtures and words. One auxiliary polytope $L$ of polynomial lift cost is fixed before $Q$. Given real lift cost $a$ and joint nonnegative width $b$, the sum has lift cost at most $a+p(n)$. Each full region gets one width-$d$ basis. Each vertex inherits from one containing full region of the same auxiliary label, including empty and tied sets. One common multiplier covers all losses. V4 is external preprint input, Black et al., Hexagon 2612.00451v1, Lemmas 4.3, 8.1, 8.3 and Proposition 8.5.",
+  "gap": "The opening product in center.md needs $j+s-t-1$ as its second factor. Direct substitution and the later pair formula agree after this correction. The verdict concerns the implication on the sum only. It gives no cheap starting representation or bound on the original body. The construction and geometry are hand-checked with the cited preprint input.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T11:46:59Z",
+      "test": "Try to force distinct copies of the supplied joint factors when one auxiliary cell intersects many old cells. Use old vertices with coincident readings but different invisible coordinates, a vertex winning only on a shared wall, and a strict loser. At a refined vertex whose chosen full container uses different old and auxiliary winners, compare the forced affine coefficients along both sides of the wall while rescaling just the old summand to be arbitrarily small or large. Test whether paying the same deficit multiplier in all columns leaves a nonnegative residual representable with only a fixed number of extra directions independent of the old polytope, or whether old comparison columns, extra copies of the joint width or a new scale for the auxiliary body become necessary.",
+      "exposure": "Earlier in this run I checked mixed cuts, prices, signed rank, bounded patterns, binary arrays, simultaneous kernel ranks, conditional region redesign, unconditional local rank and the shifted coefficient separation. I know the mixture model, exposed-face and local cone arguments, the coefficient shift and the large-width obstruction after changing a body. I have seen related search snippets and file names, including the appearance of joint files after the last pin. Incidental overlap is possible. I have not inspected the revision for this assignment."
+    },
+    "pin": {
+      "at": "2027-01-01T11:47:33Z",
+      "revision": "0e31204e9d32d161028aa29e6b99758e558603cc",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-boundary/center.md": "e04adfa826de5f3faecefda1324a65144c27995c8c2070ac6cfcfd23c2180d78"
+      }
+    }
+  }
+}
