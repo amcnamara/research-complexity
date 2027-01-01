@@ -1,0 +1,53 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "tensor-prices",
+  "run": "tensor-prices-jan01",
+  "id": "tp-shift-grouped",
+  "question": "Use the arbitrary-bit formulation of the six-block boundary from boundary.md at 2bdb6ef50. Test $W(n)=O(2^{n/3})$ directly for unrestricted Boolean cuts. In the square allow arbitrary grouped functions on row pairs and column pairs. Seek a common positive shift per cut and fully charged joint factors without multiplying out all one-copy labels, or obstruct such sharing. A partial result should identify a strict improvement or a necessary joint operation. This is a separate SHIFT structural circuit price only, no solvers or steps toward algorithms for cryptographic or NP-complete problems and no cryptanalysis. Bounded last continuation with same owner before soft review. No new claims after cutoff.",
+  "family": "SHIFT",
+  "test": "Compare the six-list identity in tp-check-threshold with the intermediate-width obstruction. Check diagonal and off-diagonal address coincidences, and avoid changing the shift between copies.",
+  "verifies": null,
+  "summary": "On almost all cuts, grouped squares of width $O(2^{n/3})$ require many high-rank factors or large joint repairs after signed tests.",
+  "outcome": "candidate",
+  "links": [
+    "extends=tensor-prices-jan01/tp-shift-threshold",
+    "uses=tensor-prices-jan01/tp-check-threshold",
+    "uses=tensor-prices-jan01/tp-shift",
+    "uses=alg-dec27/bt-universal",
+    "uses=mixtures-jan01/om-switch-outer"
+  ],
+  "subjects": [
+    "nonnegative rank",
+    "Boolean circuits"
+  ],
+  "significance": "The uniform ceiling is equivalent to the corresponding square question for shifted squared distances of ordinary rank at most three. Positive integer matrices of ordinary rank three and growing nonnegative rank $r$ have examples with square price $O(r\\log r)$. The signed repair and slice constraints apply to arbitrary grouped factors.",
+  "prior": "Hrubeš 2012 Lemma 6 and the earlier one-copy line comparisons give cheap differences. The reviewed six lists and half-shift identity give the existing square ceiling. The support argument charges all mixed pairs. The maximal-rank argument uses the Flanders–Atkinson tangent inclusion. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/result.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/directions.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/repair.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/slices.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/levels.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/routing.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/probes.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/projection.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/completion.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/redundancy.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/line.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/integer.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/comparison.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/verification.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/Slice.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/Probe.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/Projection.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/Repair.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/Perturbation.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/checks.py",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/line.py",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-shift-grouped/integer.py"
+  ],
+  "published": "2027-01-01T20:17:13Z",
+  "obligation": "transfer",
+  "premises": "Each Boolean cut chooses one shift $0<e\\le1$ for both Hamming copies. Charge every exact nonnegative real product of an arbitrary row-pair function and column-pair function. With $K=2^{n/3}$ and width $O(K)$, signed tests of a single list must allow a large group in any $O(K)$ nonnegative repair along a large subspace unless $\\Omega(K)$ row factors have internal rank $\\Omega(n)$. Counting uses Warren–Alon including zero signs.",
+  "gap": "The unrestricted bound remains $\\Omega(K)\\le W(n)\\le24n\\,2^{\\lceil n/3\\rceil}+1$. A dense repair of an entire signed list and high internal ranks remain possible. The missing step is to attain $O(K)$ on all line cuts at a positive shift or exclude it even with these operations. No infinite-copy, explicit circuit or geometric lower bound follows."
+}
