@@ -1,0 +1,80 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-excess",
+  "question": "One structural CHECK in the fixed common-zero triple family. Use $N$ labels and let $w$ be the expected edge indicator of a random triple $e$, over every real probability law on triples. Let $R$ be any nonempty polytope in edge space. For a labeling by constants or signed free bits (repetitions allowed), a tight triple is never monochromatic over the whole bit cube. A pattern consists of three distinct variables with their signs up to simultaneous reversal. A law displaying one pattern puts positive mass on its representatives and all remaining mass on tight triples. Let $H$ maximize over labelings and $q\\in R$ the number of patterns admitting such laws with $w^\\top q=h_R(w)$. Allow different laws, arbitrary subdivisions, ties and unbounded lift fibers throughout.\n(i) For a real lift of $R$ with $a$ inequalities let $j$ be its dimension in the affine hull after quotienting by lineality minus $\\dim R$. Does $H\\le c N^3/\\log^3 N$ for sufficiently small absolute $c>0$ imply $a(j+N(1+H)^{1/3}\\log N)=\\Omega(N^4)$ uniformly?\n(ii) With no contact hypothesis use the table $S(w,x,z)=\\Pr(e\\text{ monochromatic in }x)+h_R(w)-w^\\top z$ on all binary colorings and all vertices of $R$. In any real nonnegative factorization of width $b$, let $u,v$ be the dimensions of the two factor spans minus the ordinary rank of $S$, respectively for row and column vectors. For every prime $N/8<s\\le N/4$ check separately $(s^2-s)^2\\le b(u+3s+1)$ and $(s^2-s)^2\\le b(v+3s)$. Evaluate the stated implications only. No general objective, solver or cryptanalytic work. Freeze the independent adverse case and all exposure before receiving one revision.",
+  "family": "CHECK",
+  "test": "Freeze a competing explanation and independent test. Disclose prior exposure before one exact pin. Keep the three verdicts separate.",
+  "verifies": "om-glue-cover",
+  "summary": "The lift bound holds for $H\\le 2^{-48}N^3/\\log^3 N$ at large $N$. Without a contact bound, $(s^2-s)^2\\le b(u+3s+1)$ and $(s^2-s)^2\\le b(v+3s)$ for every prime $N/8\\lt s\\le N/4$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The contact bound alone controls the loss of face dimensions. Evaluating on the full opposite family charges each factor excess once, even with nonlinear splitting and reuse across shifts.",
+  "prior": "DENSE on signed identifications and SWITCH on overlapping indices are local precedents. Gillis and Glineur, arXiv 1009.0880v1, Definition 1, use zero left excess for finite matrices. The comparison concerns the definition. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-excess/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-excess/Rank.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-excess/Coordinates.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-excess/Signed.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-excess/Products.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-excess/controls.py"
+  ],
+  "published": "2027-01-01T15:18:05Z",
+  "obligation": "slack",
+  "premises": "All real triple laws, one nonempty edge polytope $R$, one labeling and one maximizer per contact list. A lift with $a$ inequalities and dimension excess $j$ after removing lineality satisfies $a(j+N(1+H)^{1/3}\\log N)=\\Omega(N^4)$ under the stated cap. For the full joint table, $b$ is nonnegative width and $u,v$ are the two factor span dimensions minus ordinary table rank.",
+  "gap": "No extra premise for the three inequalities. The bounds allow a large projection kernel and simultaneous large excesses. The geometry, probability interpretation and duality remain hand arguments.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T15:00:51Z",
+      "test": "Challenge the use of a global rank after restrictions. Take a point and a segment whose support changes on mixtures, compare pure triples with two disjoint representations of one price, then split a nonnegative coordinate on just one side with an arbitrary nonlinear split while keeping its opposite duplicated. Track each factor span separately, especially loss of a constant or a support coordinate and the two different offsets at small primes. For the lift implication adjoin lineality and a pointed redundant fiber, test a proper affine image with ties and independent tiny display weights, and check the small-contact threshold at its boundary. Look for illicit sums of dimensions reused across independent restrictions or a hidden original-vertex assumption.",
+      "exposure": "I completed twenty previous CHECKs in this run, on mixed cuts, prices, signed rank, patterns, binary arrays, simultaneous ranks, regional redesign, local rank, coefficients, inheritance, lists, edges, counts, clearance, orientations, traces, subset partitions, depth, centered prices and original-vertex cells. I know earlier edge and monochromatic profile arguments, rank and common-maximizer tests, designs and trade examples, and have seen related results and titles during prior program and index reading. The most recent review used a parity trade and a restricted cubic alternative. No revision for this assignment has been opened."
+    },
+    "pin": {
+      "at": "2027-01-01T15:01:35Z",
+      "revision": "04006cf0ccfc4be27d4274dbfc609f1b84f8d6ac",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Basis.lean": "07e2a82e9e461f8e301ff6f5a828f8088d4bc9b8968449652bf5fa4f0aa640a9",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Boxes.lean": "4a07ff5c2d116cac3b884a6336e42c86fd08d5ebdfb54073cabac14d5d03de3e",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Colors.lean": "387551dfc5fb248c5b77557dcdce0808f82491515165575aa402a03254d62b48",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Cover.lean": "d1c189703209b4d1d25b47e01af01c887f0e8a342a0262a9cd5835ac7608e8bf",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Cyclic.lean": "8381e38e351e05dea750ac12a560362e60c976f0078d02641d74897710ed7c26",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Incidence.lean": "d14cb0796cbf475138d3c035dad20f4323a039c7961bb92216ea3383182b8ac7",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Link.lean": "62aaff01679f0f5854c06a79df6bb64c376c2ce002a1a313e7fc9b323e985b06",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Local.lean": "8b22f86f014812f24cb5d06898521fe00bd94a29d10b306f303895b00ff0d2ee",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Order.lean": "e79beadbefc4e89cb7b87d2283c9a5cb26d55d6bfbc69ad979ea2aab785571fc",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Overlap.lean": "2843c3955ccec2e30f4f3365e6ba77da17f6de7a1c5b610b73b6be7774a4b8e2",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Parity.lean": "87166fc7ed3af4d09972f7755349478a98d6b014d2f5e64eabf833bb6a4d9c16",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/ReadThree.lean": "3be0363875f5a44ab0b22872d9841bb830a707b07fdf1bdd902411e165d46ea1",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/Shared.lean": "01335146c9bab2a08dc4ed217520e78b7686a96beca68d3c979f5e1396b256a6",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/basis.md": "be0b72b5a48f39053eb53c0d553300b67bc2c0fbb776d5c4861c16e0815b0751",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/basis.py": "8c01e077476b745ddc8c3f88c83456ffd422518b06b1429c13a379517ce945ba",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/boxes.md": "d8afd3f65dc683e7b293d3c70d9e8d9b6739566da370576c857459d1b4362937",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/boxes.py": "19407f4e483067f3becd6b876dcf305045c63d7feb92c5aa450b94eb391d7bec",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/colors.md": "d8b17cbc7392376455f88e4e6327ba557bf1b56a6a61eb88a4a837da7152db35",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/colors.py": "720a5880467ae56e516aa0aa7a6aee1a0b20f5e2a3f6cae7899d70b7d44922bd",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/contacts.md": "338b4d55c0e65901e7d7e0a391a72070c5534610d64474ebf3dbaca559425d89",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/cover.py": "c3403e1b134207b444e14db698e5dcdda49da6343c853015fd1f154c40e23cf4",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/cyclic.md": "4c740639218b4a5413f289d7e18da79c30a421aef3a7455dff4ae2a852f37bbb",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/cyclic.py": "fc42e8adfcab113f69f3501e9955e7660f226c2b6939557c6df6666943de6887",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/incidence.md": "9fd038f507eb28889191d18de9d4876029e99c8190b66f904cfefacbbc38321d",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/incidence.py": "dbfe2f4f476f3f3093f423d8522670aafe6853b007997a8d613cdb4a2e1fe3c7",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/link.md": "20e780ea36bf07b3626ccc7ca9d9f86e4c8a8c5bd5ad8d1d2c33cdce62d23975",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/link.py": "306c895d35aa95bbda101fbdbf14e9a8253cc3171593ec9ceb3dce8f26ef431d",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/local.md": "0f50cdc05d0e5393467f1401ef5262fe8dcba09ad46d0d53767003aed48fd910",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/local.py": "bb52502c974475078996abcd079fd3fe08c00a4d5e19e068def96e2276e0948d",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/order.md": "320eac9c0f9e5feff4c1a37d78a5819ab9dd9bd4ec5d2a619ced228f99675c9d",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/order.py": "b739bf3bd214528cde06f922492dcd900c5fb48ef478ca99cac0a508cd76af34",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/overlap.md": "9d62beec8517131b44451254ee496e926f5ac760df239a46ae9b0cd49906470a",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/overlap.py": "3c5b4529057789aa270ac7fcea184e67ce9d5536d9c82ca6d959de2314510531",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/parity.md": "65da043251033cb372f33e3d6356122ad6fab99f66f6e8a5ef79765336ff8d78",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/parity.py": "be3e924023926ae75bc9114129af317fa00e56f80be072f98b81f6e3ebf979ff",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/shared.md": "6ecddb9a9d816caeee2dacafa21df758998c6e89a773b9d7155aeb656975dc1c",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-glue-cover/shared.py": "6db9b5fda0fc25e80a709a0a53fd2b7997e7df297e1aa8926758c16891b02971"
+      }
+    }
+  }
+}
