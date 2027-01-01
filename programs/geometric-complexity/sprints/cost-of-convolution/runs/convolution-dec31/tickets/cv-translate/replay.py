@@ -28,6 +28,7 @@ def main():
             [f"--root={HERE}", "-o", str(Path(temp) / "ExitRows.olean"), str(HERE / "ExitRows.lean")],
             [str(HERE / "Weighted.lean")],
             [str(HERE / "Anchors.lean")],
+            [str(HERE / "Faces.lean")],
         ):
             subprocess.run(lean + args, cwd=REPO / "lean", env=env, check=True)
 
