@@ -1,0 +1,66 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-ranks",
+  "question": "For an integer $n$ let $r=\\lfloor n/12\\rfloor\\ge5$, $k=3r$ and $D=n(n+1)/2$. Let $\\lambda$ run through all probability distributions on $r$-subsets $A$ of $[k]$. For every $V\\subseteq[k]$ put $G_\\lambda(V)=\\sum_A\\lambda_A(\\lvert A\\cap V\\rvert-1)(\\lvert A\\cap V\\rvert-2)/2$. Use a nonempty finite list $Z$ and $T_\\lambda(z)\\ge0$ with minimum zero at each mixture. Every two-column difference is affine in the weights and at pure masks is a polynomial of degree at most two in the membership bits of $A$. Assume exact identities $G_\\lambda(V)+T_\\lambda(z)=c_\\lambda^\\top f(V,z)$ and $T_\\lambda(z)=d_\\lambda^\\top j(z)$ with nonnegative real vectors of lengths $b,a\\ge1$ respectively. All columns are fixed and all losses and ties included.\n\nTake $b=n^{O(1)}$. For any fixed negative representation $j$, let $M$ be the span of its column differences. Map each difference $j(z)-j(z')$ to $(T_A(z)-T_A(z'))_A$ at all pure masks, and denote the kernel in $M$ by $H$. For a mixture write $F=\\{z:T_\\lambda(z)=0\\}$ and $M_F=\\mathrm{span}\\{j(z)-j(z'):z,z'\\in F\\}$. Let $I$ be the positive support of any nonnegative $d$ with $T_\\lambda(z)=d^\\top j(z)$ for every $z$.\n\nIf $a=O(D\\log D)$, must some mixture satisfy both $\\dim\\mathrm{pr}_I H=\\Omega(D\\log D)$ for every such representative and $\\dim(H\\cap M_F)=\\Omega(D\\log D)$? If $a=n^{O(1)}$, must both ranks still be $\\Omega(D)$? Can a single mixture meet the respective bounds for any two such representations of the same negative table fixed in advance? Only these structural claims are in scope.",
+  "family": "CHECK",
+  "test": "Must one mixture force both stated ranks for every representative, even for two fixed tables of columns?",
+  "verifies": "om-dense",
+  "summary": "For polynomial $b$, one mixture forces both kernel ranks to be $\\Omega(D\\log D)$ at $a=O(D\\log D)$ or $\\Omega(D)$ at polynomial $a$, simultaneously for any two representations fixed in advance.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=mixtures-jan01/om-check-rank",
+    "uses=mixtures-jan01/om-check-binary"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The same winning list must retain many invisible directions while every representative already uses many others. A second count inside the old item labels proves both bounds on the original mask layer.",
+  "prior": "The signed estimate and binary comparison are earlier checks. Ordered maps add a logarithmic factor to the array count. Fiorini et al., arXiv:1111.0444v2, Proposition 5.2 counts faces for a rectangle covering bound. Braun and Pokutta, ECCC TR13-056 revision 5, Theorem 4.4 supplies the shifted rank input. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-ranks/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-ranks/FaceRanks.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-ranks/rank_tests.py"
+  ],
+  "published": "2027-01-01T11:00:47Z",
+  "obligation": "faces",
+  "premises": "All size-$r$ masks on $3r$ labels, the whole simplex, every word, loss and tie, exact nonnegative joint and negative tables with fixed columns, polynomial joint width $b$, affine differences with quadratic pure readings and one finite list. One or two negative representations are fixed before the common mixture. The projected bound holds for every admissible representative there.",
+  "gap": "The two ranks add inside the same kernel at the first mixture. Directions can be reused across different winning lists. This gives no cost for reuse across faces and no unrestricted projection bound. Lean checks local lemmas. The signed input application, simultaneous choice, counting and asymptotics are by hand.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T10:48:05Z",
+      "test": "Try to separate the two ranks by arranging many tiny winning faces with very large active projections and complementary large faces with a single active direction. On every face the projected kernel rank plus the in-face kernel rank is at most the kernel dimension. Test whether merely counting faces would still permit one bad rank per face. Try two representations with disjoint good mixtures, noncanonical supports and duplicated winning columns. Check whether any common witness survives choosing the worst representative on each face and whether binomial losses near the D log D budget erase the logarithm.",
+      "exposure": "Earlier in this session I reviewed mixed cuts, fixed-price mixtures, the signed rank theorem, bounded patterns and the binary array comparison. I know the model, provable dimension losses, generic tie and restriction arguments, the binary shared quotient argument, the pivot report and snippets about order tests and counting winner lists including the GLUE block bound. I have seen a parent directory listing with later files. I have not inspected a revision for this new assignment. Prior incidental exposure to related claims is possible."
+    },
+    "pin": {
+      "at": "2027-01-01T10:48:57Z",
+      "revision": "970d0b8a35dfe9700deed75fd89fa1f16310a894",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/Anchors.lean": "f8985b99804c28885d0cb7242e05f74fb37a51720c8db5fe2f0d3d3faa792f75",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/Dense.lean": "2143d361b7cc763199f8fa4e5c89a0a14e691341f9d7bba8df88ddf676eab3bf",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/Prefixes.lean": "85fafa1e1cabb4dad4ac96d0b8b8fdcef761dfa80e96290bfecddab258d0c754",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/Repair.lean": "ef7310e52f3ab735f267495e2366f7778d6c4c82f9306242942a9b1ac08db075",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/Segments.lean": "91860b85873545cf8dce954ec0a6518da5e696bb52ce6589b0a8fbf3518215cc",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/Signs.lean": "5fdb79d4dd398e34789932f214f7d49d1dcc84a4fbe9d4fe47cb7ca77612c383",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/anchors.md": "5fc31616d530ce4ffd87b26b58afc336cb0bdb066e72255d76cbbf1cb54ffa26",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/anchors.py": "89c6c370c396fe814e6960642a1f1a0e277f01140b85eba81185299a5eda4955",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/directions.md": "1aa451d61f9f0d5985730116ab52596bbe549d6de0521a3bcbed6cc88bebdfae",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/directions.py": "24b432afb0f5596e118a5c0e2e0e54145e76675ed567dabb0c9c28eddd49338d",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/prefixes.md": "0a7b0a6945b6fe1607cf49eee40c46a3125e6d8d0e41e9ee842c65d4cb91dbc0",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/prefixes.py": "72f26670834354ae85f3a18a80f97ff300f9e60645521059f21b3cbf3a2d052f",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/projection.md": "c7e8da7bec9a4de29066f776290288aff78ad84c6e43dcf94ba621436f9f8e52",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/projection.py": "b382e349ea61d8244f064c203dd88b0ed78e8f2c16f9d7c3004c17b3b0d32285",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/repair.md": "e7873c5c15df89c8e7646f07463706fec2d5abf53e566021c0ce5b3d3fc5f09e",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/repair.py": "116d2dbf0cc72be22f9df0df3b59c65cebbea1d8a8303d218c7fa0aee334850f",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/segments.md": "981d807ae0b708d246e1761f6ed838fe44d397e5ab5753556f363eaff421bbd7",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/segments.py": "277948f67df887426a147d73fcff424ef17302903b69fb832ffb6e866bab2b24",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/signs.md": "4cf4145c6e9f638a123d236fe8c5f70c76f02f17ae9224df400e036862f043cb",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/signs.py": "9d2bfef839be74f9a69a1257ed2fe76cdf08c6b2dab0a84829cca1ee581880d8",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/slices.md": "e974362d855311b7a027bd634da46f83eeb21268877ad6ee4ff9c9b7b6177468",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense/slices.py": "8ac6e5f1af0c95004c217b81227b70ead0e00966a6e5f861cd5de72d446966aa",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/results/om-dense.json": "590a43a34b3068dae97884cf4a74f17a226c5d007d6f3fd6c91b1bf02a3786df"
+      }
+    }
+  }
+}
