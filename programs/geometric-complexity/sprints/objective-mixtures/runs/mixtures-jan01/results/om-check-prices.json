@@ -1,0 +1,44 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-prices",
+  "question": "Let $r\\ge2$, $k=3r$, and $g(j)=(j-1)(j-2)/2$. Index prices by $r$-subsets $C\\subseteq[k]$. Take one fixed order array. The varying slots of $c(C)$ consist of $1_{i\\in C},-1_{i\\in C}$ for each label and $1_{\\{i,j\\}\\subseteq C}$ for each pair, with their two-value integer ranges $[a_i,b_i]$. One may include fixed integer slots in fixed finite integer ranges. Write $p_i=\\lceil\\log_2(b_i-a_i+2)\\rceil$. For $K\\gt H\\gt0$, $L\\gt0$, take points with pure price scores $P_{ij}(C)=2Kj(b_i-c_i(C))-Kj^2$ and $T_{ij}(C)=P_{ij}(C)+H(b_i-j-c_i(C))$ for $0\\le j\\lt2^{p_i}$ integral. Use linear extension in mixture weights. Let $Z_0$ be the sum over slots of the convex hulls of their $P$ points. Let $Z_1$ be the sum over slots of the convex hulls of both lists, translated by a point scoring $-L$ everywhere, allowing also an added simplex scoring zero everywhere. Set $Z=\\mathrm{conv}(Z_0\\cup Z_1)$.\n\nFix $A$ of size $r$, $p\\ne p'$ in $A$, and $z\\notin A$. Let $U=[k]\\setminus(A\\cup\\{z\\})$, $D_a=(A\\setminus\\{a\\})\\cup\\{z\\}$ and $L_i=(A\\setminus\\{p\\})\\cup\\{i\\}$ for $a\\in A,i\\in U$. Write $e_C$ for pure weights, $v$ for the mean of $e_A$, all $e_{D_a}$ and all $e_{L_i}$. Fix $0\\lt\\alpha\\le(K-H)/(2K)$ and $0\\lt t\\le\\alpha/(3r)$. For all $r$-sets $B\\subseteq U$ take $\\lambda_B=(1-\\alpha)e_A+\\alpha v+t(e_B+(r-1)e_A+r e_{D_p}-\\sum_{a\\in A}e_{D_a}-\\sum_{i\\in B}e_{L_i})$.\n\nFor $Q=Z_0$ and separately $Q=Z$, let $s_\\lambda(q)$ denote the mixture score of $q$ and $h_Q(\\lambda)$ its maximum. Does the table $\\sum_C(\\lambda_B)_C g(\\lvert C\\cap V\\rvert)+h_Q(\\lambda_B)-s_{\\lambda_B}(q)$ on all $V\\subseteq[k]$ and all vertices $q$ have nonnegative rank at least $(3/2)^{r-1}$ with one set of columns, including losses and ties, at every such fixed choice? Are these valid mixtures with all single frequencies independent of $B$? Give separate verdicts for the two bodies in this fixed layout.",
+  "family": "CHECK",
+  "test": "Do the two tables each require at least $(3/2)^{r-1}$ common factors at fixed individual frequencies?",
+  "verifies": "om-switch",
+  "summary": "At fixed $t$, the mixtures preserve every single frequency and force nonnegative rank at least $(3/2)^{r-1}$ separately for $Z_0$ and $Z$",
+  "outcome": "confirmed",
+  "links": [
+    "uses=convolution-dec31/cv-translate"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The fixed-frequency obstruction persists on actual vertex columns despite varying ties. The same conclusion for redesigned bodies is open.",
+  "prior": "Kaibel–Weltge v6, proof of Theorem 1, and TRANSLATE supply the rectangle and trace bound. The earlier complete-column comparison used pure prices. The review checks the mixture obstruction for both supplied bodies. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-prices/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-prices/Vertex.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-prices/replay.py",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-prices/endpoints.py"
+  ],
+  "published": "2027-01-01T10:04:03Z",
+  "obligation": "pin",
+  "premises": "For $r\\ge2$ use one fixed array, the stated linear point scores and all words and vertices. Fix $K\\gt H\\gt0$, $L\\gt0$, $0\\lt\\alpha\\le(K-H)/(2K)$ and the same $0\\lt t\\le\\alpha/(3r)$ across rows. Both $Z_0$ and $Z$ admit a common maximizing vertex, even at a section tie. The rank counts shared nonnegative factors on the full table.",
+  "gap": "Historical bodies only. Changing $t$ by row can break the common vertex argument. Arbitrary redesign still requires extraction of a common point or a cost for avoiding it. No verdict on the current SWITCH work or a change of layout.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T09:58:36Z",
+      "test": "Try to destroy a common maximizing vertex by setting the two parameter bounds at equality and tuning the translation through a tie. For each slot compare all integer displacements from the pure optimum, including the first and last allowed indices and a tilted point on the wrong side. Test whether the total support advantage depends on the row despite fixed single frequencies, using pair counts and permutation symmetry. Separately verify the signed perturbation by label class and search for a fixed word family with one or two baseline hits and all disjoint and singleton traces on the added row. Check the smallest size and arbitrary constant slots.",
+      "exposure": "Same reviewer as om-check. In that review I saw the sprint prediction of the exponential bound for two supplied examples with fixed single frequencies, the model and comparison discussion, historical mixed-cuts, mixed-faces and paired-stars references to these examples, and the common-column rectangle argument. I knew the anticipated result and the historical source identifier. I have not opened the price-mixtures proof or its code. This is a fresh test with prior context, not a blind prediction."
+    },
+    "pin": {
+      "at": "2027-01-01T09:59:09Z",
+      "revision": "5cb26f97436ee5a16be9c8e44627db583e8f5ff2",
+      "files": {
+        "programs/geometric-complexity/sprints/cost-of-convolution/runs/convolution-dec31/reports/2027-01-01-price-mixtures.md": "ed0529aa52cff0bb58186f7bbd38cca3dc622cb1a0657c1a569d3b2fb6dfebd3"
+      }
+    }
+  }
+}
