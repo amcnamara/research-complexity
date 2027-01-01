@@ -1,0 +1,41 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "tensor-prices",
+  "run": "tensor-prices-jan01",
+  "id": "tp-check-contacts",
+  "question": "Take $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, $d=\\binom{k}{2}$, $D=n(n+1)/2$. For each $r$-subset $A$ of $[k]$ put $u_A(y)=-y_t+y_{st}+\\sum_{i\\in A}(y_{tv_i}-y_{sv_i})-\\sum_{i<j,\\ i,j\\in A}y_{v_iv_j}$ on singleton and pair coordinates of $n$ bits, with distinct bits $s,t,v_i$. Rows range over all probability mixtures $u$ of these forms. For any nonempty real polytope $Q$ in this space take columns $(x,q)$ for every binary word $x$ and every vertex $q$, retaining all pairs. Put $M=-u(p(x))$ for the bit and pair-product vector $p(x)$, $T=\\max_{z\\in Q}u(z)-u(q)$, $S=M+T$. Contacts have $T=0$. Charge $a=\\mathrm{xc}(Q)$ inequalities in any real lift allowing free equations, arbitrary affine projection and unbounded fibers.\n\nDefine $f$ as fractional rectangle cover cost of positive contacts, forbidding cells where $M=T=0$. Define $\\eta$ as minimum total weight (infimum allowed) of finite nonnegative rank-at-most-one atoms on the whole table individually bounded by $M$ on contacts and jointly covering $M$ there, with excess allowed. Define $e$ as least number of such terms summing exactly to $M$ on contacts. Off contacts all these tests allow arbitrary finite nonnegative entries. Are $d\\le f\\le\\eta\\le e$ universal, and can equality throughout be attained on one body per size with $a=n^{O(1)}$, without extra conjectures? Can that body admit at most $a+d$ integral rectangles covering the positive support of $S$ while avoiding zeros? For each $\\epsilon>0$ does some single positive dilation of that body give a nonnegative factorization of width at most $a+d$ between $(1-\\epsilon)S$ and $S$ entrywise, exact on all contacts, and also an exact weighted decomposition of $S$ of total weight at most $d+a+1$ into nonnegative rank-at-most-one atoms individually bounded by $S$ everywhere? Use the actual table of the dilation and all ties and losses. Decide these claims separately.",
+  "family": "CHECK",
+  "test": "Evaluate all stated bounds on the same physical body.",
+  "verifies": "tp-escape",
+  "summary": "One polynomial-size lift attains the minimum $f=\\eta=e=d$ across all mixtures. One dilation per tolerance gives both width at most $a+d$ for relative approximation and exact weight at most $a+d+1$.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The shared price reaches the universal contact minimum even on the continuum. Support, relative approximation after dilation and total weight cannot by themselves force superpolynomial cost in this model.",
+  "prior": "Lenstra, Lenstra and Lovász (1982), Proposition 1.39 supplies the rational approximation. Black et al. v1 and the earlier SWITCH local comparison motivate the residuals. The proof here needs no preprint premise. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-contacts/review.md",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-contacts/Contact.lean",
+    "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-contacts/seam.py"
+  ],
+  "published": "2027-01-01T17:44:31Z",
+  "obligation": "cover",
+  "premises": "All real mixtures of size-$r$ masks for $r=\\lfloor n/12\\rfloor\\ge3$, all words and vertices, all ties, $d=\\binom{3r}{2}$. The universal chain is $d\\le f\\le\\eta\\le e$. One nonuniform real body costs $a=n^{O(1)}$ inequalities. Its full support uses at most $a+d$ rectangles. The same positive dilation for each $\\epsilon>0$ gives width at most $a+d$ within one-sided relative error $\\epsilon$, exact on contacts, and exact dominated weight at most $a+d+1$.",
+  "gap": "The exact correction may require one term per column. A polynomial bound on the count of exact factors for all losing values remains open. The verdict is confined to the pinned claims.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T17:33:43Z",
+      "test": "Possible failure: an optimizer that records each pure mask makes unrelated cross cells free, destroying a naive packing. First test the lower bound against the body with a distinct pure winner, then try a nested flag of mixture supports at pair words and choose winners backward through all ties. On the construction side challenge dilation by a sequence of rows approaching a tie across adjacent cells, including losers with zero word loss. Check if the ratio of any unpaid signed residual to the actual loss stays uniformly bounded on each closed cell, and whether the residual admits a finite exact correction without charging a term per row. Audit both counts using arbitrary lifts with lineality, and distinguish unit widths from weights.",
+      "exposure": "Previously reviewed the two prices in Section 2 for tp-check. Read the sprint brief, board opening questions, sources overview, program records and replayed the supplied controls then. Saw the commit title saying one shared factor per dimension pays all mixture contacts, and other run titles about tuple, shift and numerical prices. This discloses a claimed direction. No contact ticket proof, tests or derivation read. Familiar with cover versus equality and common witnesses."
+    },
+    "pin": {
+      "at": "2027-01-01T17:34:02Z",
+      "revision": "0472b75f210815668f2ea2896af33010f7d6fefd",
+      "files": {
+        "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-escape/flags.md": "e60d51e80d974b7419691e8b503e3873e67e3a01a7e96f3f6437b027412803d0"
+      }
+    }
+  }
+}
