@@ -53,6 +53,23 @@ def control(k):
         assert total == x**k * prod(c[i]+(D-1)*b[i] for i in range(k))
 
 
+def individual_parameters(k):
+    # Bit j in a subset selects B_j in place of A_j. One correction per
+    # odd subset pays -1 there and leaves 1/k on the smaller even subset.
+    weights = [Q(0)]*(1 << k)
+    for subset in range(1 << k):
+        if subset.bit_count() % 2 == 1:
+            weights[subset] -= 1
+            weights[subset & (subset-1)] += Q(1, k)
+    assert weights[0] == 1
+    for subset, coeff in enumerate(weights):
+        if subset.bit_count() % 2 == 0:
+            assert 0 <= coeff <= 1
+            weights[subset] += 1-coeff
+        assert weights[subset] == (-1)**subset.bit_count()
+    return len(weights)
+
+
 if __name__ == "__main__":
     for k in range(2, 19):
         control(k)
@@ -61,3 +78,5 @@ if __name__ == "__main__":
     obstruction = integral(mul([1, -1], mul(h, h)), Q(4, 3))
     assert obstruction < 0
     print("170 monomials, 51 products, quartic obstruction", obstruction)
+    print("individual-parameter coefficients",
+          sum(individual_parameters(k) for k in range(2, 15)))

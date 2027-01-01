@@ -14,7 +14,7 @@ On each of $`k\ge2`$ disjoint original factors, assume
  \qquad (1)
 ```
 
-Here $A_i$ and $B_i$ are sums of real squares of linear combinations of the **same** $`d_i`$ scalar functions on block $i$. Require $C_i$ to be an explicit sum of at most $M$ real squares. The local functions and the long list must share a tree on that block. Let $E$ bound the edge cost per scalar, $`d=\max_i d_i`$. The functions may have arbitrary signs. One can take the concatenated short lists as features. Zero lists are allowed. A pointwise inequality alone supplies no cheap circuit for the $C_i$ list.
+Here $`A_i`$ and $`B_i`$ are sums of real squares of linear combinations of the **same** $`d_i`$ scalar functions on block $i$. Require $`C_i`$ to be an explicit sum of at most $M$ real squares. The local functions and the long list must share a tree on that block. Let $E$ bound the edge cost per scalar, $`d=\max_i d_i`$. The functions may have arbitrary signs. One can take the concatenated short lists as features. Zero lists are allowed. A pointwise inequality alone supplies no cheap circuit for the $`C_i`$ list.
 
 Use a common ordinary factor at parameter $u$,
 
@@ -22,7 +22,7 @@ Use a common ordinary factor at parameter $u$,
  L_i(u)=Y_i+u C_i=uA_i+(1-u)R B_i,\qquad 0\le u\le1.
 ```
 
-It has at most $`d_i`$ squares in the same features by positive semidefinite factorization. In a term, one ordinary factor may be replaced by its long list $C_i$.
+It has at most $`d_i`$ squares in the same features by positive semidefinite factorization. In a term, one ordinary factor may be replaced by its long list $`C_i`$.
 
 ## Exact threshold
 
@@ -33,7 +33,7 @@ Write $`k=2r+\alpha`$ with $`\alpha\in\{0,1\}`$. Let $`\theta`$ be the largest z
  \qquad (2)
 ```
 
-For $`R\ge R_*`$ there is a positive identity with at most $`1+k(r+\alpha)`$ terms of the above type for $`\prod_i f_i`$. Conversely any **symbolic** identity with nonnegative coefficients using ordinary products with one common parameter per term and at most one replacement by $C_i$ requires $`R\ge R_*`$, regardless of term count. One has
+For $`R\ge R_*`$ there is a positive identity with at most $`1+k(r+\alpha)`$ terms of the above type for $`\prod_i f_i`$. Conversely any **symbolic** identity with nonnegative coefficients using ordinary products with one common parameter per term and at most one replacement by $`C_i`$ requires $`R\ge R_*`$, regardless of term count. One has
 
 ```math
  \frac{D_0}{2}\le R_*\le D_0 .
@@ -72,6 +72,19 @@ On $`[0,1]`$ both $Q$ and $`Q'`$ are nonnegative. The same exact quadrature for 
 
 Integration by parts $r$ times proves orthogonality. Expanding at one gives $`P(1)=1`$, $`P'(1)=D_0`$ and $`P''(1)=D_0(r-1)(r+\alpha+2)/2`$. For the reciprocals $`h_j=(1-v_j)^{-1}`$ on just the $r$ roots, logarithmic differentiation yields $`\sum_j h_j=D_0`$ and $`\sum_j h_j^2=D_0^2-P''(1)`$. Their maximum lies between the ratio of these two moments and $`D_0`$. This proves the bounds, including $`r=1`$.
 
+## If ordinary sites may choose independently
+
+The **symbolic** threshold drops to $`R=k`$ if ordinary sites can use different parameters within one term and there is no term budget. The lower bound is the [earlier derivative test](https://github.com/amcnamara/research-complexity/blob/776178a1a49ddb858ffdd5b81be26f39777dfe18/programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-multiply/product.md#why-some-reserve-matters). Put $`A_i=1`$, $`B_i=z`$. In each product the derivative at zero is at least $`-R`$ times its value at zero, since all ordinary factors have nonnegative constant and linear coefficients. Summing and testing $`(1-z)^k`$ requires $`R\ge k`$.
+
+For sufficiency let $`P_J=\prod_{j\in J} B_j\prod_{j\notin J} A_j`$. For every odd set $J$ choose $`i=\min J`$ and take the single nonnegative product
+
+```math
+ \frac1R C_i\prod_{j\in J\setminus\{i\}}B_j\prod_{j\notin J}A_j
+ =\frac1R P_{J\setminus\{i\}}-P_J .
+```
+
+Here $A_i$ and $B_i$ are ordinary endpoint choices up to positive scaling. Every odd monomial now has its desired coefficient. Each even set receives at most $`k/R`$, since it has at most $k$ one-element enlargements. Add the missing nonnegative multiples of the even products to reach one on each. This proves the exact expansion. It uses at most $`2^k`$ terms and the same feature kernels as (3). Its displayed edge guarantee is polynomial for logarithmically many factors at polynomial local costs and logarithmic feature dimension. The cost of achieving linear reserve with polynomially many terms for arbitrary $k$ is left open.
+
 ## Circuit and obstruction
 
 Use the [explicit edge convention](https://github.com/amcnamara/research-complexity/blob/53fe687748feab72029df70c98ab5ecc5ab58c3d/programs/representation-complexity/sprints/consistent-representations/runs/rep-dec25/tickets/cr-scope/scope.md#edges-and-sharing). For $`d=1`$ take register dimension $`D=1`$. Otherwise $`D=2^{1+\lfloor(d-1)/2\rfloor}`$ suffices. We need matrices $`T(a)`$ linear in $`a\in\mathbb R^d`$ with $`T(a)^\top T(a)=\|a\|^2 I_D`$. Here is the standard Clifford construction, included to specify its cost.
@@ -87,10 +100,10 @@ For each product in (3) start from a unit vector and apply the matrices of the o
  \qquad (4)
 ```
 
-Here $H$ bounds amplitude edges for one complete register, including the local features. Even rebuilding each output separately pays the last bound, including the final sum. Joint ranks on the same tree are at most $`O(J(H+D))`$ by cutting at each scope and spanning by the corresponding gates. All costs are polynomial for polynomial $M,E$ and logarithmic $d$ in the budget.
+Here $H$ bounds amplitude edges for one complete register, including the local features. Even rebuilding each output separately pays the last bound, including the final sum. Joint ranks on the same tree are at most $`O(J(H+D))`$ by cutting at each scope and spanning by the corresponding gates. All costs are polynomial for polynomial $`M,E`$ and logarithmic $d$ in the budget.
 
 For each block extend the vector of its $`d_i`$ features linearly from the free real space on its words. In **every** term the entire amplitude factors through that vector on all but at most one site. Thus two local inputs in their respective feature kernels force zero in every coordinate, before and after any linear output map. Under the [synthetic test and lift from the row quotient](https://github.com/amcnamara/research-complexity/blob/1304eb80ae711d28e13fec8c75d2f72d2370dd2e/programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-square-map/kernels.md#order-of-operations), each proposed dimension $`q_i\gt d_i`$ supplies such a nonzero local input by rank-nullity. A norm composition on two oversized factors would have to be positive on a tuple with these inputs and every other input nonzero. This is impossible. The argument permits any basis and any local subspace after the readout, with no observed-exterior constraints on synthetic inputs.
 
 ## Verification
 
-[Lean](Reserve.lean) checks the degree bound, the derivative expansion on a finite set, the product identity given exact derivative quadrature, the target scaling and the last-node sign step. Only `propext`, `Classical.choice` and `Quot.sound` occur in the reports. [Rational replay](reserve.py) works modulo the node polynomial for $`2\le k\le18`$. It checks 170 monomials, 51 products and a negative quartic test at $`k=R=4`$ with value $`-7/324`$. General quadrature, necessity, the compiler and its costs are hand arguments. Priority and independent verification remain open.
+[Lean](Reserve.lean) checks the degree bound, the derivative expansion on a finite set, the product identity given exact derivative quadrature, the target scaling and the last-node sign step. Only `propext`, `Classical.choice` and `Quot.sound` occur in the reports. [Rational replay](reserve.py) works modulo the node polynomial for $`2\le k\le18`$. It checks 170 monomials, 51 products and a negative quartic test at $`k=R=4`$ with value $`-7/324`$. The independent endpoint expansion is checked on 32,764 coefficients through 14 factors. General quadrature, necessity, the compiler and its costs are hand arguments. Priority and independent verification remain open.
