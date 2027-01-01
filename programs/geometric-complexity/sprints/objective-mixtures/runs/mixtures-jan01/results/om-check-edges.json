@@ -1,0 +1,52 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "objective-mixtures",
+  "run": "mixtures-jan01",
+  "id": "om-check-edges",
+  "question": "Use only the following restrictions of the fixed common-zero mixture geometry. Let $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, $D=n(n+1)/2$. Let $x$ be a binary word of length $n$ with bits $s,t,v_1,\\ldots,v_k$ and unused bits, and $p(x)$ its singles and distinct pair products. For $r$-subsets $A$ of $[k]$ put $u_A(y)=-y_t+y_{st}+\\sum_{i\\in A}(y_{tv_i}-y_{sv_i})-\\sum_{i<j,\\ i,j\\in A}y_{v_iv_j}$ and $u_\\lambda=\\mathbb E_\\lambda u_A$. Use every law $\\lambda$ supported on masks $C\\cup e$ with $|C|=r-3$ and $e$ a triple outside $C$, allowing $C$ to vary with the row. Define $U(n)$ as the minimum, over nonempty polytopes $Q\\subset\\mathbb R^D$, of $\\mathrm{xc}(Q)$ plus the nonnegative rank of the table $-u_\\lambda(p(x))+h_Q(u_\\lambda)-u_\\lambda(q)$ for all those laws, all words and all vertices $q$ of $Q$. Here $h$ denotes maximum support. On $N$ labels let $W_N$ be the set of vectors $w_{ij}=\\Pr(i,j\\in e)$ for all laws on triples. For a nonempty polytope $R$ in the real edge space let $b(R)$ be the nonnegative rank of $1-\\tfrac12\\sum_{i<j}w_{ij}|x_i-x_j|+h_R(w)-w^\\top z$ over $w\\in W_N$, all binary colorings $x$ of $[N]$ and all vertices $z$ of $R$. Put $P(N)=\\min_R(\\mathrm{xc}(R)+b(R))$. In both definitions one nonnegative factorization must serve the whole indicated domain including ties and losers. Real lifts count inequalities only, with free equations and possibly unbounded fibers.\n \nGive separate verdicts. (i) Does $P(2r+3)\\le U(n)\\le O(P(k+3)+k^2)$ hold with an absolute constant? (ii) Suppose $h_R$ is affine on each part of $W_N$ given by the signs, including zero, of $M$ affine forms. For sufficiently large $N$, integers $s\\ge1$, $m\\ge3$, $2sm\\le N-6$, and $M<m^{2s-1}$, must $b(R)\\ge(8/5)\\binom m3$? (iii) More generally subdivide $W_N$ in $h$ rounds by at most $M_i\\ge1$ affine forms on each current part at round $i$, chosen separately per part, again retaining zero signs. If the support is affine on every final part, must $8^h b(R)+\\sum_{i=1}^h 8^{i-1}M_i=\\Omega((N-6)^3)$ uniformly? Structural geometry only. No cryptanalysis, solver development, general signed objectives or related algorithmic work.",
+  "family": "CHECK",
+  "test": "How do the costs on mixtures with a common core and on triple edge frequencies compare, and what width is required under affine subdivisions?",
+  "verifies": "om-dense-triples",
+  "summary": "Confirmed both unknown-core cost bounds, the $\\frac85\\binom m3$ width bound for one affine list and the uniform weighted cubic bound for adaptive lists on triple frequencies.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "An independent signature count and explicit deletion bound verify the restrictions even on exact zero strata. Fixed column tests cover ambiguous cores, repeated predictions and losing vertices. Five Lean lemmas verify arithmetic steps. The geometric arguments remain hand proofs.",
+  "prior": "The earlier KERNEL pattern count assumes a common winner. The DENSE and DESCENT constructions supply incident corrections and backward totals. Here a common vertex follows on the retained triple laws. Fiorini, Kaibel, Pashkovich and Theis, arXiv 1111.0444v2, Section 2.4, equation (2), gives the rectangle principle. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-edges/review.md",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-edges/Edges.lean",
+    "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-edges/check.py"
+  ],
+  "published": "2027-01-01T12:43:13Z",
+  "obligation": "faces",
+  "premises": "Exact common-zero display with a row-dependent $(r-3)$-core and three extra labels, one body and one nonnegative factorization over all words, ties and losers. Real lifts charge inequalities only. $P(2r+3)\\le U(n)\\le O(P(k+3)+k^2)$. For support affine on final sign parts, including zeros, $b(R)\\ge(8/5)\\binom m3$ for $s\\ge1$, $m\\ge3$, $2sm\\le N-6$, $M\\lt m^{2s-1}$. With $M_i\\ge1$ tests allowed per part in each adaptive round, $8^h b(R)+\\sum_{i=1}^h8^{i-1}M_i\\ge(N-5)^3/1024$ for $N\\ge6$.",
+  "gap": "A cheap real lift need not give a short affine list or a shallow subdivision. The unrestricted edge price, free redesign and full mixture question remain open. Only the two cost comparisons and two subdivision bounds were reviewed. No verdict on the other pinned claims.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-01T12:30:04Z",
+      "test": "Try to break the upper transfer with a law admitting different cores and with deterministic extra triple labels. Test words hitting zero, one, two and all core labels, tied winners and a strict loser, and check whether a column or its lift secretly depends on the core. For the single-round bound use all feasible edge-support tests and forms vanishing on a proper face. Try to split potential witnesses by equalities, and compare the attainable monochromatic rectangle count against the precise factor eight fifths, including small m. For adaptive rounds put the next tests on the earlier zero strata, where shared affine forms can disappear. Check whether any size loss can be iterated without rounding or dimension losses, and whether a final affine support really supplies one common vertex on the required closed set.",
+      "exposure": "Earlier in this run I checked mixed cuts, prices, signed rank, bounded patterns, binary arrays, simultaneous kernel ranks, conditional regional redesign, local rank, shifted coefficients, inherited bases and incomparable winner lists. I know the common-zero readings, the monochromatic triple interpretation, exchanges preserving pair moments, support counting and rectangle methods. I have seen related filenames and snippets in earlier searches and reports. Incidental overlap is possible. I have not inspected a revision for this review."
+    },
+    "pin": {
+      "at": "2027-01-01T12:30:51Z",
+      "revision": "6c7b1d90f5c89cf930c2ccca8c6bc106efa4b547",
+      "files": {
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense-triples/Projection.lean": "36950f898aa5e220ca90a7e8783141869d8cec42cc55d2478962952ebb108d03",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense-triples/Triples.lean": "ad9c26035a9d824740d5b414e26752f023564aff84ed461ddb7ee5feb6453572",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense-triples/check.py": "c41568fa7445b81e2fb6c6daac900e48e2ee48c0c0e06ef37bfee85b9909ea42",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense-triples/checks.md": "6a6593c11ad4e39088bb997eb43adc025ed62e86a00a0a5f778802bb3dd482e2",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense-triples/projection-checks.md": "7aca94e7557e69e2fb3d9c00f73bf246e17bb4a6eac5470d7bc5c9d5c590a87b",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense-triples/projection.md": "feacb2ebc27adbc2e72de826054ee1513b4e7c12f418058ea1e41e46fdae7fab",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense-triples/projection.py": "1c1e0f961167378ae6367becad805ac782574782a15088af4e123ef44baeb26a",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense-triples/radius.md": "c24de524c2bf6fd2bd6b2d8063197a9a0679298f433401fe2b393f0a0a9a01f0",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense-triples/reduction.md": "7531ce8cdae4cbb677d5783b74bfc874f6ec10652fd3f374b356a81759d5e04c",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense-triples/spaces.md": "04a5399b2b77c739d11bf5b04a12e528d39b109f852bc5549bea44ba09a1e9db",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dense-triples/walls.md": "5409bbdeb05b0f2fd3be0f6dca5447ee3947196fb224b32c65412b4e5fc7d93f",
+        "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/results/om-dense-triples.json": "da5d4cdbaac48049d7e053ecc153f157e9c899ad8e496aa33a5e56eb1f39b7ca"
+      }
+    }
+  }
+}
