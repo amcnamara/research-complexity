@@ -99,7 +99,7 @@ The same necessity applies when a sequence of tests has an end certificate of fo
 
 ```sh
 d=programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-moment-joint
-(cd lean && LEAN_PATH="$`(printf '%s:' "`$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)" "$`HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../`$d/Probe.lean")
+(cd lean && LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$d/Probe.lean")
 ```
 
 All six reports use only `propext`, `Classical.choice` and `Quot.sound` or a subset. The array construction, interpolation, geometry and cone duality remain hand proofs. Run `python3 -B probe.py` here. [The finite check](probe.py) compares all 15,400 label pairs over 4,096 clean edge samples. There are 64 pairs varying with each endpoint. It checks 68,921 three-value estimates and 30 interpolation sizes. It also computes the optimal two-coordinate score among local parity guesses, ten of sixteen. These checks do not establish the general bound.

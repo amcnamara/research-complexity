@@ -53,7 +53,7 @@ It is easy for other branches. For example each of the two distinguished labels 
 
 ## Verification and comparisons
 
-[Overlap.lean](Overlap.lean) checks equality under domination, one moment update across compressed histories and the fixed-size step. Use [the pinned command](probe.md#verification) at `658cdd05704324de0ca5196ceff43f0242de809d` with `Overlap.lean`. All three reports list only `propext`, `Classical.choice` and `Quot.sound`. Recovery, pricing and the general argument are hand proofs.
+[Overlap.lean](Overlap.lean) checks equality under domination, one moment update across compressed histories and the fixed-size step. Use [the command in this directory](probe.md#verification) with `Overlap.lean`. All three reports list only `propext`, `Classical.choice` and `Quot.sound`. Recovery, pricing and the general argument are hand proofs.
 
 Run `python3 -B overlap.py` here. [The check](overlap.py) uses [probe.py](probe.py), [recover.py](recover.py) and the [outside history compression](../../reports/outside_history.py) at `e58f15ef6aa27e60f1c69a575ce1325130133d8a`. It compares 294,690 distinct-pair readings across four tests with relabeling, uniform weights and cancellations. In the example with five three-way choices, merging and 29 dependence deletions reduce 243 histories to 171 retained masks, with all pair readings checked. These examples do not certify the asymptotic statement.
 
