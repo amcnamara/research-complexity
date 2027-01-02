@@ -1,0 +1,55 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "clique-cut-separator",
+  "run": "clique-cut-jan02",
+  "id": "cc-check-squares",
+  "question": "For each integer $r\\ge3$ let $k=3r$, $d=\\binom{k}{2}$, $H_0=d!2^{k(d-1)}$, $U=2^{\\lceil d(d+1)/4+d\\log_2(8H_0)\\rceil}$, $w=d\\lceil\\log_2(4H_0U+2)\\rceil$ and $N=2dw$. Decode two unsigned $w$-bit fields per edge on $k$ labels by subtracting the second from the first to obtain $Y$. Let $v_A$ be the edge indicator of the clique on an $r$-set $A$. Require every encoding of every $Y=\\sum_A q_Av_A$ with real $q_A\\ge0$, including zero. Forbid every encoding with a negative entry and every encoding of nonzero nonnegative $Y$ for which, after normalizing to $z$ of total $\\binom r2$ and putting $h_i=\\sum_{j\\ne i}z_{ij}/(r-1)$, some subset $S$ has $1-\\sum_{i\\in S}h_i+\\sum_{i\\lt j,\\ i,j\\in S}z_{ij}\\lt0$. Other corners are free. Let $p$ be the minimum number of affine inequalities in a real lift projecting into the $N$-cube, including all required corners and excluding all forbidden corners. Count all physical inequalities including any cube bounds, allow free affine equations, affine projection, unbounded fibers and arbitrary real coefficients. Let $s$ be the minimum with the following restrictions. Use finitely many fixed simultaneous linear systems. Each sees all of $Y$, the same vector $a\\in\\mathbb R^d$, the raw fields on at most one fixed edge of its choice and its own private real variables. No other auxiliary variables are shared. At each required corner there must be a feasible witness with $a_e=Y_e^2$ on every edge. No such interpretation is required of other feasible witnesses. Forbidden corners must fail for every choice of variables. Is $N+1\\le p\\le s\\le p+6N\\lt7p$? Separately, keep the same private systems model and square requirement but require exact acceptance on binary inputs of just zero and the arrays representable by at most two positive mask masses. Is the minimum cost then at most $8N+48d+8k+4$ and at least $N+1$? If the nonzero arrays in this exact acceptance condition must additionally have total mask mass a fixed integer $M$ with $1\\le M\\le 2^w-1$, does the same upper bound hold with lower bound $d w+1$?",
+  "family": "CHECK",
+  "test": "Record prior exposure and a fresh independent falsification test before disclosure. Judge the three claims separately.",
+  "verifies": "cc-marginal-quadratic",
+  "summary": "Shared squares cost at most $6N$ extra. Both exact two-mask prices lie between $N+1$ and $8N+48d+8k+4$, even at fixed mass.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "One shared square per edge lets a private block recover the canonical binary fields. At the level of polynomial cost the full promise remains equivalent to unrestricted separation. Neither exact two-mask bound requires an upper bound on $p$.",
+  "prior": "Bogomolov et al. v2 Lemma 1 gives the polygon lift, Beach et al. v2 Theorem 2 the mixed-integer Gray code, and Gottlieb Section 5 the incidence rank. The prior exclusive-label construction paid for a union. This check verifies continuous digit recovery and physical selector cost. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-squares/review.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-squares/dimension.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-squares/tangents.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-squares/sources.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-squares/Carries.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-squares/Tangents.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-squares/span.py",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-squares/rows.py",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-squares/masks.py"
+  ],
+  "published": "2027-01-02T05:33:25Z",
+  "obligation": "cover",
+  "premises": "Every signed name including zero, $r\\ge3$, $k=3r$, $d=\\binom{k}{2}$, $N=2dw$. Fixed private real systems see $Y$, one shared vector and at most one raw edge each. Required inputs have a witness with $a_e=Y_e^2$. Forbidden inputs exclude every witness. Count all inequalities including cube bounds, allow affine equations and projections and unbounded fibers. The promise price satisfies $N+1\\le p\\le s\\le p+6N\\lt7p$. Exact variants admit zero and at most two positive mask masses, with variable total or integer $1\\le M\\le2^w-1$.",
+  "gap": "The full simulation still needs a separator of price $p$. Three disjoint positive masks already escape the exact two-mask test. The fixed-mass floor strengthens to $N+1$ using all encodings. No claim on the alternative shared vector or later results. Lean checks the tangent and incidence arguments under the stated identities. System assembly and general costs were checked by hand.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-02T05:15:45Z",
+      "test": "Competing explanation: true squares may work for honest witnesses but a fractional global lift could fake a different binary decode via shared coordinates, especially under carry or cancellation. Independently derive one-sided bounds forcing the needed moment equality, test small widths exhaustively with several raw encodings per difference, and audit all cube, product and interface rows. For two masks try spurious mixtures on equal, disjoint and almost-identical supports and fractional masses, checking whether all integral observations force actual supports, including zero and fixed endpoint mass. Test the dimension floor via diagonal encodings and unit-bit mask directions, and the unbounded-fiber case by recession or slack rank.",
+      "exposure": "Reused reviewer. I previously checked the initial, scale, dimension, equivalent, coupling, accuracy and selection claims of this sprint. I know the statement family, optimizer and scale arguments, mixture/moment and carry reasoning, signed trades, masking, rank and selection examples and lifting techniques. I have seen earlier shared file names, links and commit subjects. This is related exposure, not a fresh blind review. For this assignment I have only used the statement and scoped startup materials so far. I have not consulted the linked proof for this check."
+    },
+    "pin": {
+      "at": "2027-01-02T05:16:14Z",
+      "revision": "c01d4f5769b873f53e15ae2603b3fa43791c0d86",
+      "files": {
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-quadratic/Common.lean": "9e5249396b84ed47ff16a7a053214f8c80a1a65da650797075916ed1163c55c8",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-quadratic/Fold.lean": "32236181d8ef6b8df8c9a6c28030afd65159b3751723079d3c50db27ffb04bbd",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-quadratic/Switch.lean": "3dc299c1a40f47bae657f3dede989e6f6ba2d089c20082ef74b89bdf358c2aff",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-quadratic/common.md": "2fe270b3463349387a316b1376d0d7c340c179b48362ff72f60bf1ba2fd33f68",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-quadratic/common.py": "ac14795daa3979312038c0191eb1c5117f681239549ff3319535bcf3093bfedb",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-quadratic/fold.md": "3495c5a64d4904470431f3c7c400f02fba624f6ab2137a13bd1fd069248c8a9e",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-quadratic/fold.py": "46f875a571fcad597fe4e3d7c571eef88c50b08e9aed36c3c2a6eac058f8dfef",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-quadratic/switch.md": "43f1df5c16adf5874c28751f16d8e7c6ad5cbe1904e232ca5946ea3644ba91ad",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-quadratic/switch.py": "2fdc8446d363ab2b49b39f8750217b263bee4366878d1b827e86ca3f613dd652"
+      }
+    }
+  }
+}
