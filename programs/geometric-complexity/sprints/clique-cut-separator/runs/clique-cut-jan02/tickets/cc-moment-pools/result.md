@@ -1,0 +1,50 @@
+# Hidden tilted pools and the cost of choosing a continuous system
+
+**MOMENT · [slack](../../../../../../OBLIGATIONS.md) · candidate.** A polynomial list supplies the positive conditional columns for a fixed number of comparably weighted, arbitrarily overlapping **added laws** from [the tilted construction](../cc-moment-superposed/limits.md#the-added-law) at `fb4841f747d14613e82612fa5ea6a9ee64165f40`. The list needs no layout, marker, ordering or hidden weights. Polylogarithmically many comparable layers cost quasipolynomial size. A second construction allows unboundedly many moving pools and changing fixed sets under the frequency conditions below. There is a full-grid obstruction for selectors with restricted bit access. The unrestricted [signed separator](../../../../MODEL.md#the-registered-test) is open.
+
+## What can be supplied together
+
+Use $`R=s^3`$, $`r=s+2`$, $`k=3R`$ for the positive constructions. In an added law all of $`R-r+1`$ fixed labels are present, one old label is drawn from $`3r`$ choices and $s$ more are drawn from the remaining pool with the stated small tilt. The **complete image** also contains a separate term carrying old signed data.
+
+| Evidence | Claim and limitation |
+| --- | --- |
+| [Hidden layouts](probe.md) · `1c68722221190074591cd10e46c98ad4d49a82aa` | Enumerate binary roles using a few anchor rows and all needed comparisons for the unknown diagonal. A successful entry supplies all layouts simultaneously. Only the ideal role table needs low rank. For rank cap $D$ the bound is $`O(N)+2^{O(D^3)}k^{O(D+1)}(w+1)^{O(1)}`$ with input length $N$ and field width $w$. It requires the separation in (3) there. |
+| [Complete images](trace.md) · `9e7525d04ae93e4db9afe51e044dc80dfa3571b9` | A strict three-hit reserve confines possible violations to a listed old block plus one label. Test the **actual total** on all these restrictions. At fixed comparable layer count, allowing one layer as well, the restricted price lies between the grid price at $r$ less polynomial overhead and polynomial overhead times one plus the price at $`3r+1`$. Even signed old parts are allowed when only the total is genuine. |
+| [One list for all exclusions](design.md) and [moving sets](moving.md) · `576babf1285f0a4ad9e58187ee1ba20808aba320` | A weighted design followed by exact positive correction works simultaneously for every hidden excluded set. A list with fixed positive supports of size at least $l$ needs at least $`\exp(lh/v)`$ entries for uniform $l$-samples avoiding arbitrary $h$-sets among $v$ labels. In the stated range the polynomial threshold for nonuniform fixed lists is $`lh/v=O(\log v)`$. Input-dependent supports can evade this count. |
+| [Merging the old choice](frequency.md) · `74e008860d528714cc135077493802660a72db8b` | Take arbitrary old blocks in $V$ with $`\lvert V\rvert\ge R`$, near-uniform extra samples and moving fixed labels in its complement with frequency at least one half. Polynomial size suffices if that floor persists given one old choice and at most 19 exclusions, or if every old membership probability is at most $`s^{-1-\delta}`$ for fixed $`\delta\gt0`$. In the latter case even a single old choice may completely determine the fixed set. The bound $`1/(s\log^6 s)`$ gives quasipolynomial size. |
+| [Two unread levels](levels.md) · `af66f24a0aa1210ba467e4e38c4e183706689d8d` | On the full grid a fixed library of the stated low-degree numerical comparisons and arbitrary processing cannot select a small numerical lift without substantial raw bit access. This holds for any real redesign, even with a different witness law on every input. |
+
+In particular the [earlier obstruction on a specified product law](../../reports/2027-01-02-support-laws.md) at `cba1bcd93b31707e9fe1a45b36184c8025604d6c` imposes no barrier to switching laws here. The new slots may discard samples, choose new singleton readings and combine contributions that the original descriptions kept apart. In the first physical test each marker is a pool label in the other layer. No transposition classes of size above one remain and 38 label pairs agree on singletons despite differing roles. Five anchor labels suffice in that test. A perturbation from zero of size $`2^{-257}`$ still permits the correct list. Paying for an arbitrary old term is a separate question.
+
+The prices charge the physical input cube, Boolean generation, weight bounds, multiplication by forced bits, exact pair sums and all small cut tests. Slot feasibility uses a **single** choice across the words. In the moving case one support has its own continuous mass and pair variables, with zero elsewhere, singleton floor $`1/12`$ on the support and tests through size 24. These restrictions are linear once the support bits are forced. A positive sum of feasible readings on identical supports preserves the floor. The deterministic bounds include construction and bit lengths in the linked proofs. For the complete image comparison the smaller real systems are nonuniform. With the [reviewed upper estimate](../cc-check/review.md) at `e4b3ae94b0f89f13b2e8c4f963af39cd30411940` this gives structural cost $`\exp(O(R^{1/12}\log R))`$ on that region. A polynomial or quasipolynomial resolution there would already transfer to the smaller full grid.
+
+## Full-grid limit
+
+Let $`L=\lfloor\sqrt{R/2}\rfloor`$ and $`T=w-4R^6`$. Allow signs with ties of any fixed library of $`2^{L/32}`$ or fewer polynomials of degree at most $`\lfloor L/16\rfloor`$ on the numerical unsigned fields. Allow adaptive raw bit reads. The transcript can choose an arbitrary single lifted polyhedron using both entire numerical fields affinely. On one genuine base, if it uses quasipolynomially many inequalities it must read $`\Omega(R^2)`$ bits **per level on all but at most one of the lowest $T$ levels**, hence $`\Omega(N)`$ raw bits. The proof uses [the comparison box](../cc-rational-overlap/blind.md#extra-access-to-almost-all-bit-levels) at `f6a20d21ab213853f5d30e6d08e5a158de8574c4` and two groups of trades. One group supplies continuous coefficients. The other rounds to a strict forbidden binary name on the same transcript. All positive corrections come from required names.
+
+The same calculation forces fractional copies with the exact numerical fields of forbidden names inside certain sections of cheap bit lifts. This applies to every admissible positive common Hamming decrease via [the grid transfer](../../../../../tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-grid/review.md) at `0229dcfad04f55ed1f5223e97474fc43c76e6d8e`, charging the product count plus $`2N`$. Those fractional copies are legal. Reading a linear number of bits also costs only polynomial size. No price lower bound for unrestricted bit access follows.
+
+## One lift and adverse controls
+
+The positive branches include zero and every cancellation of every covered array. They enforce entry signs and certify the common winner by the actual unrounded losses, including ties and each strict loser. Their completeness assertions concern their stated families. A genuine input outside them can still be missed. No requirement is imposed on the free gap.
+
+Include the [paid control branches](../cc-moment-joint/face.md#cost-common-controls-and-limits) at `9407590b65c4b365badf7c2a3930cc9309087c51` with the [same gate budget](../cc-moment-superposed/result.md#joint-lift-and-boundary-controls) at `fb4841f747d14613e82612fa5ea6a9ee64165f40`. They accept the equal-pair parity inputs, the block tie at two and the free example at $`5/2`$. Every branch excludes the neighbor of loss $`-2^{-b}/8`$. For [the four-bit trade](../cc-marginal-coupling/coupling.md#one-deficit-for-all-blocks) at `40d790857fd93590e367000b2fee15cab73212bc` the two nonnegative cases are accepted and the strict negative one excluded with the same mass and singleton readings.
+
+For a finite union of the chosen branches use a scaled input copy per branch with nonnegative weights summing to one. Multiply each constant term of that branch by its weight, including in the input cube, and sum the scaled inputs to the actual bits. At weight zero set all its variables to zero for feasibility. Any solution at weight zero has zero scaled input by the cube bounds even with unbounded fibers. At a binary total every positive-weight branch therefore has exactly that binary input after division. This rules out false positives from fractional branch choices. Charge the sum of all prices with each cube included, one weight inequality per branch and the final cube. All other joining constraints are equations. Coefficient lengths are unchanged.
+
+## Verification and next decision
+
+From the repository root run
+
+```sh
+d=programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-moment-pools
+python3 -B "$d/../../../../controls.py"
+for f in "$d"/*.py "$d/../cc-moment-joint/face.py" "$d/../cc-moment-superposed/image.py"; do python3 -B "$f"; done
+for f in "$d"/*.lean; do
+  (cd lean && LEAN_PATH="$(printf '%s:' "$PWD"/../../math/.lake/packages/*/.lake/build/lib/lean)" "$HOME/.elan/bin/lean" -j2 --trust=0 -DwarningAsError=true "../$f")
+done
+```
+
+The scripts passed, including 149,025 reserve cases, 128 parity restrictions, 462 overlapping block readings, 920 positive slots in the first moving example, 465 in the merged example, 8,192 two-level readings and the earlier four-bit and boundary controls through depth 2048. The five Lean files checked 29 supporting lemmas at trust zero with only `propext`, `Classical.choice` and `Quot.sound` or subsets. The general constructions, bounds and transfers are author proofs. The linked notes separate primary sources, derivations and search limits. Independent review and priority are open.
+
+A remaining concrete test is to remove both frequency qualifications when the old choice is concentrated and reveals scarce fixed labels. The one-hit conditioning can then assign zero frequency to whole subsets in a proposed slot. A different support proposal or a way to pay for those exceptions is needed. For arbitrary signed old terms the smaller test remains even with known layouts.
