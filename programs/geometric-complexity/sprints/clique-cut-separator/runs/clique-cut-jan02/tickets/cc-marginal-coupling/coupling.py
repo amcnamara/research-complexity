@@ -28,7 +28,7 @@ def corner(Z, fill, visible=None):
     return out
 
 
-def check():
+def check(inspect=None):
     grid = Grid(5, [(1, 1)]*2, markers=3)
     m, r, b = grid.m, grid.r, grid.B
     rows = list(grid.cuts)
@@ -52,6 +52,10 @@ def check():
         bad = total((1, Z), (-1, delta))
         assert sum((z ^ w).bit_count() for e, v in corner(Z, 18).items()
                    for z, w in zip(v, corner(bad, 18)[e])) == 4
+        if inspect:
+            inspect(grid, Z, True)
+            inspect(grid, total((1, Z), (1, delta)), True)
+            inspect(grid, bad, False)
         for y, D in columns.items():
             if D & s:
                 continue
@@ -60,6 +64,12 @@ def check():
             assert sum(v*g(len(A & s)) for A, v in law.items()) == -1
             assert {A for A, v in law.items() if v < 0} == {D}
             Q[x, y] = law, bad
+            if inspect:
+                for A in columns.values():
+                    if len(A & s) == 1:
+                        for step in (2, 4, 6, 128):
+                            inspect(grid, total((1, bad), (step, clique(D)),
+                                                (-step, clique(A))), True)
 
     for pin in product((-1, 0, 1), repeat=m):
         J = [i for i, v in enumerate(pin) if v < 0]
@@ -91,6 +101,8 @@ def check():
             assert set(law) - {A} <= set(partial)
             Z = pairs(law)
             assert Z == total((1, pairs(partial)), (-1, delta), (1, other), (4*t, T))
+            if inspect:
+                inspect(grid, Z, True)
             P[z] = law, Z
             made += 1
         for x in compatible:
@@ -116,6 +128,8 @@ def check():
                             for target in (Z, Zd, Za):
                                 seen = corner(target, fill, observed)
                                 assert all(bits[e] == seen[e] for e in observed)
+                        if inspect:
+                            inspect(grid, Z, True)
                         aligned.append(v)
                         rounded += 1
                     assert total((1-diff, aligned[0]), (diff, aligned[1])) == trial
