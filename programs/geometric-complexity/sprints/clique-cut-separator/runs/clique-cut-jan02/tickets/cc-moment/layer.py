@@ -9,8 +9,8 @@ def positive(a, b, c):
     return c > 0 and (b-c/2)**2 < 2*c*a
 
 
-def layer(p, b):
-    r, s = p*p, p//256
+def layer(p, b, *, dense=False):
+    r, s = (p, p//3) if dense else (p*p, p//256)
     f = 2*r-1
     t = F(1, 2**b) if b else F(0)
     den = 2*s*s-1
