@@ -1,0 +1,67 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "clique-cut-separator",
+  "run": "clique-cut-jan02",
+  "id": "cc-check-accuracy",
+  "question": "For integers $r\\ge3$ let $k=3r$, $d=\\binom{k}{2}$, $H_0=d!2^{k(d-1)}$, $U=2^{\\lceil d(d+1)/4+d\\log_2(8H_0)\\rceil}$, $w=d\\lceil\\log_2(4H_0U+2)\\rceil$ and $L=2dw$. In any fixed bit order decode each edge of the $k$ labels as the difference of two unsigned $w$-bit fields. Require all encodings of the cone $K$ of nonnegative combinations of edge indicators of $r$-cliques, including zero. For any array $Y$ put $m=\\sum_eY_e/\\binom r2$, $b_i=\\sum_{j\\ne i}Y_{ij}/(r-1)$ and $A_{s,v,S}(Y)=v(1-s)m+(s-v)\\sum_{i\\in S}b_i+\\sum_{i\\lt j,\\ i,j\\in S}Y_{ij}$ for $s,v\\in\\{0,1\\}$ and all subsets $S$. Forbid all encodings with a negative entry or $A_{0,1,S}\\lt0$ for some $S$. Leave other corners free. Let $p(r)$ count the minimum inequalities of an arbitrary real lift of a polytope inside the $L$-cube containing the required and missing the forbidden corners, with equations free, affine projection, unrestricted precision and possibly unbounded fibers. For a word $x$ define $f_{L+1}=0$, $f_i=(2x_i-1)(2^{L-i}+f_{i+1})$ and $a(x)=(f_1+2^L-1)/2$. For one $0\\lt\\epsilon\\le1$ and one sum $P$ of $u$ nonnegative products of a function of the row and a function of the column, use the error bound $\\lvert P(x,y)-(a(x)-a(y))^2+\\epsilon\\rvert\\le\\epsilon/(u+4)^\\alpha$. Choose the shift, real products and actual count per size. Fix $0\\lt\\delta\\lt7/9$, $\\nu\\gt0$, $\\tau=2^{-L^\\nu}$, $t=\\lceil L^{2/9+\\delta}\\rceil$, $\\beta=L^{-\\delta/4}$. Take required rows and forbidden columns with strictly positive entries on both sides. For each normalized array $z=Y/m$ require all entries at least $\\tau$ and $\\lvert A_{s,v,S}(z)\\rvert\\ge\\tau$ for every linear form above that is not identically zero. Require the entire closed cube of radius $\\tau$ in the maximum norm about the normalized row to lie in $K$. Keep pairs with $\\lvert a(x)-a(y)\\rvert\\ge2^{L-t}$ and fraction of differing bits in $[1/2-\\beta,1/2+\\beta]$ on every interval of at least $t$ positions, both in the raw words and in the $L$-bit expansions of their positions $a$. Allow up to $2^{2L-L^{2/9+\\delta}}$ arbitrary exceptional pairs among those retained. At $\\alpha=1/2$, is existence of polynomial width with this error guarantee on the remaining pairs for all sufficiently large $r$ equivalent to polynomial $p(r)$, and likewise for quasipolynomial width and price? Separately, for every fixed $0\\le\\alpha\\lt1/2$ and each prescribed $0\\lt\\epsilon\\le1$, is polynomial width sufficient on all unequal raw words with no exceptions or promises? At $\\alpha=1/2$ must a nonnegative product list on a common set of $M$ words on both sides meeting the guarantee on all unequal pairs have $(u+3)^2\\ge M$? These are nonuniform statements.",
+  "family": "CHECK",
+  "test": "Record prior exposure and a fresh independent falsification test before disclosure. Assess the stated claims separately.",
+  "verifies": "cc-reflect-suffix",
+  "summary": "Confirmed both growth equivalences at $\\alpha=1/2$, polynomial width on all unequal words for $\\alpha\\lt1/2$ in the stated range, and the endpoint bound $M\\le(u+3)^2$ on a common set.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Concentrating the allowed exceptions cannot hide every complete copy after the change of size. Below square-root accuracy a construction for every unequal pair is cheap. At the endpoint any cheap list must exploit restrictions on the pairs.",
+  "prior": "Bhaskara, Mahabadi and Vakilian, Lemmas 3.3–3.4, give the determinant comparison. Alon, Lemma 2.2, treats symmetric perturbed identities. Kiefer and Wolfowitz, Section 2, and Alon, Goldreich, Håstad and Peralta, remark after Proposition 3, supply the design and parity ingredients. The earlier scale check concerns exact lists.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-accuracy/review.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-accuracy/transfer.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-accuracy/repair.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-accuracy/parities.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-accuracy/Diagonal.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-accuracy/Correction.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-accuracy/payments.py"
+  ],
+  "published": "2027-01-02T04:36:31Z",
+  "obligation": "slack",
+  "premises": "One nonuniform list of $u$ nonnegative real products and one $0\\lt\\epsilon\\le1$ per size. At error $\\epsilon/\\sqrt{u+4}$ on the stated raw interior pairs with all interval tests and exceptions, both growth classes transfer via a polynomial change of size, exact recovery on one copy and a potentially smaller common shift. Equations are free and fibers may be unbounded. Below the endpoint every prescribed shift works on all unequal words.",
+  "gap": "The common-set obstruction requires the same words on both sides. It does not decide the price on disjoint promises. The actual polynomial and quasipolynomial separator questions, efficient generation and priority remain open. The weighted constants and deterministic construction are separate reviewer deductions. Prior related reviews were disclosed at freeze.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-02T04:14:39Z",
+      "test": "Try concentrating all errors and exceptions on a copied subinstance, a single row fiber or words with a fixed long prefix. A thin exact grid may have few random encodings. Test whether both sides can actually be randomized on almost all bits while retaining a common row/column map and the strict normalized interior and control margins, especially for arbitrarily small $\\nu$ and $\\delta$. Check every interval and the cumulative parity transformation to positions, including high digits. At the square-root threshold try an approximate low ordinary rank perturbation with very large free diagonal, normalize by the diagonal and use trace versus Frobenius norm. For the converse transfer test whether errors can swamp the shift after restriction and whether repeats can change the required precision. Below the threshold try high-dimensional nearly orthogonal codes on raw words plus an exact product representation of the square, tracking the actual number of nonnegative terms for any prescribed shift.",
+      "exposure": "I handled cc-check, cc-check-scale, cc-check-dimension, cc-check-equivalent and cc-check-coupling in this session. I know the earlier parabola fixed-scale and optimized comparisons, reflection and grid arguments, moment and coupling work, signed trades, tables, carries and prior sprint and program context. I saw other filenames, links and commit subjects in the shared checkout. I have no known prior reading of the proof of these precise accuracy, exception and threshold statements. This is a reused reviewer with substantial related exposure."
+    },
+    "pin": {
+      "at": "2027-01-02T04:15:13Z",
+      "revision": "bf0f05490ae032a6f00f10d51cdaa1f6bcc378cf",
+      "files": {
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/Context.lean": "7dbf5cf681b8994c320500ad8b5ec6376503234213f4a95e0b61ddf8b46e5eff",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/Copies.lean": "3063bde308053e4ae9e47878ade164f80dc05bff2a8676362f420fe9fe0b015a",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/Interior.lean": "559d1f0928e19ae1214158a377af95df5d71ff4789a2d7307ff6ee66fb33c259",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/Switch.lean": "fa3cebb2805cd2921227cb5258f7b165d280346eb95235c8f834774c8d053cf4",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/Threshold.lean": "ee698beca1388c5b157cf793ce0e6752e4ae8d2c6ecf39c3707757f9c30129e0",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/Walsh.lean": "ab23889b99e7582fb49ea8c6129b000002058e094f1dbce71864a0367f821750",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/Window.lean": "072ae6693eabcbfd2fad31fc4ca21cd6a9d2d97d0d6349bc7f3a42a112819fa6",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/context.md": "f51e3122df3c0f376a59799bee9ae6f0b26964b8f5d1a63f1043d03007ae542f",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/context.py": "ce01b0c1242fb40d16b2a878cd94abba76555f9b33f517d2665a2883f2bc7b5f",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/copies.md": "991930efd2814650eb5eb7afb17b92cc8708e10192c42c31437c8130556bfa6d",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/copies.py": "48d855d171035466dbb9a876eb21fdb49f4b2a5c9e859bd1d2259b4998e859f8",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/interior.md": "95f63f955c1112fe37aafbaf679a33df25f15cf7945f202d7ee1c42f71f86a77",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/interior.py": "54ced7deb95f654a9eb6d377d259191528eac135b154b1c3483c85b5b3caad5a",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/replacement.md": "5f64861cbbb2a203028e67b8c7118366d56da3a4a05f05d73c214a255559813a",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/replacement.py": "fdc9f8bcc2b20aabd084ba5217a291dc6a8be91490884e5814965b86a2f93e50",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/switch.md": "22c9cafff1597a56a3438bfb675d600c34c37732c75f43e31acd67d677128cd0",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/switch.py": "67fba15b248dd5a69da0979d43b55950a343f3a1302163149cbb368bedf3d569",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/threshold.md": "89e2db71dbb54fb68cc5b3f7b309a8fbbaaec2a8a026ba5cc7bdd913c4bc1db3",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/threshold.py": "a7e81d0aedabcef63dbfb9621a971f74032be9fe5131dd13a199d02e468d82ab",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/walsh.md": "888b192014c4bb860c036b21681a6d008c908c84a84e25a0c98ed14074e02657",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/walsh.py": "643f810c12472f567e530560b592f9ac121c7c449ff70410c9c841074750dd01",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/window.md": "d9e546d34a64717239a889df549c39b1ba3a232a064946fd93486e27232750a0",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-reflect-suffix/window.py": "c28aeab74c3ba383bf40ae83f0ec29014b879167911d4e1d9dfc62785951adfd"
+      }
+    }
+  }
+}
