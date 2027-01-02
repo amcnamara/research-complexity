@@ -135,5 +135,7 @@ def adversaries():
 
 
 if __name__ == "__main__":
+    for x, y in product((0, 1), repeat=2):
+        assert max(0, x+y-1) == min(x, y) == x*y
     overlap()
     adversaries()
