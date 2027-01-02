@@ -80,7 +80,7 @@ def parity_squares():
     q = {frozenset(a): 1 for a in [(0, 1, 2), (0, 1, 3)]}
     assert all({0, 1} <= a for a in q)
     assert pairs(q)[0, 2]**2 == 1
-    assert sum(pairs({a: 2}).get((0, 2), 0)**2 for a in q)/2 == 2
+    assert F(sum(pairs({a: 2}).get((0, 2), 0)**2 for a in q), 2) == 2
     return parity()
 
 
