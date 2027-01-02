@@ -1,6 +1,18 @@
-# Geometry and Topology of Computation · 1 January 2027
+# Geometry and Topology of Computation · 2 January 2027
 
 [Overview](README.md) · [Control](CONTROL.md) · [Questions](FRONTIER.md) · [Prior art](LITERATURE.md) · [Proof register](OBLIGATIONS.md)
+
+## Clique-cut separator at closeout
+
+**Open.** The [2 January review](sprints/clique-cut-separator/runs/clique-cut-jan02/reports/2027-01-02-074205-closeout.md) leaves polynomial and quasipolynomial cost open on the [whole signed grid](sprints/clique-cut-separator/MODEL.md). Require every encoding of a genuine array, including zero and cancellations. Reject negative entries and strict cut violations. The gap is free. [GRID](sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-grid/review.md) transfers polynomial cost in both directions between separator size $p$ and the direct mixture price $`B(n)`$.
+
+**Pin and slack.** For $`r=\lfloor n/12\rfloor`$, the [earlier counting bound](sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-lists/review.md) and [new check of the historical upper bound](sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check/review.md) give
+```math
+ (4-o(1))r^2\log_2 r\le B(n)\le \exp(O(n^{1/4}\log(n+2))).
+```
+The upper bound improves the [checked cube-root rate](sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-joint/review.md) without the earlier V4 premise. One body and one factorization include all genuine mixtures, the common winner, ties and strict losers. [A contrast at matching polynomial signs](sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-prices/review.md) forces one zero under the stated width hypothesis. A second forced zero across the paid price remains open. The cost of all signed objectives remains separate.
+
+**Transfer on the grid.** The [signed row criterion](sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-rows/review.md) permits arbitrary nonnegative observations on required words. At norm cap one a common selection of at most three times the augmented rank suffices. Excluding every forbidden corner from the tested affine combinations bounds the optimized shifted Hamming price by a linear function of the observation count and input length. The converse holds even on all rows. No inexpensive observation list or exclusion of every polynomial list is known here. The [selected-law lower bound](sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-selection/review.md) depends on affine sharing. [Sharing true squares](sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-squares/review.md) instead simulates any supplied separator at overhead at most $6N$ on the $N$-bit grid.
 
 ## Objective mixtures at closeout
 
