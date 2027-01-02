@@ -4,13 +4,7 @@ This is an independent check of (6) in [the pinned proof](https://github.com/amc
 
 ## Claim
 
-Use $`\ell=k+1`$, $`s=\lceil 2+4\sqrt\ell\rceil`$, $`m=\max(8,\lceil4\sqrt{s}\rceil)`$, $t=m+2$, and $q=t-1$. Take $k$ large enough that # One positive correction for the retained inequalities
-
-This is an independent check of (6) in [the pinned proof](https://github.com/amcnamara/research-complexity/blob/d96e29b52e1a715b8189caa67121f0ccb9baf156/programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price-flags/centers.md). It uses the exact [capped moment lemma](https://github.com/amcnamara/research-complexity/blob/d96e29b52e1a715b8189caa67121f0ccb9baf156/programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-escape-plane/hit.md) unchanged. It avoids estimating any individual coefficient of its univariate squares.
-
-## Claim
-
-Use $`\ell=k+1`$, $`s=\lceil 2+4\sqrt\ell\rceil`$, $`m=\max(8,\lceil4\sqrt{s}\rceil)`$, $t=m+2$, and $q=t-1$. Take $k$ large enough that q\lt s`$. Let $L$ be a linear functional on Boolean polynomials reduced through degree $2t$, nonnegative on squares of degree at most $t$ in the base. Use the uniform word norm. For every mask $A$ in any family suppose that, for all $f$ of degree at most $q$,
+Use $`\ell=k+1`$, $`s=\lceil 2+4\sqrt\ell\rceil`$, $`m=\max(8,\lceil4\sqrt{s}\rceil)`$, $t=m+2$, and $q=t-1$. Take $k$ large enough that $`q\lt s`$. Let $L$ be a linear functional on Boolean polynomials reduced through degree $2t$, nonnegative on squares of degree at most $t$ in the base. Use the uniform word norm. For every mask $A$ in any family suppose that, for all $f$ of degree at most $q$,
 
 ```math
  L((s-J_A)f^2)\ge-\eta\|f\|_2^2,\qquad
