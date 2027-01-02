@@ -1,0 +1,44 @@
+# Unordered quadratic statistics simulate any supplied separator
+
+MARGINAL · [cover](../../../../../../OBLIGATIONS.md) · candidate. Use the [full signed grid](../../../../MODEL.md#the-registered-test), with $`k=3r`$, $`d=\binom k2`$, unsigned width $`W=dJ`$ and $`N=2dW`$ input bits. Let $p$ be the unrestricted minimum number of physical inequalities. Each private block may see all decoded pairs, the same shared statistics and at most one raw edge. At least one simultaneous witness at each required name must give the actual degree-at-most-two statistics of one unordered realizing measure. All vectors must fail at forbidden names. For the resulting price $`p_2`$,
+
+```math
+                      N+1\le p\le p_2\le p+6N\lt 7p .
+```
+
+[The full comparison](fold.md) uses just one shared number per edge, $`(\sum_{A\supseteq e}q_A)^2`$, true for **every** realizing measure. The local signed products bound it above. The central reflection chain bounds it below and reads the ordinary binary digits at equality. Put a single copy of the supplied lift on those digits with negative fields zero. The overhead includes the external cube and has a polynomial-bit generator. Any ordering, support or regularity assumptions on the law are unnecessary. The price and precision of the supplied lift remain payable. A polynomial or quasipolynomial bound for the full promise is still open.
+
+The result settles the interface comparison. The [selected order argument](../cc-marginal-coupling/choice.md#allowing-selected-orders-on-the-full-grid) at `40d790857fd93590e367000b2fee15cab73212bc` encoded bits by varying an order distribution. Here the common vector is determined by the decoded pairs. In the [affine comparison](../cc-marginal-selected/edge.md) at `444d1c3faa4b2356e69dde18490cc2284ad648cb`, each block averaged rigid laws. A nonzero variance on another edge spoils equality of the shared squares under this operation.
+
+## Other consequences
+
+* [Two masks](switch.md) cost $`\Theta(N)`$ inequalities at the earlier fixed mass, including zero, and also at variable mass. The upper bound is $`8N+48d+8k+4`$. The old exponential obstruction concerns affine statistics, even with pattern-dependent blocks. Here every gate and switch is in a fixed physical system.
+* [At fixed integer mass](common.md) at most $`1+8k`$ shared quadratic coordinates also suffice at linear cost. This system certifies a union of two cliques directly. It tolerates equal weights and arbitrarily extreme positive ratios within the field limits.
+* [Exact central bit recovery](readout.md) on the full required set needs at least $d-6$ extra coordinates even with all affine readings of a selected law. With only affine readings of the array, the exact minimum is $d$. This dimension bound allows arbitrary convex blocks at each fixed observed pattern, with no inequality budget. It imposes an output requirement stronger than separation.
+* [Unknown background weights](background.md) can be recovered on high-rank inputs using repeated scalar measurements. This extends the earlier low-rank test to some full-support laws where even the smallest residual edge is positive. Removing the minimum instead can create a strict violation.
+
+## One physical system covering all the controls
+
+Use the shared squares and the central readout once. The following union argument is the corner version of [the earlier paid union](../cc-rational/counts.md#price-and-explicit-separate-certificates) at `aabdb159be0572738c121f945943f4ce277dc39d`. Let $c$ denote the $`L=dW`$ recovered bits. Given central alternatives of sizes $`s_i`$ on these bits, use one private scale $`\lambda_i\ge0`$ per alternative with scales summing to one. Homogenize each alternative, including its affine equations and input projection, by multiplying its constants by its scale. Use private input copies $`0\le c_{ij}\le\lambda_i`$ with $`\sum_i c_{ij}=c_j`$. Thus the whole price is at most
+
+```math
+                          6N+\sum_i(s_i+2L+1).
+```
+
+At a binary name each positive-scale copy must have $`c_{ij}=\lambda_i c_j`$. Division gives a feasible alternative on the **same** input. Conversely put scale one on any passing alternative and use the all-zero homogenized variables elsewhere. Unbounded fibers are harmless. All scales are private to the central block. Only the squares are shared. Homogenization keeps the original coefficients. The new bounds and sums use unit coefficients. Private equations decode the branch inputs, with the same powers of two as in the readout.
+
+For a concrete polynomial family take the following alternatives for sufficiently large $r$.
+
+1. Use [the two-mask test](switch.md#physical-count), of central price at most $`2N+48d+8k+4`$.
+2. Take the uniform background in [the residual test](background.md#the-private-test-and-its-physical-price) and separately the uniform and pad backgrounds there when the sizes allow. Take $`h=15+3\lceil\log_3 k\rceil`$. Charge (5) there less its common $6N$ for each copy. Setting the actual background weights to zero covers all genuine arrays of raw moment rank at most $h$, including both four-mask parity laws, even though the two-mask test alone misses them.
+3. Use only the two central tests of [the earlier boxes](../cc-marginal-coupling/choice.md#a-common-lift-and-an-explicit-region-of-polynomial-cost) at `40d790857fd93590e367000b2fee15cab73212bc`, with $`B=2^{r^3}`$ and at most $`j=\lceil\log_2 r\rceil`$ free variables in the enumeration test. The single-mask loss identity test has no such cap. Use the disjoint placement, or include a specified replicated placement with its own paid copy. The [gate bound](../cc-marginal-coupling/choice.md#physical-cost-and-checks) is $`O((2^j+r^6)r^6(W+1)^2)`$ with at most four inequalities per gate and polynomial generation time for the given placement. The earlier shared contrasts are unnecessary. These tests cover the fully fixed ties, positive neighbors, repairs and common columns in [the four-bit construction](../cc-marginal-coupling/coupling.md#one-deficit-for-all-blocks) at that revision. The negative neighbor has loss $-1$ at the fixed cut and fails every alternative.
+
+For the finitely many smaller sizes, including $r=5$, use all $`\binom{k}{r}`$ nonnegative mask weights and the incidence equations directly after readout. This includes the $t=2$ tie on 1,200 masks. The $`-2^{-b}/8`$ neighbor fails for every represented scale. The free $t=5/2$ array has minimum loss $1/16$ and fails this particular incidence test because its block count would have zero variance and noninteger mean. Either answer there is allowed. Across all sizes the general simulation retains the supplied lift's answer on the canonical name of a nonnegative free array. It can change answers among duplicate names in the free region. It preserves the decoded array, common winner, ties and strict losing signs on the promise, including zero and arbitrary cancellation.
+
+**Where completeness ends.** For large $r$ take all masks on $2r$ labels outside the fixed pads at unit weight. The moment matrix has rank $2r$ because any null vector is constant there by swaps, then zero there by any mask sum. All listed backgrounds have positive weight on a pad pair that reads zero. Thus every background weight in the final representation must vanish, leaving only candidates in a space of dimension at most $h$. The two-mask alternative also fails by rank. The boxes require positive entries everywhere. This genuine family escapes the displayed union. It would be easy to add that particular background. The missing step is a paid family covering arbitrary genuine arrays, or a lower bound against arbitrary redesign.
+
+## Verification and status
+
+Each note gives replay commands, prior sources and explicit limitations. Five Python files check the signed fields, boundary losses, two-mask reconstructions, simplex family and scalar measurements. I also replayed [the sprint controls](../../../../controls.py), [the original calibrations](../cc-marginal-selected/edge.py), [the defect](../cc-marginal-coupling/coupling.py) and [the box tests](../cc-marginal-coupling/choice.py). The 21 Lean theorems in the five accompanying files pass at trust zero using at most `propext`, `Classical.choice` and `Quot.sound`. In particular the real chain equivalence holds at arbitrary width. The global compositions, general dimension argument, counts and coverage boundaries are manual. The checks do not instantiate a grid-sized lift at maximal precision. Priority and independent review are open.
+
+The first review target is [the square simulation](fold.md#one-copy-of-the-supplied-lift), including the one-sided product bounds, real readout and corner quantifiers. The dimension restriction in [the separate readout argument](readout.md) cannot be used as a lower bound for arbitrary separators.
