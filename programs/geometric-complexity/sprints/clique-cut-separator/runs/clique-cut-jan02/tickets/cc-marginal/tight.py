@@ -8,7 +8,8 @@ def rank(rows, prime=1009):
     """A lower bound on rational rank by reducing integer rows modulo a prime."""
     pivots = {}
     for row in rows:
-        for j, x in enumerate(row):
+        for j in range(len(row)):
+            x = row[j]
             if x % prime == 0:
                 continue
             if j not in pivots:
@@ -99,6 +100,8 @@ def control(r):
 
 
 if __name__ == '__main__':
+    assert rank([[1, 1], [2, 2]]) == 1
+    assert rank([[1, 1], [1, 0]]) == 2
     sizes = (8, 10, 12, 14, 16)
     print('Tight centers up to relabeling, matrix pairs and true conditioning checks', len(sizes))
     print('Half-sets tested for distinct losses', sum(map(control, sizes)))
