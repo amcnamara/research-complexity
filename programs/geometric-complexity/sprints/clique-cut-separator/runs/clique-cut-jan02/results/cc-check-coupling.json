@@ -1,0 +1,60 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "clique-cut-separator",
+  "run": "clique-cut-jan02",
+  "id": "cc-check-coupling",
+  "question": "Let $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, $d=\\binom{k}{2}$, $H_0=d!2^{k(d-1)}$, $U=2^{\\lceil d(d+1)/4+d\\log_2(8H_0)\\rceil}$, $w=d\\lceil\\log_2(4H_0U+2)\\rceil$ and $N=2dw$. Decode each undirected edge of the $k$ labels as the difference of two unsigned $w$-bit fields to get an array $Y$. Require every binary encoding of $Y=\\sum_A q_A v_A$ with $q_A\\ge0$ and $v_A$ the edge indicator of an $r$-clique, including every encoding of zero. Forbid all encodings with a negative entry and all encodings of nonnegative nonzero arrays which, when scaled to $z$ of total mass $\\binom r2$, have $1-\\sum_{i\\in S}h_i+\\sum_{i\\lt j,\\,i,j\\in S}z_{ij}\\lt0$ for some subset $S$, where $h_i=\\sum_{j\\ne i}z_{ij}/(r-1)$. Other corners are free. A test accepts if one shared real vector $u$ of arbitrary finite dimension and private real variables in each of finitely many blocks jointly satisfy the following constraints. Direct rows are arbitrary affine equations and $s_0$ affine inequalities in all raw bits and $u$. Block $j$ sees the complete raw fields on a fixed set of edges and may choose for free a separate polyhedron for each observed bit pattern, given by arbitrary affine equations and at most $s_j$ inequalities in all decoded pairs $Y$, $u$ and its own private variables. Blocks may overlap arbitrarily. Allow unrestricted real precision and unbounded fibers. For every fixed mass $\\sum_A q_A$ there must exist one affine assignment $u(q)=u_*+\\sum_A q_A u_A$ admitting feasible private choices for every generating measure of that mass of every required array at every encoding. For a forbidden corner all choices must fail. Count $s=s_0+\\sum_j(s_j+1)$. For every fixed $0\\lt\\epsilon\\le1$, if every block omits raw fields on at least $\\epsilon d$ edges, must $s\\ge\\exp(\\Omega_\\epsilon(r/\\log r))$ for all sufficiently large $r$? If every block observes raw fields only on edges incident to at least one member of a set of at most $\\lfloor r/16\\rfloor$ labels chosen separately for that block, must $s\\ge\\exp(\\Omega(r))$?",
+  "family": "CHECK",
+  "test": "Record prior exposure and a fresh independent falsification test before disclosure. Assess the two stated claims separately.",
+  "verifies": "cc-marginal-coupling",
+  "summary": "Confirmed both costs for affine sharing over every generating law, $\\exp(\\Omega_\\epsilon(r/\\log r))$ for a fixed omitted edge fraction and $\\exp(\\Omega(r))$ for at most $\\lfloor r/16\\rfloor$ anchors per block.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=clique-cut-jan02/cc-adversary"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "The bounds allow one shared vector to record the entire law and all blocks together to observe every edge. The independent count shows a single score can win at most $(1+m/2)2^m$ disjoint pairs on $m$ variables.",
+  "prior": "Kaibel and Weltge v6 Theorem 1 gives the rectangle estimate. Atserias and Kolaitis v1 Theorem 4 concerns supplied relations. The new placement uses a domination estimate related to Alon, Krivelevich and Sudakov v2 Lemma 2. Prior exposure recorded, priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-coupling/review.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-coupling/private.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-coupling/order.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-coupling/placement.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-coupling/Private.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-coupling/Order.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-coupling/joint.py",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-coupling/placement.py"
+  ],
+  "published": "2027-01-02T04:07:40Z",
+  "obligation": "cover",
+  "premises": "For every fixed mass one affine assignment to the shared vector works for all generating measures at every required encoding. Direct affine rows see all bits. Overlapping blocks can choose a different private real polyhedron for each observed pattern, read all decoded pairs and share only the assigned vector. Charge $s=s_0+\\sum_j(s_j+1)$. Equations are free and fibers may be unbounded.",
+  "gap": "A shared choice need not admit the affine rule on all generating measures. A block reading all raw fields can evade the placement. The stronger $\\exp(\\Omega_\\epsilon(r/\\sqrt{\\log r}))$ derivation needs separate independent review. Lean checks the sharp order count and the private lift implication. The geometry and asymptotics remain hand proofs.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-02T03:44:33Z",
+      "test": "Allow the shared vector to record the entire generating measure at the specified mass. Try to use free pattern-specific equations in overlapping blocks to force inconsistent private completions, especially when the missing edges form a dense bipartite graph with no triangle. Test whether one signed affine continuation of the shared vector can be forced to work in all targeted blocks at once, with the SAME mass, noncanonical encodings and one preimage per local column. Try a direct raw-bit equation or inequality detecting a violation via carries when a local mask changes. For incident observations test many disjoint choices of the observing label set with union all labels. Check the exponent loss from picking a restriction for each block after the row is chosen, including the cost of equation-only blocks and fixed positive but tiny $\\epsilon$.",
+      "exposure": "I previously handled cc-check, cc-check-scale, cc-check-dimension and cc-check-equivalent in this session. I know the grid, earlier moment, reflection, common-space and equivalent-encoding arguments, disjointness tables and signed trades. I worked on the decoder kernel, compensated masks, digit scheduling and an earlier table argument. I have seen filenames including sharing, links, summaries, related evidence and program planning in the checkout. The last check suggested charging coupled readings. I have no known prior reading of the proof of these precise two coupling assertions. I am a reused reviewer with substantial related exposure."
+    },
+    "pin": {
+      "at": "2027-01-02T03:44:56Z",
+      "revision": "40d790857fd93590e367000b2fee15cab73212bc",
+      "files": {
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/Choice.lean": "84fd5bf0fa84006a4cd9c62b1995ba5ec3f566378f18d888e08589eb9b77818b",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/Coupling.lean": "5202e8ba284817bd101b2914870e79197f32d730dce6b946807ec859321aeba3",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/Faces.lean": "49f2303076a3a17905e6bfdd785e0bd892489f397b6a2c1d978cdb3e4a86acb8",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/Order.lean": "93a86715a131ae7723ac1061aedf1dfe2bd9fa8543a032b274f1f1394728191b",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/choice.md": "e17e7f7b0e0f7906e5bdeae00ebbf9b8abd08f52ff87fcbe46fe5d713ce194d8",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/choice.py": "111739819ea18e307bcb3a1a434a436d1a704b6229e1e9c1335fc990a88f5728",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/coupling.md": "7646948bbf16b6dc78355151ebebd14b923a68af3f97365e08721f9f8a5e445a",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/coupling.py": "1e0517d67b27e4a35085f960f0a6cb829055b4c6011e9743dc8cedc13967e2a0",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/faces.md": "5373c89d0773fd1461b596aa8472149899508122c473e13d783d8ec35f149a86",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/faces.py": "22fd9158833d83c6b21704c9dce26f96c2be8988c823f8cd65258fb717594a33",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/order.md": "4097e5b9380d4223aa44be90f4eef1ccfabfd4bda9c44c5831ed478a45ffc6cb",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-coupling/order.py": "2ce76f64ecd5539880fa20b069e68fba5a325f41903f0b38dd58bf59bd2c16a2",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/results/cc-marginal-coupling.json": "9596ab6fc58acf3b5fad8d1a74e4d3e21c2cfc42f75f382b9bfd48bda653b85a"
+      }
+    }
+  }
+}

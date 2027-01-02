@@ -65,7 +65,7 @@ The hidden pattern and the direct rows therefore coexist on one family of forbid
 
 ## Formal scope
 
-[Private.lean](Private.lean) proves the lifting dichotomy for arbitrary real vector spaces with linear readout, equations and physical slacks. It also checks the affine projection identity including the offset, and the scalar reserve and deficit implications. The four theorems use only `propext`, `Classical.choice` and `Quot.sound`. The construction of columns, integral grid, estimates supplying the reserve premises and order count remain by hand. Replay from the repository root with Lean 4.19.0.
+[Private.lean](Private.lean) proves the lifting dichotomy for arbitrary real vector spaces with linear readout, equations and physical slacks. It also checks the affine projection identity including the offset, and the scalar reserve and deficit implications. The four theorems use only `propext`, `Classical.choice` and `Quot.sound`. The construction of columns, integral grid and estimates supplying the reserve premises remain by hand. The [order proof](order.md) checks the upper count separately. Replay from the repository root with Lean 4.19.0.
 
 ```sh
 d=programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-coupling
