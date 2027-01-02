@@ -1,5 +1,54 @@
 [
   {
+    "id": "unique-disjointness",
+    "featured": true,
+    "field": "Communication complexity",
+    "title": "Disjoint rectangles reach the unique-disjointness covering rate",
+    "result": "For subsets of m elements, (3/2)ᵐ rectangles up to a polynomial factor suffice to cover every disjoint pair exactly once. The rectangles never overlap, even where the answer is unspecified, and avoid intersections of sizes one and two.",
+    "importance": "Overlapping covers already achieved this rate. Assigning each column to one binary map removes the overlap. A parity correction gives the same exponential rate for the exact nonnegative rank of a fully specified matrix.",
+    "scope": "For intersection size j, the matrix entry is (j−1)(j−2)/2. The numerical factorization uses nonnegative real coefficients. Integer factors for the full matrix and bounds on a whole polytope are outside this verdict.",
+    "review": "An independent internal review checked the selection of one map per column, the two exclusion rules and the payments for every larger intersection. Lean covers the capacity argument and parts of the selection and parity calculations. Assembly is a hand proof.",
+    "priority": "Kaibel and Weltge supply the lower bound. Sergeev obtained base 3/2 for overlapping covers and an upper base below 1.89 for partitions. The disjoint construction and the exact quadratic payments are the claims to compare.",
+    "next": "Compare subsequent work on unambiguous covers and check the polynomial prefactor separately for the partition and the numerical factorization.",
+    "ticket": "mixtures-jan01/om-check-partition",
+    "paper": "preprints/UniqueDisjointness.pdf",
+    "files": {
+      "Attribution review": "research/dashboard.rank-attribution.md",
+      "Disjoint partition": "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/reports/2027-01-01-partition.md",
+      "Parity correction": "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-kernel-radial/parity.md",
+      "Independent review": "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-partition/review.md",
+      "Capacity proof": "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-partition/Capacity.lean",
+      "Parity and payment lemmas": "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-partition/Audit.lean",
+      "Finite checks": "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-partition/control.py"
+    }
+  },
+  {
+    "id": "maximal-binary-matrices",
+    "featured": true,
+    "field": "Discrete geometry",
+    "title": "How many maximal binary matrices have real rank h?",
+    "result": "The logarithm of the number of classes is Θ(h² log h). The lower bound already holds when the two sides of a rank factorization use only ternary and binary coordinates.",
+    "importance": "The known lower and upper exponents differed by three powers of log h. Independent thresholds against a single reference list supply the lower bound. A short list of columns lets a quadratic encoding stay in the original dimension for the upper bound.",
+    "scope": "Rows and columns are distinct. Maximality forbids any proper enlargement at the same real rank. Independent permutations are free and transposition is separate. The result counts two-level configurations. A matching lower bound for polytopes or cones would require a realization argument.",
+    "review": "An independent internal review gave another construction and encoding, checked completion and changes of basis, and tested fractional rows that fool a spanning-set test. Lean verifies selected counting steps. Both general bounds are written proofs.",
+    "priority": "Fiorini, Macchia and Pashkovich posed this counting question and obtained the upper order for an integral subclass. Their general preprint bounds on the logarithm were Ω(h²) and O(h² log³ h). The subset-sum observation also appears in Lev and Yuster.",
+    "next": "Check the full journal edition and later enumeration work against these maximality and equivalence conventions.",
+    "question": [
+      "Fiorini, Macchia and Pashkovich · Introduction",
+      "https://arxiv.org/pdf/1806.06011v1#page=1"
+    ],
+    "ticket": "mixtures-jan01/om-check-count",
+    "paper": "preprints/MaximalBinaryMatrices.pdf",
+    "files": {
+      "Attribution review": "research/dashboard.rank-attribution.md",
+      "Counting argument": "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/levels.md",
+      "Order construction": "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-dual/prefix.md",
+      "Independent threshold proof": "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-count/review.md",
+      "Counting lemmas": "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-count/Count.lean",
+      "Small configurations": "programs/geometric-complexity/sprints/objective-mixtures/runs/mixtures-jan01/tickets/om-check-count/check.py"
+    }
+  },
+  {
     "id": "ordering-principle",
     "featured": true,
     "field": "Proof complexity",
@@ -77,6 +126,53 @@
       "Prior art": "metrics/information-dec20b/j20-timing-socs-status.md",
       "Finite checks": "metrics/information-dec20b/j20-check-socs.py",
       "Lean lemmas": "metrics/information-dec20b/j20-check-socs.lean"
+    }
+  },
+  {
+    "id": "simultaneous-readings",
+    "starred": true,
+    "field": "Linear data structures",
+    "title": "One set of real measurements answers an entire matrix-vector query",
+    "result": "Store at most u³ fixed linear measurements of a real u by u matrix W. For every integer vector a with entries from 0 to u⁴−1, one set of O(u²(log log u / log u)²) readings recovers all of Wᵀa exactly for every sufficiently large u.",
+    "importance": "This beats the proposed u²/log u lower bound on the full integer grid. A single invertible Walsh minor serves all output coordinates. Repeatedly shortening the signed addresses keeps the number of sign queries per block bounded.",
+    "scope": "The set depends only on the design and the integer query. Precision, address computation and decoding arithmetic are free. The bound measures scalar accesses. The three-halves lower target remains open.",
+    "review": "An independent internal review reconstructed the signed weights and tile counts, including zero padding and the reference sign. Its small instance checked 20,577 coefficients. Lean covers component identities. The general extraction and cost arguments are by hand.",
+    "priority": "The signed recursion builds on Schönhage, Coppersmith and Lee. Feinsilver and Schott give the transform background. Alman and Williams use related interpolation. The claim here combines a common sign dictionary with the earlier project recursion.",
+    "next": "Check later applications of thin matrix multiplication against this exact, unrestricted-precision access model.",
+    "ticket": "query-lower-dec31/ql-check-build",
+    "paper": "preprints/SimultaneousReadings.pdf",
+    "files": {
+      "Attribution review": "research/dashboard.rank-attribution.md",
+      "Rectangular sign construction": "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/signs.md",
+      "Integer grid proof": "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-build/grid.md",
+      "Independent review": "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-build/review.md",
+      "Earlier signed addresses": "programs/geometric-complexity/sprints/simultaneous-linear-queries/runs/queries-dec31/tickets/slq-address/proof.md",
+      "Joint recovery lemmas": "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-build/SharedGrid.lean",
+      "Exact checks": "programs/geometric-complexity/sprints/simultaneous-query-lower-bounds/runs/query-lower-dec31/tickets/ql-check-build/stress.py"
+    }
+  },
+  {
+    "id": "objective-mixtures",
+    "field": "Polyhedral complexity",
+    "title": "A fourth-root exponent for mixtures with a common winner",
+    "result": "One auxiliary polytope and one nonnegative factorization of total cost exp(O(∜n log n)) cover every real mixture in the prescribed family, every binary word and every vertex of that polytope, including ties and strict losers.",
+    "importance": "The preceding bound had a cube root in the exponent. Retaining a moment constraint at each stage controls a fixed fraction of the remaining weight without increasing the degree. This rules out the proposed square-root exponential lower bound for this test.",
+    "scope": "All prices share a known maximizing word. Cost adds the inequalities of a real lift to the number of nonnegative factors. Polynomial cost and the full virtual extension problem remain open.",
+    "review": "The independent internal review covered the direct price. It used the reviewed finite-grid transfer, a rational semidefinite programming theorem and a hand proof. Three Lean files check parts of the argument. Counting the lower bound on each AND output changes only a constant.",
+    "priority": "The proof draws on shifted Hamming separation, symmetric quadratic certificates and determinant-based experimental design. The review excludes the separate signed payment and the specified lift.",
+    "next": "Reconcile the active separator investigation with the separate rank-three comparison and the corrected gate accounting before drafting.",
+    "ticket": "clique-cut-jan02/cc-check",
+    "files": {
+      "Attribution review": "research/dashboard.rank-attribution.md",
+      "Direct price model": "programs/geometric-complexity/sprints/objective-mixtures/MODEL.md",
+      "Retained moment constraints": "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-price-flags/centers.md",
+      "Fourth-root review": "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check/review.md",
+      "Sources and assumptions": "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check/sources.md",
+      "Gate accounting correction": "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/reports/2027-01-02-021205-alignment.md",
+      "Finite-grid transfer": "programs/geometric-complexity/sprints/tensor-prices/runs/tensor-prices-jan01/tickets/tp-check-grid/review.md",
+      "Separate rank-three review": "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-scale/review.md",
+      "Moment checks": "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check/Mass.lean",
+      "Finite controls": "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check/stress.py"
     }
   },
   {

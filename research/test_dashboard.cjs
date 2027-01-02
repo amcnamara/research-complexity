@@ -59,7 +59,11 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   const stopped = await page.$$eval('.focus-card .program-badge.stopped', badges =>
     badges.map(b => b.closest('.focus-card').querySelector('.map-heading').hash.split('/').pop()).sort());
   assert.deepEqual(stopped, ['algebraic-complexity', 'ppad', 'uniformity-logic']);
-  assert.equal(await count('.focus-card:has(.program-badge.stopped) .run-blocked'), 1);
+  // A stopped program can have a completed sprint after an older blocked one.
+  const currentBlocked = await page.evaluate(ids => ids.filter(id => library.runs
+    .filter(r => r.program === id && r.run)
+    .sort((a, b) => (b.stopped_at || b.as_of).localeCompare(a.stopped_at || a.as_of))[0]?.status === 'blocked'), stopped);
+  assert.equal(await count('.focus-card:has(.program-badge.stopped) .run-blocked'), currentBlocked.length);
   await page.select('#research-program', 'nonmonotone-computation');
   await page.waitForSelector('.branch-grid');
   assert.ok(await page.$$eval('.branch-grid ul', rows =>
@@ -108,7 +112,9 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   await open('#archive/sprint/logic3-dec28', '.branch-grid');
   assert.match(await page.$eval('.stop-details', e => e.textContent), /21:42:26 UTC/);
   assert.equal(await count('.branch-grid .map-node.park'), 12);
-  await open('#tree/uniformity-logic', '.program-set .run-blocked');
+  await open('#tree/uniformity-logic', '.program-set');
+  assert.equal(await count('.program-set .run-blocked'), Number(currentBlocked.includes('uniformity-logic')));
+  assert.equal(await count('.program-set a[href="#archive/sprint/logic3-dec28"]'), 1);
   assert.equal(await page.$eval('.program-set .program-badge', e => e.textContent), 'Stopped');
   await open('#archive', '.archive-card');
   await page.type('#treeq', 'cr-late');
@@ -135,17 +141,33 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   await open('#highlights', '.hl-grid');
   assert.deepEqual(await page.$$eval('.highlights h2', headings => headings.map(h => h.textContent)),
     ['Featured results']);
-  assert.equal(await count('.hl-feature .hl-star'), 3);
+  assert.equal(await count('.hl-feature .hl-star'), 5);
   assert.ok(await count('.hl-card:not(.hl-feature) .hl-star') > 0);
   assert.ok(await page.$eval('.hl-grid', grid => {
     const cards = [...grid.children];
-    return cards.every((card, i) => i < 3 ? card.offsetWidth === grid.clientWidth :
+    return cards.every((card, i) => i < 5 ? card.offsetWidth === grid.clientWidth :
       card.offsetWidth < grid.clientWidth / 2 &&
       (i % 2 || card.offsetTop === cards[i - 1].offsetTop));
   }));
   await page.setViewport({ width: 390, height: 844 });
   assert.ok(await page.$eval('.hl-grid', grid =>
     [...grid.children].every(card => card.offsetWidth === grid.clientWidth)));
+  for (const [id, ticket, paper] of [
+    ['unique-disjointness', 'mixtures-jan01/om-check-partition', 'UniqueDisjointness'],
+    ['maximal-binary-matrices', 'mixtures-jan01/om-check-count', 'MaximalBinaryMatrices'],
+    ['simultaneous-readings', 'query-lower-dec31/ql-check-build', 'SimultaneousReadings'],
+    ['objective-mixtures', 'clique-cut-jan02/cc-check', null],
+  ]) {
+    await open('#highlights/' + id, '.hl-detail a[href="#work/' + ticket + '"]');
+    assert.equal(await count('.hl-detail a[href$="dashboard.rank-attribution.md"]'), 1);
+    if (paper) {
+      assert.equal(await count('.hl-actions .hl-paper:not(.hl-draft)[href$="preprints/' + paper + '.pdf"]'), 1);
+    } else {
+      assert.equal(await count('.hl-actions .hl-paper'), 0);
+      assert.equal(await page.$eval('.hl-actions', e => e.textContent), 'Evidence only');
+    }
+    assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth), id);
+  }
   await open('#proof-paths/uniformity-logic/decision', '.claim-focus');
   assert.equal(await count('.claim-rail[open]'), 0);
   assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
@@ -153,6 +175,8 @@ test('follow public atlas bookmarks, short lists and evidence links', async t =>
   // Keep the concurrent sprint case reproducible after the public snapshots close.
   await page.evaluate(() => {
     programsById.get('geometric-complexity').status = 'active';
+    library.runs.filter(r => r.program === 'geometric-complexity' && ['accepting', 'draining'].includes(r.status))
+      .forEach(r => { r.status = 'ended'; });
     library.runs.find(r => r.run === 'cancellation-dec30').status = 'accepting';
     library.runs.find(r => r.run === 'mixed-faces-dec30').status = 'draining';
   });
