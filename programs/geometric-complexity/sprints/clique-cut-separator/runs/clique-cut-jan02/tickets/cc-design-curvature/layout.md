@@ -1,0 +1,40 @@
+# A full-field choice on the very same layouts
+
+DESIGN · [pin](../../../../../../OBLIGATIONS.md) · author candidate · [tests](layout.py)
+
+The [separate-selector lower bound](switch.md) depends on how a position learns its map. On **all the source and target arrays in that construction**, one partition with at most two rare classes suffices if the generator gets the full signed fields. This includes every placement, the additional tight basis weights, the perturbations of the kernel and the multiple names. Neither a supplied layout nor a particular orientation is needed. The argument adapts [layout recovery](../cc-rational-ordered/boxes.md#recovering-the-layout-and-the-pin) and [mixed coefficients of a single generator](../cc-rational-ordered/boxes.md#reading-a-perturbation-instead) from `802ba9eeb8677bb4ef37a0ca9f6816acdd7336cf` to the enlarged centers. The certificate here uses a count and local quadratic payments.
+
+## Sorting the labels
+
+Use the notation $s,m,n,l,H$ of [the construction](switch.md#claim-and-observation-budget). The generator knows the sizes, including the guard parameter. We can take the center given in [the comparison proof](../cc-rational-overlap/blind.md#extra-access-to-almost-all-bit-levels) before the optional rounding. Beyond weight $H$ on every tight mask there are at most $2d$ extra weights of size at most $H$ on tight masks, plus cancellations. This condition on the center is used for the upper bound. Perturbations are below $H$ per field for large $s$.
+
+There are $p=3s-(2n+1)l=(2+o(1))s$ fillers. Write $`c_i=\binom p{s-i}`$. All $`c_i`$ for $`0\le i\le4`$ are within constant factors of $`c_4`$, which grows exponentially. A tight mask has at most four nonfillers, since the expected number of hits at uniform orientation is at most two. With four it has no marker and exactly two hits at every orientation. Its literals must come in opposite pairs, by varying each variable separately. With one marker the remaining literals can be absent, a single literal or one opposite pair. With two markers there can be no literal. With three literals and no marker there must be an opposite pair to prevent a miss. These statements also follow directly by testing all nonfiller patterns.
+
+Count masks before perturbation, in units of $H$. The total number is $`\Theta(n^2 l^4 c_4)`$. Two opposite pairs of distinct variables alone give $`\binom n2 l^4 c_4`$, and using the same variable adds only $`n\binom l2^2 c_4`$. Patterns of size up to three add $`O((nl)^3 c_4)`$, lower order since $`l\gg n`$. The same estimates give the following counts.
+
+| Event | Number of tight masks |
+|---|---|
+| Specified marker | $`\Theta(n l^2 c_4)`$ |
+| Specified literal | $`\Theta(n l^3 c_4)`$ |
+| Two specified opposite literals | $`\Theta(n l^2 c_4)`$ |
+| Any other specified pair of distinct literal labels | $`O(l^2 c_4)`$ |
+
+For the first row use a marker and any opposite pair. For the next two rows fill out an opposite pair if needed and choose a second pair on another variable. For the last row there are at most $`l^2`$ ways to supply opposites in a four-literal pattern and $O(nl)$ possibilities in a shorter one. Each filler belongs to a fraction between $(s-4)/p$ and $s/p$ by symmetry.
+
+These gaps survive all extra weights and offsets because the change in each pair and each singleton in units of $H$ is polynomial in $s$. Thus sorting by observed singleton mass identifies the $p$ fillers at the top and the $l$ markers at the bottom. Each literal label has as its top $l$ partners among the other literal labels exactly its opposite copies. Grouping identical partner lists recovers every polarity class and its opposite. The assignment coordinates are recovered up to permutation and reversal. All fillers are heavy at $a=12$ for large $s$, and all nonfillers are rare. Only the assertion about fillers is needed for the upper bound.
+
+## Choosing one more count
+
+Evaluate the designated loss at the all-zero, single and double assignments in this recovered orientation. These readings determine its multilinear quadratic. On target inputs it vanishes. On the sources it is a positive multiple of one $g(j)$ with at least two active variables. The mixed coefficients are zero off the active pairs. On the active pairs each equals the common scale times the product of the two literal slopes, which are $1$ or $-1$. Take the first nonzero pair, its absolute coefficient as scale, and use the row of its first endpoint to find the active set and relative slopes. Try both signs for that endpoint. Verify the resulting polynomial on the same assignments and take the first match. The match need not be unique. For three active literals, for example, reversing every sign preserves the polynomial.
+
+Use one mask with one copy per recovered active literal and fill it to $s$ by fillers. Give it the recovered scale in mask units. The residual admits a nonnegative law on tight masks by the same reserve calculation as in [the construction](switch.md#labelled-source-and-target-sets). Only equality on the designated cuts is needed for the correction by tight masks, so any matching orientation works. On a target use only the tight law.
+
+Apply [the paid test](payment.md#legal-payments) with $a=12,b=4,q=2$, using the rare part of the chosen mask and its complement among rare labels as the two classes. Put the mask loss in $`T_{\varnothing}`$, since its hit number is its rare count plus the selected heavy members. The tight law uses local payments on at most four rare labels. At zero or on malformed data a dummy partition is safe, since the checks of the coefficient identity and the signs are unchanged. No guessed description is taken on trust.
+
+The cost is [the explicit lift bound](payment.md#one-physical-lift) with a polynomial partition circuit. Sorting by comparisons, testing all partner lists, taking differences of the $`O(s^2)`$ designated readings and checking two guesses use $`O(k^8(w+1)^2)`$ Boolean gates as a loose bound. For instance form each ordering by counting predecessors with label tie breaking, and rescan all pairs per reading and per guess. The homogeneous integer readings and their constant-size differences use $`O(w+\log k)`$ bits. The small parameter powers and floors are obtained by integer comparisons. All loops have polynomial generation cost for fixed or polynomially generated guard parameter. The final readings are taken **after** recovering the layout. The set of possible linear probes when these choices are unfolded is not charged as one fixed numerical library.
+
+## Direct application to multiple partition circuits
+
+Allow $L$ separately selected partitions in the paid lift. For each, use a fresh set of slots with the same sign and invariance tests and require **one** coefficient sum across all slots. The price of the slot tests adds, with the selector gates charged once. On the large switched layouts the heavy selection is fixed over all designated cuts and inputs at that center. For a given partition the map of cut bits consists simply of its count vector of range at most $`(3s+1)^q`$. Each payment also reads at most $b$ named bits to account for the exceptions. All designated cuts are reduced. On the switched sources the identity forces some positive payment at the all-miss assignment and individual zeros at every one- and two-hit assignment. Thus the quadratic bound of [switch.md](switch.md) applies with guard length zero. Even choosing a **different partition per payment** costs exponentially many positions in $m$ for polylogarithmic $q,b$ under the stated per-position observation budget. A payment using the joint vector of arbitrarily many different partitions would need its own range accounting.
+
+[layout.py](layout.py) enumerates 222, 391, 816 and 608 tight nonfiller patterns on four reduced layouts, checks singleton order and partner gaps, and recovers 1,040 signed profiles with 280 cases of two matching orientations. Small literal singletons can themselves be heavy. The code uses the order gaps for recovery. Exponential slack, pricing and the asymptotic conclusions are hand deductions.
