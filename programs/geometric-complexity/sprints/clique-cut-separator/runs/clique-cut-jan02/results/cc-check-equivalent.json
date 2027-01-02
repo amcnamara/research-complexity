@@ -1,0 +1,70 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "clique-cut-separator",
+  "run": "clique-cut-jan02",
+  "id": "cc-check-equivalent",
+  "question": "Let $r=\\lfloor n/12\\rfloor\\ge3$, $k=3r$, $d=\\binom{k}{2}$, $H_0=d!2^{k(d-1)}$, $U=2^{\\lceil d(d+1)/4+d\\log_2(8H_0)\\rceil}$, $w=d\\lceil\\log_2(4H_0U+2)\\rceil$ and $N=2dw$. Decode each undirected edge of the $k$ labels as the difference of two unsigned $w$-bit fields. Let $X$ consist of all binary encodings of nonnegative combinations of edge indicators of $r$-cliques, including every encoding of zero. Let $Y$ consist of all encodings with any negative entry and all encodings of nonnegative nonzero arrays which, when scaled to $z$ of total mass $\\binom r2$, have $1-\\sum_{i\\in S}h_i+\\sum_{i\\lt j,\\,i,j\\in S}z_{ij}\\lt0$ for some subset $S$, where $h_i=\\sum_{j\\ne i}z_{ij}/(r-1)$. Other corners are free. Let $X\\subseteq P\\subseteq[0,1]^N$ be a polytope missing $Y$, given by an arbitrary real lift of $s$ inequalities with equations free, affine projection, unrestricted precision and possibly unbounded fibers. For every $y\\in Y$ choose any affine function $H_y$ on the bits nonnegative on $P$ with $H_y(y)\\lt0$. Let $a$ be the ordinary rank of the matrix with entries $H_y(x)-H_y(x')$, rows $y\\in Y$ and columns all pairs $x,x'\\in X$ decoding to the same array. Are there absolute $c,\\eta\\gt0$ such that for all sufficiently large integers $m$, all $n$ with $4m\\le r$ and every such lift and simultaneous choice of functions, $a m^3(\\log_2 m)^2\\le cN$ implies $s+1\\ge 2^{\\eta m}$? For polynomial $s$ in $n$, is $a=\\Omega(N/((\\log_2 k)^3(\\log_2\\log_2 k)^2))$ with the constant allowed to depend on the polynomial?",
+  "family": "CHECK",
+  "test": "Record prior exposure and a fresh independent falsification test for the stated claim before disclosure.",
+  "verifies": "cc-adversary",
+  "summary": "Confirmed that response rank on equivalent required encodings satisfying $a m^3(\\log_2 m)^2\\le cN$ forces $s+1\\ge 2^{\\eta m}$ for large $m$ with $4m\\le r$.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=clique-cut-jan02/cc-check-dimension"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Every polynomial separator requires $a=\\Omega(N/((\\log_2 k)^3(\\log_2\\log_2 k)^2))$, with a constant depending on its polynomial bound.",
+  "prior": "Braun, Fiorini, Pokutta and Steurer v3 Lemma 4 bounds each product on the forced table. Awerbuch and Kleinberg Proposition 2.2 supplies the determinant exchange. The earlier dimension review counts all normals. Here decoded affine terms are free. Related exposure is recorded. Priority is open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-equivalent/review.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-equivalent/kernel.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-equivalent/Kernel.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-equivalent/schedule.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-equivalent/Schedule.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-equivalent/signed.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-equivalent/Digits.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-equivalent/verify.py",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-equivalent/padding.py"
+  ],
+  "published": "2027-01-02T03:42:21Z",
+  "obligation": "transfer",
+  "premises": "For all sufficiently large $m$ with $4m\\le r$, use all required encodings and any simultaneous affine readings valid on the projected polytope and strictly rejecting their respective forbidden words. The ordinary rank $a$ measures differences on equivalent required words. The real lift uses $s$ inequalities and one preimage per table column. Equations are free and fibers may be unbounded.",
+  "gap": "High response rank alone is compatible with polynomial cost. The separate scheduled proof with $m^2$ replacing $m^3$ awaits independent review. Lean covers selected lemmas. Mask realization, global estimates and the lift and table arguments remain hand or cited proofs.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-02T03:16:52Z",
+      "test": "Test whether the rank on genuine duplicate encodings really captures every binary carry, including the lowest and highest positions. Try $a=0$ with all decoded directions free, and superincreasing perturbations concentrated on a few edges or levels. Test many distinct columns that are parallel on duplicate differences. In the regime $r\\gg m$ a naive union bound over all edges or all readings may charge $\\log k$ where only $\\log m$ is affordable. Seek a restriction to $O(m)$ labels, checking that padding to $r$ creates no uncharged cross edges, that off-restriction changes stay genuine, and that a single starting encoding and a single preimage per column work for the adversarially chosen functions. Check the polynomial corollary against arbitrarily large fixed degrees.",
+      "exposure": "I handled cc-check, cc-check-scale and cc-check-dimension in this session. I know the program, sprint, grid, previous moment and reflection proofs, and the earlier common-space lower bound including its carry switches and disjointness argument. I gave a separate block selection and tight-table argument in that last review. I saw other ticket names, file names including slots and sharing, links and commit subjects in the shared checkout. I have no known prior reading of the proof of this precise rank-on-equivalent-encodings tradeoff. This is a reused reviewer with substantial related exposure."
+    },
+    "pin": {
+      "at": "2027-01-02T03:17:21Z",
+      "revision": "ab3707738a9c7303175a653134b6c06bdcc4baf1",
+      "files": {
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/Caps.lean": "fdb9bd512004a6f5fe422f837d450ca9e65d0c15ee2cd9155953fef34e24b22e",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/Digits.lean": "0f4eec33d417eed71addf63a2f78973473ca757bd94c0882296268947c38285f",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/Reservoir.lean": "3e5d456433d79825ebfd54dcbe8045e45e6f9a111881a6e34778929de154f94a",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/Shift.lean": "a87ea55aa61f96dd38022bb2b1f0be7be5d9ebac35085de4cfa2209b98e1d0bd",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/Slots.lean": "6fae6a9a5461f39d934bfec9e66f9e9e6a0a413b880ea527e2756c71526f0935",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/Views.lean": "3ed830a8d8434901b3761bd6cfbd3760432c91d86acbae64f0d59a7ad2845c87",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/caps.md": "18cdacaa8a479f817cf875f82284a8b4651a528ad740bf9decfe3c3be5c210f5",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/digits.md": "cba3fe34877fe16038307f1f3542f68d97edd73d708ef0ea96917893c54670d8",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/digits.py": "6fd8948624f8b0446aad2c9eead79cde760d7c80cde094b1a21b4f36888eba07",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/matching.md": "12c96309411eadfe1a61c3175e38ece21a75edef892b1185f7deafc525aaba5e",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/repairs.md": "a0c974bb5fe6e4652b914b31e4c8d510e5c1f6ef681021f06b42739f3503b107",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/repairs.py": "1f466affc92871efc50c6493569b849fb7b54fd85bec0fec68906aaca539af35",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/reservoir.md": "d86de0486e8c5b89cc1a22fa835a09a08ce90ccebf882786e175d49c07270f3c",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/reservoir.py": "d13b944ce2de3b77a6b5c2e2d2b9c699652388337e1b67a7956f3a3f4985a841",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/result.md": "36d053696126da73fd4012cb82ae54f0604fd88d6c9089895d995f91805e8f5a",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/shift.py": "322c0e191093cb872972c36fddb2b8074e169fcb66501cd1785f4dd4c40ed678",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/slots.md": "3454759db0346533b43d5acb73b95694b2d7020950c39e7e55e3e31f2b04e3c6",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/slots.py": "50c68cf5f2d0e8836672f79ab98d93128b78cdf85fce0a41f415a00029077cec",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/ties.py": "abbf6f4990955b5d822f65deed9569c7fac3982f52d2c039dffb3af24baa75a2",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/views.md": "e9fc6a2ebdae50fa0ab27e4192e5dbdd68ab3b929e99a3ba633153c3706f3d5e",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-adversary/views.py": "11d1c98c56ed5e91a6cdeb30fc61ab4e3630b18d825fb439b7416c1c10b8f3f2",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/results/cc-adversary.json": "90a25956f1e2da7f09a15b8277919db48565456959fa6b71596c0fcaeebd470d"
+      }
+    }
+  }
+}
