@@ -23,7 +23,7 @@ Work on ordinary real functions of $m$ Boolean bits with unique multilinear repr
 
 For $`1+256t^2\le m`$ and $`t\ge1`$ there exists a normalized linear functional $L$ strictly positive on squares of nonzero functions of degree at most $`t+1`$, with $`L(B)\lt3/25`$.
 
-Here are the constants for this use of the [layer estimate](../../../../../tensor-prices/runs/tensor-prices-jan01/tickets/tp-price-flags/intervals.md#a-robust-degree-test) and [separation argument](../../../../../tensor-prices/runs/tensor-prices-jan01/tickets/tp-price-flags/responses.md#an-input-from-positive-semidefinite-rank), both at `60b6b17981fd40c7e2126f7d24a3fea628649d0e`. If $`g+1/200`$ were a sum of squares of bases of degree at most $`t+1`$, take the vector of bases and project it on its unit direction at zero. Its mean on layer $j$ is a polynomial $P(j)$ of degree at most $`t+1`$ since a monomial of degree $a averages to $`\binom ja/\binom ma`$. Then
+Here are the constants for this use of the [layer estimate](../../../../../tensor-prices/runs/tensor-prices-jan01/tickets/tp-price-flags/intervals.md#a-robust-degree-test) and [separation argument](../../../../../tensor-prices/runs/tensor-prices-jan01/tickets/tp-price-flags/responses.md#an-input-from-positive-semidefinite-rank), both at `60b6b17981fd40c7e2126f7d24a3fea628649d0e`. If $`g+1/200`$ were a sum of squares of bases of degree at most $`t+1`$, take the vector of bases and project it on its unit direction at zero. Its mean on layer $j$ is a polynomial $P(j)$ of degree at most $`t+1`$ since a monomial of degree $a$ averages to $`\binom ja/\binom ma`$. Then
 
 ```math
  P(0)=\sqrt{201/200},\qquad |P(j)|\le\sqrt{g(j)+1/200}.

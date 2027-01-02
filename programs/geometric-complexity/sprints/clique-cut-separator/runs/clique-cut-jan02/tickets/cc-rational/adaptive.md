@@ -101,9 +101,10 @@ Averaging (6), using orthogonality and then Cauchy–Schwarz on each level gives
  \sum_i\sum_{|S|=j}|a_{iS}|\le n_0^{j/2}(60l^2)^j .
 ```
 
-A uniform $h$-subset retains any given monomial of degree $j with probability at most $`(h/n_0)^j`$. Summing over positive levels gives expected retained absolute mass at most $`\sum_{j\ge1}(60/4096)^j\lt 1/16`$. This proves (5).
+A uniform $h$-subset retains any given monomial of degree $j$ with probability at most $`(h/n_0)^j`$. Summing over positive levels gives expected retained absolute mass at most $`\sum_{j\ge1}(60/4096)^j\lt 1/16`$. This proves (5).
 
 For quadratic pieces there is a shorter choice. Exclude two additional data labels and take $A$ to be just those two. In (3), for this fixed mask the derivative as a function of the word on *all* data labels also has degree at most two, by interpolation on the ray. It vanishes at one and two hits so is a constant vector times $`g(|A\cap X|)`$ by rigidity again. Hence $\alpha$ is constant on our words avoiding $A$, by (3). By (2) on the empty ray, summing the errors over all these words and bounding the variation from $o$ by two errors proves (5) with $`h=r-4`$ and base word $o$.
+
 ## Use two unrelated certificates
 
 For part 1 take the $h$ free bits from (5), and for part 2 use all $`r-2`$ remaining bits. Place $q$ disjoint blocks of size $`2m`$ there and take $T$ the average of the lists for the $q$ masks consisting of one whole block apiece. In particular $`G_T(o)=1`$. Put $`c_i=a_i(o)`$. By (4) summed over words on the retained bits, all but at most $`2^{-5r}`$ of the $c_i$ mass satisfies
