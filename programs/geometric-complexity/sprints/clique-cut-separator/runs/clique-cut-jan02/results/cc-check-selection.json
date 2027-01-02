@@ -1,0 +1,69 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "clique-cut-separator",
+  "run": "clique-cut-jan02",
+  "id": "cc-check-selection",
+  "question": "For integers $r\\ge3$ put $k=3r$, $d=\\binom{k}{2}$, $H_0=d!2^{k(d-1)}$, $U=2^{\\lceil d(d+1)/4+d\\log_2(8H_0)\\rceil}$, $w=d\\lceil\\log_2(4H_0U+2)\\rceil$ and $N=2dw$. Decode binary words of length $N$ as edge arrays $Y$ on $k$ labels by subtracting two unsigned $w$-bit fields per edge. Let $v_A$ be the edge indicator of the clique on an $r$-set $A$. Require every encoding of $Y=\\sum_A q_Av_A$ with $q_A\\ge0$, including zero. Forbid every encoding of a negative entry or of a nonnegative nonzero array that, after scaling to $z$ with total $\\binom r2$, satisfies $1-\\sum_{i\\in S}h_i+\\sum_{i\\lt j,\\ i,j\\in S}z_{ij}\\lt0$ for some subset $S$, where $h_i=\\sum_{j\\ne i}z_{ij}/(r-1)$. Other inputs are free. Acceptance requires one common real vector $u$ of arbitrary finite dimension and private real variables in each of finitely many blocks. Block $j$ observes the raw fields on its own fixed set of edges. At each such bit pattern it may choose a separate polyhedron given by arbitrary affine equations and at most $s_j$ affine inequalities in the entire decoded array, $u$, the private variables and up to $b$ fixed real linear readings of the entire raw word chosen per block. The readings enter affinely without pattern selection on their values. Blocks may overlap. Allow arbitrary precision and unbounded fibers. At each required input at least one representing measure $q$ as above must give a feasible common $u=u_*+\\sum_A q_Au_A$ for fixed vectors indexed by unordered masks. Every forbidden input must fail for every choice of variables. Count $s=\\sum_j(1+s_j)$. First, if each block observes at most one edge and $b=0$, is $s\\ge\\exp(\\Omega(r))$ necessary even if the only required nonzero inputs are all mixtures of at most two masks of a single positive integer mass $\\sum_A q_A=M_r$ for some $M_r\\lt2^w$ depending only on $r$? Second, with full completeness, for each fixed $0\\lt\\delta\\le1$, at most $r^{2-\\delta}$ observed edges per block, $\\ell=\\lfloor r^{\\delta/27}\\rfloor$ and $b\\le\\ell^{1/4}$, must $s\\ge\\exp(\\Omega_\\delta(\\sqrt{\\ell}))$? Both questions concern all sufficiently large $r$.",
+  "family": "CHECK",
+  "test": "Record prior exposure and a fresh independent falsification test before disclosure. Assess the two claims separately.",
+  "verifies": "cc-marginal-selected",
+  "summary": "Confirmed $\\exp(\\Omega(r))$ cost for one observed edge and two masks at a chosen mass, and $\\exp(\\Omega_\\delta(\\sqrt{\\ell}))$ with full completeness and the stated sparse observations and affine readings.",
+  "outcome": "confirmed",
+  "links": [
+    "uses=clique-cut-jan02/cc-marginal-coupling"
+  ],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "Choosing the representation separately for each name still leaves a superpolynomial obstruction even with overlapping local fields and affine access to the whole word. The unrestricted separator remains open.",
+  "prior": "The earlier coupling argument assumed all generating measures. Kaibel and Weltge, Theorem 1 proof, supplies the rectangle estimate. Compare Shmonin, Theorem 5.2, for support reduction and Awerbuch and Kleinberg, Proposition 2.2, for basis selection. The independent signed lift and price arguments are reviewer deductions. Priority remains open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-selection/review.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-selection/one-edge.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-selection/columns.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-selection/many-edges.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-selection/readings.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-selection/OneEdge.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-selection/Lift.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-selection/Price.lean",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-selection/one_edge.py",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-selection/carry.py"
+  ],
+  "published": "2027-01-02T05:12:31Z",
+  "obligation": "cover",
+  "premises": "All required raw encodings admit one realizing nonnegative law giving a common affine vector on unordered masks. Every forbidden encoding fails at every vector. Private polyhedra can overlap, select local patterns, use all decoded pairs, arbitrary real coefficients, unbounded fibers and free equations. Cost is $\\sum_j(1+s_j)$. The first bound needs two masks at one chosen mass and no global raw readings. The second uses full completeness, at most $r^{2-\\delta}$ observed edges per block and $\\ell^{1/4}$ fixed affine readings, with $\\ell=\\lfloor r^{\\delta/27}\\rfloor$ and fixed $0\\lt\\delta\\le1$.",
+  "gap": "A selected law suffices because averaging uniquely represented inputs forces the desired full measure in each block. There is no transfer to a joint private lift using all bits, unrestricted shared variables or branching on the affine readings. The first mass is existential. Reused reviewer, prior exposure recorded at freeze.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-02T04:44:05Z",
+      "test": "Try to defeat the lower bounds by using a nonunique measure chosen separately at each required name to encode missing bits of the input in a free high-dimensional common vector. First characterize exactly which fibers are singletons, and whether one can simulate a general extension by free equations across overlapping patterns. Check the mass quantifier against mass one and construct a simultaneous integral slice with a common denominator, including both zero and full edge values. For the second bound give each block even a single injective raw scalar with arbitrary coefficients. Test when averaging genuinely reproduces that reading, whether binary carries force extra constraints, and whether pairwise or low-dimensional matching can be achieved separately without changing the one common vector. Stress a union of overlapping stars covering every edge, dimension-free Farkas certificates and the rate losses from rounding and selecting a common restriction.",
+      "exposure": "I am the same reviewer as for cc-check, cc-check-scale, cc-check-dimension, cc-check-equivalent, cc-check-coupling and cc-check-accuracy. I have substantial exposure to this grid, mixture and moment tests, reflection, affine rank and dimension arguments, trades, common witnesses, tables, carries and coupling, and have seen the sprint context and shared filenames and commit subjects. I have no known prior reading of a proof of these precise selection bounds. This is a reused reviewer."
+    },
+    "pin": {
+      "at": "2027-01-02T04:46:18Z",
+      "revision": "444d1c3faa4b2356e69dde18490cc2284ad648cb",
+      "files": {
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/Band.lean": "381cfafc5910c9ef7d11e3e6a031221b5a716c86bfb9a6b79208e658ea3a3b85",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/Dense.lean": "02f66a801f6aa401df07f0f59d93c76b726050072a5972ce066be0bb8e3f6631",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/Edge.lean": "1011a648d50525af36376f3c79ff765b407fd9e220f34d479bbb49ad6f2d1caa",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/Sketch.lean": "ff48b571945d2039ffef6b855ccd4bd1f4d74c90fe7e5cb4584d7ac68029bc61",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/States.lean": "c7b9071a78dc6c17070c34a61b1107f0d750b2ac9eb729340a41e41bc0c7cd21",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/Thin.lean": "6350939a9ade29108b5fe7a7405f2ff3d35befcb5d34fe067fab1255bff80065",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/band.md": "8d04dc22b8af5ae9d973bf1f43e0e5f82ff3154842e3316da9cc5255afc271ba",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/band.py": "dcc7cedf7f698be74bb9807fa6a35c376b0697ddc6b4f3083ff3865eb852f2f7",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/dense.md": "fde2b61fb07455df83698e64668df2ec5bea9f0481ca24fc7667da7ef56f3cf3",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/dense.py": "d70610102e5c5cf6a4a746110276edbecd403a8729403c8f72b99d80db57c562",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/edge.md": "4bdedd31797cecdee227df1f63cedc79b88ced5af854d2d4b80bf170f33d1706",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/edge.py": "bad2e2fb17263d2dd01aeac0e5a8b050840fc769aece70574a1cf3c626590957",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/result.md": "e13648d4d7f446c209ea4a169c94fc9eb08bcd717cde939594652a39f3459c31",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/sketch.md": "4175ac3e3c87eb3d3f06591f666b529c6c0dfd1592352233052440afb12b62ef",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/sketch.py": "ef29e12569cf0cdb17b05166a3e243a1d03513c978c8024b5a76b073205cd7d8",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/states.md": "0667d98a567099f8bf81099e549d59874b35568bbdc233d83086315ff2ceeddd",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/states.py": "7eab492b51e8e81e11f61608172efcc658a64add2e7af2fc6babad2750f0a9fa",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/thin.md": "3a01dfb59c3785995a5b792d9e5d347dc299b22d2761b5bd6fb20cdd605c5f26",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-marginal-selected/thin.py": "64725a929179ac2f0dd4477bec4216ada879395d22d8d3a77fec0ac09e0289c4",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/results/cc-marginal-selected.json": "9268944196e41239af0d9336c6f950e341e50dc9f8683580dd7df8156ed9cbec"
+      }
+    }
+  }
+}
