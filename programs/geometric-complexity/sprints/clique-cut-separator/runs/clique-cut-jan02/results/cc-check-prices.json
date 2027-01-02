@@ -1,0 +1,57 @@
+{
+  "program": "geometric-complexity",
+  "sprint": "clique-cut-separator",
+  "run": "clique-cut-jan02",
+  "id": "cc-check-prices",
+  "question": "Let $m,u,s,D,M$ be integers with $s\\ge2$, $u\\ge3$, $D,M\\ge0$, $2s^D u\\le m$ and $M<u^{s-1}$. On $m$ labels let $P$ be the convex hull of the pair incidence vectors of all triples. For $W\\in P$ and $x\\in\\{-1,1\\}^m$ put $U_W(x)=1-\\frac12\\sum_{i<j:x_i\\ne x_j}W_{ij}$ and also $U_W(\\ast)=0$. For any nonempty real polytope $Q$ in pair space put $h(W)=\\max_{q\\in Q} q\\cdot W$. Suppose $b$ arbitrary nonnegative real products satisfy $U_W(x)+h(W)-q\\cdot W=\\sum_{i=1}^b c_i(W) F_i(x,q)$ for all $W\\in P$, all words including $\\ast$ and every vertex $q$ of $Q$. Let $k$ count indices $i$ for which $F_i(\\cdot,q)$ is nonconstant including $\\ast$ for at least one vertex. No bound is placed on the remaining indices, the lift of $Q$, precision or generation. Fix any $M$ real polynomials of degree at most $D$ on pair space. If $k<\\frac85\\binom u3$, must there exist $A,Y\\in P$ having identical signs including zeros for all those polynomials, one vertex $q$ with $q\\cdot A=h(A)$, an index $i$ with $c_i(Y)>0$ and some ordinary word $x$ with $F_i(x,q)<F_i(\\ast,q)$? Separately, for every sequence with $u\\to\\infty$ and $k=o(u^3)$, can the same requirements be met for all sufficiently large sizes with one common $A,Y,q,i$ for at least $2^{u-\\lfloor u/2\\rfloor-2}/k$ distinct ordinary words having pairwise distinct strictly positive $U_Y(x)$? Can this last word count also be attained requiring instead $U_Y(x)=0$ for each, with a separate choice of $A,Y,q,i$ allowed?",
+  "family": "CHECK",
+  "test": "Freeze prior exposure and an independent adverse test before disclosure. Scope each conclusion separately.",
+  "verifies": "cc-parabola-words",
+  "summary": "For $k\\lt \\frac85\\binom u3$ a paid factor drops below the star at matching test signs. For $k=o(u^3)$ both word counts hold, separately for distinct positive losses and for zeros.",
+  "outcome": "confirmed",
+  "links": [],
+  "subjects": [
+    "geometry"
+  ],
+  "significance": "For $C=\\binom u3$ and $5k\\lt 8C$, deleting words with a paid drop on a split row gives at least $2^{u-1}(1-5k/(8C))/(4Ck)$ words for one row and one factor in each alternative. A tiny common background separates losses in the positive case. No shared optimizer across the rows is needed.",
+  "prior": "The earlier four-pattern count in om-kernel and the affine subdivision in om-dense-triples supply the rectangle comparison. Fiorini et al. give the nonnegative support bound in equation (2). Cohen and Tal, Theorem 19, treat finite fields. Signed star differences and real polynomial restrictions require additional arguments. Priority open.",
+  "evidence": [
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-prices/review.md",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-prices/audit.py",
+    "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-check-prices/Drop.lean"
+  ],
+  "published": "2027-01-02T06:32:55Z",
+  "obligation": "slack",
+  "premises": "One exact finite nonnegative table on all triple pair mixtures, words including the star and vertices of one arbitrary nonempty polytope $Q$. Count only the $k$ factors varying over words at some vertex. Allow unrestricted other factors, lifts, real precision and generation. Fix $M\\lt u^{s-1}$ polynomials of degree at most $D$ with $s\\ge2$, $u\\ge3$, $2s^D u\\le m$. Each alternative fixes one $A,Y,q,i$ with equal signs including zeros, $q$ winning at $A$ and $c_i(Y)\\gt 0$.",
+  "gap": "Strict drops force $c_i(A)=0$. A second compulsory zero on a chord through $Y$ and an inequality cost for avoiding such endpoints remain open. The count uses a table-dependent positive gap and gives no uniform payment size. Lean covers the counting step and component arithmetic. The geometric restriction is a hand proof. The verdict is confined to the pinned statement.",
+  "review": {
+    "freeze": {
+      "at": "2027-01-02T06:17:29Z",
+      "test": "Subtract the star column at one maximizing vertex. Try to defeat the claim by making all active differences nonnegative on each polynomial sign class, letting the optimizer change with the class and reserving the negative entries for words with only one slack value. Test whether a single class can approach enough triple distributions for one fixed vertex to force a rectangle or cone bound. Check zeros of the tests separately from strict signs, the sharp finite constant on small supports and the case of unbounded word-constant factors. For both counting clauses try highly coincident slacks, compare monochromatic and split colorings, and check that the same row, optimizer and factor work before dividing by k. Look for a loss from changing the row to break ties or to create exact zeros.",
+      "exposure": "Reused reviewer. I previously checked the opening, scale, dimension, equivalence, coupling, accuracy, selection, squares and signed row questions in this sprint. I have read sprint and program records, related evidence, filenames, shared commit subjects and index and literature results in those checks. I know the optimizer and star subtraction, joint mixtures, moment, selection and coupling bounds, signed trades, lift, carry, shift, determinant, spanner, variance, rank and square arguments. Related pricing ideas may overlap. No evidence or history consulted for this assignment before freezing. This is not a fresh blind review."
+    },
+    "pin": {
+      "at": "2027-01-02T06:18:10Z",
+      "revision": "d2b3322505b0534ef09bf89f997c3b17f1e19f0b",
+      "files": {
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/Bits.lean": "36973d69e03cb76015909be45abbacb1b60d93abc9e7ae2ffdc74a21f672a234",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/Buckets.lean": "cc1d93e60b8dac25e84f00b40e5d6cfffe0ae517ed1d9189356e8b9359e02d83",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/Degrees.lean": "36f923501308b7f4ebdb2729c62fd31bcc8eb1e02e41b4d30952030679cd7059",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/Words.lean": "806e4cdb193e0189a01028a05fad8258bee14c802cc8175e6fc9e6333ab97490",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/anchor.md": "bb2a6c62686bcb25fc2fe3b239751b1767592036e432ff8bb25fc0a72370ca9e",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/bits.md": "118e0c3c7a28ec6e3fe5513110aabf5b5374ebddecbcad9752137674f4841d06",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/bits.py": "31d60b6009e93b63f5d46e76e8238b767c26c983be937eb0aeaffd8bcc7598bf",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/buckets.md": "db7c92c9f89f5375549546fb1744344ee2f1e4b998ad1da47283c95bc0fddb8e",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/buckets.py": "313a77659992a7eba67c9b516a4f0abc5780cf0b66a3e5f97303fcc7fdeae684",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/degrees.md": "05343d4adf255191cbd8075f2ff752d556eb7a34ff29ea94edca063eb1af15e7",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/degrees.py": "61db36d233ff8f2f9943593a995963a25134d8fb961cb5019310fc6031d07f0d",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/doubled.md": "030dba5ff2a3705baa0ef6695892401fc6dd1df7a744cb850686b3f36565c3b6",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/mass.md": "8f4031aebbfbf49de91e4b72e55a0698530b4fbe4e6c86a3717a111fb5eec856",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/returns.md": "98688b968f753742d4327138c653d8283717f48083b3f708efe203d22be3fdb9",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/stress.md": "5df845df274fd383182cc944513df318b6d823397c1a3bcbe9077b5960d3e185",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/stress.py": "c4257159eee82fca0904fad98eedadab23aa6a6be3881e50a1628c2bf7c640b2",
+        "programs/geometric-complexity/sprints/clique-cut-separator/runs/clique-cut-jan02/tickets/cc-parabola-words/words.py": "b48e18c6f34d95b7169c026b7d68e6db1ff8d0ee3f9e4cf0b21d1540ad5d62b4"
+      }
+    }
+  }
+}
